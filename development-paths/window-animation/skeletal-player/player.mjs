@@ -114,14 +114,10 @@ async function boot() {
     position = 0,
     origin = 0,
     queued = 0,
-    lastOffsets = null,
-    handoff = null,
+    lastFrame,
     lastBonePose;
   function length() {
     return clip === 'full' ? durationMs * zones.length : durationMs;
-  }
-  function poseKey(offsets) {
-    return zones.map((z) => offsets[z].x + ',' + offsets[z].y).join('|');
   }
   let lastPoseKey, lastBonePoseKey, releaseZone;
   function schedule() {
@@ -133,24 +129,6 @@ async function boot() {
     let frame;
     if (mode === 'manual') {
       frame = touch.sample(now);
-      if (handoff) {
-        const progress = Math.min(1, Math.max(0, (now - handoff.start) / 90));
-        if (progress >= 1 || touch.reducedMotion) handoff = null;
-        else {
-          const f = progress * progress * (3 - 2 * progress);
-          frame.offsets = Object.fromEntries(
-            zones.map((z) => [
-              z,
-              Object.fromEntries(
-                ['x', 'y'].map((axis) => [
-                  axis,
-                  handoff.from[z][axis] + (frame.offsets[z][axis] - handoff.from[z][axis]) * f,
-                ]),
-              ),
-            ]),
-          );
-        }
-      }
       if (frame.contact?.zone) {
         const rect = art.getBoundingClientRect();
         frame.pointer = [
@@ -163,14 +141,14 @@ async function boot() {
         position = Math.min(length(), Math.max(0, now - origin));
         if (position >= length()) mode = 'paused';
       }
-      frame = sampleClip(clip, position, touchZones);
+      frame = sampleClip(clip, position, touchZones, {reducedMotion:touch.reducedMotion});
     }
-    const key = poseKey(frame.offsets);
+    const key = JSON.stringify([frame.offsets,frame.dynamics]);
     if (key !== lastPoseKey) {
-      lastBonePose = renderer.draw(frame.offsets);
+      lastBonePose = renderer.draw(frame.offsets,frame.dynamics);
       lastPoseKey = key;
     }
-    lastOffsets = frame.offsets;
+    lastFrame = frame;
     if (boneSwitch.checked && lastBonePoseKey !== key) {
       drawBones(lastBonePose.bones);
       lastBonePoseKey = key;
@@ -204,31 +182,24 @@ async function boot() {
     timeline.style.setProperty('--played', (100 * position) / length() + '%');
     timeline.setAttribute('aria-valuetext', (position / 1000).toFixed(2) + ' 秒');
     time.value = (position / 1000).toFixed(2);
-    if (mode === 'playing' || (mode === 'manual' && (frame.transitioning || handoff))) schedule();
+    if (mode === 'playing' || (mode === 'manual' && frame.transitioning)) schedule();
   }
   // Mouse/touch input always owns the stage immediately. Transition from the
   // currently displayed skeleton if a pointer interrupts a playing/frozen clip.
   const stageModel = {
     down(id, x, y, _stageRect, now) {
+      if (mode !== 'manual' && lastFrame) touch.adopt(lastFrame);
       const accepted = touch.down(id, x, y, art.getBoundingClientRect(), now);
       if (accepted && mode !== 'manual') {
-        if (
-          !touch.reducedMotion &&
-          lastOffsets &&
-          zones.some((z) => lastOffsets[z].x || lastOffsets[z].y)
-        ) {
-          handoff = { start: now, from: lastOffsets };
-        }
         mode = 'manual';
         position = 0;
       }
       return accepted;
     },
-    move: (...args) => touch.move(...args),
+    move: (id,x,y,at) => touch.move(id,x,y,at),
     up: (...args) => touch.up(...args),
     reset: () => {
       touch.reset();
-      handoff = null;
     },
   };
   let unbind = bindWindowTouch(stage, stageModel, schedule);
@@ -238,7 +209,6 @@ async function boot() {
       unbind = bindWindowTouch(stage, stageModel, schedule);
     }
     touch.reset();
-    handoff = null;
   }
   function setClip(id) {
     clip = id;

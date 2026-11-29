@@ -1,3 +1,6 @@
+import {createBodyMesh,skinBodyVertices} from './body-rig.mjs';
+import {createBodyPainter,prepareBackground} from './body-renderer.mjs';
+import {createFaceResponse} from './expression.mjs';
 import {CHEEK_TOP, HEIGHT, WIDTH, createSkinMesh, skinVertices, solvePose, zones} from './rig.mjs';
 
 const manifestURL = new URL('../examples/apricot/layers/manifest.json', import.meta.url);
@@ -118,8 +121,19 @@ export async function createSkeletalRenderer(canvas) {
     Promise.all(zones.map(zone=>readTexture(manifest.weights[zone],manifestURL).then(fieldFromImage)))
   ]);
   canvas.width=WIDTH; canvas.height=HEIGHT;
-  const ctx=canvas.getContext('2d');
-  if (!ctx) throw Error('设备无法创建骨骼画布');
+  const display=canvas.getContext('2d');
+  if (!display) throw Error('设备无法创建骨骼画布');
+  const base=makeCanvas(), ctx=readContext(base);
+  const bodyMesh=createBodyMesh(WIDTH,HEIGHT);
+  for (const {id,image} of layers) if (id==='background'||id==='sill') ctx.drawImage(image,0,0);
+  const background=ctx.getImageData(0,0,WIDTH,HEIGHT).data;
+  ctx.clearRect(0,0,WIDTH,HEIGHT);
+  for (const {id,image} of layers) if (id!=='background' && id!=='sill') ctx.drawImage(image,0,0);
+  const foreground=ctx.getImageData(0,0,WIDTH,HEIGHT).data;
+  const coverage=prepareBackground(foreground,background,WIDTH,HEIGHT);
+  const paintBody=createBodyPainter(display,WIDTH,HEIGHT,bodyMesh,coverage,background);
+  const deformBody=pose=>skinBodyVertices(bodyMesh,pose);
+  const drawFace=createFaceResponse(neutral,layers);
   const meshes=zones.map((zone,i)=>createSkinMesh(zone,weights[i]));
   // Keep the semi-transparent hairs and the sticky skin/lock boundary in register.
   const hairSubstrate=new Set(['backHair','face','frontHair','copperFringe']);
@@ -130,19 +144,23 @@ export async function createSkeletalRenderer(canvas) {
   // The two independent cheek meshes have fixed borders below the eyes and above the hands.
   const cheeks=bindMaterial({image:neutral},meshes,['left','right']);
   const deform=pose=>meshes.map(mesh=>skinVertices(mesh,pose));
-  let previous;
-  function draw(offsets) {
-    const pose=solvePose(offsets);
-    if (previous && zones.every(zone=>pose.commands[zone].every((value,i)=>value===previous.commands[zone][i])))
-      return previous;
+  let previous, lastInputs;
+  function draw(offsets={}, dynamics={}) {
+    const pose=solvePose(offsets,dynamics);
+    const pressure=Object.fromEntries(zones.map(zone=>[zone,dynamics.pressure?.[zone] ??
+      Math.min(1, Math.max(0, zone==='head' ? pose.commands.head[1]/9 :
+        pose.commands[zone][0]*(zone==='left'?1:-1)/10))]));
+    const inputs=[...zones.flatMap(z=>pose.commands[z]),...pose.fringe,...zones.flatMap(z=>pose.body[z]),...Object.values(pressure)];
+    if(previous && inputs.every((v,i)=>v===lastInputs[i])) return previous;
     previous=pose;
+    lastInputs=inputs;
+    if(inputs.every(v=>v===0)) {display.drawImage(neutral,0,0);return pose;}
     ctx.drawImage(neutral,0,0);
     const maps=new Map();
     for (const mesh of meshes) {
-      if (pose.commands[mesh.zone].some(value=>value!==0))
-        maps.set(mesh.zone,remap(mesh,skinVertices(mesh,pose)));
+      const needed=pose.commands[mesh.zone].some(v=>v!==0) || mesh.zone==='head' && pose.fringe.some(v=>v!==0);
+      if (needed) maps.set(mesh.zone,remap(mesh,skinVertices(mesh,pose)));
     }
-    if (!maps.size) return pose;
     const head=maps.get('head');
     if (head) {
       const [x0,y0,x1,y1]=meshes[0].bounds;
@@ -169,8 +187,12 @@ export async function createSkeletalRenderer(canvas) {
       ctx.drawImage(cheeks.skin(maps),0,0);
       ctx.restore();
     }
+    drawFace(ctx,pressure);
+    if (zones.some(z=>pose.body[z].some(v=>v!==0))) {
+      paintBody(ctx.getImageData(0,0,WIDTH,HEIGHT),deformBody(pose));
+    } else display.drawImage(base,0,0);
     return pose;
   }
   draw();
-  return {draw,deform,meshes};
+  return {draw,deform,meshes,bodyMesh,deformBody};
 }

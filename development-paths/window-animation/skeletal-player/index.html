@@ -29,7 +29,7 @@
     <main>
       <section class="intro">
         <h1>杏栗<span> / </span>2D 骨骼播放器</h1>
-        <p>按住头顶或脸颊，滑动手指摸头、揉脸，松开后看角色回位。</p>
+        <p>按住头顶或一侧脸颊，缓缓滑动再松手。可以留意杏栗的眼睛、发梢，以及扶在窗边的肩和手。</p>
       </section>
       <div class="desk">
         <section class="monitor" aria-label="角色预览与播放">
@@ -126,7 +126,7 @@
           <div class="panelgroup layers">
             <h2>叠加显示</h2>
             <label for="bones"
-              ><span><b>骨骼</b><small>查看控制骨与固定骨</small></span
+              ><span><b>骨骼</b><small>查看随动关节和窗沿支点</small></span
               ><input type="checkbox" id="bones" disabled /><span
                 class="toggle"
                 aria-hidden="true"
@@ -140,11 +140,24 @@
               ></span
             ></label>
             <div id="bone-key" class="legend" hidden>
-              <span><i></i>控制骨</span><span><i></i>固定骨</span>
+              <span><i></i>随动关节</span><span><i></i>固定支点</span>
             </div>
           </div>
         </aside>
       </div>
+      <details class="comparison" id="comparison">
+        <summary>看上一版与本版的同手势对照</summary>
+        <p>两边的白圈是同一个触点。先看按下时的眼睛，再看换方向时头、肩和发梢怎样跟随。</p>
+        <video controls playsinline loop preload="none" width="1120" height="512" poster="./reaction-poster.jpg" aria-label="相同触摸轨迹下杏栗上一版和本版的原速对照" src="./reaction-comparison.mp4"></video>
+        <a href="./reaction-comparison.mp4">单独播放对照录像</a>
+      </details>
     </main>
+    <script>
+      function showComparison() {
+        if (location.hash === '#comparison') document.getElementById('comparison').open = true;
+      }
+      showComparison();
+      addEventListener('hashchange', showComparison);
+    </script>
   </body>
 </html>

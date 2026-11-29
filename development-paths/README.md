@@ -6,7 +6,7 @@ Luis 首版在固定窗口里展示上半身角色。用户应能看到它待机
 
 ## 用附件角色直接试摸 2D 骨骼播放器
 
-本次把用户提供的杏栗截图绑定到 17 个关节。头发、左右脸颊各有两节驱动骨，眼睛、手指和窗沿独立固定。可直接按住、滑动、反向、松手，也可播放三段示范、暂停、拖动时间线，并叠加真实骨骼及起手范围。[打开播放器](https://doyoulikelin-wq.github.io/Luis/development-paths/window-animation/skeletal-player/) · [蒙皮、输入输出与复现](window-animation/skeletal-player/README.md) · [观看角色与骨架同帧录像](https://doyoulikelin-wq.github.io/Luis/development-paths/window-animation/skeletal-player/interaction.mp4)
+按住杏栗时，受力处、表情和上身一起响应。揉脸会带动头颈转动、同侧眼睑和嘴角变化，肩和手背在支撑处承力。摸头时发顶先动，发梢稍后跟上，松开时各部位依次回位。窗沿和指腹接触点固定。[试摸全身反应](https://doyoulikelin-wq.github.io/Luis/development-paths/window-animation/skeletal-player/) · [看同一条手势的新旧对照](https://doyoulikelin-wq.github.io/Luis/development-paths/window-animation/skeletal-player/#comparison) · [实现及实帧验收](window-animation/skeletal-player/README.md)
 
 ## 互动动画的逐帧验收 · 2026-11-30
 

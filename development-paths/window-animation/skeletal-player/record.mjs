@@ -15,6 +15,7 @@ try {
   const page=await browser.newPage({viewport:{width:680,height:840},deviceScaleFactor:1});
   await page.route('http://player.test/**',async route=>{
     const path=new URL(route.request().url()).pathname.slice(1);
+    if (/\/reaction-(poster\.jpg|comparison\.mp4)$/.test(path)) return route.fulfill({status:204,body:''});
     const file=new URL(path.endsWith('/') ? path+'index.html':path,root);
     if (!file.href.startsWith(root.href)) return route.abort();
     await route.fulfill({body:await readFile(file),contentType:mime[file.pathname.split('.').pop()]});

@@ -41,3 +41,16 @@ test('moving a cheek mark alone fails the edge gate; left and right inward/outwa
     assert.equal(contourResponse(side,edge(neutral),{press:edge(pressed),forward:edge(peak),reverse:edge(pressed)}).passed,true);
   }
 });
+
+test('eye/star identity is measured in head coordinates: rigid translation preserves the texture; freezing it fails',async()=>{
+  const {headIdentity}=await import('./landmarks.mjs');
+  const width=570,height=475,ref=new Uint8ClampedArray(width*height*4),shifted=new Uint8ClampedArray(ref.length);
+  for(let y=0;y<height;y++) for(let x=0;x<width;x++) {
+    const i=4*(y*width+x);
+    const value=(17*x+29*y)%256; ref.set([value,255-value,value,255],i);
+  }
+  for(let y=1;y<height;y++) shifted.set(ref.subarray(4*(y-1)*width,4*(y*width-2)),4*(y*width+2));
+  const pose={byId:new Map([['skull',{skin:[1,0,0,1,2,1]}]])};
+  assert(Object.values(headIdentity(ref,shifted,pose)).every(x=>x===0));
+  assert(Object.values(headIdentity(ref,ref,pose)).every(x=>x>3));
+});

@@ -145,8 +145,9 @@ export function bindWindowTouch(surface, model, notify) {
     const firstAfterReturn = returned && e.pointerType === 'touch' && newTouches.size === 1;
     if (e.button !== 0 || (!e.isPrimary && !firstAfterReturn)) return;
     if (owner?.captured && !surface.hasPointerCapture(owner.id)) finish();
-    if (!model.down(e.pointerId,e.clientX,e.clientY,surface.getBoundingClientRect(),performance.now())) return;
-    owner = {id:e.pointerId, type:e.pointerType, x:e.clientX, y:e.clientY, captured:false};
+    const now = performance.now();
+    if (!model.down(e.pointerId,e.clientX,e.clientY,surface.getBoundingClientRect(),now)) return;
+    owner = {id:e.pointerId, type:e.pointerType, x:e.clientX, y:e.clientY, captured:false, lastAt:now};
     try {
       surface.setPointerCapture(e.pointerId);
       owner.captured = surface.hasPointerCapture(e.pointerId);
@@ -159,8 +160,17 @@ export function bindWindowTouch(surface, model, notify) {
     if (!owner || e.pointerId !== owner.id) return;
     // Latch threshold crossings even if a coalesced path returns to its origin.
     const samples = e.getCoalescedEvents?.() ?? [];
-    for (const p of samples) model.move(owner.id,p.clientX,p.clientY);
-    model.move(owner.id,e.clientX,e.clientY); notify();
+    const now = Math.max(owner.lastAt, performance.now());
+    for (const p of samples) {
+      // The browser's event clock may use a different origin. Only use the time
+      // difference within this batch, bounded by the last input and dispatch time.
+      const age = e.timeStamp - p.timeStamp;
+      if (Number.isFinite(age) && age >= 0) owner.lastAt = Math.max(owner.lastAt, now - age);
+      model.move(owner.id,p.clientX,p.clientY,owner.lastAt);
+    }
+    model.move(owner.id,e.clientX,e.clientY,now);
+    owner.lastAt = now;
+    notify();
   }, {signal});
   window.addEventListener('pointerup', e => {
     newTouches.delete(e.pointerId);

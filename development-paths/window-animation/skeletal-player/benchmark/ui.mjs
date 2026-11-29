@@ -40,13 +40,14 @@ export async function testUI(browser,url,mobile) {
         const box=await show();
         const p=[box.x+x/570*box.width,box.y+y/475*box.height];
         await finger('down',p); await wait('press',zone);
+        await page.waitForTimeout(200);
         const pressed=await hash(); assert.notEqual(pressed,neutral);
         if (location==='drawing') {
           await finger('move',[p[0]+1,p[1]+1]); await wait('press',zone);
           await page.waitForTimeout(620); assert.equal(await hash(),pressed);
           const direction=zone==='right'?-1:1;
           await finger('move',[p[0]+direction*28,p[1]+4]); await wait('drag',zone);
-          assert.notEqual(await hash(),pressed);
+          await page.waitForTimeout(125); assert.notEqual(await hash(),pressed);
           await finger('move',[p[0]-direction*17,p[1]-4]); await wait('drag',zone);
         }
         await finger(mobile && zone==='right' && location==='drawing'?'cancel':'up');
@@ -97,5 +98,8 @@ export async function testUI(browser,url,mobile) {
     await page.locator('#reset').click(); await wait('idle'); assert.equal(await hash(),neutral); checks.resetIsNeutral=true;
     assert.deepEqual(errors,[]);
     return {viewportWidth:width,input:mobile?'Chromium CDP touch; includes touchCancel':'Chromium mouse',checks,passed:true};
+  } catch (cause) {
+    const state=await page.locator('#stage').evaluate(el=>({...el.dataset}));
+    throw new Error('UI check failed '+JSON.stringify({width,state,checks,errors}),{cause});
   } finally {await context.close();}
 }

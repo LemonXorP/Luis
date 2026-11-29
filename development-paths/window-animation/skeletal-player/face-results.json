@@ -1,0 +1,108 @@
+{
+  "browser": "158.0.8127.37",
+  "expressionSHA256": "255b214797627447e67c0f9cf1657c2bb5afa34bb32783355a5034be4e852901",
+  "neutralSHA256": "258d3724aa259cfb640fe67371b66fff3d8aeed07c53fce91caf8c8df7614d48",
+  "method": "Full renderer RGBA; pressure=1 on one zone, all displacement/body channels zero. Positive lid values move down. Positive mouth values move up.",
+  "eyeScanX": {
+    "left": [
+      210,
+      214,
+      218,
+      222,
+      226,
+      230
+    ],
+    "right": [
+      344,
+      348,
+      352,
+      356,
+      360,
+      364
+    ]
+  },
+  "eyeGreenLevel": 105,
+  "mouthCornerX": {
+    "left": [
+      276,
+      280
+    ],
+    "right": [
+      298,
+      302
+    ]
+  },
+  "mouthScanY": [
+    335,
+    350
+  ],
+  "mouthWeight": "max(0,203-G)",
+  "irisInclusiveROI": {
+    "left": [
+      218,
+      273,
+      236,
+      291
+    ],
+    "right": [
+      342,
+      273,
+      360,
+      291
+    ]
+  },
+  "cases": {
+    "head": {
+      "upperLidDownPx": {
+        "left": 4.388,
+        "right": 4.318
+      },
+      "mouthCornerUpPx": {
+        "left": 1.275,
+        "right": 1.237
+      },
+      "middleLowerIrisChangedPixels": {
+        "left": 0,
+        "right": 0
+      },
+      "maxBoneShiftPx": 0,
+      "releasedFrameChangedPixels": 0,
+      "passed": true
+    },
+    "left": {
+      "upperLidDownPx": {
+        "left": 6.074,
+        "right": 1.235
+      },
+      "mouthCornerUpPx": {
+        "left": 1.749,
+        "right": 0.281
+      },
+      "middleLowerIrisChangedPixels": {
+        "left": 0,
+        "right": 0
+      },
+      "maxBoneShiftPx": 0,
+      "releasedFrameChangedPixels": 0,
+      "passed": true
+    },
+    "right": {
+      "upperLidDownPx": {
+        "left": 1.275,
+        "right": 6.056
+      },
+      "mouthCornerUpPx": {
+        "left": 0.285,
+        "right": 1.703
+      },
+      "middleLowerIrisChangedPixels": {
+        "left": 0,
+        "right": 0
+      },
+      "maxBoneShiftPx": 0,
+      "releasedFrameChangedPixels": 0,
+      "passed": true
+    }
+  },
+  "passed": true
+}

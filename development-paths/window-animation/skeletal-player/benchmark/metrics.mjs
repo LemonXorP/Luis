@@ -70,14 +70,22 @@ export const cheekScanRows = [330,335,340,345,350];
 
 // Starting in the central skin, find the first transition toward hair. An
 // interpolated colour threshold gives a subpixel crossing in master coordinates.
-export function cheekEdges(rgba,width,side) {
+export function cheekEdges(rgba,width,side,headSkin=null) {
   const direction = side==='left' ? -1 : 1;
   return cheekScanRows.map(y=>{
     const skinMargin = x=>{
-      const i=4*(y*width+x), r=rgba[i], g=rgba[i+1], b=rgba[i+2];
+      let xx=x, yy=y;
+      if(headSkin) {
+        const [a,b,c,d,e,f]=headSkin;
+        xx=a*(x+.5)+c*(y+.5)+e-.5; yy=b*(x+.5)+d*(y+.5)+f-.5;
+      }
+      const x0=Math.floor(xx),y0=Math.floor(yy),tx=xx-x0,ty=yy-y0,i=4*(y0*width+x0);
+      const channel=k=>(1-ty)*(rgba[i+k]*(1-tx)+rgba[i+4+k]*tx)+ty*(rgba[i+4*width+k]*(1-tx)+rgba[i+4*width+4+k]*tx);
+      const r=channel(0),g=channel(1),b=channel(2);
       return Math.min(r-180, g-105, b-75, 112-r+g);
     };
-    let x=285;
+    // Start on bare cheek to exclude the mobile mouth corners near x=285.
+    let x=side==='left'?244:332;
     while (x>=145 && x<=425 && skinMargin(x+direction)>0) x+=direction;
     if (x<145 || x>425 || Math.abs(x-285)<40) throw Error('No cheek-to-hair boundary on row '+y);
     const inner=skinMargin(x),outer=skinMargin(x+direction);
@@ -96,4 +104,36 @@ export function contourResponse(side,rest,poses) {
   const drag=motion(poses.press,poses.forward);
   const relax=motion(poses.reverse,poses.forward);
   return {restX:rest,poseX:poses,press,additionalInwardDrag:drag,relaxAfterReversal:relax,passed:press.passed&&drag.passed&&relax.passed};
+}
+
+// Interpolate in the same two triangles per rest grid cell as the foreground pass.
+// This measures the local + body composition without reusing the solver's weight formula.
+export function bodyProjector(bodyMesh) {
+  const xs=[],ys=[];
+  for (let i=0;i<bodyMesh.rest.length;i+=2) {
+    const x=bodyMesh.rest[i],y=bodyMesh.rest[i+1];
+    if(y===0) xs.push(x);
+    if(x===0) ys.push(y);
+  }
+  if(xs.length*ys.length*2!==bodyMesh.rest.length) throw Error('Expected rectangular body mesh');
+  function interval(coords,value) {
+    let lo=0,hi=coords.length-1;
+    while(hi-lo>1) {
+      const mid=(lo+hi)>>1;
+      if (coords[mid]<=value) lo=mid;
+      else hi=mid;
+    }
+    return lo;
+  }
+  return (local,posedBody,out)=>{
+    for(let i=0;i<local.length;i+=2){
+      const x=local[i],y=local[i+1],col=interval(xs,x),row=interval(ys,y);
+      const tx=(x-xs[col])/(xs[col+1]-xs[col]),ty=(y-ys[row])/(ys[row+1]-ys[row]);
+      const a=2*(row*xs.length+col),b=a+2,c=a+2*xs.length,d=c+2;
+      for(let dim=0;dim<2;dim++) out[i+dim]=tx+ty<=1 ?
+        posedBody[a+dim]*(1-tx-ty)+posedBody[b+dim]*tx+posedBody[c+dim]*ty :
+        posedBody[b+dim]*(1-ty)+posedBody[c+dim]*(1-tx)+posedBody[d+dim]*(tx+ty-1);
+    }
+    return out;
+  };
 }

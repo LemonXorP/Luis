@@ -1,3 +1,6 @@
+import {bodyBones,bodyJoint,bodyPalette,trunkLoad} from './body-rig.mjs';
+export {projectBodyPoint} from './body-rig.mjs';
+
 // Positions and translations use the 570 × 475 master canvas, y down.
 export const WIDTH = 570;
 export const HEIGHT = 475;
@@ -7,7 +10,7 @@ export const zones = ['head', 'left', 'right'];
 
 const skeleton = [
   {id:'root', parent:null, rest:[285,405]},
-  {id:'skull', parent:'root', rest:[285,220]},
+  ...bodyBones,
   {id:'crownBase', parent:'skull', rest:[287,62], zone:'head'},
   {id:'crown', parent:'crownBase', rest:[274,135], zone:'head', driver:'crown'},
   {id:'fringeTip', parent:'crown', rest:[290,205], zone:'head', driver:'fringe'},
@@ -21,8 +24,8 @@ const skeleton = [
   {id:'eyeRight', parent:'skull', rest:[351,278]},
   {id:'starClip', parent:'skull', rest:[413,177]},
   {id:'sill', parent:'root', rest:[285,420]},
-  {id:'fingersLeft', parent:'sill', rest:[198,416]},
-  {id:'fingersRight', parent:'sill', rest:[370,416]},
+  {id:'fingersLeft', parent:'sill', rest:[195,427]},
+  {id:'fingersRight', parent:'sill', rest:[371,427]},
 ];
 
 export const jointPairs = {
@@ -47,7 +50,7 @@ for (const bone of skeleton) {
   prepared.set(bone.id,{...bone, local:[x-px,y-py], inverseBind:translate(-x,-y)});
 }
 
-function jointLocal(bone, dx, dy) {
+function jointLocal(bone, dx, dy, leadX, leadY) {
   const [x,y] = bone.local;
   if (!bone.driver || (!dx && !dy)) return translate(x,y);
   const inward = bone.zone === 'left' ? 1 : -1;
@@ -58,11 +61,12 @@ function jointLocal(bone, dx, dy) {
       sy=1-.0028*dy;
       break;
     case 'fringe':
-      tx=.26*dx; ty=.36*dy; angle=-.0017*dx;
+      tx=.26*dx+.42*(dx-leadX); ty=.36*dy+.28*(dy-leadY); angle=-.0017*dx;
       break;
     case 'pad':
       tx=.74*dx; ty=.74*dy; angle=.0018*inward*dy;
-      sx=1-.0032*inward*dx; sy=1+.0014*inward*dx;
+      // Transfer some inward compression into vertical fullness around the pad.
+      sx=1-.0065*inward*dx; sy=1+.009*inward*dx;
       break;
     case 'inner':
       tx=.095*dx; ty=.13*dy; angle=.0010*inward*dy;
@@ -74,26 +78,43 @@ function jointLocal(bone, dx, dy) {
 
 // Public input matches WindowTouchModel.sample().offsets. These limits are the
 // package's authored angular/translation envelope, including diagonal drags.
-export function solvePose(offsets={}) {
-  const commands = {};
-  for (const zone of zones) {
-    const {x=0,y=0} = offsets[zone] ?? {};
-    if (!Number.isFinite(x) || !Number.isFinite(y)) throw Error('骨骼输入需要有限坐标');
-    const head = zone === 'head';
-    const minX = head ? -23 : zone === 'left' ? -6 : -26;
-    const maxX = head ? 23 : zone === 'left' ? 26 : 6;
-    commands[zone] = [clamp(x*WIDTH,minX,maxX),clamp(y*HEIGHT,head?-6:-8.2,head?24:11.8)];
-  }
-  const byId = new Map();
+function limit(zone, input={}) {
+  const {x=0,y=0} = input;
+  if (!Number.isFinite(x) || !Number.isFinite(y)) throw Error('骨骼输入需要有限坐标');
+  const head = zone==='head';
+  return [clamp(x*WIDTH,head?-23:zone==='left'?-6:-26,head?23:zone==='left'?26:6),
+    clamp(y*HEIGHT,head?-6:-8.2,head?24:11.8)];
+}
+
+const trunkDrivers = new Set(bodyBones.map(b=>b.driver));
+export function solvePose(offsets={}, dynamics={}) {
+  const commands=Object.fromEntries(zones.map(zone=>[zone,limit(zone,offsets[zone])]));
+  const fringe=offsets.fringe ? limit('head',offsets.fringe) : commands.head;
+  const body=Object.fromEntries(zones.map(zone=>[zone,dynamics.body ? limit(zone,dynamics.body[zone]) : commands[zone]]));
+  const load=trunkLoad(body);
+  const byId=new Map();
   for (const bone of prepared.values()) {
-    const [dx,dy] = commands[bone.zone] ?? [0,0];
-    const parent = byId.get(bone.parent);
-    const world = compose(parent?.world ?? identity, jointLocal(bone,dx,dy));
-    const skin = compose(world,bone.inverseBind);
-    byId.set(bone.id,{id:bone.id,parent:bone.parent,zone:bone.zone??null,locked:!bone.driver,
-      rest:bone.rest,point:[world[4],world[5]],world,skin});
+    const parent=byId.get(bone.parent);
+    const trunk=trunkDrivers.has(bone.driver);
+    let local;
+    if (trunk) {
+      const [tx,ty,r]=bodyJoint(bone.driver,load), c=Math.cos(r),s=Math.sin(r);
+      local=[c,r?s:0,r?-s:0,c,bone.local[0]+tx,bone.local[1]+ty];
+    } else {
+      const [dx,dy]=bone.driver==='fringe' ? fringe : commands[bone.zone] ?? [0,0];
+      local=jointLocal(bone,dx,dy,...commands.head);
+    }
+    const world=compose(parent?.world ?? identity,local);
+    const skin=compose(world,bone.inverseBind);
+    // Local material deformation is evaluated before the whole-body skin; this
+    // second hierarchy deliberately omits trunk motion to avoid moving the face twice.
+    const localWorld=compose(parent?.localWorld ?? identity,trunk?translate(...bone.local):local);
+    const localSkin=compose(localWorld,bone.inverseBind);
+    const locked=['root','sill','fingersLeft','fingersRight'].includes(bone.id);
+    byId.set(bone.id,{id:bone.id,parent:bone.parent,zone:bone.zone??null,locked,rest:bone.rest,
+      point:[world[4],world[5]],world,skin,localWorld,localSkin});
   }
-  return {commands, bones:[...byId.values()], byId};
+  return {commands,fringe,body,load,bones:[...byId.values()],byId,bodyPalette:bodyPalette(byId)};
 }
 
 function ease(value) {
@@ -135,7 +156,7 @@ export function createSkinMesh(zone, field) {
 }
 
 export function skinVertices(mesh, pose) {
-  const [first,second]=mesh.joints.map(id=>pose.byId.get(id).skin);
+  const [first,second]=mesh.joints.map(id=>pose.byId.get(id).localSkin);
   const {weights,rest}=mesh, out=new Float32Array(rest.length);
   for (let i=0;i<rest.length;i+=2) {
     const x=rest[i], y=rest[i+1], a=weights[i], b=weights[i+1];

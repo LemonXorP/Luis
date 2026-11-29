@@ -1,4 +1,5 @@
 import { hitZone, WindowTouchModel } from '../touch.mjs';
+import { ContactResponse } from './motion-response.mjs';
 
 export const zones = ['head', 'left', 'right'];
 export const durationMs = 2400;
@@ -19,27 +20,78 @@ export function zoneAt(touchZones, u, v) {
   );
 }
 
-// Keep the product's pointer ownership, CSS threshold and release curve. Also
-// admit a press directly on the illustrated hair or cheek, using the same driver.
-export class CharacterTouchModel extends WindowTouchModel {
+// The shared window controller owns hit testing, pointer capture and drag limits.
+// Its instantaneous target feeds a separate time-domain character response.
+export class CharacterTouchModel {
+  constructor(zones, {touchReturnMs = 180, reducedMotion = false} = {}) {
+    this.input = new WindowTouchModel(zones, {touchReturnMs, reducedMotion:true});
+    this.zones = this.input.zones;
+    this.touchReturnMs = touchReturnMs;
+    this.reduce = reducedMotion;
+    this.reset();
+  }
+
+  get contact() { return this.input.contact; }
+  get reducedMotion() { return this.reduce; }
+  set reducedMotion(value) {
+    this.reduce = value;
+    if (value) this.update(this.lastEvent, true);
+  }
+
+  reset() {
+    this.input.reset();
+    this.response = new ContactResponse();
+    this.lastEvent = 0;
+  }
+
+  adopt(frame) {
+    this.response.adopt(frame);
+  }
+
+  update(now, restart, releaseMs) {
+    this.lastEvent = Math.max(now, this.lastEvent);
+    const raw = this.input.sample(this.lastEvent);
+    this.response.command(raw.offsets, raw.zone, this.lastEvent, restart, releaseMs, this.reduce);
+  }
+
   down(id, x, y, rect, now) {
-    const u = (x - rect.left) / rect.width,
-      v = (y - rect.top) / rect.height;
+    if (this.contact || rect.width <= 0 || rect.height <= 0) return false;
+    const u = (x - rect.left) / rect.width, v = (y - rect.top) / rect.height;
     const zone = zoneAt(this.zones, u, v);
     let inputRect = rect;
     if (zone && !hitZone(this.zones, u, v)) {
-      const [l, t, r, b] = this.zones.find((item) => item.id === zone).rect;
+      const [l, t, r, b] = this.zones.find(item => item.id === zone).rect;
+      // DOMRect dimensions are inherited accessors, so object spread would drop them.
       inputRect = {
-        ...rect,
+        left: x - (l + r) * rect.width / 2,
+        top: y - (t + b) * rect.height / 2,
         width: rect.width,
         height: rect.height,
-        left: x - ((l + r) * rect.width) / 2,
-        top: y - ((t + b) * rect.height) / 2,
       };
     }
-    const accepted = super.down(id, x, y, inputRect, now);
-    if (accepted) Object.assign(this.contact, { u, v });
-    return accepted;
+    if (!this.input.down(id,x,y,inputRect,now)) return false;
+    Object.assign(this.contact,{u,v});
+    this.update(now,true);
+    return true;
+  }
+
+  move(id, x, y, now = performance.now()) {
+    if (!this.input.move(id,x,y)) return false;
+    this.update(now,false);
+    return true;
+  }
+
+  up(id, now) {
+    if (!this.input.up(id,now)) return false;
+    this.update(now,true,this.touchReturnMs);
+    return true;
+  }
+
+  sample(time) {
+    const now = Math.max(time, this.lastEvent);
+    const raw = this.input.sample(now);
+    const frame = this.response.read(now);
+    return {...raw, ...frame, phase:!raw.contact && frame.transitioning ? 'release' : raw.phase};
   }
 }
 
@@ -70,36 +122,46 @@ const path = {
   ],
 };
 
-// A clip is an authored pointer trajectory. Random access rebuilds the same
-// press/drag/release state, including a latched threshold after a reversal.
-export function sampleClip(id, time, touchZones) {
-  const total = id === 'full' ? durationMs * zones.length : durationMs;
-  const t = Math.max(0, Math.min(total, time));
-  const part = id === 'full' ? Math.min(zones.length - 1, Math.floor(t / durationMs)) : 0;
-  const zone = id === 'full' ? zones[part] : id;
-  const localTime = t - part * durationMs;
-  const rect = { left: 0, top: 0, width: 240, height: 200 };
-  const area = directAreas[zone];
-  const ox = (area.cx * rect.width) / 570,
-    oy = (area.cy * rect.height) / 475;
-  const model = new CharacterTouchModel(touchZones);
-  const keys = path[zone];
-  if (localTime >= keys[0][0]) {
-    model.down(1, ox, oy, rect, keys[0][0]);
-    for (let i = 1; i < keys.length; i++) {
-      const [to, x1, y1] = keys[i];
-      const [from, x0, y0] = keys[i - 1];
-      const fraction = Math.min(1, (localTime - from) / (to - from));
-      if (fraction < 0) break;
-      const blend = fraction * fraction * (3 - 2 * fraction);
-      model.move(1, ox + x0 + (x1 - x0) * blend, oy + y0 + (y1 - y0) * blend);
-      if (fraction < 1) break;
+// Fixed authored pointer events are independent of rendering and seeking.
+// The final event at every knot is exact; repeated calls replay the same inputs.
+const clipCache = new WeakMap();
+const clipRect = {left:0, top:0, width:240, height:200};
+function compileClip(zone, touchZones, reducedMotion) {
+  const area = directAreas[zone], keys = path[zone];
+  const ox = area.cx * clipRect.width / 570, oy = area.cy * clipRect.height / 475;
+  const events = [{at:keys[0][0], type:'down', x:ox, y:oy}];
+  for (let i = 1; i < keys.length; i++) {
+    const [from, x0, y0] = keys[i-1], [to, x1, y1] = keys[i];
+    if (x0 === x1 && y0 === y1) continue;
+    const count = Math.ceil((to - from) * 120 / 1000);
+    for (let k = 1; k <= count; k++) {
+      const u = k / count, blend = u*u*(3-2*u);
+      events.push({at:from+(to-from)*u, type:'move', x:ox+x0+(x1-x0)*blend, y:oy+y0+(y1-y0)*blend});
     }
-    if (localTime >= keys.at(-1)[0]) model.up(1, keys.at(-1)[0]);
   }
+  events.push({at:keys.at(-1)[0],type:'up'});
+  return {model:new CharacterTouchModel(touchZones,{reducedMotion}), events, next:0, time:-1};
+}
+
+export function sampleClip(id, time, touchZones, {reducedMotion = false} = {}) {
+  const total = id === 'full' ? durationMs * zones.length : durationMs;
+  const t = Math.max(0,Math.min(total,time));
+  const part = id === 'full' ? Math.min(zones.length-1,Math.floor(t/durationMs)) : 0;
+  const zone = id === 'full' ? zones[part] : id;
+  const localTime = t - part*durationMs;
+  if (!clipCache.has(touchZones)) clipCache.set(touchZones,new Map());
+  const clips = clipCache.get(touchZones), key = zone + '/' + reducedMotion;
+  if (!clips.has(key)) clips.set(key,compileClip(zone,touchZones,reducedMotion));
+  const clip = clips.get(key), model = clip.model;
+  if (localTime < clip.time) { model.reset(); clip.next = 0; }
+  while (clip.next < clip.events.length && clip.events[clip.next].at <= localTime) {
+    const e = clip.events[clip.next++];
+    if (e.type === 'down') model.down(1,e.x,e.y,clipRect,e.at);
+    else if (e.type === 'move') model.move(1,e.x,e.y,e.at);
+    else model.up(1,e.at);
+  }
+  clip.time = localTime;
   const frame = model.sample(localTime);
-  const pointer = frame.contact
-    ? [(frame.contact.x / rect.width) * 570, (frame.contact.y / rect.height) * 475]
-    : null;
-  return { ...frame, pointer, clipZone: zone };
+  const pointer = frame.contact ? [frame.contact.x*570/clipRect.width,frame.contact.y*475/clipRect.height] : null;
+  return {...frame, pointer, clipZone:zone};
 }

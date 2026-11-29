@@ -612,3 +612,9 @@ input:focus-visible {
     font-size: 0.75rem;
   }
 }
+
+.comparison {margin-top:24px; padding:14px 0; border-top:1px solid var(--line);}
+.comparison summary {width:fit-content; cursor:pointer; font-weight:650;}
+.comparison p {color:var(--sub);margin:.7em 0;}
+.comparison video {display:block; width:100%; height:auto; background:#20211f; border-radius:8px; margin-bottom:.5em;}
+.comparison a {color:var(--red);}
