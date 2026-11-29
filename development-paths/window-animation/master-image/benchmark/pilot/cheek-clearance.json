@@ -1,0 +1,129 @@
+{
+  "metric": "continuousVerticalCheekSkinHeight",
+  "canvas": [
+    570,
+    475
+  ],
+  "coordinates": "左上原点，整数像素中心，按观看者分左右。高度包含首尾两行。",
+  "method": "在每侧搜索框中取最大橄榄绿虹膜连通区，按颜色面积质心确定同侧 x。穿过虹膜和下眼线，取连续两行肤色的第一行，再取下方首次连续两行非肤色之前的一行。当前四图沿这八条线的下边界均为下颌。模型输入、角色判定及人工盲审不使用这些结果。",
+  "sensitivity": "每边分别测试 x 的 −2 至 +2 像素与三组肤色亮度门槛，共 15 种组合。表中为实际高度最小值/最大值，用于表示对采样的敏感性；抽样误差、置信区间和人体肤色阈值均未据此估计。",
+  "limits": "测量的是这一纵切面。可揉面积、横向余量、雀斑与下眼缘的局部间距以及拖动时的折叠需分别检验。本指标只适用于本次杏栗色板，无放行阈值。",
+  "samples": [
+    {
+      "sample": "a1",
+      "frame": "frames/a1.png",
+      "frameSHA256": "4134ca7b4f97542760b8fdef1c61b1597e46921900d3cdfab674ce4c5bf0f8f2",
+      "sections": [
+        {
+          "eyeSide": "left",
+          "x": 223,
+          "firstSkinY": 302,
+          "lastSkinY": 372,
+          "skinHeightPx": 71,
+          "sensitivityMinMaxPx": [
+            70,
+            72
+          ]
+        },
+        {
+          "eyeSide": "right",
+          "x": 352,
+          "firstSkinY": 302,
+          "lastSkinY": 371,
+          "skinHeightPx": 70,
+          "sensitivityMinMaxPx": [
+            69,
+            72
+          ]
+        }
+      ]
+    },
+    {
+      "sample": "a2",
+      "frame": "frames/a2.png",
+      "frameSHA256": "73ed1d03565dae0bf4e15f1fd9ab2fb3d6f524821a42767ea6deb7dc48481317",
+      "sections": [
+        {
+          "eyeSide": "left",
+          "x": 222,
+          "firstSkinY": 303,
+          "lastSkinY": 372,
+          "skinHeightPx": 70,
+          "sensitivityMinMaxPx": [
+            68,
+            71
+          ]
+        },
+        {
+          "eyeSide": "right",
+          "x": 352,
+          "firstSkinY": 303,
+          "lastSkinY": 372,
+          "skinHeightPx": 70,
+          "sensitivityMinMaxPx": [
+            68,
+            71
+          ]
+        }
+      ]
+    },
+    {
+      "sample": "b1",
+      "frame": "frames/b1.png",
+      "frameSHA256": "0ea3b5415705309df092e2681790343ba4acf8b5ad3c6f3c0a3a8d797f6f2975",
+      "sections": [
+        {
+          "eyeSide": "left",
+          "x": 221,
+          "firstSkinY": 307,
+          "lastSkinY": 379,
+          "skinHeightPx": 73,
+          "sensitivityMinMaxPx": [
+            71,
+            74
+          ]
+        },
+        {
+          "eyeSide": "right",
+          "x": 355,
+          "firstSkinY": 307,
+          "lastSkinY": 378,
+          "skinHeightPx": 72,
+          "sensitivityMinMaxPx": [
+            71,
+            74
+          ]
+        }
+      ]
+    },
+    {
+      "sample": "b2",
+      "frame": "frames/b2.png",
+      "frameSHA256": "41bf34cfdedaf57f14b9ee403f6a535bc5f9603e4d8b0810bf1977d2302ac727",
+      "sections": [
+        {
+          "eyeSide": "left",
+          "x": 223,
+          "firstSkinY": 312,
+          "lastSkinY": 385,
+          "skinHeightPx": 74,
+          "sensitivityMinMaxPx": [
+            73,
+            75
+          ]
+        },
+        {
+          "eyeSide": "right",
+          "x": 354,
+          "firstSkinY": 312,
+          "lastSkinY": 385,
+          "skinHeightPx": 74,
+          "sensitivityMinMaxPx": [
+            73,
+            75
+          ]
+        }
+      ]
+    }
+  ]
+}

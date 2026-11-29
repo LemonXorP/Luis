@@ -4,6 +4,8 @@
 
 [第二个角色杏栗的实际工单](../examples/apricot/README.md)保留了参考肖像、趴窗母版、两次生成提示词与运行尺寸检查；在新角色上重定双颊后进入[节点二实际拆层](../layering/README.md)。
 
+节点一已有[可复跑的提示词和制作流程基准](benchmark/README.md)。用同一角色、姿势、预算比较 A/B 的所有首轮图，先检查原生取景，再让三名评委匿名审核七项。杏栗的四张新图均已登记，当前等待真人评分。旧杏栗的左颊在普通拖动下出现局部采样折叠，作为下游动作回归基线。[在线匿名审稿](https://doyoulikelin-wq.github.io/Luis/development-paths/window-animation/master-image/benchmark/pilot/review/)
+
 ## 1. 输入与交件
 
 | 谁提供 | 材料 | 怎样使用 |

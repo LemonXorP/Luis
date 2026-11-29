@@ -1,0 +1,106 @@
+{
+  "schema": "window-master-bench/v1",
+  "protocol": "master-image/prompt-benchmark-v1",
+  "guide": {
+    "path": "../../pose-guide.png",
+    "sha256": "2b05a14c18312cb4098b1c066fd77730244360caf9cf509a554a9bc2c9635b71"
+  },
+  "generator": {
+    "name": "Codex built-in ImageGen",
+    "revision": null,
+    "settings": {
+      "inputOrder": [
+        "identity reference",
+        "pose guide"
+      ],
+      "transparent_background": false,
+      "seed": null,
+      "requestedCanvas": "6:5 via prompt",
+      "registration": "layout.py register: EXIF transpose and uniform Lanczos fit into 570x475, center black pad; no retouch or per-candidate adjustment"
+    }
+  },
+  "repeats": 2,
+  "cases": [
+    {
+      "id": "apricot",
+      "reference": {
+        "path": "../../../examples/apricot/reference.png",
+        "sha256": "b1046e87de43667f1fefa2b0b9b33c1d795d527084949f97f03b82fc2461ceb0"
+      },
+      "identity": [
+        "栗色圆短发，中央一束铜色 S 弯刘海",
+        "橄榄绿虹膜，上深下浅",
+        "观看者右鬓一枚金色四角星发夹",
+        "观看者右颊三颗雀斑，两低一高"
+      ],
+      "prompts": {
+        "A": {
+          "path": "../prompts/apricot-A.txt",
+          "sha256": "8a0042fa0a23a898379b562a3ae3528346d63487f2630cfdf2cf84303c26727e"
+        },
+        "B": {
+          "path": "../prompts/apricot-B.txt",
+          "sha256": "b21fad648e8ed2b0ec0b94d4e3017aaead21f38ca6c55a0cef2b44e69f99c6c7"
+        }
+      }
+    }
+  ],
+  "attempts": [
+    {
+      "caseId": "apricot",
+      "arm": "A",
+      "repeat": 1,
+      "state": "generated",
+      "raw": {
+        "path": "native/a1.png",
+        "sha256": "9d0e60d6896886ed68b9d9c5799e832d70407dcbec26297ada224a7f1f0dae31"
+      },
+      "image": {
+        "path": "frames/a1.png",
+        "sha256": "4134ca7b4f97542760b8fdef1c61b1597e46921900d3cdfab674ce4c5bf0f8f2"
+      }
+    },
+    {
+      "caseId": "apricot",
+      "arm": "B",
+      "repeat": 1,
+      "state": "generated",
+      "raw": {
+        "path": "native/b1.png",
+        "sha256": "4f58725d14a6813a80edad2fb696535c99cfae85b31b543b63d5dcdec34d2173"
+      },
+      "image": {
+        "path": "frames/b1.png",
+        "sha256": "0ea3b5415705309df092e2681790343ba4acf8b5ad3c6f3c0a3a8d797f6f2975"
+      }
+    },
+    {
+      "caseId": "apricot",
+      "arm": "B",
+      "repeat": 2,
+      "state": "generated",
+      "raw": {
+        "path": "native/b2.png",
+        "sha256": "a8ce2476365df88569c9260ca408fe4ea46cb6fb636df4788bc9427d5756917e"
+      },
+      "image": {
+        "path": "frames/b2.png",
+        "sha256": "41bf34cfdedaf57f14b9ee403f6a535bc5f9603e4d8b0810bf1977d2302ac727"
+      }
+    },
+    {
+      "caseId": "apricot",
+      "arm": "A",
+      "repeat": 2,
+      "state": "generated",
+      "raw": {
+        "path": "native/a2.png",
+        "sha256": "3dcbbb41dda19bb696100928570c353243a4c1a4addcc4898d841c9b3fca1797"
+      },
+      "image": {
+        "path": "frames/a2.png",
+        "sha256": "73ed1d03565dae0bf4e15f1fd9ab2fb3d6f524821a42767ea6deb7dc48481317"
+      }
+    }
+  ]
+}

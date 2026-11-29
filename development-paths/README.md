@@ -6,6 +6,8 @@ Luis 首版在固定窗口里展示上半身角色。用户应能看到它待机
 
 ## 窗口角色动画管线 · 2026-11-29
 
+新增[节点一母版生成 benchmark](window-animation/master-image/benchmark/README.md)与[四张新母版的在线匿名审稿页](https://doyoulikelin-wq.github.io/Luis/development-paths/window-animation/master-image/benchmark/pilot/review/)。同一杏栗参考与姿势下，每版提示词各试两次。原始图四次均返回，四次头顶余量都低于工单建议值。当前无真人票，静态合格率与提示词升级待评。已复现现行杏栗左颊常规拖动的局部折叠。复跑入口为基准目录下的 `node benchmark.mjs check pilot/run.json`。
+
 趴窗角色目前有一条可执行的 2.5D 打样路线。母版按头顶和左右脸注册三块输入区，按下就有局部形变，移动后可连续摸头或揉脸。晃动和语音从触达前的已呈现帧查找后续视频。附带的两个 24 帧视频用现有角色渲染器烘焙，六个模型工位保持空置。23 项 Node 回归通过；Chromium 的 390 与 1152 像素视口验证了从真实小样中途取帧并导出。制作 CLI 可以从参考图出工单、把准备好的素材组包、核对媒体规格和 SHA-256。
 
 [详细设计、模型候选与本次验证](window-animation/README.md) · [触区校准](https://doyoulikelin-wq.github.io/Luis/development-paths/window-animation/demo.html) · [晃动 / 语音续片演示](https://doyoulikelin-wq.github.io/Luis/development-paths/window-animation/continuation.html) · [示例角色清单](window-animation/example/character.json)

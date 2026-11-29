@@ -1,0 +1,457 @@
+{
+  "schema": "luis.window.rig-distortion.v1",
+  "character": "apricot",
+  "canvas": {
+    "width": 570,
+    "height": 475
+  },
+  "role": "downstream-only",
+  "browserVersion": "158.0.8127.37",
+  "inputSHA256": "a5a1c023e84ee8fcb029b2b71ea95e61c136ce8389f58127f2fca1de257391a4",
+  "cssBox": [
+    240,
+    200
+  ],
+  "demo30CssDragMatchesRGBA256": {
+    "head": "ffccaf7744923696e0a094d02c36d1396fbe805133bf7e08cacedb27db85bf87",
+    "left": "e62edafeba85f559bbee7fd2f1102e673fe3dedc4394129ab590e72e69a7378a",
+    "right": "67e9b6a74a59c64a35827272bc05311142b6729751db03a93dcae88bda47835e"
+  },
+  "ordinaryPath": "One horizontal pointer sweep, 0→15→30 CSS px from rest; head and left sweep right, right sweeps left.",
+  "grid": "Two unit triangles per 1x1 design-pixel square. Measure only when each posed vertex has driver opacity contribution >=0.10 and at least one vertex has nonzero weight.",
+  "gate": "det(J) <= 0 shows nonpositive sampled area. Positive singular value ratio >=3 flags local stretch or shear for review. Visibility floor and stretch threshold are provisional.",
+  "rows": [
+    {
+      "zone": "head",
+      "pose": "neutral",
+      "offset": [
+        0,
+        0
+      ],
+      "triangles": 74183,
+      "reversedOrCollapsed": 0,
+      "positiveAnisotropyAtLeast3": 0,
+      "minDeterminant": 1
+    },
+    {
+      "zone": "head",
+      "pose": "press",
+      "offset": [
+        0,
+        9
+      ],
+      "triangles": 74581,
+      "reversedOrCollapsed": 0,
+      "positiveAnisotropyAtLeast3": 0,
+      "minDeterminant": 0.7882
+    },
+    {
+      "zone": "head",
+      "pose": "drag-15",
+      "offset": [
+        7.395,
+        9
+      ],
+      "triangles": 74737,
+      "reversedOrCollapsed": 0,
+      "positiveAnisotropyAtLeast3": 0,
+      "minDeterminant": 0.7302
+    },
+    {
+      "zone": "head",
+      "pose": "drag-30",
+      "offset": [
+        17.101,
+        9
+      ],
+      "triangles": 74759,
+      "reversedOrCollapsed": 0,
+      "positiveAnisotropyAtLeast3": 0,
+      "minDeterminant": 0.5906
+    },
+    {
+      "zone": "head",
+      "pose": "limit-left",
+      "offset": [
+        -23,
+        9
+      ],
+      "triangles": 74679,
+      "reversedOrCollapsed": 58,
+      "positiveAnisotropyAtLeast3": 480,
+      "minDeterminant": -0.4118
+    },
+    {
+      "zone": "head",
+      "pose": "limit-right",
+      "offset": [
+        23,
+        9
+      ],
+      "triangles": 74775,
+      "reversedOrCollapsed": 0,
+      "positiveAnisotropyAtLeast3": 12,
+      "minDeterminant": 0.498
+    },
+    {
+      "zone": "head",
+      "pose": "limit-up",
+      "offset": [
+        0,
+        -6
+      ],
+      "triangles": 74021,
+      "reversedOrCollapsed": 0,
+      "positiveAnisotropyAtLeast3": 0,
+      "minDeterminant": 0.6
+    },
+    {
+      "zone": "head",
+      "pose": "limit-down",
+      "offset": [
+        0,
+        24
+      ],
+      "triangles": 74973,
+      "reversedOrCollapsed": 0,
+      "positiveAnisotropyAtLeast3": 59,
+      "minDeterminant": 0.4353
+    },
+    {
+      "zone": "head",
+      "pose": "limit-left-up",
+      "offset": [
+        -23,
+        -6
+      ],
+      "triangles": 74181,
+      "reversedOrCollapsed": 197,
+      "positiveAnisotropyAtLeast3": 410,
+      "minDeterminant": -0.9059
+    },
+    {
+      "zone": "head",
+      "pose": "limit-left-down",
+      "offset": [
+        -23,
+        24
+      ],
+      "triangles": 75071,
+      "reversedOrCollapsed": 35,
+      "positiveAnisotropyAtLeast3": 1684,
+      "minDeterminant": -0.1765
+    },
+    {
+      "zone": "head",
+      "pose": "limit-right-up",
+      "offset": [
+        23,
+        -6
+      ],
+      "triangles": 74312,
+      "reversedOrCollapsed": 0,
+      "positiveAnisotropyAtLeast3": 62,
+      "minDeterminant": 0.5451
+    },
+    {
+      "zone": "head",
+      "pose": "limit-right-down",
+      "offset": [
+        23,
+        24
+      ],
+      "triangles": 75111,
+      "reversedOrCollapsed": 0,
+      "positiveAnisotropyAtLeast3": 1570,
+      "minDeterminant": 0.2549
+    },
+    {
+      "zone": "left",
+      "pose": "neutral",
+      "offset": [
+        0,
+        0
+      ],
+      "triangles": 4337,
+      "reversedOrCollapsed": 0,
+      "positiveAnisotropyAtLeast3": 0,
+      "minDeterminant": 1
+    },
+    {
+      "zone": "left",
+      "pose": "press",
+      "offset": [
+        10,
+        1.8
+      ],
+      "triangles": 4133,
+      "reversedOrCollapsed": 3,
+      "positiveAnisotropyAtLeast3": 338,
+      "minDeterminant": -0.04
+    },
+    {
+      "zone": "left",
+      "pose": "drag-15",
+      "offset": [
+        15.144,
+        1.8
+      ],
+      "triangles": 3789,
+      "reversedOrCollapsed": 59,
+      "positiveAnisotropyAtLeast3": 934,
+      "minDeterminant": -0.4689
+    },
+    {
+      "zone": "left",
+      "pose": "drag-30",
+      "offset": [
+        21.897,
+        1.8
+      ],
+      "triangles": 3272,
+      "reversedOrCollapsed": 24,
+      "positiveAnisotropyAtLeast3": 1440,
+      "minDeterminant": -1.0114
+    },
+    {
+      "zone": "left",
+      "pose": "limit-left",
+      "offset": [
+        -6,
+        1.8
+      ],
+      "triangles": 4283,
+      "reversedOrCollapsed": 0,
+      "positiveAnisotropyAtLeast3": 0,
+      "minDeterminant": 0.4612
+    },
+    {
+      "zone": "left",
+      "pose": "limit-right",
+      "offset": [
+        26,
+        1.8
+      ],
+      "triangles": 2956,
+      "reversedOrCollapsed": 7,
+      "positiveAnisotropyAtLeast3": 1589,
+      "minDeterminant": -0.4518
+    },
+    {
+      "zone": "left",
+      "pose": "limit-up",
+      "offset": [
+        10,
+        -8.2
+      ],
+      "triangles": 3656,
+      "reversedOrCollapsed": 7,
+      "positiveAnisotropyAtLeast3": 525,
+      "minDeterminant": -0.0376
+    },
+    {
+      "zone": "left",
+      "pose": "limit-down",
+      "offset": [
+        10,
+        11.8
+      ],
+      "triangles": 3334,
+      "reversedOrCollapsed": 44,
+      "positiveAnisotropyAtLeast3": 409,
+      "minDeterminant": -0.4784
+    },
+    {
+      "zone": "left",
+      "pose": "limit-left-up",
+      "offset": [
+        -6,
+        -8.2
+      ],
+      "triangles": 3695,
+      "reversedOrCollapsed": 0,
+      "positiveAnisotropyAtLeast3": 248,
+      "minDeterminant": 0.0784
+    },
+    {
+      "zone": "left",
+      "pose": "limit-left-down",
+      "offset": [
+        -6,
+        11.8
+      ],
+      "triangles": 3270,
+      "reversedOrCollapsed": 5,
+      "positiveAnisotropyAtLeast3": 132,
+      "minDeterminant": -0.4808
+    },
+    {
+      "zone": "left",
+      "pose": "limit-right-up",
+      "offset": [
+        26,
+        -8.2
+      ],
+      "triangles": 2681,
+      "reversedOrCollapsed": 10,
+      "positiveAnisotropyAtLeast3": 1318,
+      "minDeterminant": -1.1843
+    },
+    {
+      "zone": "left",
+      "pose": "limit-right-down",
+      "offset": [
+        26,
+        11.8
+      ],
+      "triangles": 2545,
+      "reversedOrCollapsed": 11,
+      "positiveAnisotropyAtLeast3": 1272,
+      "minDeterminant": -1.1043
+    },
+    {
+      "zone": "right",
+      "pose": "neutral",
+      "offset": [
+        0,
+        0
+      ],
+      "triangles": 4168,
+      "reversedOrCollapsed": 0,
+      "positiveAnisotropyAtLeast3": 0,
+      "minDeterminant": 1
+    },
+    {
+      "zone": "right",
+      "pose": "press",
+      "offset": [
+        -10,
+        1.8
+      ],
+      "triangles": 3881,
+      "reversedOrCollapsed": 0,
+      "positiveAnisotropyAtLeast3": 5,
+      "minDeterminant": 0.6
+    },
+    {
+      "zone": "right",
+      "pose": "drag-15",
+      "offset": [
+        -15.144,
+        1.8
+      ],
+      "triangles": 3675,
+      "reversedOrCollapsed": 0,
+      "positiveAnisotropyAtLeast3": 246,
+      "minDeterminant": 0.5332
+    },
+    {
+      "zone": "right",
+      "pose": "drag-30",
+      "offset": [
+        -21.897,
+        1.8
+      ],
+      "triangles": 3362,
+      "reversedOrCollapsed": 0,
+      "positiveAnisotropyAtLeast3": 548,
+      "minDeterminant": 0.726
+    },
+    {
+      "zone": "right",
+      "pose": "limit-left",
+      "offset": [
+        -26,
+        1.8
+      ],
+      "triangles": 3179,
+      "reversedOrCollapsed": 0,
+      "positiveAnisotropyAtLeast3": 677,
+      "minDeterminant": 0.6596
+    },
+    {
+      "zone": "right",
+      "pose": "limit-right",
+      "offset": [
+        6,
+        1.8
+      ],
+      "triangles": 4117,
+      "reversedOrCollapsed": 0,
+      "positiveAnisotropyAtLeast3": 0,
+      "minDeterminant": 0.6965
+    },
+    {
+      "zone": "right",
+      "pose": "limit-up",
+      "offset": [
+        -10,
+        -8.2
+      ],
+      "triangles": 4078,
+      "reversedOrCollapsed": 1,
+      "positiveAnisotropyAtLeast3": 213,
+      "minDeterminant": -0.0322
+    },
+    {
+      "zone": "right",
+      "pose": "limit-down",
+      "offset": [
+        -10,
+        11.8
+      ],
+      "triangles": 3377,
+      "reversedOrCollapsed": 0,
+      "positiveAnisotropyAtLeast3": 31,
+      "minDeterminant": 0.5373
+    },
+    {
+      "zone": "right",
+      "pose": "limit-left-up",
+      "offset": [
+        -26,
+        -8.2
+      ],
+      "triangles": 3363,
+      "reversedOrCollapsed": 0,
+      "positiveAnisotropyAtLeast3": 504,
+      "minDeterminant": 0.1961
+    },
+    {
+      "zone": "right",
+      "pose": "limit-left-down",
+      "offset": [
+        -26,
+        11.8
+      ],
+      "triangles": 2812,
+      "reversedOrCollapsed": 0,
+      "positiveAnisotropyAtLeast3": 727,
+      "minDeterminant": 0.5373
+    },
+    {
+      "zone": "right",
+      "pose": "limit-right-up",
+      "offset": [
+        6,
+        -8.2
+      ],
+      "triangles": 4254,
+      "reversedOrCollapsed": 0,
+      "positiveAnisotropyAtLeast3": 126,
+      "minDeterminant": 0.0698
+    },
+    {
+      "zone": "right",
+      "pose": "limit-right-down",
+      "offset": [
+        6,
+        11.8
+      ],
+      "triangles": 3482,
+      "reversedOrCollapsed": 0,
+      "positiveAnisotropyAtLeast3": 0,
+      "minDeterminant": 0.5137
+    }
+  ]
+}

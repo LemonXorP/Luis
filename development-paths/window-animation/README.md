@@ -6,6 +6,8 @@
 
 ## 节点一 · 从一张角色图到趴窗母版
 
+节点一的 benchmark 记录每个生成名额、原生图、统一配准图、实际提示词和独立评票。杏栗 A/B 各 2 次，四张窗沿均在目标带，四张原生取景的头顶余量均偏小。零份真人票，提示词尚待定。旧角色沿常规拖动轨迹时出现可测局部折叠，因此把自然度与此前 116 项像素/交互检查分开记账。[基准与实测](master-image/benchmark/README.md) · [在线匿名审稿](https://doyoulikelin-wq.github.io/Luis/development-paths/window-animation/master-image/benchmark/pilot/review/) · [动作诊断](master-image/benchmark/diagnostics/README.md)
+
 [节点工艺与可复制的提示词](master-image/README.md)说明怎样锁定身份特征、安排两只手跨过窗沿、给头发与双颊留出局部变形空间，并定义可交给拆层师的中性母版。配套提供[输入示例](master-image/brief.example.json)、[无身份姿势参考图](master-image/pose-guide.png)和[蓝发样角验收标注图](master-image/review-guide.png)。本次校验输入字段、图片尺寸和现有渲染器的可动范围；候选编辑模型仍待同图试产。
 
 ## 节点二 · 从定稿到可触摸的独立图层
