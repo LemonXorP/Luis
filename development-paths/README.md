@@ -6,7 +6,7 @@ Luis 首版在固定窗口里展示上半身角色。用户应能看到它待机
 
 ## 互动动画的逐帧验收 · 2026-11-30
 
-杏栗用同样的按住、拖动、反向、松手及换侧事件，对比原始和修订权重。影片 2.70 秒可看左颊被推到最深时的纹理。60 Hz 单版本 463 帧中，发生折叠的帧从 100 降至 0，发生强拉伸的帧从 247 降至 0。眼睛、手指和窗沿的标注区域逐像素稳定。另在真实 Cubism Core 5.1.0 中用官方 Mark 验证三路参数的连续网格输出。杏栗的 Cubism 录像与真人自然度待验。[看连续对照影片](https://doyoulikelin-wq.github.io/Luis/development-paths/window-animation/motion-benchmark/) · [开源库、指标与复现代码](window-animation/motion-benchmark/README.md) · [试用真实 Cubism 模型](https://kem198.github.io/practice-live2d-cubism-sdk-for-web/CubismSdkForWeb-4-r.7/Samples/TypeScript/Demo/index.html)
+杏栗用同样的按住、拖动、反向、松手及换侧事件，对比原始和修订权重。影片 2.70 秒可看左颊被推到最深时的纹理。60 Hz 单版本 463 帧中，发生折叠的帧从 100 降至 0，发生强拉伸的帧从 247 降至 0。眼睛、手指和窗沿的标注区域逐像素稳定。另在真实 Cubism Core 5.1.0 中用官方 Mark 验证三路参数的连续网格输出。杏栗的 Cubism 录像与真人自然度待验。[看连续对照影片](https://doyoulikelin-wq.github.io/Luis/development-paths/window-animation/motion-benchmark/) · [开源库、指标与复现代码](window-animation/motion-benchmark/README.md) · [试用真实 Cubism 模型](https://kem198.github.io/practice-live2d-cubism-sdk-for-web/CubismSdkForWeb-4-r.7/Samples/TypeScript/Demo/index.html) · [看研究样例的角度扫描](https://bunraku-live2d.github.io/loops/wf_fb_00__AngleX.mp4)
 
 ## 窗口角色动画管线 · 2026-11-29
 

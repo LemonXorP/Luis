@@ -30,7 +30,7 @@
 <li><strong>pixi-live2d-display</strong> 提供 PixiJS 6 的 MIT 封装。可参考追视和命中事件，连续揉脸需要角色自己的参数和拖动映射。<a href="https://guansss.github.io/pixi-live2d-display/interactions/">交互 API</a> · <a href="https://github.com/guansss/pixi-live2d-display">项目与版本说明</a></li>
 <li><strong>Inochi2D</strong> 提供另一套分层、网格、参数与实时渲染工具，运行库使用 BSD-2-Clause。沿用同一份 PSD 时需要重新绑定为 Inochi2D 角色。<a href="https://github.com/Inochi2D/inochi2d">运行库</a> · <a href="https://github.com/Inochi2D/inochi-creator">绑定编辑器</a></li></ul>
 <p><strong>原生网格实测。</strong> 在 Cubism Core 5.1.0 中载入官方 Mark，连续驱动前发、眼球水平和头部水平。1,703 个顶点中，前发参数的最大位移为 16.74 模型画布像素。三路在保持、回零和 30/60 Hz 共同时间点的顶点误差均为 0。此项只测参数到网格；杏栗影片来自分层 Canvas，杏栗自己的 Cubism 绑定待交。<a href="cubism/mark-results.json">原生测量</a> · <a href="../live2d/">杏栗绑定交接</a></p></section>
-<section><h2>如何量动作方向和力度？</h2><p>Bunraku 的 Live2D 研究在 50 个留出角色上，把生成的顶点位移对齐画师关键形，测方向余弦和位移长度比。作者报告平均方向余弦 0.7676、幅度比中位数 1.234（理想值 1）。项目页可拖动滑杆看预渲染姿势。给杏栗补上画师认可的按压关键形后，可以用同样的方法给揉脸方向、深度打分。<a href="https://arxiv.org/html/2607.27348v1#S4.SS3">论文 §4.3、表 3</a> · <a href="https://bunraku-live2d.github.io/">拖动作者样例</a></p></section>
+<section><h2>如何量动作方向和力度？</h2><p>Bunraku 的 Live2D 研究在 50 个留出角色上，把生成的顶点位移对齐画师关键形，测方向余弦和位移长度比。作者报告平均方向余弦 0.7676、幅度比中位数 1.234（理想值 1）。作者提供预渲染的角度扫描短片。给杏栗补上画师认可的按压关键形后，可以用同样的方法给揉脸方向、深度打分。<a href="https://arxiv.org/html/2607.27348v1#S4.SS3">论文 §4.3、表 3</a> · <a href="https://bunraku-live2d.github.io/">作者展示页</a> · <a href="https://bunraku-live2d.github.io/loops/wf_fb_00__AngleX.mp4">直接看角度扫描短片</a></p></section>
 <footer><a href="https://8.160.185.134/lamd/tech/backend#tech-back-visual">LAMD 后端技术路线</a></footer>
 </main><script>
 const player = document.querySelector('video');
