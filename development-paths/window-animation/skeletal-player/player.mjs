@@ -15,6 +15,12 @@ const boneSwitch = get('bones'),
   boneLayer = get('bone-shapes'),
   zoneLayer = get('zone-shapes');
 const buttons = [...document.querySelectorAll('button[data-clip]')];
+const layerInputs = [...document.querySelectorAll('input[name="layer-view"]')];
+const layerLabels = {
+  composite: '杏栗趴在窗沿，双手扶住窗沿',
+  hair: '杏栗的头发图层',
+  face: '杏栗的脸部和五官图层',
+};
 const names = { full: '完整动作', head: '摸摸头', left: '揉左脸', right: '揉右脸' };
 const short = { head: '头顶', left: '左颊', right: '右颊' };
 const svgNS = 'http://www.w3.org/2000/svg';
@@ -98,6 +104,19 @@ async function boot() {
     import('./renderer.mjs'),
   ]);
   const renderer = await rendererModule.createSkeletalRenderer(character);
+  const requestedView = new URLSearchParams(location.search).get('layer');
+  let view = layerInputs.find(input => input.value === requestedView)?.value ?? 'composite';
+  function selectView(input) {
+    view = input.value;
+    input.checked = true;
+    stage.dataset.view = view;
+    character.setAttribute('aria-label', layerLabels[view]);
+  }
+  selectView(layerInputs.find(input => input.value === view));
+  for (const input of layerInputs) input.addEventListener('change', () => {
+    selectView(input);
+    schedule();
+  });
   const touchZones = data.touchZones;
   buildZones(touchZones);
   const motionSettings = matchMedia('(prefers-reduced-motion: reduce)');
@@ -143,9 +162,9 @@ async function boot() {
       }
       frame = sampleClip(clip, position, touchZones, {reducedMotion:touch.reducedMotion});
     }
-    const key = JSON.stringify([frame.offsets,frame.dynamics]);
+    const key = JSON.stringify([frame.offsets,frame.dynamics,view]);
     if (key !== lastPoseKey) {
-      lastBonePose = renderer.draw(frame.offsets,frame.dynamics);
+      lastBonePose = renderer.draw(frame.offsets,frame.dynamics,view);
       lastPoseKey = key;
     }
     lastFrame = frame;
@@ -256,7 +275,7 @@ async function boot() {
     }
   });
   paint(performance.now());
-  for (const control of [play, reset, timeline, boneSwitch, zoneSwitch, ...buttons])
+  for (const control of [play, reset, timeline, boneSwitch, zoneSwitch, ...buttons, ...layerInputs])
     control.disabled = false;
   get('loading').hidden = true;
   stage.dataset.ready = 'true';

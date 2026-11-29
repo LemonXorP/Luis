@@ -2,6 +2,14 @@
   "browser": "158.0.8127.37",
   "expressionSHA256": "255b214797627447e67c0f9cf1657c2bb5afa34bb32783355a5034be4e852901",
   "neutralSHA256": "258d3724aa259cfb640fe67371b66fff3d8aeed07c53fce91caf8c8df7614d48",
+  "plateSha256": {
+    "hair-face.png": "cf98bce9eaac5fc8c286b27ddaa4970397908e3834284c1eea8350bd44c90f8a",
+    "hair-front.png": "349527ab9cfecb5682be1f5d34d003cc916e63878cf362ac52b0a255e6d1f0c0",
+    "hair-lashes.png": "6404935a94fffe7dcf34cc846e6615310a398822f6bfd91c4a60b3ec1007061b",
+    "hair-rear.png": "620f2854c2d24f4b878bd92141dce3cb9fef536e8122bb97b16ad005f0781460",
+    "hair-shadow.png": "ef2638f1b74bbbf7911899d3b598cbc2e03270622765a6121840952e571af7ef",
+    "hair-stage.png": "f6536481ae2a3e172265f05661cf0f4ec5767a83a4bc73901d7346158570f081"
+  },
   "method": "Full renderer RGBA; pressure=1 on one zone, all displacement/body channels zero. Positive lid values move down. Positive mouth values move up.",
   "eyeScanX": {
     "left": [

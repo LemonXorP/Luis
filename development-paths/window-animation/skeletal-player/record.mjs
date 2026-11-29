@@ -54,6 +54,35 @@ try {
   const probe=JSON.parse(execFileSync('ffprobe',['-v','error','-select_streams','v:0','-show_entries','stream=width,height,nb_frames,r_frame_rate','-of','json',fileURLToPath(new URL('interaction.mp4',here))]));
   if(Number(probe.streams[0].nb_frames)!==frames) throw Error('Encoded frame count mismatch');
   console.log(probe.streams[0]);
+  // Freeze a real player frame and switch its normal view control, preserving registration.
+  const study = await page.evaluate(async () => {
+    const timeline = document.querySelector('#timeline');
+    timeline.value = '3450';
+    timeline.dispatchEvent(new Event('input', {bubbles:true}));
+    const sheet = document.createElement('canvas');
+    sheet.width = 1176;
+    sheet.height = 352;
+    const ctx = sheet.getContext('2d');
+    ctx.fillStyle = '#f5f3ee';
+    ctx.fillRect(0,0,sheet.width,sheet.height);
+    const views = [['composite','合成'], ['hair','头发'], ['face','脸部']];
+    for (const [i,[value,title]] of views.entries()) {
+      document.querySelector('input[name="layer-view"][value="'+value+'"]').click();
+      await new Promise(done => requestAnimationFrame(() => requestAnimationFrame(done)));
+      if (document.querySelector('#stage').dataset.view !== value || timeline.value !== '3450') {
+        throw Error('Layer study changed pose or selected the wrong material');
+      }
+      const x = 12 + 388 * i;
+      ctx.fillStyle = '#302b26';
+      ctx.font = 'bold 18px system-ui';
+      ctx.fillText(title,x,30);
+      ctx.fillStyle = '#585551';
+      ctx.fillRect(x,48,376,291);
+      ctx.drawImage(document.querySelector('#character'),24,15,537,415,x,48,376,291);
+    }
+    return sheet.toDataURL('image/png').split(',')[1];
+  });
+  await writeFile(new URL('layer-study.png',here), Buffer.from(study,'base64'));
 } finally {
   await browser.close();
   await rm(folder,{recursive:true,force:true});

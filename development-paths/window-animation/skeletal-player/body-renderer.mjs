@@ -38,7 +38,7 @@ export function prepareBackground(foreground,background,width,height) {
 export function createBodyPainter(ctx,width,height,mesh,coverage,background) {
   const target=ctx.createImageData(width,height);
   const {indices,rest}=mesh;
-  return (source,posed)=>{
+  return (source,posed,transparent=false)=>{
     const src=source.data,dst=target.data;
     dst.set(src);
     for(let k=0;k<indices.length;k+=3) {
@@ -64,7 +64,7 @@ export function createBodyPainter(ctx,width,height,mesh,coverage,background) {
           // Only the character passes through the body mesh. A screenshot may
           // contain noise or UI in the dark surround; its background plate stays fixed.
           const pixel=iy*width+ix;
-          if (!(coverage[pixel] || coverage[pixel+1] || coverage[pixel+width] || coverage[pixel+width+1])) {
+          if (!transparent && !(coverage[pixel] || coverage[pixel+1] || coverage[pixel+width] || coverage[pixel+width+1])) {
             if (coverage[y*width+x]) {
               dst[out]=background[out];dst[out+1]=background[out+1];dst[out+2]=background[out+2];
             }
@@ -72,6 +72,17 @@ export function createBodyPainter(ctx,width,height,mesh,coverage,background) {
           }
           const fx=sx-ix,fy=sy-iy;
           const w0=(1-fx)*(1-fy),w1=fx*(1-fy),w2=(1-fx)*fy,w3=fx*fy;
+          if (transparent) {
+            const row=4*width;
+            const a=w0*src[off+3],b=w1*src[off+7],c=w2*src[off+row+3],d=w3*src[off+row+7];
+            const alpha=a+b+c+d;
+            dst[out+3]=alpha;
+            for(let ch=0;ch<3;ch++){
+              const q=off+ch;
+              dst[out+ch]=alpha>0?(src[q]*a+src[q+4]*b+src[q+row]*c+src[q+row+4]*d)/alpha:0;
+            }
+            continue;
+          }
           for(let ch=0;ch<3;ch++) {
             const p=off+ch;
             dst[out+ch]=src[p]*w0+src[p+4]*w1+src[p+4*width]*w2+src[p+4*width+4]*w3;

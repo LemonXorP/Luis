@@ -6,7 +6,9 @@ Luis 首版在固定窗口里展示上半身角色。用户应能看到它待机
 
 ## 用附件角色直接试摸 2D 骨骼播放器
 
-按住杏栗时，受力处、表情和上身一起响应。揉脸会带动头颈转动、同侧眼睑和嘴角变化，肩和手背在支撑处承力。摸头时发顶先动，发梢稍后跟上，松开时各部位依次回位。窗沿和指腹接触点固定。[试摸全身反应](https://doyoulikelin-wq.github.io/Luis/development-paths/window-animation/skeletal-player/) · [看同一条手势的新旧对照](https://doyoulikelin-wq.github.io/Luis/development-paths/window-animation/skeletal-player/#comparison) · [实现及实帧验收](window-animation/skeletal-player/README.md)
+按住杏栗的发顶向一侧摸，或从鬓边往里揉脸。播放器可在同一帧切换合成、头发和脸部，观察皮肤在发梢下面怎样受压，以及头颈、双肩和手背的跟随。[试摸杏栗](https://doyoulikelin-wq.github.io/Luis/development-paths/window-animation/skeletal-player/) · [单看头发](https://doyoulikelin-wq.github.io/Luis/development-paths/window-animation/skeletal-player/?layer=hair) · [看发脸分层前后的原速对照](https://doyoulikelin-wq.github.io/Luis/development-paths/window-animation/skeletal-player/#comparison) · [实现及实帧验收](window-animation/skeletal-player/README.md)
+
+iOS 版「杏栗小窗」将同一套角色素材和播放器打入 App，可在 iPhone 模拟器离线摸头、揉脸和查看分层。[Xcode 工程与运行方法](window-animation/ios-player/README.md)
 
 ## 互动动画的逐帧验收 · 2026-11-30
 

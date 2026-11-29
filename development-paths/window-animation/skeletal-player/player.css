@@ -159,6 +159,10 @@ a:hover {
 #stage[data-phase='drag'] {
   cursor: grabbing;
 }
+#stage[data-view='hair'],
+#stage[data-view='face'] {
+  background: #585551;
+}
 #art {
   position: absolute;
   width: calc(100% * 570 / 537);
@@ -200,6 +204,35 @@ a:hover {
   margin-left: 8px;
   color: #ffbd94;
 }
+.layer-view {
+  display: flex;
+  width: fit-content;
+  align-items: center;
+  gap: 3px;
+  margin: 10px auto 0;
+  padding: 3px;
+  border: 1px solid #514b44;
+  border-radius: 8px;
+}
+.layer-view legend,
+.layer-view input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.layer-view label { cursor: pointer; }
+.layer-view span {
+  display: block;
+  padding: 7px 16px;
+  color: #ddd5ca;
+  font-size: .82rem;
+  line-height: 1.2;
+  border-radius: 5px;
+}
+.layer-view input:checked + span { background: #eaded0; color: #35291f; }
+.layer-view input:focus-visible + span { outline: 2px solid var(--apricot); outline-offset: 2px; }
 .transport {
   padding: 13px 16px;
   display: flex;
@@ -362,6 +395,21 @@ a:hover {
 .clips button[aria-pressed='true'] .clipicon {
   background: #d6ac91;
   color: #542915;
+}
+.clipicon.sequence::before {
+  content: '';
+  width: 12px;
+  height: 2px;
+  background: currentColor;
+  box-shadow: 0 -4px currentColor, 0 4px currentColor;
+}
+.clipicon.head::before {
+  content: '';
+  width: 13px;
+  height: 7px;
+  border: 2px solid currentColor;
+  border-bottom: 0;
+  border-radius: 9px 9px 0 0;
 }
 .clips b {
   font-size: 0.94rem;

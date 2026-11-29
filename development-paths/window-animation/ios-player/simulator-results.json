@@ -1,0 +1,441 @@
+{
+  "schema": "luis.ios-simulator.touch-recording.v1",
+  "device": "iPhone 17 Pro simulator",
+  "os": "iOS 26.3.1",
+  "input": "XCUITest press(forDuration: 0.5, thenDragTo: ..., withVelocity: .slow, thenHoldForDuration: 0.55) on the WKWebView portrait",
+  "rawVideo": {
+    "codec_name": "h264",
+    "width": 1206,
+    "height": 2622,
+    "r_frame_rate": "600/1",
+    "duration": "57.951667",
+    "nb_frames": "426",
+    "sha256": "59e7449645d60f872cccbadd1717064cdcc3ab4cb292dead222ce054bb9e72ef"
+  },
+  "demoVideo": {
+    "codec_name": "h264",
+    "width": 720,
+    "height": 1566,
+    "r_frame_rate": "30/1",
+    "duration": "7.033333",
+    "nb_frames": "211",
+    "path": "demo.mp4",
+    "sha256": "7daa5b699ca3ef55167eb2c8fe69d54cd5aa68f19013b99324f6b8c427a08cf1",
+    "sourceSeconds": [
+      {
+        "zone": "head",
+        "fromSec": 29.3,
+        "toSec": 31.6
+      },
+      {
+        "zone": "left",
+        "fromSec": 34.4,
+        "toSec": 36.75
+      },
+      {
+        "zone": "right",
+        "fromSec": 39.5,
+        "toSec": 41.85
+      }
+    ]
+  },
+  "measurement": {
+    "sampleHz": 20,
+    "sampledFrames": 314,
+    "sourceCropDesignPx": [
+      24,
+      15,
+      537,
+      415
+    ],
+    "portraitRectPhysicalPx": [
+      1102,
+      852,
+      52,
+      637
+    ],
+    "imageRegistration": {
+      "initialCropPx": [
+        49.389,
+        633.884,
+        1105.089,
+        854.463
+      ],
+      "fittedCropPx": [
+        52,
+        637,
+        1102,
+        852
+      ],
+      "meanAbsRgbBefore": 4.692,
+      "meanAbsRgbAfter": 2.319
+    },
+    "untouchedRgbPearson": 0.99763,
+    "protocol": "The XCUI log time brackets locate each real drag in the independent simctl recording. Register the pre-contact crop to the rest artwork, allowing two CSS px at the AX border. Decode at 20 Hz, area-resize to the 537 by 415 visible design px. Compare each region to its pre-contact median RGB. Peak fraction counts pixels with at least one RGB channel changed by >14 levels; mean errors average absolute channel differences. For release use a quiet 0.25 s window. Fixed contact areas use an average colour error budget, accounting for H.264 quantization. The film is normal speed; omit test waits, scale the full display to 720 px wide, no interpolated motion.",
+    "limits": {
+      "minPeakLocalFraction": 0.035,
+      "maxSettledMedianAbsRgb": 3.5,
+      "maxFixedMeanAbsRgb": 3.5
+    },
+    "regionsDesignPx": {
+      "head": [
+        244,
+        133,
+        331,
+        252
+      ],
+      "left": [
+        188,
+        302,
+        242,
+        343
+      ],
+      "right": [
+        336,
+        302,
+        389,
+        343
+      ],
+      "leftHandContact": [
+        183,
+        419,
+        205,
+        426
+      ],
+      "rightHandContact": [
+        359,
+        419,
+        381,
+        426
+      ],
+      "sill": [
+        249,
+        417,
+        321,
+        428
+      ],
+      "leftEye": [
+        210,
+        258,
+        241,
+        296
+      ],
+      "rightEye": [
+        336,
+        258,
+        366,
+        296
+      ]
+    }
+  },
+  "actions": [
+    {
+      "zone": "head",
+      "activeWindowInRawSec": [
+        29.214,
+        34.16
+      ],
+      "returnedWindowInRawSec": [
+        34.19,
+        34.44
+      ],
+      "activeSamples": 99,
+      "settledSamples": 5,
+      "activeMetrics": {
+        "head": {
+          "maxMean": 26.515,
+          "medianMean": 0.647,
+          "peakFractionOver14": 0.5119
+        },
+        "left": {
+          "maxMean": 13.227,
+          "medianMean": 0.707,
+          "peakFractionOver14": 0.1612
+        },
+        "right": {
+          "maxMean": 20.495,
+          "medianMean": 0.812,
+          "peakFractionOver14": 0.2646
+        },
+        "leftHandContact": {
+          "maxMean": 0.797,
+          "medianMean": 0.792,
+          "peakFractionOver14": 0.0
+        },
+        "rightHandContact": {
+          "maxMean": 0.742,
+          "medianMean": 0.697,
+          "peakFractionOver14": 0.0
+        },
+        "sill": {
+          "maxMean": 0.508,
+          "medianMean": 0.508,
+          "peakFractionOver14": 0.0
+        },
+        "leftEye": {
+          "maxMean": 36.862,
+          "medianMean": 0.954,
+          "peakFractionOver14": 0.5832
+        },
+        "rightEye": {
+          "maxMean": 41.478,
+          "medianMean": 0.824,
+          "peakFractionOver14": 0.6851
+        }
+      },
+      "settledMetrics": {
+        "head": {
+          "maxMean": 0.648,
+          "medianMean": 0.648,
+          "peakFractionOver14": 0.0
+        },
+        "left": {
+          "maxMean": 0.71,
+          "medianMean": 0.71,
+          "peakFractionOver14": 0.0
+        },
+        "right": {
+          "maxMean": 0.817,
+          "medianMean": 0.817,
+          "peakFractionOver14": 0.0
+        },
+        "leftHandContact": {
+          "maxMean": 0.792,
+          "medianMean": 0.792,
+          "peakFractionOver14": 0.0
+        },
+        "rightHandContact": {
+          "maxMean": 0.697,
+          "medianMean": 0.697,
+          "peakFractionOver14": 0.0
+        },
+        "sill": {
+          "maxMean": 0.508,
+          "medianMean": 0.508,
+          "peakFractionOver14": 0.0
+        },
+        "leftEye": {
+          "maxMean": 0.953,
+          "medianMean": 0.953,
+          "peakFractionOver14": 0.0
+        },
+        "rightEye": {
+          "maxMean": 0.829,
+          "medianMean": 0.829,
+          "peakFractionOver14": 0.0
+        }
+      },
+      "checks": {
+        "visibleDuringGesture": true,
+        "returnsNearStart": true,
+        "supportStaysPut": true
+      }
+    },
+    {
+      "zone": "left",
+      "activeWindowInRawSec": [
+        34.34,
+        39.312
+      ],
+      "returnedWindowInRawSec": [
+        39.342,
+        39.592
+      ],
+      "activeSamples": 100,
+      "settledSamples": 5,
+      "activeMetrics": {
+        "head": {
+          "maxMean": 26.249,
+          "medianMean": 0.678,
+          "peakFractionOver14": 0.5036
+        },
+        "left": {
+          "maxMean": 24.477,
+          "medianMean": 0.71,
+          "peakFractionOver14": 0.3171
+        },
+        "right": {
+          "maxMean": 21.618,
+          "medianMean": 0.823,
+          "peakFractionOver14": 0.2784
+        },
+        "leftHandContact": {
+          "maxMean": 0.805,
+          "medianMean": 0.788,
+          "peakFractionOver14": 0.0
+        },
+        "rightHandContact": {
+          "maxMean": 0.697,
+          "medianMean": 0.652,
+          "peakFractionOver14": 0.0
+        },
+        "sill": {
+          "maxMean": 0.508,
+          "medianMean": 0.503,
+          "peakFractionOver14": 0.0
+        },
+        "leftEye": {
+          "maxMean": 47.65,
+          "medianMean": 0.954,
+          "peakFractionOver14": 0.6919
+        },
+        "rightEye": {
+          "maxMean": 49.082,
+          "medianMean": 0.817,
+          "peakFractionOver14": 0.7579
+        }
+      },
+      "settledMetrics": {
+        "head": {
+          "maxMean": 0.678,
+          "medianMean": 0.678,
+          "peakFractionOver14": 0.0
+        },
+        "left": {
+          "maxMean": 0.71,
+          "medianMean": 0.71,
+          "peakFractionOver14": 0.0
+        },
+        "right": {
+          "maxMean": 0.823,
+          "medianMean": 0.823,
+          "peakFractionOver14": 0.0
+        },
+        "leftHandContact": {
+          "maxMean": 0.788,
+          "medianMean": 0.788,
+          "peakFractionOver14": 0.0
+        },
+        "rightHandContact": {
+          "maxMean": 0.652,
+          "medianMean": 0.652,
+          "peakFractionOver14": 0.0
+        },
+        "sill": {
+          "maxMean": 0.503,
+          "medianMean": 0.503,
+          "peakFractionOver14": 0.0
+        },
+        "leftEye": {
+          "maxMean": 0.954,
+          "medianMean": 0.954,
+          "peakFractionOver14": 0.0
+        },
+        "rightEye": {
+          "maxMean": 0.817,
+          "medianMean": 0.817,
+          "peakFractionOver14": 0.0
+        }
+      },
+      "checks": {
+        "visibleDuringGesture": true,
+        "returnsNearStart": true,
+        "supportStaysPut": true
+      }
+    },
+    {
+      "zone": "right",
+      "activeWindowInRawSec": [
+        39.492,
+        44.387
+      ],
+      "returnedWindowInRawSec": [
+        44.417,
+        44.667
+      ],
+      "activeSamples": 98,
+      "settledSamples": 5,
+      "activeMetrics": {
+        "head": {
+          "maxMean": 32.236,
+          "medianMean": 0.676,
+          "peakFractionOver14": 0.5701
+        },
+        "left": {
+          "maxMean": 15.753,
+          "medianMean": 0.711,
+          "peakFractionOver14": 0.1811
+        },
+        "right": {
+          "maxMean": 30.715,
+          "medianMean": 0.832,
+          "peakFractionOver14": 0.4017
+        },
+        "leftHandContact": {
+          "maxMean": 0.812,
+          "medianMean": 0.812,
+          "peakFractionOver14": 0.0
+        },
+        "rightHandContact": {
+          "maxMean": 0.708,
+          "medianMean": 0.688,
+          "peakFractionOver14": 0.0
+        },
+        "sill": {
+          "maxMean": 0.514,
+          "medianMean": 0.512,
+          "peakFractionOver14": 0.0
+        },
+        "leftEye": {
+          "maxMean": 47.615,
+          "medianMean": 0.923,
+          "peakFractionOver14": 0.7029
+        },
+        "rightEye": {
+          "maxMean": 43.114,
+          "medianMean": 0.828,
+          "peakFractionOver14": 0.6746
+        }
+      },
+      "settledMetrics": {
+        "head": {
+          "maxMean": 0.676,
+          "medianMean": 0.676,
+          "peakFractionOver14": 0.0
+        },
+        "left": {
+          "maxMean": 0.711,
+          "medianMean": 0.711,
+          "peakFractionOver14": 0.0
+        },
+        "right": {
+          "maxMean": 0.832,
+          "medianMean": 0.832,
+          "peakFractionOver14": 0.0
+        },
+        "leftHandContact": {
+          "maxMean": 0.812,
+          "medianMean": 0.812,
+          "peakFractionOver14": 0.0
+        },
+        "rightHandContact": {
+          "maxMean": 0.688,
+          "medianMean": 0.688,
+          "peakFractionOver14": 0.0
+        },
+        "sill": {
+          "maxMean": 0.512,
+          "medianMean": 0.512,
+          "peakFractionOver14": 0.0
+        },
+        "leftEye": {
+          "maxMean": 0.923,
+          "medianMean": 0.923,
+          "peakFractionOver14": 0.0
+        },
+        "rightEye": {
+          "maxMean": 0.828,
+          "medianMean": 0.828,
+          "peakFractionOver14": 0.0
+        }
+      },
+      "checks": {
+        "visibleDuringGesture": true,
+        "returnsNearStart": true,
+        "supportStaysPut": true
+      }
+    }
+  ],
+  "passed": true,
+  "scope": "CoreSimulator input, WebKit compositing and video pixel evidence on this host. Displayed frame sampling and compression do not give the touch-to-photon latency or frame rate of a physical iPhone."
+}

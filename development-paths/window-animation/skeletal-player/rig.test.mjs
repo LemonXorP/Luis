@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import {projectBodyPoint, skinVertices, solvePose} from './rig.mjs';
 import {createBodyMesh,skinBodyVertices} from './body-rig.mjs';
+import {createLockMeshes} from './hair-motion.mjs';
 
 const leftPress = {left:{x:10/570,y:1.8/475}};
 const rest = solvePose();
@@ -20,7 +21,9 @@ test('the cheek pad deforms in head-local space and the eyes move together on th
   const pressed=solvePose(leftPress);
   for (const bone of pressed.bones) {
     if (bone.locked) assert.deepEqual(bone.point,bone.rest);
-    if (!['leftPad','leftInner'].includes(bone.id)) assert.deepEqual(bone.localSkin,[1,0,0,1,0,0]);
+    if (!bone.id.startsWith('lock') && !['leftPad','leftInner'].includes(bone.id)) {
+      assert.deepEqual(bone.localSkin,[1,0,0,1,0,0]);
+    }
   }
   for (const id of ['leftPad','leftInner']) {
     const bone=pressed.byId.get(id);
@@ -84,4 +87,35 @@ test('the visible crown follows skull tilt while the frame boundary retains its 
   const [sx,sy]=projectBodyPoint(pose,328,401),[wx,wy]=projectBodyPoint(pose,371,405);
   assert.ok(Math.hypot(sx-328,sy-401)>3);
   assert.ok(Math.hypot(wx-371,wy-405)>1.25);
+});
+
+test('each cheek brushes its near lock and the opposite lock trails the skull', () => {
+  const meshes=createLockMeshes();
+  const shift=(mesh,pose,x,y)=>{
+    const p=mesh.rest.findIndex((v,i)=>!(i%2) && v===x && mesh.rest[i+1]===y);
+    assert.notEqual(p,-1);
+    const moved=skinVertices(mesh,pose);
+    return [moved[p]-x,moved[p+1]-y];
+  };
+  for (const [side,sign] of [['left',1],['right',-1]]) {
+    const pose=solvePose({[side]:{x:22*sign/570,y:1.8/475}});
+    const tips=[shift(meshes[0],pose,192,320),shift(meshes[1],pose,384,320)];
+    const near=side==='left'?0:1;
+    assert.ok(sign*tips[near][0]>3.8 && tips[near][1]<-1);
+    assert.ok(sign*tips[1-near][0]<-.7 && Math.abs(tips[1-near][0])<1.3);
+    assert.deepEqual(shift(meshes[1],pose,416,224),[0,0]);
+  }
+});
+
+test('hair-only posing leaves face, clasp, body, opposite lock and pinned fingertips at rest', () => {
+  const pose=solvePose({},{hairLocks:{left:[4,1],right:[0,0]}});
+  for (const bone of pose.bones) {
+    if (bone.id.startsWith('lockLeft')) continue;
+    assert.deepEqual(bone.point,bone.rest);
+  }
+  const [left,right]=createLockMeshes();
+  assert.notDeepEqual(skinVertices(left,pose),left.rest);
+  assert.deepEqual(skinVertices(right,pose),right.rest);
+  assert.deepEqual(solvePose({}, {hairLocks:{left:[100,100]}}).hairLocks.left,[6,4]);
+  assert.throws(()=>solvePose({}, {hairLocks:{left:[NaN,0]}}),/有限/);
 });

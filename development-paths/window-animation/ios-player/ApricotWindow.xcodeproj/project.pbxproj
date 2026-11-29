@@ -1,0 +1,88 @@
+// !$*UTF8*$!
+{
+    archiveVersion = 1;
+    classes = {};
+    objectVersion = 56;
+    objects = {
+
+/* Begin PBXBuildFile section */
+        AC083C5165B43A7F1F468AE3 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8C15A72147D754A9B82586A0; };
+        3AC8EAD20B0BCB0CB5A997B9 /* PlayerAssets.swift in Sources */ = {isa = PBXBuildFile; fileRef = A8E1BDF9A4735081527E62A9; };
+        9863B8E04AF56D15EE9ED978 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 60FAF95BBEE61A118AFB5B2E; };
+        909CC3DBAFC6357A25FEE9FF /* PlayerUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = CB9DFA705CD4D99944C6C5F3; };
+/* End PBXBuildFile section */
+
+        875967658E9D007F30F05F98 = {isa = PBXContainerItemProxy; containerPortal = 486307895AE9302F6BDB6A11; proxyType = 1; remoteGlobalIDString = A4A7B9B22B256A68D27CA19B; remoteInfo = ApricotWindow; };
+        DE8207220EA3BA4A9D3DADA3 = {isa = PBXTargetDependency; target = A4A7B9B22B256A68D27CA19B; targetProxy = 875967658E9D007F30F05F98; };
+
+/* Begin PBXFileReference section */
+        8C15A72147D754A9B82586A0 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
+        A8E1BDF9A4735081527E62A9 /* PlayerAssets.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlayerAssets.swift; sourceTree = "<group>"; };
+        60FAF95BBEE61A118AFB5B2E /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+        CB9DFA705CD4D99944C6C5F3 /* PlayerUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlayerUITests.swift; sourceTree = "<group>"; };
+        D7C31D12764FC7BE73A55B83 /* ApricotWindow.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = ApricotWindow.app; sourceTree = BUILT_PRODUCTS_DIR; };
+        0AA587131489B20946580F43 /* ApricotWindowUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = ApricotWindowUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+        28FAB4C380CF21E6E321BF13 = {isa = PBXGroup; children = (86D2FFB360F573E1322214F0,AB6014FB3E764DCA0C2C5E78,68B0DA4F8B0EB452CAD4EB9F); sourceTree = "<group>"; };
+        86D2FFB360F573E1322214F0 /* App */ = {isa = PBXGroup; children = (8C15A72147D754A9B82586A0,A8E1BDF9A4735081527E62A9,60FAF95BBEE61A118AFB5B2E); path = App; sourceTree = "<group>"; };
+        AB6014FB3E764DCA0C2C5E78 /* UITests */ = {isa = PBXGroup; children = (CB9DFA705CD4D99944C6C5F3); path = UITests; sourceTree = "<group>"; };
+        68B0DA4F8B0EB452CAD4EB9F /* Products */ = {isa = PBXGroup; children = (D7C31D12764FC7BE73A55B83,0AA587131489B20946580F43); name = Products; sourceTree = "<group>"; };
+
+/* Begin PBXNativeTarget section */
+        A4A7B9B22B256A68D27CA19B /* ApricotWindow */ = {
+            isa = PBXNativeTarget; buildConfigurationList = 75B2772240998693B859BB83;
+            buildPhases = (6884E994349B0AA69E9C1C0B,F7117767B3454D83167EF3F7,BA2D714C753C6BD54D6622B6,4EC0F0995678DDA45AE1F2E6);
+            buildRules = (); dependencies = (); name = ApricotWindow; productName = ApricotWindow;
+            productReference = D7C31D12764FC7BE73A55B83; productType = "com.apple.product-type.application";
+        };
+        24A09A459734DAE3EC614118 /* ApricotWindowUITests */ = {
+            isa = PBXNativeTarget; buildConfigurationList = DEB7522FBDEFEC57AE865E9F;
+            buildPhases = (A335FC112AFB007F076F3D37,89911256D4A949501D597BF5); buildRules = (); dependencies = (DE8207220EA3BA4A9D3DADA3);
+            name = ApricotWindowUITests; productName = ApricotWindowUITests;
+            productReference = 0AA587131489B20946580F43; productType = "com.apple.product-type.bundle.ui-testing";
+        };
+/* End PBXNativeTarget section */
+
+        486307895AE9302F6BDB6A11 /* Project object */ = {
+            isa = PBXProject; attributes = {BuildIndependentTargetsInParallel = YES; LastUpgradeCheck = 2630;
+                TargetAttributes = {A4A7B9B22B256A68D27CA19B = {CreatedOnToolsVersion = 26.3; }; 24A09A459734DAE3EC614118 = {CreatedOnToolsVersion = 26.3; TestTargetID = A4A7B9B22B256A68D27CA19B; }; }; };
+            buildConfigurationList = EC336810FBAC67A298CED2A4; compatibilityVersion = "Xcode 14.0"; developmentRegion = zh_CN;
+            hasScannedForEncodings = 0; knownRegions = (zh_CN,en,Base); mainGroup = 28FAB4C380CF21E6E321BF13; productRefGroup = 68B0DA4F8B0EB452CAD4EB9F;
+            projectDirPath = ""; projectRoot = ""; targets = (A4A7B9B22B256A68D27CA19B,24A09A459734DAE3EC614118);
+        };
+        6884E994349B0AA69E9C1C0B = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (AC083C5165B43A7F1F468AE3,3AC8EAD20B0BCB0CB5A997B9); runOnlyForDeploymentPostprocessing = 0; };
+        A335FC112AFB007F076F3D37 = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (909CC3DBAFC6357A25FEE9FF); runOnlyForDeploymentPostprocessing = 0; };
+        F7117767B3454D83167EF3F7 = {isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+        89911256D4A949501D597BF5 = {isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+        BA2D714C753C6BD54D6622B6 = {isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (9863B8E04AF56D15EE9ED978); runOnlyForDeploymentPostprocessing = 0; };
+        4EC0F0995678DDA45AE1F2E6 /* Bundle offline player */ = {
+            isa = PBXShellScriptBuildPhase; alwaysOutOfDate = 1; buildActionMask = 2147483647; files = ();
+            inputPaths = (); outputPaths = ("$(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/PlayerAssets");
+            name = "Bundle offline player"; runOnlyForDeploymentPostprocessing = 0; shellPath = /bin/sh;
+            shellScript = "/bin/sh \"$SRCROOT/embed-player.sh\"";
+        };
+        D3F4BA507087915F6B6BEA04 /* Debug */ = {isa = XCBuildConfiguration; buildSettings = {CLANG_ENABLE_MODULES = YES; SWIFT_VERSION = 5.0; SDKROOT = iphoneos; IPHONEOS_DEPLOYMENT_TARGET = 16.4; CODE_SIGN_STYLE = Automatic; TARGETED_DEVICE_FAMILY = "1,2"; ONLY_ACTIVE_ARCH = YES; DEBUG_INFORMATION_FORMAT = dwarf; SWIFT_OPTIMIZATION_LEVEL = "-Onone"; SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";}; name = Debug; };
+        9F13230EACB00E171ECFE63D /* Release */ = {isa = XCBuildConfiguration; buildSettings = {CLANG_ENABLE_MODULES = YES; SWIFT_VERSION = 5.0; SDKROOT = iphoneos; IPHONEOS_DEPLOYMENT_TARGET = 16.4; CODE_SIGN_STYLE = Automatic; TARGETED_DEVICE_FAMILY = "1,2"; DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym"; SWIFT_COMPILATION_MODE = wholemodule; SWIFT_OPTIMIZATION_LEVEL = "-O"; VALIDATE_PRODUCT = YES;}; name = Release; };
+        EC336810FBAC67A298CED2A4 = {isa = XCConfigurationList; buildConfigurations = (D3F4BA507087915F6B6BEA04,9F13230EACB00E171ECFE63D); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+        9EAA1CD6870D4C417FFCD1ED /* Debug */ = {isa = XCBuildConfiguration; buildSettings = {ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon; GENERATE_INFOPLIST_FILE = YES;
+                INFOPLIST_KEY_CFBundleDisplayName = "杏栗小窗"; INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.entertainment";
+                INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+                INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+                INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+                ENABLE_USER_SCRIPT_SANDBOXING = NO; CURRENT_PROJECT_VERSION = 1; MARKETING_VERSION = 1.0;
+                PRODUCT_BUNDLE_IDENTIFIER = lin.lamd.ApricotWindow; PRODUCT_NAME = "$(TARGET_NAME)"; SUPPORTED_PLATFORMS = "iphoneos iphonesimulator"; SUPPORTS_MACCATALYST = NO; }; name = Debug; };
+        0FDCEA4AF756CA70F2CF4E90 /* Release */ = {isa = XCBuildConfiguration; buildSettings = {ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon; GENERATE_INFOPLIST_FILE = YES;
+                INFOPLIST_KEY_CFBundleDisplayName = "杏栗小窗"; INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.entertainment";
+                INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+                INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+                INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+                ENABLE_USER_SCRIPT_SANDBOXING = NO; CURRENT_PROJECT_VERSION = 1; MARKETING_VERSION = 1.0;
+                PRODUCT_BUNDLE_IDENTIFIER = lin.lamd.ApricotWindow; PRODUCT_NAME = "$(TARGET_NAME)"; SUPPORTED_PLATFORMS = "iphoneos iphonesimulator"; SUPPORTS_MACCATALYST = NO; }; name = Release; };
+        75B2772240998693B859BB83 = {isa = XCConfigurationList; buildConfigurations = (9EAA1CD6870D4C417FFCD1ED,0FDCEA4AF756CA70F2CF4E90); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+        15FD96DE4E4F5482390BACCB /* Debug */ = {isa = XCBuildConfiguration; buildSettings = {GENERATE_INFOPLIST_FILE = YES; PRODUCT_NAME = "$(TARGET_NAME)"; PRODUCT_BUNDLE_IDENTIFIER = lin.lamd.ApricotWindowUITests; TEST_TARGET_NAME = ApricotWindow; }; name = Debug; };
+        A094AC4A65A0359FC8E14CB5 /* Release */ = {isa = XCBuildConfiguration; buildSettings = {GENERATE_INFOPLIST_FILE = YES; PRODUCT_NAME = "$(TARGET_NAME)"; PRODUCT_BUNDLE_IDENTIFIER = lin.lamd.ApricotWindowUITests; TEST_TARGET_NAME = ApricotWindow; }; name = Release; };
+        DEB7522FBDEFEC57AE865E9F = {isa = XCConfigurationList; buildConfigurations = (15FD96DE4E4F5482390BACCB,A094AC4A65A0359FC8E14CB5); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+    };
+    rootObject = 486307895AE9302F6BDB6A11 /* Project object */;
+}

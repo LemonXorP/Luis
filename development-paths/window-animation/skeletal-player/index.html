@@ -29,7 +29,7 @@
     <main>
       <section class="intro">
         <h1>杏栗<span> / </span>2D 骨骼播放器</h1>
-        <p>按住头顶或一侧脸颊，缓缓滑动再松手。可以留意杏栗的眼睛、发梢，以及扶在窗边的肩和手。</p>
+        <p>按住发顶来回摸，或从一侧轻揉脸颊。暂停后切换头发和脸部，可以细看同一帧的发梢和面部表情。</p>
       </section>
       <div class="desk">
         <section class="monitor" aria-label="角色预览与播放">
@@ -69,6 +69,12 @@
             </div>
             <div id="loading" role="status">正在准备骨骼与图层…</div>
           </div>
+          <fieldset class="layer-view">
+            <legend>查看图层</legend>
+            <label><input type="radio" name="layer-view" value="composite" checked disabled /><span>合成</span></label>
+            <label><input type="radio" name="layer-view" value="hair" disabled /><span>头发</span></label>
+            <label><input type="radio" name="layer-view" value="face" disabled /><span>脸部</span></label>
+          </fieldset>
           <div class="transport">
             <button id="play" class="play" type="button" disabled aria-label="播放">
               <span class="playmark" aria-hidden="true"></span>
@@ -106,11 +112,11 @@
             <h2>动作片段</h2>
             <div class="clips" role="group" aria-label="选择并播放动作">
               <button type="button" data-clip="full" aria-pressed="true" disabled>
-                <span class="clipicon sequence" aria-hidden="true">▤</span><b>完整动作</b
+                <span class="clipicon sequence" aria-hidden="true"></span><b>完整动作</b
                 ><span class="cliptime">7.20 s</span>
               </button>
               <button type="button" data-clip="head" aria-pressed="false" disabled>
-                <span class="clipicon" aria-hidden="true">⌒</span><b>摸摸头</b
+                <span class="clipicon head" aria-hidden="true"></span><b>摸摸头</b
                 ><span class="cliptime">2.40 s</span>
               </button>
               <button type="button" data-clip="left" aria-pressed="false" disabled>
@@ -146,9 +152,9 @@
         </aside>
       </div>
       <details class="comparison" id="comparison">
-        <summary>看上一版与本版的同手势对照</summary>
-        <p>两边的白圈是同一个触点。先看按下时的眼睛，再看换方向时头、肩和发梢怎样跟随。</p>
-        <video controls playsinline loop preload="none" width="1120" height="512" poster="./reaction-poster.jpg" aria-label="相同触摸轨迹下杏栗上一版和本版的原速对照" src="./reaction-comparison.mp4"></video>
+        <summary>看头发与脸部分层前后的原速对照</summary>
+        <p>两边的白圈是同一触点。下方放大发梢与皮肤相接处，方便看清换向和松手。</p>
+        <video controls playsinline loop preload="none" width="1120" height="688" poster="./reaction-poster.jpg" aria-label="相同触摸轨迹下，头发与脸部分层前后的角色及发梢局部对照" src="./reaction-comparison.mp4"></video>
         <a href="./reaction-comparison.mp4">单独播放对照录像</a>
       </details>
     </main>

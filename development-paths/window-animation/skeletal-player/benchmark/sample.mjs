@@ -50,6 +50,9 @@ export async function sampleRun(trace, shapes, inputStream) {
   const restEdges=Object.fromEntries(sides.map(z=>[z,cheekEdges(restPixels,width,z)]));
   const poseEdges={left:{},right:{}};
   const meshes=app.meshes;
+  if (!['lockLeft','lockRight'].every(name=>meshes.some(m=>m.zone===name && m.indices.length>0))) {
+    throw Error('Both independent side-lock meshes must be available for the geometry pass.');
+  }
   const topology=meshes.map(m=>({zone:m.zone,vertices:m.rest.length/2,triangles:m.indices.length/3}));
   const checks={}, samples=Object.fromEntries(zones.map(z=>[z,{}])), common=[];
   const check=(id,ok,i)=>{
@@ -64,7 +67,7 @@ export async function sampleRun(trace, shapes, inputStream) {
   const fixedPeak=Object.fromEntries(fixed.map(id=>[id,0]));
   let minArea=1,maxStretch=1, maxLocked=0, maxIdleDelta=0, maxHoldDelta=0, maxNewBlack=0;
   let previousPixels,previousFrame,skeleton,previousAmplitude=0,maxReleaseIncrease=0;
-  const releases=[];
+  const releases=[],leaks=[];
   let pending;
   for (const frame of trace.frames) {
     while (nextInput<inputStream.length && inputStream[nextInput].tMs<=frame.tMs+1e-7) {
@@ -142,7 +145,11 @@ export async function sampleRun(trace, shapes, inputStream) {
     let newBlack=0;
     for (const p of interior) {
       if (Math.max(restPixels[p],restPixels[p+1],restPixels[p+2])<24) continue;
-      if (rendered[p+3]<250 || Math.max(rendered[p],rendered[p+1],rendered[p+2])<3) newBlack++;
+      if (rendered[p+3]<250 || Math.max(rendered[p],rendered[p+1],rendered[p+2])<3) {
+        newBlack++;
+        if(leaks.length<16) leaks.push({tMs:frame.tMs,x:p/4%width,y:Math.floor(p/4/width),
+          rest:[...restPixels.slice(p,p+4)],rendered:[...rendered.slice(p,p+4)]});
+      }
     }
     maxNewBlack=Math.max(maxNewBlack,newBlack);
     check('noNewBlackOrTransparentInterior',newBlack===0,frame.index);
@@ -215,5 +222,5 @@ export async function sampleRun(trace, shapes, inputStream) {
   const passed=extremes.foldedTriangles===0 && extremes.stretchedTriangles===0 && Object.values(checks).every(c=>c.tested>0 && !c.failedFrames.length);
   return {common,summary:{hz:trace.hz,frames:trace.frames.length,extremes,topology,bodyTopology:{vertices:app.bodyMesh.rest.length/2,triangles:app.bodyMesh.indices.length/3},headPatternMax,bodyMotion,skeleton,regionSizes,
     minTriangleAreaRatio:precision(minArea),maxTriangleAxisRatio:precision(maxStretch),maxLockedJointDriftPx:precision(maxLocked),
-    interiorMaskPixels:interior.length,maxNewBlackOrTransparentInteriorPixels:maxNewBlack,maxReleaseIncreasePx:precision(maxReleaseIncrease),maxIdleChangedPixels:maxIdleDelta,maxHoldChangedPixels:maxHoldDelta,fixedPeak,samples,directions,cheekScanRows,contours,releases,checks,passed}};
+    interiorMaskPixels:interior.length,maxNewBlackOrTransparentInteriorPixels:maxNewBlack,firstInteriorLeaks:leaks,maxReleaseIncreasePx:precision(maxReleaseIncrease),maxIdleChangedPixels:maxIdleDelta,maxHoldChangedPixels:maxHoldDelta,fixedPeak,samples,directions,cheekScanRows,contours,releases,checks,passed}};
 }

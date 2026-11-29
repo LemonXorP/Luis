@@ -1,20 +1,21 @@
 {
-  "skinAndInputsSha256": "7fba8f2685f4207ab5fbb3cfd7c907807165c1292d84f59fd2726873fe3471e2",
-  "inputCount": 24,
-  "schema": "luis.skeletal-touch-benchmark.v2",
+  "skinAndInputsSha256": "1e2a138a899734af72a4305d343b67227ab72b95bbd8fa0f486a9c806432fd44",
+  "inputCount": 30,
+  "schema": "luis.skeletal-touch-benchmark.v3",
   "baseline": "be66d6703c00b345f01b16223e7655960b7d6dd4",
   "sourceSha256": "258d3724aa259cfb640fe67371b66fff3d8aeed07c53fce91caf8c8df7614d48",
   "codeSha256": {
-    "../rig.mjs": "b935349de6fc7f015dc1ed68c70a13f66d1cb6c1db234bb1b8ecf472ecf08085",
+    "../rig.mjs": "88fe8a63e82b60fd83154acc9bce185e2b0623bc10bba0fcc0fbb9f7c165c375",
     "../body-rig.mjs": "71966586f13e322c8eb389372a1fe8353952150a7867460fa541ba73062b5e68",
-    "../renderer.mjs": "ab85dfa457dc06504e51ea9db8ad240c9a4578ea8b84aa06c3be539eb0ecda85",
-    "../body-renderer.mjs": "b432010dff14add5bec55693f5a3d1147ecef57339e545e40c705ecd40be2f94",
+    "../renderer.mjs": "c4874d54ac4e5022d6e1dcdc5b394cfb6e0a7ee87c562ca3b2ee8f0ad28189e7",
+    "../body-renderer.mjs": "67cc764f6726cae6b1897dd7775acb1a9a4ae8513e4ee6541ccc0452d750553a",
     "../gesture.mjs": "789050065f9df201e737d1a1e38ef8cfa19baa2cf96958ca01faee5e7468d1cb",
     "../motion-response.mjs": "8dfb118e96dcd85ea90b00d066caafb95c0ceb4dd2553cd98503cca320442ab6",
     "../expression.mjs": "255b214797627447e67c0f9cf1657c2bb5afa34bb32783355a5034be4e852901",
-    "../player.mjs": "de1a8d8c9e4f99b122b5ea3718e71fc629653ba9cb2a5eeb45e88b5f772a522f",
-    "../player.css": "a45e27330518ef42a2188a8dca045c464286027853b9622747ee4824aac8d05e",
-    "../index.html": "ee33c7dbf0c7eeab03bb63f43962edaf1da2c8a07f7e939d00761a92408b8c91",
+    "../player.mjs": "070edad9c4caff001a4ec452a27e7f21d9fd008a7f2295c1f4654b0b92d2d388",
+    "../player.css": "850e51d9141c82b76d0d44209a2b45f390bec6b1221420f989ee498913e957c4",
+    "../index.html": "34cef68f6fe9ff4a777ba6f154ea3080d30f6f40439ca20797cc76c9df764715",
+    "../hair-motion.mjs": "3c2bec9031f919e7828db00026f586bd67dc8a22e60d2d63c728dde3ec594a78",
     "./trace.mjs": "90e2aa872c59717e6666da59513e1773f95a50aecf1b263c732e8e8af539e66f",
     "../../motion-benchmark/trace.mjs": "495197ccdc65e1ca9f07b32d657dd19403a1abd8605f1c368e3aef608c6ee275",
     "../../touch.mjs": "0bde24fe625fab0fd7304b71726bf2649d91f52194abc2e7bbb6cfce122df03d"
@@ -59,6 +60,16 @@
           "zone": "right",
           "vertices": 460,
           "triangles": 836
+        },
+        {
+          "zone": "lockLeft",
+          "vertices": 480,
+          "triangles": 874
+        },
+        {
+          "zone": "lockRight",
+          "vertices": 480,
+          "triangles": 874
         }
       ],
       "bodyTopology": {
@@ -97,7 +108,7 @@
             "x": 10.2879,
             "y": 2.36,
             "travelPx": 10.5551,
-            "fitMeanRgbError": 1.0842,
+            "fitMeanRgbError": 1.098,
             "correctionPx": 0.0625
           },
           "leftShoulder": {
@@ -324,6 +335,26 @@
           "locked": false
         },
         {
+          "id": "lockLeftRoot",
+          "parent": "skull",
+          "locked": false
+        },
+        {
+          "id": "lockLeftTip",
+          "parent": "lockLeftRoot",
+          "locked": false
+        },
+        {
+          "id": "lockRightRoot",
+          "parent": "skull",
+          "locked": false
+        },
+        {
+          "id": "lockRightTip",
+          "parent": "lockRightRoot",
+          "locked": false
+        },
+        {
           "id": "leftBase",
           "parent": "skull",
           "locked": false
@@ -398,6 +429,7 @@
       "maxLockedJointDriftPx": 0,
       "interiorMaskPixels": 67805,
       "maxNewBlackOrTransparentInteriorPixels": 0,
+      "firstInteriorLeaks": [],
       "maxReleaseIncreasePx": 0,
       "maxIdleChangedPixels": 0,
       "maxHoldChangedPixels": 0,
@@ -413,21 +445,21 @@
             "x": 0,
             "y": 4.12439,
             "vertexCount": 85,
-            "localChangedPixels": 4717,
+            "localChangedPixels": 4725,
             "frame": 18
           },
           "forward": {
             "x": 5.75581,
             "y": 4.18279,
             "vertexCount": 85,
-            "localChangedPixels": 6902,
+            "localChangedPixels": 6904,
             "frame": 33
           },
           "reverse": {
             "x": -1.88705,
             "y": 5.68347,
             "vertexCount": 85,
-            "localChangedPixels": 5525,
+            "localChangedPixels": 5523,
             "frame": 45
           }
         },
@@ -436,21 +468,21 @@
             "x": 3.47084,
             "y": 0.81933,
             "vertexCount": 28,
-            "localChangedPixels": 1294,
+            "localChangedPixels": 1284,
             "frame": 72
           },
           "forward": {
             "x": 7.57653,
             "y": 1.02608,
             "vertexCount": 28,
-            "localChangedPixels": 1512,
+            "localChangedPixels": 1507,
             "frame": 87
           },
           "reverse": {
             "x": 2.17467,
             "y": 0.15209,
             "vertexCount": 28,
-            "localChangedPixels": 973,
+            "localChangedPixels": 969,
             "frame": 99
           }
         },
@@ -459,21 +491,21 @@
             "x": -3.54145,
             "y": 0.76227,
             "vertexCount": 28,
-            "localChangedPixels": 1349,
+            "localChangedPixels": 1350,
             "frame": 126
           },
           "forward": {
             "x": -7.73146,
             "y": 0.89943,
             "vertexCount": 28,
-            "localChangedPixels": 1579,
+            "localChangedPixels": 1578,
             "frame": 141
           },
           "reverse": {
             "x": -2.21687,
             "y": 0.11581,
             "vertexCount": 28,
-            "localChangedPixels": 950,
+            "localChangedPixels": 948,
             "frame": 153
           }
         }
@@ -516,58 +548,58 @@
           ],
           "poseX": {
             "press": [
-              190.9085,
+              190.9158,
               193.1496,
-              195.3917,
-              197.844,
-              200.8292
+              195.3916,
+              197.7485,
+              200.749
             ],
             "forward": [
-              194.984,
+              195.0171,
               197.27,
               199.3947,
-              201.6597,
-              204.3095
+              201.5828,
+              204.2131
             ],
             "reverse": [
-              189.8279,
+              189.8344,
               191.9867,
-              194.3631,
-              196.8671,
-              200.0056
+              194.3444,
+              196.8223,
+              199.9469
             ]
           },
           "press": {
             "signedPx": [
-              3.2331,
+              3.2404,
               3.391,
-              3.1445,
-              3.0091,
-              2.4928
+              3.1444,
+              2.9136,
+              2.4126
             ],
-            "medianPx": 3.1445,
+            "medianPx": 3.1444,
             "passed": true
           },
           "additionalInwardDrag": {
             "signedPx": [
-              4.0755,
+              4.1013,
               4.1204,
-              4.003,
-              3.8157,
-              3.4803
+              4.0031,
+              3.8343,
+              3.4641
             ],
-            "medianPx": 4.003,
+            "medianPx": 4.0031,
             "passed": true
           },
           "relaxAfterReversal": {
             "signedPx": [
-              5.1561,
+              5.1827,
               5.2833,
-              5.0316,
-              4.7926,
-              4.3039
+              5.0503,
+              4.7605,
+              4.2662
             ],
-            "medianPx": 5.0316,
+            "medianPx": 5.0503,
             "passed": true
           },
           "passed": true
@@ -582,58 +614,58 @@
           ],
           "poseX": {
             "press": [
-              380.8545,
+              382.3065,
               378.8458,
               376.9106,
-              374.7402,
-              372.1186
+              374.7713,
+              372.2995
             ],
             "forward": [
-              374.5984,
+              375.9738,
               372.7233,
               371.3037,
-              369.7331,
-              368.0588
+              369.866,
+              368.4458
             ],
             "reverse": [
-              382.4999,
+              382.9334,
               380.4205,
               378.3766,
-              375.966,
-              373.0878
+              376.027,
+              373.1894
             ]
           },
           "press": {
             "signedPx": [
-              4.8629,
+              3.4109,
               4.6973,
               4.3571,
-              3.7017,
-              2.9848
+              3.6706,
+              2.8039
             ],
-            "medianPx": 4.3571,
+            "medianPx": 3.6706,
             "passed": true
           },
           "additionalInwardDrag": {
             "signedPx": [
-              6.2561,
+              6.3327,
               6.1225,
               5.6069,
-              5.0071,
-              4.0598
+              4.9053,
+              3.8537
             ],
             "medianPx": 5.6069,
             "passed": true
           },
           "relaxAfterReversal": {
             "signedPx": [
-              7.9015,
+              6.9596,
               7.6972,
               7.0729,
-              6.2329,
-              5.029
+              6.161,
+              4.7436
             ],
-            "medianPx": 7.0729,
+            "medianPx": 6.9596,
             "passed": true
           },
           "passed": true
@@ -774,6 +806,16 @@
           "zone": "right",
           "vertices": 460,
           "triangles": 836
+        },
+        {
+          "zone": "lockLeft",
+          "vertices": 480,
+          "triangles": 874
+        },
+        {
+          "zone": "lockRight",
+          "vertices": 480,
+          "triangles": 874
         }
       ],
       "bodyTopology": {
@@ -812,7 +854,7 @@
             "x": 10.2879,
             "y": 2.36,
             "travelPx": 10.5551,
-            "fitMeanRgbError": 1.0842,
+            "fitMeanRgbError": 1.098,
             "correctionPx": 0.0625
           },
           "leftShoulder": {
@@ -1039,6 +1081,26 @@
           "locked": false
         },
         {
+          "id": "lockLeftRoot",
+          "parent": "skull",
+          "locked": false
+        },
+        {
+          "id": "lockLeftTip",
+          "parent": "lockLeftRoot",
+          "locked": false
+        },
+        {
+          "id": "lockRightRoot",
+          "parent": "skull",
+          "locked": false
+        },
+        {
+          "id": "lockRightTip",
+          "parent": "lockRightRoot",
+          "locked": false
+        },
+        {
           "id": "leftBase",
           "parent": "skull",
           "locked": false
@@ -1113,6 +1175,7 @@
       "maxLockedJointDriftPx": 0,
       "interiorMaskPixels": 67805,
       "maxNewBlackOrTransparentInteriorPixels": 0,
+      "firstInteriorLeaks": [],
       "maxReleaseIncreasePx": 0,
       "maxIdleChangedPixels": 0,
       "maxHoldChangedPixels": 0,
@@ -1128,21 +1191,21 @@
             "x": 0,
             "y": 4.12439,
             "vertexCount": 85,
-            "localChangedPixels": 4717,
+            "localChangedPixels": 4725,
             "frame": 36
           },
           "forward": {
             "x": 5.75581,
             "y": 4.18279,
             "vertexCount": 85,
-            "localChangedPixels": 6902,
+            "localChangedPixels": 6904,
             "frame": 66
           },
           "reverse": {
             "x": -1.88705,
             "y": 5.68347,
             "vertexCount": 85,
-            "localChangedPixels": 5525,
+            "localChangedPixels": 5523,
             "frame": 90
           }
         },
@@ -1151,21 +1214,21 @@
             "x": 3.47084,
             "y": 0.81933,
             "vertexCount": 28,
-            "localChangedPixels": 1294,
+            "localChangedPixels": 1284,
             "frame": 144
           },
           "forward": {
             "x": 7.57653,
             "y": 1.02608,
             "vertexCount": 28,
-            "localChangedPixels": 1512,
+            "localChangedPixels": 1507,
             "frame": 174
           },
           "reverse": {
             "x": 2.17467,
             "y": 0.15209,
             "vertexCount": 28,
-            "localChangedPixels": 973,
+            "localChangedPixels": 969,
             "frame": 198
           }
         },
@@ -1174,21 +1237,21 @@
             "x": -3.54145,
             "y": 0.76227,
             "vertexCount": 28,
-            "localChangedPixels": 1349,
+            "localChangedPixels": 1350,
             "frame": 252
           },
           "forward": {
             "x": -7.73146,
             "y": 0.89943,
             "vertexCount": 28,
-            "localChangedPixels": 1579,
+            "localChangedPixels": 1578,
             "frame": 282
           },
           "reverse": {
             "x": -2.21687,
             "y": 0.11581,
             "vertexCount": 28,
-            "localChangedPixels": 950,
+            "localChangedPixels": 948,
             "frame": 306
           }
         }
@@ -1231,58 +1294,58 @@
           ],
           "poseX": {
             "press": [
-              190.9085,
+              190.9158,
               193.1496,
-              195.3917,
-              197.844,
-              200.8292
+              195.3916,
+              197.7485,
+              200.749
             ],
             "forward": [
-              194.984,
+              195.0171,
               197.27,
               199.3947,
-              201.6597,
-              204.3095
+              201.5828,
+              204.2131
             ],
             "reverse": [
-              189.8279,
+              189.8344,
               191.9867,
-              194.3631,
-              196.8671,
-              200.0056
+              194.3444,
+              196.8223,
+              199.9469
             ]
           },
           "press": {
             "signedPx": [
-              3.2331,
+              3.2404,
               3.391,
-              3.1445,
-              3.0091,
-              2.4928
+              3.1444,
+              2.9136,
+              2.4126
             ],
-            "medianPx": 3.1445,
+            "medianPx": 3.1444,
             "passed": true
           },
           "additionalInwardDrag": {
             "signedPx": [
-              4.0755,
+              4.1013,
               4.1204,
-              4.003,
-              3.8157,
-              3.4803
+              4.0031,
+              3.8343,
+              3.4641
             ],
-            "medianPx": 4.003,
+            "medianPx": 4.0031,
             "passed": true
           },
           "relaxAfterReversal": {
             "signedPx": [
-              5.1561,
+              5.1827,
               5.2833,
-              5.0316,
-              4.7926,
-              4.3039
+              5.0503,
+              4.7605,
+              4.2662
             ],
-            "medianPx": 5.0316,
+            "medianPx": 5.0503,
             "passed": true
           },
           "passed": true
@@ -1297,58 +1360,58 @@
           ],
           "poseX": {
             "press": [
-              380.8545,
+              382.3065,
               378.8458,
               376.9106,
-              374.7402,
-              372.1186
+              374.7713,
+              372.2995
             ],
             "forward": [
-              374.5984,
+              375.9738,
               372.7233,
               371.3037,
-              369.7331,
-              368.0588
+              369.866,
+              368.4458
             ],
             "reverse": [
-              382.4999,
+              382.9334,
               380.4205,
               378.3766,
-              375.966,
-              373.0878
+              376.027,
+              373.1894
             ]
           },
           "press": {
             "signedPx": [
-              4.8629,
+              3.4109,
               4.6973,
               4.3571,
-              3.7017,
-              2.9848
+              3.6706,
+              2.8039
             ],
-            "medianPx": 4.3571,
+            "medianPx": 3.6706,
             "passed": true
           },
           "additionalInwardDrag": {
             "signedPx": [
-              6.2561,
+              6.3327,
               6.1225,
               5.6069,
-              5.0071,
-              4.0598
+              4.9053,
+              3.8537
             ],
             "medianPx": 5.6069,
             "passed": true
           },
           "relaxAfterReversal": {
             "signedPx": [
-              7.9015,
+              6.9596,
               7.6972,
               7.0729,
-              6.2329,
-              5.029
+              6.161,
+              4.7436
             ],
-            "medianPx": 7.0729,
+            "medianPx": 6.9596,
             "passed": true
           },
           "passed": true
@@ -1484,6 +1547,9 @@
         "playPause-right": true,
         "playPause-full": true,
         "seekReproducesPose": true,
+        "hairViewKeepsPausedPose": true,
+        "faceViewKeepsPausedPose": true,
+        "layerRoundTripIsExact": true,
         "touchInterruptsPlayback": true,
         "resetIsNeutral": true
       },
@@ -1507,6 +1573,9 @@
         "playPause-right": true,
         "playPause-full": true,
         "seekReproducesPose": true,
+        "hairViewKeepsPausedPose": true,
+        "faceViewKeepsPausedPose": true,
+        "layerRoundTripIsExact": true,
         "touchInterruptsPlayback": true,
         "resetIsNeutral": true
       },
@@ -2907,6 +2976,766 @@
             "shoulderLoad": true
           }
         }
+      },
+      "passed": true
+    }
+  },
+  "materialSeparation": {
+    "previousCommit": "6803e62a5d2fda966216ae17887f2ab458ecfb21",
+    "previous": {
+      "method": "Fixed head, body and expression. At each identical pose read actual composite, hair and face RGBA. Opposite lock and cheek-only controls; eight side-lock profiles and both directions of forehead reveal. Distances use the 570 × 475 artwork.",
+      "authoredProbe": {
+        "sideLocksDesignPx": [
+          [
+            5,
+            1.5
+          ],
+          [
+            -5,
+            -1.5
+          ]
+        ],
+        "cheekDesignPx": [
+          24,
+          3
+        ],
+        "fringeDesignPx": [
+          [
+            -23,
+            8
+          ],
+          [
+            23,
+            8
+          ]
+        ],
+        "locks": {
+          "left": {
+            "tip": [
+              179,
+              306,
+              215,
+              327
+            ],
+            "cheek": [
+              203,
+              311,
+              242,
+              335
+            ]
+          },
+          "right": {
+            "tip": [
+              364,
+              306,
+              398,
+              327
+            ],
+            "cheek": [
+              346,
+              308,
+              380,
+              334
+            ]
+          }
+        },
+        "bangs": [
+          261,
+          239,
+          325,
+          263
+        ]
+      },
+      "measurements": {
+        "subpixelOnset": {
+          "lockStepPx": 0.001,
+          "maxChannelDifference": 0,
+          "pixelsOverThree": 0
+        },
+        "forehead": {
+          "areas": [
+            [
+              260,
+              145,
+              314,
+              185
+            ],
+            [
+              260,
+              191,
+              315,
+              227
+            ],
+            [
+              270,
+              249,
+              306,
+              259
+            ],
+            [
+              334,
+              177,
+              344,
+              190
+            ],
+            [
+              201,
+              183,
+              211,
+              195
+            ]
+          ],
+          "pixels": 4750,
+          "nonSkinPixels": 3883,
+          "largestGreenStep": 175
+        },
+        "hairFaceOpening": {
+          "noseArea": [
+            281,
+            298,
+            294,
+            316
+          ],
+          "maximumAlpha": 255
+        },
+        "hairlineSkinSpill": {
+          "box": [
+            197,
+            184,
+            376,
+            258
+          ],
+          "brightSkinPixels": 3311
+        },
+        "underpaintSamples": [
+          {
+            "x": 287,
+            "y": 246,
+            "compositeRgba": [
+              107,
+              40,
+              21,
+              255
+            ],
+            "faceRgba": [
+              107,
+              40,
+              21,
+              255
+            ]
+          },
+          {
+            "x": 289,
+            "y": 240,
+            "compositeRgba": [
+              124,
+              66,
+              49,
+              255
+            ],
+            "faceRgba": [
+              124,
+              66,
+              49,
+              255
+            ]
+          },
+          {
+            "x": 282,
+            "y": 251,
+            "compositeRgba": [
+              120,
+              56,
+              38,
+              255
+            ],
+            "faceRgba": [
+              120,
+              56,
+              38,
+              255
+            ]
+          },
+          {
+            "x": 193,
+            "y": 318,
+            "compositeRgba": [
+              146,
+              96,
+              80,
+              255
+            ],
+            "faceRgba": [
+              146,
+              96,
+              80,
+              255
+            ]
+          },
+          {
+            "x": 190,
+            "y": 317,
+            "compositeRgba": [
+              81,
+              33,
+              19,
+              255
+            ],
+            "faceRgba": [
+              81,
+              33,
+              19,
+              255
+            ]
+          },
+          {
+            "x": 383,
+            "y": 319,
+            "compositeRgba": [
+              132,
+              70,
+              50,
+              255
+            ],
+            "faceRgba": [
+              132,
+              70,
+              50,
+              255
+            ]
+          }
+        ],
+        "eyelidHairResidue": [
+          {
+            "x": 209,
+            "y": 244,
+            "hairAlpha": 255
+          },
+          {
+            "x": 228,
+            "y": 244,
+            "hairAlpha": 255
+          },
+          {
+            "x": 201,
+            "y": 246,
+            "hairAlpha": 255
+          },
+          {
+            "x": 242,
+            "y": 250,
+            "hairAlpha": 255
+          },
+          {
+            "x": 244,
+            "y": 251,
+            "hairAlpha": 255
+          },
+          {
+            "x": 245,
+            "y": 252,
+            "hairAlpha": 255
+          }
+        ],
+        "left": {
+          "facePixelsWhenLockOnly": 0,
+          "oppositeLockPixelsWhenLockOnly": 0,
+          "lockTexturePixelsWhenLockOnly": 0,
+          "compositeTipPixelsWhenLockOnly": 0,
+          "hairPixelsWhenCheekOnly": 7812,
+          "cheekTexturePixelsWhenCheekOnly": 521,
+          "cheekCompositePixelsWhenCheekOnly": 521,
+          "outwardReveal": {
+            "darkToSkin": 0,
+            "matchingFace": 0,
+            "blackOrClear": 0
+          },
+          "rowsWithExtraOrMissingContour": [],
+          "rubWithBody": {
+            "nearSideLock": {
+              "signedRowShifts": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "medianPx": 0
+            },
+            "farSideLock": {
+              "signedRowShifts": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "medianPx": 0
+            }
+          }
+        },
+        "right": {
+          "facePixelsWhenLockOnly": 0,
+          "oppositeLockPixelsWhenLockOnly": 0,
+          "lockTexturePixelsWhenLockOnly": 0,
+          "compositeTipPixelsWhenLockOnly": 0,
+          "hairPixelsWhenCheekOnly": 8677,
+          "cheekTexturePixelsWhenCheekOnly": 629,
+          "cheekCompositePixelsWhenCheekOnly": 629,
+          "outwardReveal": {
+            "darkToSkin": 0,
+            "matchingFace": 0,
+            "blackOrClear": 0
+          },
+          "rowsWithExtraOrMissingContour": [],
+          "rubWithBody": {
+            "nearSideLock": {
+              "signedRowShifts": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "medianPx": 0
+            },
+            "farSideLock": {
+              "signedRowShifts": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "medianPx": 0
+            }
+          }
+        },
+        "forelock": {
+          "facePixelsWhenHairOnly": 34668,
+          "hairPixelsInFringeTip": 1188,
+          "untouchedLeftIrisPixels": 0,
+          "untouchedRightIrisPixels": 0,
+          "leftToRight": {
+            "darkToSkin": 180,
+            "matchingFace": 23,
+            "blackOrClear": 0
+          },
+          "rightToLeft": {
+            "darkToSkin": 265,
+            "matchingFace": 74,
+            "blackOrClear": 0
+          }
+        },
+        "lockEnvelope": {
+          "posePairs": 0,
+          "trianglesPerPair": 0,
+          "minAreaRatio": null,
+          "maxAxisRatio": null,
+          "foldedOrStretched": 0
+        }
+      },
+      "checks": {
+        "rawStackMatchesArtwork": false,
+        "isolatedPlatesHaveTransparentSurround": false,
+        "compositeEntersSubpixelPoseContinuously": true,
+        "clearSkinBetweenBangsAndBrows": false,
+        "hairShowsFaceOpening": false,
+        "noSkinColouredHairHalo": false,
+        "skinContinuesBehindHair": false,
+        "noEyelashInkOnHair": false,
+        "visibleIrisBelongsToFace": true,
+        "leftNaturalRubMovesNearLockMore": false,
+        "leftLockIndependent": false,
+        "leftCheekIndependent": false,
+        "leftRevealsPaintedSkin": false,
+        "leftSingleInkBoundary": true,
+        "rightNaturalRubMovesNearLockMore": false,
+        "rightLockIndependent": false,
+        "rightCheekIndependent": false,
+        "rightRevealsPaintedSkin": false,
+        "rightSingleInkBoundary": true,
+        "forelockSlidesOverFace": false,
+        "bangsRevealUnderpainting": true,
+        "lockEnvelopeBounded": false,
+        "neutralRestored": true
+      },
+      "passed": false
+    },
+    "current": {
+      "method": "Fixed head, body and expression. At each identical pose read actual composite, hair and face RGBA. Opposite lock and cheek-only controls; eight side-lock profiles and both directions of forehead reveal. Distances use the 570 × 475 artwork.",
+      "authoredProbe": {
+        "sideLocksDesignPx": [
+          [
+            5,
+            1.5
+          ],
+          [
+            -5,
+            -1.5
+          ]
+        ],
+        "cheekDesignPx": [
+          24,
+          3
+        ],
+        "fringeDesignPx": [
+          [
+            -23,
+            8
+          ],
+          [
+            23,
+            8
+          ]
+        ],
+        "locks": {
+          "left": {
+            "tip": [
+              179,
+              306,
+              215,
+              327
+            ],
+            "cheek": [
+              203,
+              311,
+              242,
+              335
+            ]
+          },
+          "right": {
+            "tip": [
+              364,
+              306,
+              398,
+              327
+            ],
+            "cheek": [
+              346,
+              308,
+              380,
+              334
+            ]
+          }
+        },
+        "bangs": [
+          261,
+          239,
+          325,
+          263
+        ]
+      },
+      "measurements": {
+        "rawRestStack": {
+          "maxChannelDifference": 1,
+          "pixelsOverThree": 0,
+          "firstLargeResiduals": []
+        },
+        "subpixelOnset": {
+          "lockStepPx": 0.001,
+          "maxChannelDifference": 0,
+          "pixelsOverThree": 0
+        },
+        "forehead": {
+          "areas": [
+            [
+              260,
+              145,
+              314,
+              185
+            ],
+            [
+              260,
+              191,
+              315,
+              227
+            ],
+            [
+              270,
+              249,
+              306,
+              259
+            ],
+            [
+              334,
+              177,
+              344,
+              190
+            ],
+            [
+              201,
+              183,
+              211,
+              195
+            ]
+          ],
+          "pixels": 4750,
+          "nonSkinPixels": 0,
+          "largestGreenStep": 25
+        },
+        "hairFaceOpening": {
+          "noseArea": [
+            281,
+            298,
+            294,
+            316
+          ],
+          "maximumAlpha": 0
+        },
+        "hairlineSkinSpill": {
+          "box": [
+            197,
+            184,
+            376,
+            258
+          ],
+          "brightSkinPixels": 0
+        },
+        "underpaintSamples": [
+          {
+            "x": 287,
+            "y": 246,
+            "compositeRgba": [
+              107,
+              40,
+              21,
+              255
+            ],
+            "faceRgba": [
+              248,
+              220,
+              201,
+              255
+            ]
+          },
+          {
+            "x": 289,
+            "y": 240,
+            "compositeRgba": [
+              124,
+              66,
+              49,
+              255
+            ],
+            "faceRgba": [
+              248,
+              221,
+              202,
+              255
+            ]
+          },
+          {
+            "x": 282,
+            "y": 251,
+            "compositeRgba": [
+              120,
+              56,
+              38,
+              255
+            ],
+            "faceRgba": [
+              247,
+              218,
+              199,
+              255
+            ]
+          },
+          {
+            "x": 193,
+            "y": 318,
+            "compositeRgba": [
+              146,
+              96,
+              80,
+              255
+            ],
+            "faceRgba": [
+              243,
+              191,
+              168,
+              255
+            ]
+          },
+          {
+            "x": 190,
+            "y": 317,
+            "compositeRgba": [
+              81,
+              33,
+              19,
+              255
+            ],
+            "faceRgba": [
+              243,
+              195,
+              173,
+              255
+            ]
+          },
+          {
+            "x": 383,
+            "y": 319,
+            "compositeRgba": [
+              132,
+              70,
+              50,
+              255
+            ],
+            "faceRgba": [
+              243,
+              194,
+              170,
+              255
+            ]
+          }
+        ],
+        "eyelidHairResidue": [
+          {
+            "x": 209,
+            "y": 244,
+            "hairAlpha": 0
+          },
+          {
+            "x": 228,
+            "y": 244,
+            "hairAlpha": 0
+          },
+          {
+            "x": 201,
+            "y": 246,
+            "hairAlpha": 0
+          },
+          {
+            "x": 242,
+            "y": 250,
+            "hairAlpha": 0
+          },
+          {
+            "x": 244,
+            "y": 251,
+            "hairAlpha": 0
+          },
+          {
+            "x": 245,
+            "y": 252,
+            "hairAlpha": 0
+          }
+        ],
+        "left": {
+          "facePixelsWhenLockOnly": 0,
+          "oppositeLockPixelsWhenLockOnly": 0,
+          "lockTexturePixelsWhenLockOnly": 355,
+          "compositeTipPixelsWhenLockOnly": 382,
+          "hairPixelsWhenCheekOnly": 0,
+          "cheekTexturePixelsWhenCheekOnly": 503,
+          "cheekCompositePixelsWhenCheekOnly": 503,
+          "outwardReveal": {
+            "darkToSkin": 176,
+            "matchingFace": 137,
+            "blackOrClear": 0
+          },
+          "rowsWithExtraOrMissingContour": [],
+          "rubWithBody": {
+            "nearSideLock": {
+              "signedRowShifts": [
+                4.694,
+                4.897,
+                5.159,
+                5.393
+              ],
+              "medianPx": 5.028
+            },
+            "farSideLock": {
+              "signedRowShifts": [
+                -0.963,
+                -1.012,
+                -0.004,
+                -1.039
+              ],
+              "medianPx": -0.988
+            }
+          }
+        },
+        "right": {
+          "facePixelsWhenLockOnly": 0,
+          "oppositeLockPixelsWhenLockOnly": 0,
+          "lockTexturePixelsWhenLockOnly": 355,
+          "compositeTipPixelsWhenLockOnly": 410,
+          "hairPixelsWhenCheekOnly": 0,
+          "cheekTexturePixelsWhenCheekOnly": 612,
+          "cheekCompositePixelsWhenCheekOnly": 601,
+          "outwardReveal": {
+            "darkToSkin": 160,
+            "matchingFace": 119,
+            "blackOrClear": 0
+          },
+          "rowsWithExtraOrMissingContour": [],
+          "rubWithBody": {
+            "nearSideLock": {
+              "signedRowShifts": [
+                -4.59,
+                -4.66,
+                -0.205,
+                -5.123
+              ],
+              "medianPx": -4.625
+            },
+            "farSideLock": {
+              "signedRowShifts": [
+                0.971,
+                0.994,
+                1.095,
+                1.038
+              ],
+              "medianPx": 1.016
+            }
+          }
+        },
+        "forelock": {
+          "facePixelsWhenHairOnly": 0,
+          "hairPixelsInFringeTip": 1089,
+          "untouchedLeftIrisPixels": 0,
+          "untouchedRightIrisPixels": 0,
+          "leftToRight": {
+            "darkToSkin": 181,
+            "matchingFace": 22,
+            "blackOrClear": 0
+          },
+          "rightToLeft": {
+            "darkToSkin": 267,
+            "matchingFace": 36,
+            "blackOrClear": 0
+          }
+        },
+        "lockEnvelope": {
+          "posePairs": 81,
+          "trianglesPerPair": 1748,
+          "minAreaRatio": 0.577,
+          "maxAxisRatio": 1.831,
+          "foldedOrStretched": 0
+        }
+      },
+      "checks": {
+        "rawStackMatchesArtwork": true,
+        "isolatedPlatesHaveTransparentSurround": true,
+        "compositeEntersSubpixelPoseContinuously": true,
+        "clearSkinBetweenBangsAndBrows": true,
+        "hairShowsFaceOpening": true,
+        "noSkinColouredHairHalo": true,
+        "skinContinuesBehindHair": true,
+        "noEyelashInkOnHair": true,
+        "visibleIrisBelongsToFace": true,
+        "leftNaturalRubMovesNearLockMore": true,
+        "leftLockIndependent": true,
+        "leftCheekIndependent": true,
+        "leftRevealsPaintedSkin": true,
+        "leftSingleInkBoundary": true,
+        "rightNaturalRubMovesNearLockMore": true,
+        "rightLockIndependent": true,
+        "rightCheekIndependent": true,
+        "rightRevealsPaintedSkin": true,
+        "rightSingleInkBoundary": true,
+        "forelockSlidesOverFace": true,
+        "bangsRevealUnderpainting": true,
+        "lockEnvelopeBounded": true,
+        "neutralRestored": true
       },
       "passed": true
     }

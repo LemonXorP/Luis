@@ -2,7 +2,7 @@ import {createServer} from 'node:http';
 import {execFile} from 'node:child_process';
 import {promisify} from 'node:util';
 import {createHash} from 'node:crypto';
-import {readFile,writeFile} from 'node:fs/promises';
+import {readFile,readdir,writeFile} from 'node:fs/promises';
 import {fileURLToPath} from 'node:url';
 import {createRequire} from 'node:module';
 import {extname,resolve,sep} from 'node:path';
@@ -16,17 +16,18 @@ if (values['ui-only'] && values['geometry-only']) throw Error('Choose one partia
 const root=fileURLToPath(new URL('../../',import.meta.url));
 const mime={'.html':'text/html','.mjs':'text/javascript','.css':'text/css','.json':'application/json','.png':'image/png','.js':'text/javascript'};
 const baseline='be66d6703c00b345f01b16223e7655960b7d6dd4';
+const joinedHair='6803e62a5d2fda966216ae17887f2ab458ecfb21';
 const git=promisify(execFile);
 const server=createServer(async (req,res)=>{
   try {
     let path=decodeURIComponent(new URL(req.url,'http://localhost').pathname);
     if (path==='/fixture') {res.writeHead(200,{'Content-Type':'text/html'});res.end('<!DOCTYPE html><title>Rig replay</title>');return;}
     if (path.endsWith('/')) path+='index.html';
-    const historical=path.startsWith('/baseline/');
-    if (historical) path=path.slice('/baseline'.length);
+    const historical=path.startsWith('/baseline/')?baseline:path.startsWith('/joined-hair/')?joinedHair:null;
+    if (historical) path=path.slice(path.indexOf('/',1));
     const file=resolve(root,'.'+path);
     if (!file.startsWith(resolve(root)+sep)) throw Error('Invalid path');
-    const bytes=historical ? (await git('git',['show',baseline+':development-paths/window-animation'+path],{cwd:root,encoding:'buffer',maxBuffer:5*1024*1024})).stdout : await readFile(file); res.writeHead(200,{'Content-Type':mime[extname(file)]||'application/octet-stream'});res.end(bytes);
+    const bytes=historical ? (await git('git',['show',historical+':development-paths/window-animation'+path],{cwd:root,encoding:'buffer',maxBuffer:5*1024*1024})).stdout : await readFile(file); res.writeHead(200,{'Content-Type':mime[extname(file)]||'application/octet-stream'});res.end(bytes);
   } catch {res.writeHead(404);res.end();}
 });
 await new Promise((ok,error)=>{server.once('error',error);server.listen(0,'127.0.0.1',ok);});
@@ -41,15 +42,17 @@ try {
   const sourceSha256=values['ui-only']?null:sha256(await readFile(source));
   const codeSha256={};
   const production=['rig.mjs','body-rig.mjs','renderer.mjs','body-renderer.mjs','gesture.mjs','motion-response.mjs','expression.mjs','player.mjs','player.css','index.html'];
+  production.push(...(await readdir(new URL('../',import.meta.url))).filter(name=>name.startsWith('hair-') && name.endsWith('.mjs')).sort());
   for (const file of [...production.map(name=>'../'+name),'./trace.mjs','../../motion-benchmark/trace.mjs','../../touch.mjs']) {
     codeSha256[file]=sha256(await readFile(new URL(file,import.meta.url)));
   }
   const manifest=JSON.parse(await readFile(new URL('../../examples/apricot/layers/manifest.json',import.meta.url)));
   const inputs=['../../examples/apricot/character.json','../../examples/apricot/layers/manifest.json','../../layering/tests/evidence.json',
+    ...(await readdir(new URL('../reference-skin/',import.meta.url))).filter(name=>name.startsWith('hair-') && name.endsWith('.png')).sort().map(name=>'../reference-skin/'+name),
     ...manifest.layers.map(l=>'../reference-skin/'+l.file),...Object.values(manifest.weights).map(f=>'../../examples/apricot/layers/'+f)].sort();
   const assets=createHash('sha256');
   for (const p of inputs) assets.update(p+'\0').update(await readFile(new URL(p,import.meta.url)));
-  const report={skinAndInputsSha256:assets.digest('hex'),inputCount:inputs.length,schema:'luis.skeletal-touch-benchmark.v2',baseline,sourceSha256,codeSha256,browser:browser.version(),
+  const report={skinAndInputsSha256:assets.digest('hex'),inputCount:inputs.length,schema:'luis.skeletal-touch-benchmark.v3',baseline,sourceSha256,codeSha256,browser:browser.version(),
     method:'Same 60 Hz pointer-event stream through production CharacterTouchModel at two display sampling grids (7.7 seconds), full forward-skinned triangles, 570×475 final RGBA. Independent desktop/mobile web UI checks. Controlled sampling does not measure device FPS.',
     geometryLimits:{minSignedAreaRatioExclusive:0,maxAxisRatioExclusive:3},
     pixelLimits:{fixedSillFingertipsBackgroundAndRest:0,rigidPupilAndStarMeanAbsoluteRgb:3,eachChannelNoiseOnActiveLandmark:2,minActivePixelsExclusive:8},
@@ -70,6 +73,7 @@ try {
       const r=result.summary;
       console.log(hz, r.frames, 'min area',r.minTriangleAreaRatio,'max stretch',r.maxTriangleAxisRatio,
         'failed',Object.fromEntries(Object.entries(r.checks).filter(([,c])=>c.failedFrames.length).map(([id,c])=>[id,c.failedFrames.length])));
+      if (r.firstInteriorLeaks.length) console.log('Interior leak examples',JSON.stringify(r.firstInteriorLeaks));
       if (!r.passed) console.log('Identity / support',r.headPatternMax,JSON.stringify(r.bodyMotion),JSON.stringify(r.extremes));
     }
     const comparisons={};
@@ -86,13 +90,27 @@ try {
         'reversal',c.reverse.eventFraction,c.reverse.first16msFraction,'checks',c.checks);
     }
     report.contactResponse=comparisons;
+    report.materialSeparation={previousCommit:joinedHair};
+    for (const [key,base] of [['previous','/joined-hair'],['current','']]) {
+      const page=await browser.newPage();
+      await page.goto(url+'/fixture');
+      report.materialSeparation[key]=await page.evaluate(async base=>{
+        const {materialSeparation}=await import('/skeletal-player/benchmark/materials.mjs');
+        return materialSeparation(base);
+      },base);
+      await page.close();
+      const sample=report.materialSeparation[key];
+      console.log('Materials',key,sample.passed?'PASS':'FAIL',
+        Object.entries(sample.checks).filter(([,pass])=>!pass).map(([id])=>id).join(' '));
+      if(!sample.passed && key==='current') console.log(JSON.stringify(sample.measurements));
+    }
     assert.equal(results[0].length, results[1].length);
     report.commonSampleImages={compared:results[0].length,unequalFrames:results[0].flatMap((v,i)=>v===results[1][i]?[]:[i])};
   }
   if (!values['geometry-only']) for (const mobile of [false,true]) {
     report.ui.push(await testUI(browser,url+'/skeletal-player/',mobile)); console.log('UI',mobile?'mobile':'desktop','passed');
   }
-  report.passed=report.runs.every(r=>r.passed) && (!report.contactResponse || (report.contactResponse.current.passed && !report.contactResponse.baseline.passed)) && (report.commonSampleImages?.unequalFrames.length??0)===0 && report.ui.every(x=>x.passed);
+  report.passed=(!report.materialSeparation || (report.materialSeparation.current.passed && !report.materialSeparation.previous.passed)) && report.runs.every(r=>r.passed) && (!report.contactResponse || (report.contactResponse.current.passed && !report.contactResponse.baseline.passed)) && (report.commonSampleImages?.unequalFrames.length??0)===0 && report.ui.every(x=>x.passed);
   if (values.write && !values['geometry-only'] && !values['ui-only']) await writeFile(new URL('results.json',import.meta.url),JSON.stringify(report,null,2)+'\n');
   if (!report.passed) process.exitCode=1;
 } finally {await browser?.close();await new Promise(ok=>server.close(ok));}

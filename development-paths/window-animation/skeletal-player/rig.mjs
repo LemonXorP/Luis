@@ -1,4 +1,5 @@
 import {bodyBones,bodyJoint,bodyPalette,trunkLoad} from './body-rig.mjs';
+import {lockBones,lockCommands} from './hair-motion.mjs';
 export {projectBodyPoint} from './body-rig.mjs';
 
 // Positions and translations use the 570 × 475 master canvas, y down.
@@ -14,6 +15,7 @@ const skeleton = [
   {id:'crownBase', parent:'skull', rest:[287,62], zone:'head'},
   {id:'crown', parent:'crownBase', rest:[274,135], zone:'head', driver:'crown'},
   {id:'fringeTip', parent:'crown', rest:[290,205], zone:'head', driver:'fringe'},
+  ...lockBones,
   {id:'leftBase', parent:'skull', rest:[182,348], zone:'left'},
   {id:'leftPad', parent:'leftBase', rest:[220,329], zone:'left', driver:'pad'},
   {id:'leftInner', parent:'leftPad', rest:[245,331], zone:'left', driver:'inner'},
@@ -63,6 +65,12 @@ function jointLocal(bone, dx, dy, leadX, leadY) {
     case 'fringe':
       tx=.26*dx+.42*(dx-leadX); ty=.36*dy+.28*(dy-leadY); angle=-.0017*dx;
       break;
+    case 'lockRoot':
+      tx=.07*dx; ty=.14*dy; angle=-.0029*dx;
+      break;
+    case 'lockTip':
+      tx=.62*dx; ty=.83*dy; angle=-.0020*dx;
+      break;
     case 'pad':
       tx=.74*dx; ty=.74*dy; angle=.0018*inward*dy;
       // Transfer some inward compression into vertical fullness around the pad.
@@ -91,6 +99,7 @@ export function solvePose(offsets={}, dynamics={}) {
   const commands=Object.fromEntries(zones.map(zone=>[zone,limit(zone,offsets[zone])]));
   const fringe=offsets.fringe ? limit('head',offsets.fringe) : commands.head;
   const body=Object.fromEntries(zones.map(zone=>[zone,dynamics.body ? limit(zone,dynamics.body[zone]) : commands[zone]]));
+  const hairLocks=lockCommands(commands,body,fringe,dynamics.hairLocks);
   const load=trunkLoad(body);
   const byId=new Map();
   for (const bone of prepared.values()) {
@@ -101,7 +110,8 @@ export function solvePose(offsets={}, dynamics={}) {
       const [tx,ty,r]=bodyJoint(bone.driver,load), c=Math.cos(r),s=Math.sin(r);
       local=[c,r?s:0,r?-s:0,c,bone.local[0]+tx,bone.local[1]+ty];
     } else {
-      const [dx,dy]=bone.driver==='fringe' ? fringe : commands[bone.zone] ?? [0,0];
+      const [dx,dy]=bone.lockSide ? hairLocks[bone.lockSide] :
+        bone.driver==='fringe' ? fringe : commands[bone.zone] ?? [0,0];
       local=jointLocal(bone,dx,dy,...commands.head);
     }
     const world=compose(parent?.world ?? identity,local);
@@ -114,7 +124,7 @@ export function solvePose(offsets={}, dynamics={}) {
     byId.set(bone.id,{id:bone.id,parent:bone.parent,zone:bone.zone??null,locked,rest:bone.rest,
       point:[world[4],world[5]],world,skin,localWorld,localSkin});
   }
-  return {commands,fringe,body,load,bones:[...byId.values()],byId,bodyPalette:bodyPalette(byId)};
+  return {commands,fringe,body,hairLocks,load,bones:[...byId.values()],byId,bodyPalette:bodyPalette(byId)};
 }
 
 function ease(value) {

@@ -1,6 +1,6 @@
 // Run from this directory with node face-check.mjs [--write].
 import {createHash} from 'node:crypto';
-import {readFile, writeFile} from 'node:fs/promises';
+import {readFile, readdir, writeFile} from 'node:fs/promises';
 import {createRequire} from 'node:module';
 import {parseArgs} from 'node:util';
 
@@ -95,7 +95,11 @@ try {
       irisInclusiveROI:iris,cases,passed:Object.values(cases).every(c=>c.passed)};
   });
   const sha=async name=>createHash('sha256').update(await readFile(new URL(name,here))).digest('hex');
-  const result={browser:browser.version(),expressionSHA256:await sha('expression.mjs'),neutralSHA256:await sha('reference-skin/neutral.png'),...report};
+  const plateSha256={};
+  for (const filename of (await readdir(new URL('reference-skin/',here))).sort()) {
+    if (/^hair-[a-z]+\.png$/.test(filename)) plateSha256[filename]=await sha('reference-skin/'+filename);
+  }
+  const result={browser:browser.version(),expressionSHA256:await sha('expression.mjs'),neutralSHA256:await sha('reference-skin/neutral.png'),plateSha256,...report};
   console.log(JSON.stringify(report.cases,null,2));
   if(values.write) await writeFile(new URL('face-results.json',here),JSON.stringify(result,null,2)+'\n');
   if(!report.passed) process.exitCode=1;

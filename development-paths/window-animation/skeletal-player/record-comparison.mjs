@@ -9,7 +9,7 @@ import {fileURLToPath} from 'node:url';
 import {buildTrace} from './benchmark/trace.mjs';
 
 const root=new URL('../',import.meta.url), out=new URL('./',import.meta.url);
-const old='be66d6703c00b345f01b16223e7655960b7d6dd4';
+const old='6803e62a5d2fda966216ae17887f2ab458ecfb21';
 const previous=path=>execFileSync('git',['show',old+':development-paths/window-animation/'+path],{cwd:fileURLToPath(root),maxBuffer:4*1024*1024});
 const art='skeletal-player/reference-skin/neutral.png';
 if (!previous(art).equals(await readFile(new URL(art,root)))) throw Error('The portraits must match before comparing motion');
@@ -62,15 +62,24 @@ try{
         const shouldMatch=frame.tMs===0 || frame.tMs===7700;
         if(same!==shouldMatch) throw Error('Old/new poses at '+frame.tMs+' ms must '+(shouldMatch?'match':'differ'));
       }
-      c.width=1120;c.height=512;const g=c.getContext('2d');
+      c.width=1120;c.height=688;const g=c.getContext('2d');
       g.fillStyle='#f5f3ee';g.fillRect(0,0,c.width,c.height);
-      g.fillStyle='#282922';g.font='bold 22px system-ui';g.fillText('同一次触摸',16,30);
+      g.fillStyle='#282922';g.font='bold 22px system-ui';g.fillText('杏栗 · 头发与脸部',16,30);
       g.font='17px system-ui';g.textAlign='right';
       const phases={head:'摸头',left:'揉左颊',right:'揉右颊',handoff:'换侧与松手',outside:'从触区外移入'};
       g.fillText(phases[frame.scenario]+'   '+(frame.tMs/1000).toFixed(2)+' s',1104,30);g.textAlign='left';
-      g.font='bold 17px system-ui';g.fillText('上一版',16,62);g.fillText('本版',568,62);
+      g.font='bold 17px system-ui';g.fillText('上一版',16,62);g.fillText('本版 · 发脸独立',568,62);
+      // The same fixed crop on each side reveals edges at 2.75× the portrait scale.
+      const active = frame.scenario === 'handoff' ? (frame.tMs < 6000 ? 'left' : 'right') : frame.scenario;
+      const zoom = {
+        head: [173, 210, '铜色刘海与额头'], left: [100, 280, '左鬓发与脸颊'],
+        right: [284, 280, '右鬓发与雀斑'], outside: [190, 265, '静息面部'],
+      }[active];
       for (const [image,x] of [[previous,16],[current,568]]) {
         g.drawImage(image,24,15,537,415,x,76,537,415);
+        g.font='16px system-ui';g.fillStyle='#393d36';
+        g.fillText('局部放大 · '+zoom[2],x,521);
+        g.drawImage(image,zoom[0],zoom[1],195,51,x,534,537,140);
         if(contact){
           const px=x+contact.x*570/240-24,py=76+contact.y*475/200-15;
           g.save();g.beginPath();g.rect(x,76,537,415);g.clip();g.beginPath();g.arc(px,py,7,0,2*Math.PI);

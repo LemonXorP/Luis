@@ -90,6 +90,28 @@ export async function testUI(browser,url,mobile) {
     await seek(1050); const forward=await hash();assert.notEqual(forward,neutral);
     await seek(1740); assert.notEqual(await hash(),forward);
     await seek(1050); assert.equal(await hash(),forward); checks.seekReproducesPose=true;
+    const switchLayer=async view=>{
+      await page.locator('label:has(input[name="layer-view"][value="'+view+'"])').click();
+      await page.waitForFunction(v=>document.querySelector('#stage').dataset.view===v,view);
+      return hash();
+    };
+    const isolated={};
+    for(const view of ['hair','face']) {
+      isolated[view]=await switchLayer(view);
+      assert.notEqual(isolated[view],forward);
+      assert.equal(await page.locator('#timeline').inputValue(),'1050');
+      assert.equal(await stage.getAttribute('data-mode'),'paused');
+      const hasAlpha=await page.locator('#character').evaluate(c=>{
+        const d=c.getContext('2d').getImageData(0,0,c.width,c.height).data;
+        let opaque=0,clear=0;
+        for(let i=3;i<d.length;i+=4) { if(d[i]===255) opaque++; if(d[i]===0) clear++; }
+        return opaque>5000 && clear>5000;
+      });
+      assert(hasAlpha,'Isolated '+view+' must include paint and transparency');
+      checks[view+'ViewKeepsPausedPose']=true;
+    }
+    assert.notEqual(isolated.hair,isolated.face);
+    assert.equal(await switchLayer('composite'),forward); checks.layerRoundTripIsExact=true;
     await page.locator('[data-clip="head"]').click();await show();
     const box=await page.locator('#character').boundingBox();
     await finger('down',[box.x+box.width*221/570,box.y+box.height*326/475]);

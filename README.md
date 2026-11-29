@@ -2,12 +2,14 @@
 
 [在手机上打开蓝发角色小窗](https://doyoulikelin-wq.github.io/Luis/platform/web/window/) · 支持点按、长按、长按拖拽和滑动。按住黑窗后左右拖动，中途折回可观察视线和头部的跟随差异。
 
-Luis 是一个面向上半身虚拟角色的制作与运行项目。仓库分为两部分：**benchmark** 定义如何判断一个角色可交付、如何比较模型和工作流；**platform** 在网页播放角色与动作，能导出相同输入供独立复核。iOS 是后续运行端。
+Luis 是一个面向上半身虚拟角色的制作与运行项目。仓库分为两部分：**benchmark** 定义如何判断一个角色可交付、如何比较模型和工作流；**platform** 在网页播放角色与动作，能导出相同输入供独立复核。趴窗角色的 iOS App 已在 iPhone 模拟器运行。
 
 | 部分 | 已经可以做什么 | 入口 |
 | --- | --- | --- |
 | Benchmark 构建 | 26 项通用角色检查、18 项动作专项检查、审核员校准、单变量及 2×2 对照。用带时间戳的三维轨迹检查骨段伸长、连接间隙、肘部屈曲、速度与采样。 | [通用题库与用法](benchmark/README.md) · [动作专项](benchmark/motion-review.md) · [全流程消融计划](benchmark/experiments/README.md) |
 | 运行平台 | 浏览器内置一个三维诊断角色。待机、点头、挥手可暂停、打断、逐帧回放和叠加骨架，可重现拉长、脱节和抖动。角色试用支持名称、配色、两种回应风格、独立本机称呼记忆和公开角色包导入导出。 | [网页与启动方式](platform/README.md) · [角色包协议](platform/contracts/character-package.schema.json) · [示例动作轨迹](platform/demo/nod.luis.json) |
+
+「杏栗小窗」在 iOS 本地运行 2D 骨骼播放器。可直接摸头、揉脸，在同一帧切换合成、头发和脸部。App 内置角色、动作和对照录像。[iOS 工程与模拟器运行方法](development-paths/window-animation/ios-player/README.md) · [模拟器实录](development-paths/window-animation/ios-player/demo.mp4) · [网页试摸](https://doyoulikelin-wq.github.io/Luis/development-paths/window-animation/skeletal-player/)
 
 ![网页中暂停到挥手第 50 帧，骨架叠加显示合成的肘部脱节。](platform/demo/preview.webp)
 
