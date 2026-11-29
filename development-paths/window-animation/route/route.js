@@ -4,11 +4,20 @@ const github = 'https://github.com/doyoulikelin-wq/Luis/blob/main/development-pa
 const materials = {
   '01': [['身份特征与三份原图摘要','../examples/apricot/character.json']],
   '02': [['社区工作流与同批对照','../master-image/benchmark/community-test/'],['本轮匿名评审','../master-image/benchmark/community-test/review/'],['首轮匿名评审','../master-image/benchmark/pilot/review/'],['首轮提示词 A',github+'master-image/benchmark/prompts/apricot-A.txt'],['首轮提示词 B',github+'master-image/benchmark/prompts/apricot-B.txt'],['首轮票数','../master-image/benchmark/pilot/score.json']],
-  '03': [['图层、权重与补底查看器','../layering/'],['工艺与复现',github+'layering/README.md']],
+  '03': [['图层、权重与补底查看器','../layering/'],['工艺与复现',github+'layering/README.md'],['发、脸、手窗的遮罩和遮挡补绘',github+'skeletal-player/rigging-workflow.md']],
   '04A': [['打开触摸角色','../demo.html?manifest=./examples/apricot/character.json'],['逐姿势实帧','../master-image/benchmark/diagnostics/apricot-poses-current.png']],
   '04B': [['真实 Cubism 样模的逐顶点结果','../motion-benchmark/cubism/mark-results.json'],['查看交接及预检','../live2d/'],['下载杏栗 PSD','../live2d/apricot.psd'],['参数表','../live2d/apricot.binding.json']],
-  '04C': [['打开可互动的 2D 骨骼播放器','../skeletal-player/'],['单看头发','../skeletal-player/?layer=hair'],['单看脸部','../skeletal-player/?layer=face'],['看发脸分层前后的原速对照','../skeletal-player/#comparison'],['iOS 离线 App 与运行方法',github+'ios-player/README.md'],['iPhone 模拟器实录','../ios-player/demo.mp4'],['同帧骨架录像','../skeletal-player/interaction.mp4'],['骨骼、蒙皮与触区',github+'skeletal-player/README.md']],
-  '05': [['2D 骨骼验收数据','../skeletal-player/benchmark/results.json'],['看连续动作与两版特写','../motion-benchmark/'],['60 Hz 逐帧报告','../motion-benchmark/results-60hz.json'],['修正前的网格','../master-image/benchmark/diagnostics/apricot-warp.png'],['修正后的网格','../master-image/benchmark/diagnostics/apricot-warp-current.png'],['逐项测量','../master-image/benchmark/diagnostics/apricot-warp-current.json']],
+  '04C': [['打开可互动的 2D 骨骼播放器','../skeletal-player/'],['给面颊、发束与肩腕绑骨',github+'skeletal-player/rigging-workflow.md'],['单看头发','../skeletal-player/?layer=hair'],['单看脸部','../skeletal-player/?layer=face'],['看发脸分层前后的原速对照','../skeletal-player/#comparison'],['iOS 离线 App 与运行方法',github+'ios-player/README.md'],['iPhone 模拟器实录','../ios-player/demo.mp4'],['同帧骨架录像','../skeletal-player/interaction.mp4'],['骨骼、蒙皮与触区',github+'skeletal-player/README.md']],
+  '05': [
+    ['外形跳变与脸型偏移的逐帧矩阵','../skeletal-player/benchmark/temporal/index.html'],
+    ['指标定义、阈值与留出评测',github+'skeletal-player/benchmark/temporal/README.md'],
+    ['浏览器时序评测报告','../skeletal-player/benchmark/temporal/results/report.json'],
+    ['检测位置与裁剪窗口','../skeletal-player/benchmark/temporal/results/regions.png'],
+    ['历史两版同手势对照','../skeletal-player/benchmark/temporal/results/history.json'],
+    ['iOS 揉脸告警实帧','../skeletal-player/benchmark/temporal/results/ios-replay-worst.png'],
+    ['iOS 录屏独立复测记录','../skeletal-player/benchmark/temporal/results/ios-replay.json'],
+    ['2D 骨骼验收数据','../skeletal-player/benchmark/results.json'],['看连续动作与两版特写','../motion-benchmark/'],['60 Hz 逐帧报告','../motion-benchmark/results-60hz.json'],['修正前的网格','../master-image/benchmark/diagnostics/apricot-warp.png'],['修正后的网格','../master-image/benchmark/diagnostics/apricot-warp-current.png'],['逐项测量','../master-image/benchmark/diagnostics/apricot-warp-current.json']
+  ],
   '06': [['试晃动与语音续片','../continuation.html'],['尾帧调度代码',github+'continuation.mjs']],
   '07': [['封包与校验代码',github+'pipeline.mjs'],['复现命令',github+'README.md']]
 };

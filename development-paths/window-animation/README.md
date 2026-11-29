@@ -10,6 +10,8 @@
 
 ## 先看一次完整揉脸与回位
 
+制作这段动作时，先给前发、发影、脸底和睫尾划清像素归属，将补色延伸到刘海和鬓发移开后会露出的皮肤。脸颊局部受压、头颈让位、指腹扣窗分别取权重。验收时在屏幕坐标看外形跳动，在头部坐标比较两颊、下颌、下巴与静息母版。报告记录每次超限发生的时刻和持续时长，便于定位需要返修的画面。[制作工艺](skeletal-player/rigging-workflow.md) · [逐帧矩阵](https://doyoulikelin-wq.github.io/Luis/development-paths/window-animation/skeletal-player/benchmark/temporal/index.html) · [实验与复现](skeletal-player/benchmark/temporal/README.md) · [浏览器报告](skeletal-player/benchmark/temporal/results/report.json) · [iOS 迁移记录](skeletal-player/benchmark/temporal/results/ios-replay.json)
+
 杏栗用同样的按住、拖动、反向、松手及换侧事件，对比原始和修订权重。影片 2.70 秒可看左颊被推到最深时的纹理。60 Hz 单版本 463 帧中，发生折叠的帧从 100 降至 0，发生强拉伸的帧从 247 降至 0。眼睛、手指和窗沿的标注区域逐像素稳定。另在真实 Cubism Core 5.1.0 中用官方 Mark 验证三路参数的连续网格输出。杏栗的 Cubism 录像与真人自然度待验。[播放影片并定位到指定动作](https://doyoulikelin-wq.github.io/Luis/development-paths/window-animation/motion-benchmark/) · [库、研究基准与两种运行时的实测](motion-benchmark/README.md) · [试用真实 Cubism 模型](https://kem198.github.io/practice-live2d-cubism-sdk-for-web/CubismSdkForWeb-4-r.7/Samples/TypeScript/Demo/index.html) · [看研究样例的角度扫描](https://bunraku-live2d.github.io/loops/wf_fb_00__AngleX.mp4)
 
 ## 完整技术路线与验收顺序

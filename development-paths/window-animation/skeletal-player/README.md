@@ -24,6 +24,8 @@
 
 ## 从附件到显示画面
 
+逐工序手册列出换角色时要重新标注的轮廓、遮挡次序、支点、权重和眼嘴采样区。完成绑定后，可检查实际画面上的发顶和两侧外形，再在随头运动的坐标下看下颌、下巴和眼距随时间的变化。矩阵保留整帧与分区差分供对照。[分层、补绘与面部骨骼手册](rigging-workflow.md) · [逐帧查看](https://doyoulikelin-wq.github.io/Luis/development-paths/window-animation/skeletal-player/benchmark/temporal/index.html) · [指标、可复现实验与适用范围](benchmark/temporal/README.md)
+
 | 环节 | 这版的实现 |
 |---|---|
 | 接收皮肤 | 本轮输入为 948 × 732 的杏栗截图。沿用已拆好的杏栗部件与遮挡关系，皮肤、眼睛、栗色刘海、星夹和手指等可见颜色取自附件。把附件用 Lanczos 缩到 537 × 415，放在 570 × 475 母版的 (24,15)；播放器按附件幅面裁出视窗。 |

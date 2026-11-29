@@ -30,10 +30,96 @@ function ms(value) {
   return Number(value.toFixed(1)) + ' ms';
 }
 
+const preview = byId('triptych');
+const previewStatus = byId('preview-status');
+const atlasImages = new Map();
+let manifestPromise;
+let previewVersion = 0;
+
+function scrubManifest() {
+  if (!manifestPromise) {
+    manifestPromise = fetch('./results/scrub/index.json').then(response => {
+      if (!response.ok) throw new Error('HTTP ' + response.status);
+      return response.json();
+    }).catch(error => { manifestPromise = undefined; throw error; });
+  }
+  return manifestPromise;
+}
+
+function loadPage(page) {
+  if (!atlasImages.has(page.file)) {
+    const image = new Image();
+    image.src = './results/scrub/' + page.file + '?v=' + page.sha256.slice(0,12);
+    const load = image.decode().then(() => image).catch(error => {
+      atlasImages.delete(page.file);
+      throw error;
+    });
+    atlasImages.set(page.file, load);
+  }
+  return atlasImages.get(page.file);
+}
+
+async function thumbnail(region, ref) {
+  const page = region.pages[Math.floor(ref / region.capacity)];
+  const cell = ref % region.capacity;
+  const [width, height] = region.cellSize;
+  return {image: await loadPage(page), x: (cell % page.columns) * width,
+    y: Math.floor(cell / page.columns) * height};
+}
+
+async function drawPreview(selected, i) {
+  const version = ++previewVersion;
+  preview.dataset.frame = '';
+  previewStatus.textContent = '载入当前帧…';
+  previewStatus.hidden = false;
+  byId('prev-caption').textContent = i ? '上一帧 · ' + ms(selected.times[i-1]) : '无上一帧';
+  byId('curr-caption').textContent = '本帧 · ' + ms(selected.times[i]);
+  byId('diff-caption').textContent = i ? '绝对差分 ×4' : '无帧差';
+  try {
+    const manifest = await scrubManifest();
+    const take = manifest.cases[selected.id];
+    if (manifest.version !== 1 || manifest.clip !== report.clip || manifest.fps !== report.fps ||
+      !take || take.frames.length !== selected.times.length) throw new Error('预览数据不匹配');
+    if (version !== previewVersion) return;
+    const region = manifest.regions[take.region];
+    const [w, h] = region.cellSize;
+    const [current, previous] = await Promise.all([
+      thumbnail(region, take.frames[i]), i ? thumbnail(region, take.frames[i-1]) : null
+    ]);
+    if (version !== previewVersion) return;
+    if (preview.width !== 3*w || preview.height !== h) {
+      preview.width = 3*w;
+      preview.height = h;
+    }
+    const ctx = preview.getContext('2d', {willReadFrequently:true});
+    ctx.fillStyle = '#e1e6df';
+    ctx.fillRect(0, 0, 3*w, h);
+    ctx.drawImage(current.image, current.x, current.y, w, h, w, 0, w, h);
+    if (previous) {
+      ctx.drawImage(previous.image, previous.x, previous.y, w, h, 0, 0, w, h);
+      const last = ctx.getImageData(0, 0, w, h).data;
+      const delta = ctx.getImageData(w, 0, w, h);
+      // Uint8ClampedArray saturates the absolute RGB difference at 255.
+      for (let n = 0; n < last.length; n += 4) {
+        for (let ch = 0; ch < 3; ch++) delta.data[n+ch] = 4 * Math.abs(delta.data[n+ch] - last[n+ch]);
+      }
+      ctx.putImageData(delta, w*2, 0);
+    }
+    preview.dataset.frame = String(i);
+    preview.dataset.case = selected.id;
+    preview.setAttribute('aria-label', selected.label + '，' + ms(selected.times[i]) +
+      (i ? ' 的上一帧、本帧和绝对差分四倍' : '，首帧，无上一帧差分'));
+    previewStatus.hidden = true;
+  } catch (error) {
+    if (version === previewVersion) previewStatus.textContent = '预览载入失败（' + error.message + '）。可查看下方的固定示例原图。';
+  }
+}
+
 function setFrame(index) {
   const length = sample.times.length;
   frame = Math.max(0, Math.min(length - 1, index));
   slider.value = frame;
+  drawPreview(sample, frame);
   const timestamp = ms(sample.times[frame]);
   slider.setAttribute('aria-valuetext', '第 ' + (frame + 1) + ' 帧，' + timestamp);
   byId('readout').textContent = (frame + 1) + ' / ' + length + ' 帧 · ' + timestamp;
@@ -59,7 +145,7 @@ function setFrame(index) {
     return row;
   });
   byId('values').replaceChildren(...rows);
-  const valid = sample.valid?.[frame] === 0 ? ' · 锚点质量未达标' : '';
+  const valid = sample.valid?.[frame] === 0 ? ' · 局部跟踪不足' : '';
   const missing = measured === rows.length ? '' : ' · ' + (rows.length - measured) + ' 项不可测';
   byId('count').textContent = over + ' / ' + measured + ' 个可测项超阈' + missing + valid;
 }
@@ -135,11 +221,8 @@ function showCase(id) {
   const verdict = byId('verdict');
   verdict.textContent = '片段判定 · ' + (verdictLabels[sample.verdict] || sample.verdict);
   verdict.className = sample.verdict;
-  const example = byId('example');
-  example.alt = sample.label + '，固定在 ' + ms(sample.focusMs) + ' 的上一帧、本帧与四倍绝对差分';
-  example.src = sample.image;
   byId('image-link').href = sample.image;
-  byId('image-note').textContent = '固定示例 · ' + ms(sample.focusMs) + '。左起为上一帧、本帧、绝对差分 ×4。';
+  byId('image-link').textContent = '查看 ' + ms(sample.focusMs) + ' 原尺寸三联图 ↗';
   slider.max = sample.times.length - 1;
   drawMatrix();
   setFrame(nearestFocus());

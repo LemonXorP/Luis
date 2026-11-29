@@ -32,7 +32,6 @@ h1 { margin:36px 0 9px; font-size:clamp(1.9rem,4.5vw,3.2rem); line-height:1.12; 
 #verdict.alert { background:#f6dbc9; color:#7d3320 }
 figure { background:#fff; border:1px solid var(--line); border-top:0; border-radius:0 0 10px 10px; overflow:hidden }
 figure a { display:block }
-figure img { width:100%; display:block; height:auto }
 figcaption { display:flex; gap:12px; justify-content:space-between; align-items:center; padding:9px 16px; color:var(--quiet); font-size:.86rem; line-height:1.5; border-top:1px solid var(--line) }
 #focus { white-space:nowrap; border:1px solid #bac8bf; border-radius:5px; background:white; color:var(--green); font-size:.8rem; padding:7px 9px }
 .section-head { display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between; gap:8px }
@@ -82,4 +81,17 @@ footer { border-top:1px solid var(--line); margin:34px 0; padding-top:16px; disp
   .transport { gap:6px; flex-wrap:wrap }.transport output { min-width:0; font-size:.75rem }
   .transport button { width:30px; height:32px }
   th,td { padding:6px 4px; font-size:.73rem }
+}
+.preview-labels { display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); background:#e6ece6; color:#2e443e }
+.preview-labels span { text-align:center; font-size:.78rem; padding:6px 3px; font-variant-numeric:tabular-nums }
+.preview-area { position:relative; background:#eaede7 }
+#triptych { width:100%; height:auto; display:block }
+#preview-status { position:absolute; inset:0; display:grid; place-items:center; background:#eaede7; color:var(--quiet); font-size:.85rem }
+.original-controls { display:flex; align-items:center; gap:12px; flex:none }
+.original-controls a { font-size:.8rem; white-space:nowrap; text-decoration:underline; text-underline-offset:3px }
+@media (max-width:600px) {
+  .preview-labels span { font-size:.66rem; padding:5px 1px }
+  figcaption { flex-wrap:wrap }
+  .original-controls { width:100%; justify-content:space-between }
+  .original-controls a { font-size:.75rem }
 }

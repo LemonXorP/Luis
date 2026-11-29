@@ -23,7 +23,7 @@
       {
         "title": "03 拆分部件与补绘遮挡",
         "status": "杏栗有 18 张可见层、21 张补绘与 3 张权重图",
-        "method": "以选定母版的同一坐标和层序，拆出前后发、发束与夹子、左右眼白/虹膜/睫线、脸底与左右软颊、双手指组和窗沿。按移动会露出的区域补底，例如补全眼下皮肤、眼白、刘海下额头及指后窗材。模型可选 SAM 2.1 起遮罩、LaMa 或 SDXL Inpainting 补底。杏栗使用角色专用标注和本地程序。",
+        "method": "以选定母版的同一坐标和层序，拆出前后发、发束与夹子、左右眼白/虹膜/睫线、脸底与左右软颊、双手指组和窗沿。按移动会露出的区域补底，例如补全眼下皮肤、眼白、刘海下额头及指后窗材。模型可选 SAM 2.1 起遮罩、LaMa 或 SDXL Inpainting 补底。杏栗使用角色专用标注和本地程序。 在承接层上合并各个极限姿势实际会露出的区域，再向边缘增加双线性滤波余量。把压在鬓发前的睫尾、盖在脸上的发影独立归层。",
         "delivery": "交全画布 RGBA、补绘所有者、遮挡顺序、固定区与受力权重。逐层剥开查缺色，开关补底查实际暴露，故意错移手、污染窗沿作反例。杏栗中性合成与 570 × 475 基准图的 270,750 个像素一致，27 个姿势中双眼、双手和窗沿固定标注区的变化像素为 0。"
       },
       {
@@ -42,13 +42,13 @@
         "title": "04C 制作可互动的 2D 骨骼播放器",
         "status": "头发与脸部独立蒙皮 · 可在同一姿势切换查看",
         "method": "将同一张附件配准到 570 × 475 母版，分别保存头发和脸部的颜色、遮挡与透明边缘。额头和耳前皮肤补到发梢可能扫过的位置。摸头驱动刘海与左右两条鬓发，揉脸驱动面颊和眼睑，再将前发按深度盖在脸上。27 个关节包含左右鬓发各自的发根与发梢，头颈、双肩和手腕共用整身位姿，指腹以窗沿为支点。",
-        "delivery": "交可试摸的网页、合成与两个独立图层的同帧图、分层前后的原速录像、骨架解剖录像、代码和实测。点暂停，可在同一帧检查鬓发边缘与皮肤补底。打开「触区」可查看本体和屏幕边缘的起手范围。iOS 宿主将同一份播放器与角色资源随 App 打包，WKWebView 离线加载。已在 iPhone 17 Pro 模拟器安装启动，系统触摸分别验证摸头、揉左脸与揉右脸的按压、拖动及回位，再切换三个图层视图。"
+        "delivery": "交可试摸的网页、合成与两个独立图层的同帧图、分层前后的原速录像、骨架解剖录像、代码和实测。点暂停，可在同一帧检查鬓发边缘与皮肤补底。打开「触区」可查看本体和屏幕边缘的起手范围。iOS 宿主将同一份播放器与角色资源随 App 打包，WKWebView 离线加载。已在 iPhone 17 Pro 模拟器安装启动，系统触摸分别验证摸头、揉左脸与揉右脸的按压、拖动及回位，再切换三个图层视图。 制作手册交付每层的遮挡与补色方法、发根与发梢的受力范围、两侧颊垫和眼睑的归属，以及必须固定的手窗接触点。换角色时重新标注，并用同一帧的透明发、脸和完整画面复查。"
       },
       {
         "title": "05 回放触摸并测量变形",
         "status": "杏栗 30/60 Hz 连续回放已测 · 影片可逐段检查",
-        "method": "输入已绑定角色、触区和轨迹。按观看者方向，以画布左上为原点标出三个起手区。头顶 u=0.16–0.84、v=0–0.30，左颊 u=0–0.27、右颊 u=0.73–1，两侧 v=0.47–0.84。点按或长按保持压姿，滑动到门槛再沿同一区摸或揉。240 × 200 CSS 像素窗口的门槛为 7 像素。普通与极限姿势分别测可见受力区三角形的有向面积和拉伸比，并逐像素比较固定区与回中帧。 连续测试固定 42 个美术文件，在 Chromium 产品页以受控时钟和指针事件重放 7.70 秒。三张权重以外输入相同。按下静止 400 ms 后滑动并反向，另外测回弹中换侧、系统取消和区外起手。每个样本抓取实际 Canvas，检查局部响应、可见三角形折叠、固定区 RGBA 与回中时间。对照原速影片另收动作观感。",
-        "delivery": "交触区示意、真实拖动实帧、极限姿势和逐项报告。旧版左颊向内拖 30 CSS 像素时出现 24 个折叠或退化三角形、1,440 个正向三角形拉伸比 ≥3。杏栗 v0.1.1 在 36 个姿势中两项均为 0，最小面积比 0.4431，最大拉伸比 2.3395。三颗雀斑位移的最大差为 0.33 设计像素。真人原速盲审与戒指实机复核待做。 连续影片 2.70 秒可对照左颊内推特写。30 Hz 每版 232 帧，旧版折叠 50 帧、强拉伸 125 帧，修订版均为 0；60 Hz 每版 463 帧，对应 100/247 帧降至 0/0。修订版保持不漂移，手窗标注区变化 0 像素。180 ms 回位在 60 Hz 首次采到完整中性帧为 183.33 ms。附 MP4、逐帧 CSV、开源库与 Live2D 论文对照。 04C 的上一版可重现单个触点生效时直接跳至满幅。新版用相同附件及事件对比按下、反向、发梢滞后、返中和身体受力。核对扣除头部变换后的虹膜与星夹图案，对肩和腕核对实际像素，对指腹、窗沿和远背景保留逐像素锁定。另测仅有接触压力时的眼睑、嘴角及瞳心。同一轮左颊内揉峰值的设计像素位移分别为头顶 16.99、同侧虹膜 6.53、同侧肩 2.88、同侧手背 1.01，两侧指腹与窗沿均无像素漂移。附 30/60 Hz 全程结果、极限网格、桌面与手机宽度网页输入实测。分层版另做材质隔离实验。只动单侧鬓发时脸部整张图无差异，只揉脸颊时头发图也无差异。检查铜刘海和左右鬓发退开时露出的皮肤、眼线上方的残墨，以及 81 对左右鬓发极限组合。"
+        "method": "输入已绑定角色、触区和轨迹。按观看者方向，以画布左上为原点标出三个起手区。头顶 u=0.16–0.84、v=0–0.30，左颊 u=0–0.27、右颊 u=0.73–1，两侧 v=0.47–0.84。点按或长按保持压姿，滑动到门槛再沿同一区摸或揉。240 × 200 CSS 像素窗口的门槛为 7 像素。普通与极限姿势分别测可见受力区三角形的有向面积和拉伸比，并逐像素比较固定区与回中帧。 连续测试固定 42 个美术文件，在 Chromium 产品页以受控时钟和指针事件重放 7.70 秒。三张权重以外输入相同。按下静止 400 ms 后滑动并反向，另外测回弹中换侧、系统取消和区外起手。每个样本抓取实际 Canvas，检查局部响应、可见三角形折叠、固定区 RGBA 与回中时间。对照原速影片另收动作观感。 时序评测从骨骼播放器采集实际 RGB。保留屏幕坐标上的整帧差和外轮廓速度、加速度，另按静息母版登记脸、左右软颊、下颌等裁剪区。扣除整头运动后，从像素边界量左右脸宽、中心偏移和下巴，再以母版眼距归一化。相邻差定位瞬间错位，相对静息脸型的偏差与时间加权均值定位保持期间的塌陷和缓慢漂移。纹理或边缘跟踪失效的采样进入复核。",
+        "delivery": "交触区示意、真实拖动实帧、极限姿势和逐项报告。旧版左颊向内拖 30 CSS 像素时出现 24 个折叠或退化三角形、1,440 个正向三角形拉伸比 ≥3。杏栗 v0.1.1 在 36 个姿势中两项均为 0，最小面积比 0.4431，最大拉伸比 2.3395。三颗雀斑位移的最大差为 0.33 设计像素。真人原速盲审与戒指实机复核待做。 连续影片 2.70 秒可对照左颊内推特写。30 Hz 每版 232 帧，旧版折叠 50 帧、强拉伸 125 帧，修订版均为 0；60 Hz 每版 463 帧，对应 100/247 帧降至 0/0。修订版保持不漂移，手窗标注区变化 0 像素。180 ms 回位在 60 Hz 首次采到完整中性帧为 183.33 ms。附 MP4、逐帧 CSV、开源库与 Live2D 论文对照。 04C 的上一版可重现单个触点生效时直接跳至满幅。新版用相同附件及事件对比按下、反向、发梢滞后、返中和身体受力。核对扣除头部变换后的虹膜与星夹图案，对肩和腕核对实际像素，对指腹、窗沿和远背景保留逐像素锁定。另测仅有接触压力时的眼睑、嘴角及瞳心。同一轮左颊内揉峰值的设计像素位移分别为头顶 16.99、同侧虹膜 6.53、同侧肩 2.88、同侧手背 1.01，两侧指腹与窗沿均无像素漂移。附 30/60 Hz 全程结果、极限网格、桌面与手机宽度网页输入实测。分层版另做材质隔离实验。只动单侧鬓发时脸部整张图无差异，只揉脸颊时头发图也无差异。检查铜刘海和左右鬓发退开时露出的皮肤、眼线上方的残墨，以及 81 对左右鬓发极限组合。 交付时序矩阵查看页面、分区指标、逐帧数据及浏览器留出报告。用正常校准手势定阈值并冻结，再用独立轨迹比较真实动作、亮度对照和已知时刻的像素故障，分别报告误报、检出、超限持续时间与检出延迟。30/60 Hz 分别评测。三条留出轨迹各命中 45/45，阴性告警 0/6。发现整头跳位时，丢失脸部跟踪会遮蔽可见外轮廓。按两路可见性修正后，在额外的新轨迹上各命中 21/21，阴性告警 0/2，数值门限维持冻结。旧版播放器的左右揉脸各出现轮廓加速度异常。iOS 录屏 211 帧中，摸头通过，左揉第 83、84 帧及右揉第 153 帧触发轮廓加速度复核，三段脸型相对母版均在阈值内。脸型阈值与发色、肤色和母版坐标有关，新角色需要重新标注和校准。"
       },
       {
         "title": "06 从非触屏事件前的帧续片",
@@ -72,6 +72,14 @@
       {"label": "第 04C 步 · 单独查看脸部与表情", "url": "https://doyoulikelin-wq.github.io/Luis/development-paths/window-animation/skeletal-player/?layer=face"},
       {"label": "第 04C 步 · 同一帧的合成、头发和脸部", "url": "https://doyoulikelin-wq.github.io/Luis/development-paths/window-animation/skeletal-player/layer-study.png"},
       {"label": "第 04C 步 · 发脸分层前后的原速对照", "url": "https://doyoulikelin-wq.github.io/Luis/development-paths/window-animation/skeletal-player/#comparison"},
+      {"label": "第 03、04C 步 · 分层、遮挡补绘和面部骨骼制作手册", "url": "https://github.com/doyoulikelin-wq/Luis/blob/main/development-paths/window-animation/skeletal-player/rigging-workflow.md"},
+      {"label": "第 05 步 · 交互查看外形与脸型的逐帧矩阵", "url": "https://doyoulikelin-wq.github.io/Luis/development-paths/window-animation/skeletal-player/benchmark/temporal/index.html"},
+      {"label": "第 05 步 · 指标定义、校准与留出测试方法", "url": "https://github.com/doyoulikelin-wq/Luis/blob/main/development-paths/window-animation/skeletal-player/benchmark/temporal/README.md"},
+      {"label": "第 05 步 · 浏览器留出评测原始报告", "url": "https://doyoulikelin-wq.github.io/Luis/development-paths/window-animation/skeletal-player/benchmark/temporal/results/report.json"},
+      {"label": "第 05 步 · 母版测点与裁剪窗口", "url": "https://doyoulikelin-wq.github.io/Luis/development-paths/window-animation/skeletal-player/benchmark/temporal/results/regions.png"},
+      {"label": "第 05 步 · 相同手势的两版播放器实测", "url": "https://doyoulikelin-wq.github.io/Luis/development-paths/window-animation/skeletal-player/benchmark/temporal/results/history.json"},
+      {"label": "第 05 步 · iOS 揉脸告警实帧和相邻差分", "url": "https://doyoulikelin-wq.github.io/Luis/development-paths/window-animation/skeletal-player/benchmark/temporal/results/ios-replay-worst.png"},
+      {"label": "第 05 步 · iOS 模拟器录屏的独立迁移记录", "url": "https://doyoulikelin-wq.github.io/Luis/development-paths/window-animation/skeletal-player/benchmark/temporal/results/ios-replay.json"},
       {"label": "第 05 步 · 角色表情单独实测", "url": "https://doyoulikelin-wq.github.io/Luis/development-paths/window-animation/skeletal-player/face-results.json"},
       {"label": "第 04C 步 · 角色与真实骨架同帧录像", "url": "https://doyoulikelin-wq.github.io/Luis/development-paths/window-animation/skeletal-player/interaction.mp4"},
       {"label": "第 04C 步 · 附件配准、骨骼、蒙皮与运行代码", "url": "https://github.com/doyoulikelin-wq/Luis/tree/main/development-paths/window-animation/skeletal-player"},

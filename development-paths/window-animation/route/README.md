@@ -25,6 +25,8 @@ flowchart TD
 
 ## 第 05 步的连续动作回放
 
+沿 03 → 04C → 05 复做时，先为脸和头发各自补完移动后会露出的区域，复合静息图，再绑定面颊、发束与头颈。测外形时保留屏幕坐标，测脸型时扣除头部运动，按母版眼距归一化。这样能沿同一条时间轴追查发顶突然错位、下颌持续变窄或下巴缓慢走样的起点。浏览器报告使用预留的手势轨迹；iOS 的录屏复测单独记录。[分图层和面部绑定](../skeletal-player/rigging-workflow.md) · [交互式时序矩阵](https://doyoulikelin-wq.github.io/Luis/development-paths/window-animation/skeletal-player/benchmark/temporal/index.html) · [定义与复现](../skeletal-player/benchmark/temporal/README.md) · [浏览器报告](../skeletal-player/benchmark/temporal/results/report.json) · [iOS 回放](../skeletal-player/benchmark/temporal/results/ios-replay.json)
+
 固定杏栗的 42 个美术文件，分别以 30 和 60 Hz 重放同一条完整手势。影片支持按时间跳转到摸头、左颊、右颊、换侧和取消；两版的逐帧数据可以下载。Live2D 分支另有官方样模的原生顶点实验，以及画师关键形的方向、幅度对照协议。[动画对照台](../motion-benchmark/) · [方法、开源库与复跑](../motion-benchmark/README.md)
 
 ## 第一关　换姿势后还能否认出角色

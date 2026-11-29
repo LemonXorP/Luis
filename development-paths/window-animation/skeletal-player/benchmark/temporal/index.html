@@ -22,8 +22,11 @@
           <div class="sample-info"><span id="take"></span><strong id="verdict"></strong></div>
         </div>
         <figure>
-          <a id="image-link" target="_blank" rel="noopener"><img id="example" alt=""></a>
-          <figcaption><span id="image-note"></span><button id="focus" type="button">定位到图中帧</button></figcaption>
+          <div class="preview-labels"><span id="prev-caption">上一帧</span><span id="curr-caption">本帧</span><span id="diff-caption">绝对差分 ×4</span></div>
+          <div class="preview-area"><canvas id="triptych" role="img" aria-label="当前选择帧的动画裁剪与差分"></canvas><span id="preview-status" role="status">载入当前帧…</span></div>
+          <figcaption><span id="preview-note">预览先缩小裁剪，再逐通道计算绝对差分 ×4。评分取自 570 × 475 设计画面。</span>
+            <div class="original-controls"><a id="image-link" target="_blank" rel="noopener">查看固定示例原图 ↗</a><button id="focus" type="button">定位示例帧</button></div>
+          </figcaption>
         </figure>
       </section>
       <section class="matrix" aria-labelledby="matrix-title">
@@ -50,6 +53,8 @@
     </div>
     <footer>
       <a href="https://github.com/doyoulikelin-wq/Luis/blob/main/development-paths/window-animation/skeletal-player/benchmark/temporal/README.md">测量方法与复跑</a>
+      <a href="./results/regions.png">查看测点和裁剪范围</a>
+      <a href="./results/ios-replay-worst.png">查看 iOS 揉脸告警实帧</a>
       <a href="./results/report.json">完整评测报告</a>
       <a href="./results/frames.csv.gz" download>下载逐帧矩阵 CSV</a>
       <a href="https://github.com/doyoulikelin-wq/Luis/blob/main/development-paths/window-animation/skeletal-player/rigging-workflow.md">分层与面部绑定流程</a>

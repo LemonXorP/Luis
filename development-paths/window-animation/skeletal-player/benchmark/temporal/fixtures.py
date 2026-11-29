@@ -13,6 +13,8 @@ WIDTH, HEIGHT = 570, 475
 # Variants of a take share its gesture, event, corruption site and split.
 # The three levels are planned perturbations, not psychophysical thresholds.
 SEVERITIES = {
+    "silhouette_vertical": (2., 6., 12.),
+    "jaw_widen": (3., 8., 16.),
     "silhouette_pop": (2.0, 6.0, 12.0),
     "jaw_collapse": (3.0, 8.0, 16.0),
     "chin_drift": (3.0, 8.0, 15.0),
@@ -22,6 +24,7 @@ SEVERITIES = {
 TAKES = {
     # start for pulse / sustained jaw / drift / local kink / eye change (ms).
     # Onsets vary relative to press/hold/release in each authored trajectory.
+    "final-left-head-right": (1067, 567, 533, 1467, 1600, -1),
     "audit-head-right": (1200, 833, 433, 1033, 1333, 1),
     "cal-head-arc": (900, 700, 400, 1000, 1150, -1),
     "cal-left-press": (1100, 833, 467, 1233, 900, 1),
@@ -50,8 +53,12 @@ def cases_for(clip, fps):
         ("chin_drift", drift, 1533, "chin"),
         ("cheek_shear", shear, 500, "left_jaw" if direction > 0 else "right_jaw"),
     ]
-    if clip["split"] in ("holdout", "audit"):
+    if clip["split"] in ("holdout", "audit", "final"):
         definitions.append(("eye_spacing", eyes, 567, "both_eyes"))
+
+    if clip["split"] == "final":
+        definitions.extend([("silhouette_vertical", pulse+333, None, "upper_body_contour_vertical"),
+                            ("jaw_widen", jaw+467, 667, "bilateral_jaw_expansion")])
 
     def case(kind, level, amplitude, start, stop, positive, target):
         return {"id":f"{ident}-{fps}-{kind}-{level}", "clip":ident,
@@ -94,7 +101,7 @@ def envelope(case, frame):
 @lru_cache(maxsize=16)
 def field(kind, direction):
     """Return an inverse-sampling displacement of unit amplitude and fixed bounds."""
-    if kind == "silhouette_pop":
+    if kind in ("silhouette_pop", "silhouette_vertical"):
         bounds = (26, 15, 554, 418)
     elif kind == "eye_spacing":
         bounds = (154, 215, 419, 320)
@@ -104,14 +111,14 @@ def field(kind, direction):
     yy,xx = np.mgrid[y0:y1,x0:x1].astype(np.float32)
     side = xx-287.
     # Leave unaltered texels at all patch edges; sample using global coordinates.
-    if kind == "silhouette_pop":
+    if kind in ("silhouette_pop", "silhouette_vertical"):
         offset = -direction*smoothstep((yy-15)/8)*smoothstep((416-yy)/32)
         offset *= smoothstep((xx-26)/14)*smoothstep((553-xx)/14)
-        axis = 0
-    elif kind == "jaw_collapse":
+        axis = int(kind == "silhouette_vertical")
+    elif kind in ("jaw_collapse", "jaw_widen"):
         # Contract the lower face bilaterally; both cheeks and jawline move, the
         # eyes, nose bridge and the gripping fingers do not.
-        offset = np.sign(side)*smoothstep(np.abs(side)/70)
+        offset = np.sign(side)*smoothstep(np.abs(side)/70) * (-1 if kind=="jaw_widen" else 1)
         offset *= smoothstep((yy-305)/37)*smoothstep((411-yy)/18)*smoothstep((151-np.abs(side))/30)
         axis = 0
     elif kind == "chin_drift":

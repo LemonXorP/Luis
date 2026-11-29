@@ -52,6 +52,21 @@ class TemporalMetricTests(unittest.TestCase):
             self.assertAlmostEqual(result['jaw_shape_mean_200ms'], .9)
         self.assertAlmostEqual(readings[0]['jaw_shape_nme'], readings[1]['jaw_shape_nme'])
 
+    def test_iris_occlusion_does_not_disable_observed_silhouette(self):
+        meter = TemporalMetrics(self.neutral)
+        meter.push(0, self.neutral, IDENTITY)
+        obscured = {**meter.reference, 'quality':0.1, 'outer':meter.reference['outer']+7}
+        out = meter.push_features(20, obscured)
+        self.assertEqual(out['tracking_valid'],0)
+        self.assertEqual(out['silhouette_valid'],1)
+        self.assertGreater(out['silhouette_speed_iod_s'],2)
+        self.assertTrue(np.isnan(out['face_contour_speed_iod_s']))
+        resumed = meter.push_features(40, meter.reference)
+        next_frame = meter.push_features(60, meter.reference)
+        self.assertTrue(np.isnan(resumed['face_contour_speed_iod_s']))
+        self.assertTrue(np.isnan(next_frame['face_contour_accel_iod_s2']))
+        self.assertEqual(meter.push_features(80,meter.reference)['face_contour_accel_iod_s2'],0)
+
     def test_missing_artwork_and_duplicate_timestamps(self):
         meter = TemporalMetrics(self.neutral)
         blank = np.zeros_like(self.neutral)

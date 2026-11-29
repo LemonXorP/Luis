@@ -31,6 +31,14 @@ GROUPS = {
 }
 GROUPS['combined'] = GROUPS['adjacent_geometry'] + GROUPS['reference_shape']
 
+def observed(take, name):
+    mask = np.isfinite(take[name])
+    if name.startswith('raw_'):
+        return mask
+    branch = 'silhouette_valid' if name.startswith('silhouette_') else 'face_valid'
+    return mask & (take[branch] == 1)
+
+
 def calibrate(takes):
     if not takes:
         raise ValueError('No clean calibration takes')
@@ -38,9 +46,7 @@ def calibrate(takes):
     for name, floor in FLOORS.items():
         maxima = []
         for take in takes:
-            valid = np.isfinite(take[name])
-            if name != 'raw_full_mae_per_s':
-                valid &= take['tracking_valid'] == 1
+            valid = observed(take,name)
             if not valid.any():
                 raise ValueError(f'No valid {name} observations in a clean calibration take')
             maxima.append(float(take[name][valid].max()))
@@ -52,10 +58,10 @@ def assess(series, limits, group, fps, truth=None):
     times = series['time_ms']
     dt = np.diff(times, append=times[-1])
     ratios = np.stack([series[name] / limits[name] for name in names], axis=1)
-    valid = np.isfinite(ratios).all(axis=1)
-    if group != 'raw':
-        valid &= series['tracking_valid'] == 1
-    safe = np.where(np.isfinite(ratios), ratios, 0.)
+    available = np.stack([observed(series, name) for name in names], axis=1)
+    complete = available.all(axis=1)
+    valid = available.any(axis=1)
+    safe = np.where(available, ratios, 0.)
     score = np.max(safe, axis=1)
     alerts = valid & (score > 1.)
     edges = np.diff(np.r_[False, alerts, False].astype(int))
@@ -66,8 +72,8 @@ def assess(series, limits, group, fps, truth=None):
         'peakMs': round(float(times[peak]), 2) if valid.any() else None,
         'peakFeature': names[int(safe[peak].argmax())] if valid.any() else None,
         'p95Ratio': round(float(np.percentile(score[valid], 95)), 4) if valid.any() else None,
-        'validFrames': int(valid.sum()), 'frameCount': len(times),
-        'state': 'alert' if alerts.any() else ('review' if not valid.all() else 'clear'),
+        'validFrames': int(complete.sum()), 'observableFrames': int(valid.sum()), 'frameCount': len(times),
+        'state': 'alert' if alerts.any() else ('review' if not complete.all() else 'clear'),
         'alertRuns': len(spans),
         'durationAboveMs': round(float(dt[alerts].sum()), 2),
         'longestRunMs': round(max((float(dt[a:b].sum()) for a,b in spans), default=0), 2),

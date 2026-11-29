@@ -56,7 +56,9 @@ flowchart TD
 
 ## 5. 复做与验收交件
 
-从 `development-paths/window-animation` 目录复现杏栗。制作需要 Pillow、NumPy、OpenCV、SciPy 和 scikit-image；交互验收需要 Node、Playwright 与 Chromium。[运行依赖与浏览器环境变量](README.md)制作命令会重写对应资源，给新角色使用独立目录，先更新该角色坐标、采样区和加载入口；现有播放器默认加载杏栗。
+从 `development-paths/window-animation` 目录复现杏栗。制作需要 Pillow、NumPy、OpenCV、SciPy 和 scikit-image；交互验收需要 Node、Playwright 与 Chromium。[运行依赖与浏览器环境变量](README.md)
+
+制作命令会重写对应资源，给新角色使用独立目录，先更新该角色坐标、采样区和加载入口；现有播放器默认加载杏栗。
 
 ```sh
 python3 layering/build_layers.py
@@ -71,7 +73,7 @@ node face-check.mjs
 node benchmark/run.mjs
 ```
 
-交付包应包括已审母版与取景登记、标注和补绘清单、RGBA 材质、锚点与权重、手势限位，以及可关联到同一版本的机器报告和原速回放。至少在三种坐标系各审一次。
+交付包应包括已审母版与取景登记、标注和补绘清单、RGBA 材质、锚点与权重、手势限位，以及可关联到同一版本的机器报告和原速回放。至少在三种坐标系各审一次。当前版本的逐帧验收可查看测量位置、异常时刻与各条序列的实际检出情况。[外形与脸型稳定性基准](benchmark/temporal/README.md)
 
 - **屏幕坐标**看原画与静息取景、外轮廓连续性、两处指腹与窗沿。本例的 537 × 415 取景内可逐像素追溯到附件。若手窗同动，检查指腹固定带、窗层归属和背景重绘。[取景核验程序](reference-skin/verify.py) · [原速回放](interaction.mp4)
 - **头部坐标**看五官与脸型。整体偏头时先扣除头部运动，再看颊肉、下颌、虹膜、雀斑和嘴角。杏栗锁骨骼单揉左脸的既有结果中，两侧上睑分别下降约 6.07、1.24 设计 px，双侧瞳孔保护区均为零变化像素。偏差同时出现在脸和发时先查重复绑定，局部黑线/双雀斑优先查材质归属和补底。[独立表情实测](face-results.json) · [发脸分离验证](benchmark/materials.mjs)

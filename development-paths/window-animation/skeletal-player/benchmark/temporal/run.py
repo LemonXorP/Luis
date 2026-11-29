@@ -157,12 +157,14 @@ def main():
                                    clips=[c['id'] for c in clips if c['split']=='calibration'], byHz=limits))
     print('Locked calibration thresholds',digest(threshold_file),flush=True)
     holdout = measure('holdout')
-    takes = dev + holdout + measure('audit')
+    takes = dev + holdout + measure('audit') + measure('final')
     records = score_takes(takes, limits)
     test = [r for r in records if r['split']=='holdout']
     table = {str(fps):{g:summarize([r for r in test if r['fps']==fps],g) for g in GROUPS} for fps in (30,60)}
     audit = {str(fps):{g:summarize([r for r in records if r['split']=='audit' and r['fps']==fps],g)
                        for g in GROUPS} for fps in (30,60)}
+    fresh = {str(fps):{g:summarize([r for r in records if r['split']=='final' and r['fps']==fps],g)
+                        for g in GROUPS} for fps in (30,60)}
     export_frames(takes, args.out/'frames.csv.gz')
     report = dict(schema='luis.temporal-shape.v1', baseRenderer=renderer_commit(manifest),
                   browser=manifest['browser'], captureManifestSha256=digest(root/'manifest.json'),
@@ -171,7 +173,7 @@ def main():
                   codeSha256={f:digest(HERE/f) for f in ('capture.mjs','fixtures.py','metrics.py','decision.py','run.py')},
                   framesSha256=digest(args.out/'frames.csv.gz'), uniqueRgbaFrames=manifest['uniqueRgbaFrames'],
                   sourceClips=[{k:c[k] for k in ('id','split','eventsSha256','eventCount','common30HzVerified')} for c in clips],
-                  holdout=table, independentAudit=audit, runs=records)
+                  holdout=table, auditRegression=audit, finalChallenge=fresh, runs=records)
     save_json(args.out/'report.json', report)
     print(json.dumps(table,ensure_ascii=False,indent=2),flush=True)
     from review import export_review

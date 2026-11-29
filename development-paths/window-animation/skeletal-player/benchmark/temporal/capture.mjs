@@ -36,7 +36,11 @@ const clips = [
     {zone:'right',knots:[[660,151,137],[940,151,137],[1220,145,161],[1470,129,122],[1700,158,140]],end:1810}]},
   {id:'audit-head-right',split:'audit',description:'brief head press then sustained low right-cheek arc and return',actions:[
     {zone:'head',knots:[[220,128,41],[350,128,41],[530,114,53]],end:590},
-    {zone:'right',knots:[[755,154,139],[1105,154,139],[1425,131,153],[1700,159,144],[1945,146,132]],end:2010}]}
+    {zone:'right',knots:[[755,154,139],[1105,154,139],[1425,131,153],[1700,159,144],[1945,146,132]],end:2010}]},
+  {id:'final-left-head-right',split:'final',description:'left hold then crown reversal interrupted by a right-edge touch',actions:[
+    {zone:'left',knots:[[125,93,133],[355,93,133],[555,111,124]],end:675},
+    {zone:'head',knots:[[760,124,41],[970,138,48],[1185,103,63]],end:1260,cancel:true},
+    {zone:'right',knots:[[1330,209,134],[1600,209,134],[1885,180,120],[2050,195,141]],end:2100}]}
 ];
 function eventsFor(actions) {
   const events = [];

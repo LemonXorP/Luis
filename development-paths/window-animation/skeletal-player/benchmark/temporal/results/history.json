@@ -1,0 +1,1675 @@
+{
+  "schema": "luis.historical-temporal.v1",
+  "browser": "158.0.8127.37",
+  "commits": {
+    "previous": "be66d6703c00b345f01b16223e7655960b7d6dd4",
+    "current": "d7606c066bddcb05f5f2b9e48014ae0d2f5b0fe0"
+  },
+  "neutralSha256": "258d3724aa259cfb640fe67371b66fff3d8aeed07c53fce91caf8c8df7614d48",
+  "thresholdsSha256": "a05e556f94a0a5a00b821a1c5122a1a192a1a9e529ee5dd33c6f2a69fc1e2ade",
+  "scorerSha256": {
+    "metrics.py": "b7ef3e5b5fa7811c6c3456abd82a98c6419ec2fdf7182dc48aefac1a302a459c",
+    "decision.py": "82ff039ee7893e7d28611bde17f4c2caa7f97873fb796ae22cbc6a4fbc3b0195",
+    "history_score.py": "5bb612550263fc4296cfa4d0871782fb825218f6b4bcd06dc3bb936f90f6f93c",
+    "history.mjs": "70d2c209584352df1e39f106f7e643e4fdb19db9b85b6f4c5f389f0b6d317db0"
+  },
+  "sourceContactResponseSha256": "b8592068b938e6aa6f083718192a9284f05e8507c9177ade3a9a83b0e1c27b3a",
+  "registration": "No skull telemetry for either player. Pixel-only rigid fit from lower irises and star.",
+  "sampling": "Draw 101 frames at 60 Hz; 30 Hz is offline decimation of these same renders.",
+  "interpretation": "The event fractions are local, screen-coordinate RGB MAE divided by the settled MAE since the last pre-event frame. Independent observations; they are not part of the frozen gate. There is no per-frame human label or inferred error rate for these historical clips.",
+  "inputByZone": {
+    "head": [
+      {
+        "tick": 12,
+        "type": "down",
+        "id": 1,
+        "x": 120,
+        "y": 24
+      },
+      {
+        "tick": 37,
+        "type": "move",
+        "id": 1,
+        "x": 121.66666666666667,
+        "y": 24
+      },
+      {
+        "tick": 38,
+        "type": "move",
+        "id": 1,
+        "x": 123.33333333333333,
+        "y": 24
+      },
+      {
+        "tick": 39,
+        "type": "move",
+        "id": 1,
+        "x": 125,
+        "y": 24
+      },
+      {
+        "tick": 40,
+        "type": "move",
+        "id": 1,
+        "x": 126.66666666666667,
+        "y": 24
+      },
+      {
+        "tick": 41,
+        "type": "move",
+        "id": 1,
+        "x": 128.33333333333334,
+        "y": 24
+      },
+      {
+        "tick": 42,
+        "type": "move",
+        "id": 1,
+        "x": 130,
+        "y": 24
+      },
+      {
+        "tick": 43,
+        "type": "move",
+        "id": 1,
+        "x": 131.66666666666666,
+        "y": 24
+      },
+      {
+        "tick": 44,
+        "type": "move",
+        "id": 1,
+        "x": 133.33333333333334,
+        "y": 24
+      },
+      {
+        "tick": 45,
+        "type": "move",
+        "id": 1,
+        "x": 135,
+        "y": 24
+      },
+      {
+        "tick": 46,
+        "type": "move",
+        "id": 1,
+        "x": 136.66666666666666,
+        "y": 24
+      },
+      {
+        "tick": 47,
+        "type": "move",
+        "id": 1,
+        "x": 138.33333333333334,
+        "y": 24
+      },
+      {
+        "tick": 48,
+        "type": "move",
+        "id": 1,
+        "x": 140,
+        "y": 24
+      },
+      {
+        "tick": 49,
+        "type": "move",
+        "id": 1,
+        "x": 141.66666666666666,
+        "y": 24
+      },
+      {
+        "tick": 50,
+        "type": "move",
+        "id": 1,
+        "x": 143.33333333333334,
+        "y": 24
+      },
+      {
+        "tick": 51,
+        "type": "move",
+        "id": 1,
+        "x": 145,
+        "y": 24
+      },
+      {
+        "tick": 52,
+        "type": "move",
+        "id": 1,
+        "x": 146.66666666666666,
+        "y": 24
+      },
+      {
+        "tick": 53,
+        "type": "move",
+        "id": 1,
+        "x": 148.33333333333334,
+        "y": 24
+      },
+      {
+        "tick": 54,
+        "type": "move",
+        "id": 1,
+        "x": 150,
+        "y": 24
+      },
+      {
+        "tick": 66,
+        "type": "move",
+        "id": 1,
+        "x": 142,
+        "y": 24
+      },
+      {
+        "tick": 84,
+        "type": "up",
+        "id": 1,
+        "x": 142,
+        "y": 24
+      }
+    ],
+    "left": [
+      {
+        "tick": 12,
+        "type": "down",
+        "id": 1,
+        "x": 28,
+        "y": 125
+      },
+      {
+        "tick": 37,
+        "type": "move",
+        "id": 1,
+        "x": 29.666666666666668,
+        "y": 125
+      },
+      {
+        "tick": 38,
+        "type": "move",
+        "id": 1,
+        "x": 31.333333333333332,
+        "y": 125
+      },
+      {
+        "tick": 39,
+        "type": "move",
+        "id": 1,
+        "x": 33,
+        "y": 125
+      },
+      {
+        "tick": 40,
+        "type": "move",
+        "id": 1,
+        "x": 34.666666666666664,
+        "y": 125
+      },
+      {
+        "tick": 41,
+        "type": "move",
+        "id": 1,
+        "x": 36.333333333333336,
+        "y": 125
+      },
+      {
+        "tick": 42,
+        "type": "move",
+        "id": 1,
+        "x": 38,
+        "y": 125
+      },
+      {
+        "tick": 43,
+        "type": "move",
+        "id": 1,
+        "x": 39.666666666666664,
+        "y": 125
+      },
+      {
+        "tick": 44,
+        "type": "move",
+        "id": 1,
+        "x": 41.333333333333336,
+        "y": 125
+      },
+      {
+        "tick": 45,
+        "type": "move",
+        "id": 1,
+        "x": 43,
+        "y": 125
+      },
+      {
+        "tick": 46,
+        "type": "move",
+        "id": 1,
+        "x": 44.66666666666667,
+        "y": 125
+      },
+      {
+        "tick": 47,
+        "type": "move",
+        "id": 1,
+        "x": 46.33333333333333,
+        "y": 125
+      },
+      {
+        "tick": 48,
+        "type": "move",
+        "id": 1,
+        "x": 48,
+        "y": 125
+      },
+      {
+        "tick": 49,
+        "type": "move",
+        "id": 1,
+        "x": 49.66666666666667,
+        "y": 125
+      },
+      {
+        "tick": 50,
+        "type": "move",
+        "id": 1,
+        "x": 51.33333333333333,
+        "y": 125
+      },
+      {
+        "tick": 51,
+        "type": "move",
+        "id": 1,
+        "x": 53,
+        "y": 125
+      },
+      {
+        "tick": 52,
+        "type": "move",
+        "id": 1,
+        "x": 54.66666666666667,
+        "y": 125
+      },
+      {
+        "tick": 53,
+        "type": "move",
+        "id": 1,
+        "x": 56.33333333333333,
+        "y": 125
+      },
+      {
+        "tick": 54,
+        "type": "move",
+        "id": 1,
+        "x": 58,
+        "y": 125
+      },
+      {
+        "tick": 66,
+        "type": "move",
+        "id": 1,
+        "x": 50,
+        "y": 125
+      },
+      {
+        "tick": 84,
+        "type": "up",
+        "id": 1,
+        "x": 50,
+        "y": 125
+      }
+    ],
+    "right": [
+      {
+        "tick": 12,
+        "type": "down",
+        "id": 1,
+        "x": 212,
+        "y": 125
+      },
+      {
+        "tick": 37,
+        "type": "move",
+        "id": 1,
+        "x": 210.33333333333334,
+        "y": 125
+      },
+      {
+        "tick": 38,
+        "type": "move",
+        "id": 1,
+        "x": 208.66666666666666,
+        "y": 125
+      },
+      {
+        "tick": 39,
+        "type": "move",
+        "id": 1,
+        "x": 207,
+        "y": 125
+      },
+      {
+        "tick": 40,
+        "type": "move",
+        "id": 1,
+        "x": 205.33333333333334,
+        "y": 125
+      },
+      {
+        "tick": 41,
+        "type": "move",
+        "id": 1,
+        "x": 203.66666666666666,
+        "y": 125
+      },
+      {
+        "tick": 42,
+        "type": "move",
+        "id": 1,
+        "x": 202,
+        "y": 125
+      },
+      {
+        "tick": 43,
+        "type": "move",
+        "id": 1,
+        "x": 200.33333333333334,
+        "y": 125
+      },
+      {
+        "tick": 44,
+        "type": "move",
+        "id": 1,
+        "x": 198.66666666666666,
+        "y": 125
+      },
+      {
+        "tick": 45,
+        "type": "move",
+        "id": 1,
+        "x": 197,
+        "y": 125
+      },
+      {
+        "tick": 46,
+        "type": "move",
+        "id": 1,
+        "x": 195.33333333333334,
+        "y": 125
+      },
+      {
+        "tick": 47,
+        "type": "move",
+        "id": 1,
+        "x": 193.66666666666666,
+        "y": 125
+      },
+      {
+        "tick": 48,
+        "type": "move",
+        "id": 1,
+        "x": 192,
+        "y": 125
+      },
+      {
+        "tick": 49,
+        "type": "move",
+        "id": 1,
+        "x": 190.33333333333334,
+        "y": 125
+      },
+      {
+        "tick": 50,
+        "type": "move",
+        "id": 1,
+        "x": 188.66666666666666,
+        "y": 125
+      },
+      {
+        "tick": 51,
+        "type": "move",
+        "id": 1,
+        "x": 187,
+        "y": 125
+      },
+      {
+        "tick": 52,
+        "type": "move",
+        "id": 1,
+        "x": 185.33333333333334,
+        "y": 125
+      },
+      {
+        "tick": 53,
+        "type": "move",
+        "id": 1,
+        "x": 183.66666666666666,
+        "y": 125
+      },
+      {
+        "tick": 54,
+        "type": "move",
+        "id": 1,
+        "x": 182,
+        "y": 125
+      },
+      {
+        "tick": 66,
+        "type": "move",
+        "id": 1,
+        "x": 190,
+        "y": 125
+      },
+      {
+        "tick": 84,
+        "type": "up",
+        "id": 1,
+        "x": 190,
+        "y": 125
+      }
+    ]
+  },
+  "sourcesSha256": {
+    "/current/examples/apricot/character.json": "faeff41431c00d8a34d961c6cbfefa45f1b1271217eb7f13a5fba2c46c47401f",
+    "/current/examples/apricot/layers/manifest.json": "0a85ebc3b7e24bd2035f94f13428babfa3b0e87271f8e84dc7754d7228c5a303",
+    "/current/examples/apricot/layers/weight-head.png": "36399649871450c27d59245b0466798435ab6a600a876b2360998c0d8c7c6b99",
+    "/current/examples/apricot/layers/weight-left.png": "e0b128a212131b2d7a8b352ccf9c7b5cba4561583378b2b85098908b58a0de3d",
+    "/current/examples/apricot/layers/weight-right.png": "ef528b0ebfbd526f3ae8b52a88b3338062a1f59eb32092f61712264eb8665353",
+    "/current/skeletal-player/benchmark/replay.mjs": "e4e46c893f11cec0a899c28b6be0902f2cf27b146748e22e9af049e0c02612ac",
+    "/current/skeletal-player/body-renderer.mjs": "67cc764f6726cae6b1897dd7775acb1a9a4ae8513e4ee6541ccc0452d750553a",
+    "/current/skeletal-player/body-rig.mjs": "71966586f13e322c8eb389372a1fe8353952150a7867460fa541ba73062b5e68",
+    "/current/skeletal-player/expression.mjs": "255b214797627447e67c0f9cf1657c2bb5afa34bb32783355a5034be4e852901",
+    "/current/skeletal-player/gesture.mjs": "789050065f9df201e737d1a1e38ef8cfa19baa2cf96958ca01faee5e7468d1cb",
+    "/current/skeletal-player/hair-motion.mjs": "3c2bec9031f919e7828db00026f586bd67dc8a22e60d2d63c728dde3ec594a78",
+    "/current/skeletal-player/motion-response.mjs": "8dfb118e96dcd85ea90b00d066caafb95c0ceb4dd2553cd98503cca320442ab6",
+    "/current/skeletal-player/reference-skin/background.png": "d70aa32e06242190d028c8d875a02fa3da672ffef7fc92c0ba30ab268f43253e",
+    "/current/skeletal-player/reference-skin/backHair.png": "689f6bd6c5e835ec32aa94c7e5a343be8c23c7dad98b99e9c58a7f0a30dda4b1",
+    "/current/skeletal-player/reference-skin/body.png": "b7d8fd9c52967b44676a78ea99bfdfe4ad27179777bc683f249b3bcd9a933351",
+    "/current/skeletal-player/reference-skin/cheekLeft.png": "c6392be039823247a0839fac585f806f81d3c561655b106d95977e5141db86a8",
+    "/current/skeletal-player/reference-skin/cheekRight.png": "8ccddd080c7c59ce8d9bc5d88941d979da6150942f07f50a3ef0e9e0414c86eb",
+    "/current/skeletal-player/reference-skin/copperFringe.png": "1dc2c59b11aa6d7dc0b1b8d948b9e0a85cf0a07b942969de049bf3ae86dc6844",
+    "/current/skeletal-player/reference-skin/eyeWhiteLeft.png": "50991ecf22efb5e011f0878ce124cff02d63d00c2b04ca16c2366bc1d9c2bc21",
+    "/current/skeletal-player/reference-skin/eyeWhiteRight.png": "671d2624833d9c90f5923d2edd31d3745b1aa15d34b58aa36cf2e1fb3decd43b",
+    "/current/skeletal-player/reference-skin/face.png": "d54e5dfa53ddabbf0cbecab6e50ff9cf7c224a7d0f4f85b120077545f120feb0",
+    "/current/skeletal-player/reference-skin/fingersLeft.png": "5821be65c4568803fcd7b3d7edf1346c304aec7c64059465cd0ba6ef3ff5451d",
+    "/current/skeletal-player/reference-skin/fingersRight.png": "313dd275c15c5d6d2e75302c6c19b046ff80566ad6c80e4764815c135edccc42",
+    "/current/skeletal-player/reference-skin/frontHair.png": "d9f95d70bb97804740b25310b4b2544faff7264d4b663620d05e942a5d443a62",
+    "/current/skeletal-player/reference-skin/hair-face.png": "cf98bce9eaac5fc8c286b27ddaa4970397908e3834284c1eea8350bd44c90f8a",
+    "/current/skeletal-player/reference-skin/hair-front.png": "349527ab9cfecb5682be1f5d34d003cc916e63878cf362ac52b0a255e6d1f0c0",
+    "/current/skeletal-player/reference-skin/hair-lashes.png": "6404935a94fffe7dcf34cc846e6615310a398822f6bfd91c4a60b3ec1007061b",
+    "/current/skeletal-player/reference-skin/hair-rear.png": "620f2854c2d24f4b878bd92141dce3cb9fef536e8122bb97b16ad005f0781460",
+    "/current/skeletal-player/reference-skin/hair-shadow.png": "ef2638f1b74bbbf7911899d3b598cbc2e03270622765a6121840952e571af7ef",
+    "/current/skeletal-player/reference-skin/hair-stage.png": "f6536481ae2a3e172265f05661cf0f4ec5767a83a4bc73901d7346158570f081",
+    "/current/skeletal-player/reference-skin/irisLeft.png": "0e1d5483b178527b3809628e82e97ce58c7d2a550cb5345f5f2023277bb025d8",
+    "/current/skeletal-player/reference-skin/irisRight.png": "d46687d5d8e10510a1e9fde5c564e687fec87e53fa95f2a7f4ff455c1d7f3306",
+    "/current/skeletal-player/reference-skin/lashLeft.png": "4cc1aa17d238a9b0561d6760defd8ec8e007eeedfc79a4b1eec22edbe86c8ad0",
+    "/current/skeletal-player/reference-skin/lashRight.png": "fc1d3a1105d2bb89632a8fe1c0ea71fedce0f83a0baf25dfb9138e131f9c3e79",
+    "/current/skeletal-player/reference-skin/neutral.png": "258d3724aa259cfb640fe67371b66fff3d8aeed07c53fce91caf8c8df7614d48",
+    "/current/skeletal-player/reference-skin/sill.png": "a5710f9e6998c4c5fd51ed0c086872eaf583df4d4aeb1f4230f5f447337c8db5",
+    "/current/skeletal-player/reference-skin/starClip.png": "46553f2ad2b0ed054cda0021d34665cad5c99212a632be846b4afdb8a83e5e95",
+    "/current/skeletal-player/renderer.mjs": "c4874d54ac4e5022d6e1dcdc5b394cfb6e0a7ee87c562ca3b2ee8f0ad28189e7",
+    "/current/skeletal-player/rig.mjs": "88fe8a63e82b60fd83154acc9bce185e2b0623bc10bba0fcc0fbb9f7c165c375",
+    "/current/touch.mjs": "0bde24fe625fab0fd7304b71726bf2649d91f52194abc2e7bbb6cfce122df03d",
+    "/previous/examples/apricot/character.json": "faeff41431c00d8a34d961c6cbfefa45f1b1271217eb7f13a5fba2c46c47401f",
+    "/previous/examples/apricot/layers/manifest.json": "0a85ebc3b7e24bd2035f94f13428babfa3b0e87271f8e84dc7754d7228c5a303",
+    "/previous/examples/apricot/layers/weight-head.png": "36399649871450c27d59245b0466798435ab6a600a876b2360998c0d8c7c6b99",
+    "/previous/examples/apricot/layers/weight-left.png": "e0b128a212131b2d7a8b352ccf9c7b5cba4561583378b2b85098908b58a0de3d",
+    "/previous/examples/apricot/layers/weight-right.png": "ef528b0ebfbd526f3ae8b52a88b3338062a1f59eb32092f61712264eb8665353",
+    "/previous/skeletal-player/gesture.mjs": "382e89101a862198365c12d4bc1986b0f7bc1093f87453ef6026eb9067b2f4f7",
+    "/previous/skeletal-player/reference-skin/background.png": "d70aa32e06242190d028c8d875a02fa3da672ffef7fc92c0ba30ab268f43253e",
+    "/previous/skeletal-player/reference-skin/backHair.png": "689f6bd6c5e835ec32aa94c7e5a343be8c23c7dad98b99e9c58a7f0a30dda4b1",
+    "/previous/skeletal-player/reference-skin/body.png": "b7d8fd9c52967b44676a78ea99bfdfe4ad27179777bc683f249b3bcd9a933351",
+    "/previous/skeletal-player/reference-skin/cheekLeft.png": "c6392be039823247a0839fac585f806f81d3c561655b106d95977e5141db86a8",
+    "/previous/skeletal-player/reference-skin/cheekRight.png": "8ccddd080c7c59ce8d9bc5d88941d979da6150942f07f50a3ef0e9e0414c86eb",
+    "/previous/skeletal-player/reference-skin/copperFringe.png": "1dc2c59b11aa6d7dc0b1b8d948b9e0a85cf0a07b942969de049bf3ae86dc6844",
+    "/previous/skeletal-player/reference-skin/eyeWhiteLeft.png": "50991ecf22efb5e011f0878ce124cff02d63d00c2b04ca16c2366bc1d9c2bc21",
+    "/previous/skeletal-player/reference-skin/eyeWhiteRight.png": "671d2624833d9c90f5923d2edd31d3745b1aa15d34b58aa36cf2e1fb3decd43b",
+    "/previous/skeletal-player/reference-skin/face.png": "d54e5dfa53ddabbf0cbecab6e50ff9cf7c224a7d0f4f85b120077545f120feb0",
+    "/previous/skeletal-player/reference-skin/fingersLeft.png": "5821be65c4568803fcd7b3d7edf1346c304aec7c64059465cd0ba6ef3ff5451d",
+    "/previous/skeletal-player/reference-skin/fingersRight.png": "313dd275c15c5d6d2e75302c6c19b046ff80566ad6c80e4764815c135edccc42",
+    "/previous/skeletal-player/reference-skin/frontHair.png": "d9f95d70bb97804740b25310b4b2544faff7264d4b663620d05e942a5d443a62",
+    "/previous/skeletal-player/reference-skin/irisLeft.png": "0e1d5483b178527b3809628e82e97ce58c7d2a550cb5345f5f2023277bb025d8",
+    "/previous/skeletal-player/reference-skin/irisRight.png": "d46687d5d8e10510a1e9fde5c564e687fec87e53fa95f2a7f4ff455c1d7f3306",
+    "/previous/skeletal-player/reference-skin/lashLeft.png": "4cc1aa17d238a9b0561d6760defd8ec8e007eeedfc79a4b1eec22edbe86c8ad0",
+    "/previous/skeletal-player/reference-skin/lashRight.png": "fc1d3a1105d2bb89632a8fe1c0ea71fedce0f83a0baf25dfb9138e131f9c3e79",
+    "/previous/skeletal-player/reference-skin/neutral.png": "258d3724aa259cfb640fe67371b66fff3d8aeed07c53fce91caf8c8df7614d48",
+    "/previous/skeletal-player/reference-skin/sill.png": "a5710f9e6998c4c5fd51ed0c086872eaf583df4d4aeb1f4230f5f447337c8db5",
+    "/previous/skeletal-player/reference-skin/starClip.png": "46553f2ad2b0ed054cda0021d34665cad5c99212a632be846b4afdb8a83e5e95",
+    "/previous/skeletal-player/renderer.mjs": "7b75808374e44bdc362cbcf940319e54c752ccbeee5016413dd5341edb071fd9",
+    "/previous/skeletal-player/rig.mjs": "fc282b6cee7c27050e47efcaff27a3ffab31f06974e1952eb0816a06ec70e720",
+    "/previous/touch.mjs": "0c64484e8f3d39ae3fc3abc59605b99f63e74eb5f9de4fd490368d715bc2a646"
+  },
+  "runs": [
+    {
+      "version": "previous",
+      "zone": "head",
+      "localPixelResponse": {
+        "press": {
+          "eventMs": 200.0,
+          "localPlateauMae255": 3.31623,
+          "eventFraction": 1.0,
+          "nextFrameFraction": 1.0
+        },
+        "reversal": {
+          "eventMs": 1100.0,
+          "localPlateauMae255": 2.24649,
+          "eventFraction": 1.0,
+          "nextFrameFraction": 1.0
+        },
+        "release": {
+          "eventMs": 1400.0,
+          "localPlateauMae255": 5.38096,
+          "eventFraction": 0.0,
+          "nextFrameFraction": 0.0356
+        }
+      },
+      "framesSha256": "43e730fb5d2a62da6825f879315249b3e0d8fc2513fdd0f9bda8aee153f0af0c",
+      "byHz": {
+        "30": {
+          "sampleCount": 51,
+          "minAnchorNcc": 1.0,
+          "groups": {
+            "raw": {
+              "peakRatio": 0.072,
+              "peakMs": 200.0,
+              "peakFeature": "raw_full_mae_per_s",
+              "p95Ratio": 0.0392,
+              "validFrames": 51,
+              "observableFrames": 51,
+              "frameCount": 51,
+              "state": "clear",
+              "alertRuns": 0,
+              "durationAboveMs": 0.0,
+              "longestRunMs": 0,
+              "excessRatioSeconds": 0.0,
+              "firstAlertMs": null
+            },
+            "aligned_rgb": {
+              "peakRatio": 0.239,
+              "peakMs": 200.0,
+              "peakFeature": "comp_face_mae_per_s",
+              "p95Ratio": 0.1314,
+              "validFrames": 51,
+              "observableFrames": 51,
+              "frameCount": 51,
+              "state": "clear",
+              "alertRuns": 0,
+              "durationAboveMs": 0.0,
+              "longestRunMs": 0,
+              "excessRatioSeconds": 0.0,
+              "firstAlertMs": null
+            },
+            "adjacent_geometry": {
+              "peakRatio": 0.0,
+              "peakMs": 1566.67,
+              "peakFeature": "face_contour_accel_iod_s2",
+              "p95Ratio": 0.0,
+              "validFrames": 51,
+              "observableFrames": 51,
+              "frameCount": 51,
+              "state": "clear",
+              "alertRuns": 0,
+              "durationAboveMs": 0.0,
+              "longestRunMs": 0,
+              "excessRatioSeconds": 0.0,
+              "firstAlertMs": null
+            },
+            "reference_shape": {
+              "peakRatio": 0.0113,
+              "peakMs": 700.0,
+              "peakFeature": "pose_error_iod",
+              "p95Ratio": 0.0113,
+              "validFrames": 51,
+              "observableFrames": 51,
+              "frameCount": 51,
+              "state": "clear",
+              "alertRuns": 0,
+              "durationAboveMs": 0.0,
+              "longestRunMs": 0,
+              "excessRatioSeconds": 0.0,
+              "firstAlertMs": null
+            },
+            "combined": {
+              "peakRatio": 0.0113,
+              "peakMs": 700.0,
+              "peakFeature": "pose_error_iod",
+              "p95Ratio": 0.0113,
+              "validFrames": 51,
+              "observableFrames": 51,
+              "frameCount": 51,
+              "state": "clear",
+              "alertRuns": 0,
+              "durationAboveMs": 0.0,
+              "longestRunMs": 0,
+              "excessRatioSeconds": 0.0,
+              "firstAlertMs": null
+            }
+          }
+        },
+        "60": {
+          "sampleCount": 101,
+          "minAnchorNcc": 1.0,
+          "groups": {
+            "raw": {
+              "peakRatio": 0.1104,
+              "peakMs": 200.0,
+              "peakFeature": "raw_full_mae_per_s",
+              "p95Ratio": 0.033,
+              "validFrames": 101,
+              "observableFrames": 101,
+              "frameCount": 101,
+              "state": "clear",
+              "alertRuns": 0,
+              "durationAboveMs": 0.0,
+              "longestRunMs": 0,
+              "excessRatioSeconds": 0.0,
+              "firstAlertMs": null
+            },
+            "aligned_rgb": {
+              "peakRatio": 0.3083,
+              "peakMs": 200.0,
+              "peakFeature": "comp_face_mae_per_s",
+              "p95Ratio": 0.0838,
+              "validFrames": 101,
+              "observableFrames": 101,
+              "frameCount": 101,
+              "state": "clear",
+              "alertRuns": 0,
+              "durationAboveMs": 0.0,
+              "longestRunMs": 0,
+              "excessRatioSeconds": 0.0,
+              "firstAlertMs": null
+            },
+            "adjacent_geometry": {
+              "peakRatio": 0.0,
+              "peakMs": 833.33,
+              "peakFeature": "face_contour_accel_iod_s2",
+              "p95Ratio": 0.0,
+              "validFrames": 101,
+              "observableFrames": 101,
+              "frameCount": 101,
+              "state": "clear",
+              "alertRuns": 0,
+              "durationAboveMs": 0.0,
+              "longestRunMs": 0,
+              "excessRatioSeconds": 0.0,
+              "firstAlertMs": null
+            },
+            "reference_shape": {
+              "peakRatio": 0.0113,
+              "peakMs": 716.67,
+              "peakFeature": "pose_error_iod",
+              "p95Ratio": 0.0113,
+              "validFrames": 101,
+              "observableFrames": 101,
+              "frameCount": 101,
+              "state": "clear",
+              "alertRuns": 0,
+              "durationAboveMs": 0.0,
+              "longestRunMs": 0,
+              "excessRatioSeconds": 0.0,
+              "firstAlertMs": null
+            },
+            "combined": {
+              "peakRatio": 0.0113,
+              "peakMs": 716.67,
+              "peakFeature": "pose_error_iod",
+              "p95Ratio": 0.0113,
+              "validFrames": 101,
+              "observableFrames": 101,
+              "frameCount": 101,
+              "state": "clear",
+              "alertRuns": 0,
+              "durationAboveMs": 0.0,
+              "longestRunMs": 0,
+              "excessRatioSeconds": 0.0,
+              "firstAlertMs": null
+            }
+          }
+        }
+      }
+    },
+    {
+      "version": "previous",
+      "zone": "left",
+      "localPixelResponse": {
+        "press": {
+          "eventMs": 200.0,
+          "localPlateauMae255": 6.62026,
+          "eventFraction": 1.0,
+          "nextFrameFraction": 1.0
+        },
+        "reversal": {
+          "eventMs": 1100.0,
+          "localPlateauMae255": 2.38228,
+          "eventFraction": 1.0,
+          "nextFrameFraction": 1.0
+        },
+        "release": {
+          "eventMs": 1400.0,
+          "localPlateauMae255": 9.96903,
+          "eventFraction": 0.0,
+          "nextFrameFraction": 0.0381
+        }
+      },
+      "framesSha256": "2621e48cb6a95c062124469e0293d64393244d8b1cb932316a541039a52aa856",
+      "byHz": {
+        "30": {
+          "sampleCount": 51,
+          "minAnchorNcc": 1.0,
+          "groups": {
+            "raw": {
+              "peakRatio": 0.0157,
+              "peakMs": 200.0,
+              "peakFeature": "raw_full_mae_per_s",
+              "p95Ratio": 0.0074,
+              "validFrames": 51,
+              "observableFrames": 51,
+              "frameCount": 51,
+              "state": "clear",
+              "alertRuns": 0,
+              "durationAboveMs": 0.0,
+              "longestRunMs": 0,
+              "excessRatioSeconds": 0.0,
+              "firstAlertMs": null
+            },
+            "aligned_rgb": {
+              "peakRatio": 1.0486,
+              "peakMs": 200.0,
+              "peakFeature": "comp_left_cheek_mae_per_s",
+              "p95Ratio": 0.5094,
+              "validFrames": 51,
+              "observableFrames": 51,
+              "frameCount": 51,
+              "state": "alert",
+              "alertRuns": 1,
+              "durationAboveMs": 33.33,
+              "longestRunMs": 33.33,
+              "excessRatioSeconds": 0.00162,
+              "firstAlertMs": 200.0
+            },
+            "adjacent_geometry": {
+              "peakRatio": 1.3667,
+              "peakMs": 200.0,
+              "peakFeature": "face_contour_accel_iod_s2",
+              "p95Ratio": 0.5246,
+              "validFrames": 51,
+              "observableFrames": 51,
+              "frameCount": 51,
+              "state": "alert",
+              "alertRuns": 1,
+              "durationAboveMs": 66.67,
+              "longestRunMs": 66.67,
+              "excessRatioSeconds": 0.02445,
+              "firstAlertMs": 200.0
+            },
+            "reference_shape": {
+              "peakRatio": 0.6574,
+              "peakMs": 1066.67,
+              "peakFeature": "jaw_shape_mean_200ms",
+              "p95Ratio": 0.6419,
+              "validFrames": 51,
+              "observableFrames": 51,
+              "frameCount": 51,
+              "state": "clear",
+              "alertRuns": 0,
+              "durationAboveMs": 0.0,
+              "longestRunMs": 0,
+              "excessRatioSeconds": 0.0,
+              "firstAlertMs": null
+            },
+            "combined": {
+              "peakRatio": 1.3667,
+              "peakMs": 200.0,
+              "peakFeature": "face_contour_accel_iod_s2",
+              "p95Ratio": 0.6549,
+              "validFrames": 51,
+              "observableFrames": 51,
+              "frameCount": 51,
+              "state": "alert",
+              "alertRuns": 1,
+              "durationAboveMs": 66.67,
+              "longestRunMs": 66.67,
+              "excessRatioSeconds": 0.02445,
+              "firstAlertMs": 200.0
+            }
+          }
+        },
+        "60": {
+          "sampleCount": 101,
+          "minAnchorNcc": 1.0,
+          "groups": {
+            "raw": {
+              "peakRatio": 0.0241,
+              "peakMs": 200.0,
+              "peakFeature": "raw_full_mae_per_s",
+              "p95Ratio": 0.0057,
+              "validFrames": 101,
+              "observableFrames": 101,
+              "frameCount": 101,
+              "state": "clear",
+              "alertRuns": 0,
+              "durationAboveMs": 0.0,
+              "longestRunMs": 0,
+              "excessRatioSeconds": 0.0,
+              "firstAlertMs": null
+            },
+            "aligned_rgb": {
+              "peakRatio": 1.9093,
+              "peakMs": 200.0,
+              "peakFeature": "comp_left_cheek_mae_per_s",
+              "p95Ratio": 0.5242,
+              "validFrames": 101,
+              "observableFrames": 101,
+              "frameCount": 101,
+              "state": "alert",
+              "alertRuns": 1,
+              "durationAboveMs": 16.67,
+              "longestRunMs": 16.67,
+              "excessRatioSeconds": 0.01515,
+              "firstAlertMs": 200.0
+            },
+            "adjacent_geometry": {
+              "peakRatio": 2.678,
+              "peakMs": 216.67,
+              "peakFeature": "face_contour_accel_iod_s2",
+              "p95Ratio": 0.4249,
+              "validFrames": 101,
+              "observableFrames": 101,
+              "frameCount": 101,
+              "state": "alert",
+              "alertRuns": 1,
+              "durationAboveMs": 33.33,
+              "longestRunMs": 33.33,
+              "excessRatioSeconds": 0.05593,
+              "firstAlertMs": 200.0
+            },
+            "reference_shape": {
+              "peakRatio": 0.6568,
+              "peakMs": 1083.33,
+              "peakFeature": "jaw_shape_mean_200ms",
+              "p95Ratio": 0.6448,
+              "validFrames": 101,
+              "observableFrames": 101,
+              "frameCount": 101,
+              "state": "clear",
+              "alertRuns": 0,
+              "durationAboveMs": 0.0,
+              "longestRunMs": 0,
+              "excessRatioSeconds": 0.0,
+              "firstAlertMs": null
+            },
+            "combined": {
+              "peakRatio": 2.678,
+              "peakMs": 216.67,
+              "peakFeature": "face_contour_accel_iod_s2",
+              "p95Ratio": 0.6545,
+              "validFrames": 101,
+              "observableFrames": 101,
+              "frameCount": 101,
+              "state": "alert",
+              "alertRuns": 1,
+              "durationAboveMs": 33.33,
+              "longestRunMs": 33.33,
+              "excessRatioSeconds": 0.05593,
+              "firstAlertMs": 200.0
+            }
+          }
+        }
+      }
+    },
+    {
+      "version": "previous",
+      "zone": "right",
+      "localPixelResponse": {
+        "press": {
+          "eventMs": 200.0,
+          "localPlateauMae255": 10.63139,
+          "eventFraction": 1.0,
+          "nextFrameFraction": 1.0
+        },
+        "reversal": {
+          "eventMs": 1100.0,
+          "localPlateauMae255": 4.70966,
+          "eventFraction": 1.0,
+          "nextFrameFraction": 1.0
+        },
+        "release": {
+          "eventMs": 1400.0,
+          "localPlateauMae255": 16.2866,
+          "eventFraction": 0.0,
+          "nextFrameFraction": 0.0442
+        }
+      },
+      "framesSha256": "5784b050e43e992d6e12ba657afd6d980dc35168d69cf3292e8b47bd4466caed",
+      "byHz": {
+        "30": {
+          "sampleCount": 51,
+          "minAnchorNcc": 1.0,
+          "groups": {
+            "raw": {
+              "peakRatio": 0.0226,
+              "peakMs": 200.0,
+              "peakFeature": "raw_full_mae_per_s",
+              "p95Ratio": 0.0102,
+              "validFrames": 51,
+              "observableFrames": 51,
+              "frameCount": 51,
+              "state": "clear",
+              "alertRuns": 0,
+              "durationAboveMs": 0.0,
+              "longestRunMs": 0,
+              "excessRatioSeconds": 0.0,
+              "firstAlertMs": null
+            },
+            "aligned_rgb": {
+              "peakRatio": 1.1233,
+              "peakMs": 200.0,
+              "peakFeature": "comp_right_cheek_mae_per_s",
+              "p95Ratio": 0.5614,
+              "validFrames": 51,
+              "observableFrames": 51,
+              "frameCount": 51,
+              "state": "alert",
+              "alertRuns": 1,
+              "durationAboveMs": 33.33,
+              "longestRunMs": 33.33,
+              "excessRatioSeconds": 0.00411,
+              "firstAlertMs": 200.0
+            },
+            "adjacent_geometry": {
+              "peakRatio": 1.3636,
+              "peakMs": 200.0,
+              "peakFeature": "face_contour_accel_iod_s2",
+              "p95Ratio": 0.5356,
+              "validFrames": 51,
+              "observableFrames": 51,
+              "frameCount": 51,
+              "state": "alert",
+              "alertRuns": 1,
+              "durationAboveMs": 66.67,
+              "longestRunMs": 66.67,
+              "excessRatioSeconds": 0.02424,
+              "firstAlertMs": 200.0
+            },
+            "reference_shape": {
+              "peakRatio": 0.7769,
+              "peakMs": 900.0,
+              "peakFeature": "jaw_asymmetry_iod",
+              "p95Ratio": 0.7769,
+              "validFrames": 51,
+              "observableFrames": 51,
+              "frameCount": 51,
+              "state": "clear",
+              "alertRuns": 0,
+              "durationAboveMs": 0.0,
+              "longestRunMs": 0,
+              "excessRatioSeconds": 0.0,
+              "firstAlertMs": null
+            },
+            "combined": {
+              "peakRatio": 1.3636,
+              "peakMs": 200.0,
+              "peakFeature": "face_contour_accel_iod_s2",
+              "p95Ratio": 0.7769,
+              "validFrames": 51,
+              "observableFrames": 51,
+              "frameCount": 51,
+              "state": "alert",
+              "alertRuns": 1,
+              "durationAboveMs": 66.67,
+              "longestRunMs": 66.67,
+              "excessRatioSeconds": 0.02424,
+              "firstAlertMs": 200.0
+            }
+          }
+        },
+        "60": {
+          "sampleCount": 101,
+          "minAnchorNcc": 1.0,
+          "groups": {
+            "raw": {
+              "peakRatio": 0.0347,
+              "peakMs": 200.0,
+              "peakFeature": "raw_full_mae_per_s",
+              "p95Ratio": 0.0089,
+              "validFrames": 101,
+              "observableFrames": 101,
+              "frameCount": 101,
+              "state": "clear",
+              "alertRuns": 0,
+              "durationAboveMs": 0.0,
+              "longestRunMs": 0,
+              "excessRatioSeconds": 0.0,
+              "firstAlertMs": null
+            },
+            "aligned_rgb": {
+              "peakRatio": 1.481,
+              "peakMs": 200.0,
+              "peakFeature": "comp_right_cheek_mae_per_s",
+              "p95Ratio": 0.4368,
+              "validFrames": 101,
+              "observableFrames": 101,
+              "frameCount": 101,
+              "state": "alert",
+              "alertRuns": 1,
+              "durationAboveMs": 16.67,
+              "longestRunMs": 16.67,
+              "excessRatioSeconds": 0.00802,
+              "firstAlertMs": 200.0
+            },
+            "adjacent_geometry": {
+              "peakRatio": 2.672,
+              "peakMs": 216.67,
+              "peakFeature": "face_contour_accel_iod_s2",
+              "p95Ratio": 0.4036,
+              "validFrames": 101,
+              "observableFrames": 101,
+              "frameCount": 101,
+              "state": "alert",
+              "alertRuns": 2,
+              "durationAboveMs": 66.67,
+              "longestRunMs": 33.33,
+              "excessRatioSeconds": 0.05578,
+              "firstAlertMs": 200.0
+            },
+            "reference_shape": {
+              "peakRatio": 0.776,
+              "peakMs": 900.0,
+              "peakFeature": "jaw_asymmetry_iod",
+              "p95Ratio": 0.776,
+              "validFrames": 101,
+              "observableFrames": 101,
+              "frameCount": 101,
+              "state": "clear",
+              "alertRuns": 0,
+              "durationAboveMs": 0.0,
+              "longestRunMs": 0,
+              "excessRatioSeconds": 0.0,
+              "firstAlertMs": null
+            },
+            "combined": {
+              "peakRatio": 2.672,
+              "peakMs": 216.67,
+              "peakFeature": "face_contour_accel_iod_s2",
+              "p95Ratio": 0.776,
+              "validFrames": 101,
+              "observableFrames": 101,
+              "frameCount": 101,
+              "state": "alert",
+              "alertRuns": 2,
+              "durationAboveMs": 66.67,
+              "longestRunMs": 33.33,
+              "excessRatioSeconds": 0.05578,
+              "firstAlertMs": 200.0
+            }
+          }
+        }
+      }
+    },
+    {
+      "version": "current",
+      "zone": "head",
+      "localPixelResponse": {
+        "press": {
+          "eventMs": 200.0,
+          "localPlateauMae255": 9.20078,
+          "eventFraction": 0.0,
+          "nextFrameFraction": 0.0415
+        },
+        "reversal": {
+          "eventMs": 1100.0,
+          "localPlateauMae255": 8.04976,
+          "eventFraction": 0.0,
+          "nextFrameFraction": 0.0402
+        },
+        "release": {
+          "eventMs": 1400.0,
+          "localPlateauMae255": 18.2372,
+          "eventFraction": 0.0,
+          "nextFrameFraction": 0.0134
+        }
+      },
+      "framesSha256": "80ce63e42d71c273cd1206d46319a2d714595345327a19f70e70ae5c6b7b8c5f",
+      "byHz": {
+        "30": {
+          "sampleCount": 51,
+          "minAnchorNcc": 0.9607,
+          "groups": {
+            "raw": {
+              "peakRatio": 0.348,
+              "peakMs": 1500.0,
+              "peakFeature": "raw_full_mae_per_s",
+              "p95Ratio": 0.2547,
+              "validFrames": 51,
+              "observableFrames": 51,
+              "frameCount": 51,
+              "state": "clear",
+              "alertRuns": 0,
+              "durationAboveMs": 0.0,
+              "longestRunMs": 0,
+              "excessRatioSeconds": 0.0,
+              "firstAlertMs": null
+            },
+            "aligned_rgb": {
+              "peakRatio": 0.7692,
+              "peakMs": 266.67,
+              "peakFeature": "comp_jaw_mae_per_s",
+              "p95Ratio": 0.627,
+              "validFrames": 51,
+              "observableFrames": 51,
+              "frameCount": 51,
+              "state": "clear",
+              "alertRuns": 0,
+              "durationAboveMs": 0.0,
+              "longestRunMs": 0,
+              "excessRatioSeconds": 0.0,
+              "firstAlertMs": null
+            },
+            "adjacent_geometry": {
+              "peakRatio": 0.4766,
+              "peakMs": 300.0,
+              "peakFeature": "face_contour_accel_iod_s2",
+              "p95Ratio": 0.2745,
+              "validFrames": 51,
+              "observableFrames": 51,
+              "frameCount": 51,
+              "state": "clear",
+              "alertRuns": 0,
+              "durationAboveMs": 0.0,
+              "longestRunMs": 0,
+              "excessRatioSeconds": 0.0,
+              "firstAlertMs": null
+            },
+            "reference_shape": {
+              "peakRatio": 0.4342,
+              "peakMs": 1133.33,
+              "peakFeature": "jaw_shape_mean_200ms",
+              "p95Ratio": 0.4257,
+              "validFrames": 51,
+              "observableFrames": 51,
+              "frameCount": 51,
+              "state": "clear",
+              "alertRuns": 0,
+              "durationAboveMs": 0.0,
+              "longestRunMs": 0,
+              "excessRatioSeconds": 0.0,
+              "firstAlertMs": null
+            },
+            "combined": {
+              "peakRatio": 0.4766,
+              "peakMs": 300.0,
+              "peakFeature": "face_contour_accel_iod_s2",
+              "p95Ratio": 0.4301,
+              "validFrames": 51,
+              "observableFrames": 51,
+              "frameCount": 51,
+              "state": "clear",
+              "alertRuns": 0,
+              "durationAboveMs": 0.0,
+              "longestRunMs": 0,
+              "excessRatioSeconds": 0.0,
+              "firstAlertMs": null
+            }
+          }
+        },
+        "60": {
+          "sampleCount": 101,
+          "minAnchorNcc": 0.9607,
+          "groups": {
+            "raw": {
+              "peakRatio": 0.2999,
+              "peakMs": 1500.0,
+              "peakFeature": "raw_full_mae_per_s",
+              "p95Ratio": 0.2202,
+              "validFrames": 101,
+              "observableFrames": 101,
+              "frameCount": 101,
+              "state": "clear",
+              "alertRuns": 0,
+              "durationAboveMs": 0.0,
+              "longestRunMs": 0,
+              "excessRatioSeconds": 0.0,
+              "firstAlertMs": null
+            },
+            "aligned_rgb": {
+              "peakRatio": 0.7475,
+              "peakMs": 283.33,
+              "peakFeature": "comp_left_cheek_mae_per_s",
+              "p95Ratio": 0.5358,
+              "validFrames": 101,
+              "observableFrames": 101,
+              "frameCount": 101,
+              "state": "clear",
+              "alertRuns": 0,
+              "durationAboveMs": 0.0,
+              "longestRunMs": 0,
+              "excessRatioSeconds": 0.0,
+              "firstAlertMs": null
+            },
+            "adjacent_geometry": {
+              "peakRatio": 0.4907,
+              "peakMs": 866.67,
+              "peakFeature": "face_contour_accel_iod_s2",
+              "p95Ratio": 0.3407,
+              "validFrames": 101,
+              "observableFrames": 101,
+              "frameCount": 101,
+              "state": "clear",
+              "alertRuns": 0,
+              "durationAboveMs": 0.0,
+              "longestRunMs": 0,
+              "excessRatioSeconds": 0.0,
+              "firstAlertMs": null
+            },
+            "reference_shape": {
+              "peakRatio": 0.4332,
+              "peakMs": 1133.33,
+              "peakFeature": "jaw_shape_mean_200ms",
+              "p95Ratio": 0.4251,
+              "validFrames": 101,
+              "observableFrames": 101,
+              "frameCount": 101,
+              "state": "clear",
+              "alertRuns": 0,
+              "durationAboveMs": 0.0,
+              "longestRunMs": 0,
+              "excessRatioSeconds": 0.0,
+              "firstAlertMs": null
+            },
+            "combined": {
+              "peakRatio": 0.4907,
+              "peakMs": 866.67,
+              "peakFeature": "face_contour_accel_iod_s2",
+              "p95Ratio": 0.4298,
+              "validFrames": 101,
+              "observableFrames": 101,
+              "frameCount": 101,
+              "state": "clear",
+              "alertRuns": 0,
+              "durationAboveMs": 0.0,
+              "longestRunMs": 0,
+              "excessRatioSeconds": 0.0,
+              "firstAlertMs": null
+            }
+          }
+        }
+      }
+    },
+    {
+      "version": "current",
+      "zone": "left",
+      "localPixelResponse": {
+        "press": {
+          "eventMs": 200.0,
+          "localPlateauMae255": 14.99769,
+          "eventFraction": 0.0,
+          "nextFrameFraction": 0.0466
+        },
+        "reversal": {
+          "eventMs": 1100.0,
+          "localPlateauMae255": 6.59215,
+          "eventFraction": 0.0,
+          "nextFrameFraction": 0.0379
+        },
+        "release": {
+          "eventMs": 1400.0,
+          "localPlateauMae255": 24.45833,
+          "eventFraction": 0.0,
+          "nextFrameFraction": 0.0169
+        }
+      },
+      "framesSha256": "e086eafbdf5cce13c9d61897724f7a3b8a40b4726904d8d146794b118ed4c372",
+      "byHz": {
+        "30": {
+          "sampleCount": 51,
+          "minAnchorNcc": 0.9612,
+          "groups": {
+            "raw": {
+              "peakRatio": 0.5217,
+              "peakMs": 1500.0,
+              "peakFeature": "raw_full_mae_per_s",
+              "p95Ratio": 0.4009,
+              "validFrames": 51,
+              "observableFrames": 51,
+              "frameCount": 51,
+              "state": "clear",
+              "alertRuns": 0,
+              "durationAboveMs": 0.0,
+              "longestRunMs": 0,
+              "excessRatioSeconds": 0.0,
+              "firstAlertMs": null
+            },
+            "aligned_rgb": {
+              "peakRatio": 0.8036,
+              "peakMs": 1500.0,
+              "peakFeature": "comp_left_cheek_mae_per_s",
+              "p95Ratio": 0.6926,
+              "validFrames": 51,
+              "observableFrames": 51,
+              "frameCount": 51,
+              "state": "clear",
+              "alertRuns": 0,
+              "durationAboveMs": 0.0,
+              "longestRunMs": 0,
+              "excessRatioSeconds": 0.0,
+              "firstAlertMs": null
+            },
+            "adjacent_geometry": {
+              "peakRatio": 0.626,
+              "peakMs": 300.0,
+              "peakFeature": "face_contour_accel_iod_s2",
+              "p95Ratio": 0.52,
+              "validFrames": 51,
+              "observableFrames": 51,
+              "frameCount": 51,
+              "state": "clear",
+              "alertRuns": 0,
+              "durationAboveMs": 0.0,
+              "longestRunMs": 0,
+              "excessRatioSeconds": 0.0,
+              "firstAlertMs": null
+            },
+            "reference_shape": {
+              "peakRatio": 0.7788,
+              "peakMs": 1133.33,
+              "peakFeature": "jaw_shape_mean_200ms",
+              "p95Ratio": 0.7636,
+              "validFrames": 51,
+              "observableFrames": 51,
+              "frameCount": 51,
+              "state": "clear",
+              "alertRuns": 0,
+              "durationAboveMs": 0.0,
+              "longestRunMs": 0,
+              "excessRatioSeconds": 0.0,
+              "firstAlertMs": null
+            },
+            "combined": {
+              "peakRatio": 0.7788,
+              "peakMs": 1133.33,
+              "peakFeature": "jaw_shape_mean_200ms",
+              "p95Ratio": 0.7636,
+              "validFrames": 51,
+              "observableFrames": 51,
+              "frameCount": 51,
+              "state": "clear",
+              "alertRuns": 0,
+              "durationAboveMs": 0.0,
+              "longestRunMs": 0,
+              "excessRatioSeconds": 0.0,
+              "firstAlertMs": null
+            }
+          }
+        },
+        "60": {
+          "sampleCount": 101,
+          "minAnchorNcc": 0.9612,
+          "groups": {
+            "raw": {
+              "peakRatio": 0.4808,
+              "peakMs": 1500.0,
+              "peakFeature": "raw_full_mae_per_s",
+              "p95Ratio": 0.3557,
+              "validFrames": 101,
+              "observableFrames": 101,
+              "frameCount": 101,
+              "state": "clear",
+              "alertRuns": 0,
+              "durationAboveMs": 0.0,
+              "longestRunMs": 0,
+              "excessRatioSeconds": 0.0,
+              "firstAlertMs": null
+            },
+            "aligned_rgb": {
+              "peakRatio": 0.8744,
+              "peakMs": 1500.0,
+              "peakFeature": "comp_left_cheek_mae_per_s",
+              "p95Ratio": 0.678,
+              "validFrames": 101,
+              "observableFrames": 101,
+              "frameCount": 101,
+              "state": "clear",
+              "alertRuns": 0,
+              "durationAboveMs": 0.0,
+              "longestRunMs": 0,
+              "excessRatioSeconds": 0.0,
+              "firstAlertMs": null
+            },
+            "adjacent_geometry": {
+              "peakRatio": 0.5716,
+              "peakMs": 1550.0,
+              "peakFeature": "face_contour_accel_iod_s2",
+              "p95Ratio": 0.4619,
+              "validFrames": 101,
+              "observableFrames": 101,
+              "frameCount": 101,
+              "state": "clear",
+              "alertRuns": 0,
+              "durationAboveMs": 0.0,
+              "longestRunMs": 0,
+              "excessRatioSeconds": 0.0,
+              "firstAlertMs": null
+            },
+            "reference_shape": {
+              "peakRatio": 0.7757,
+              "peakMs": 1133.33,
+              "peakFeature": "jaw_shape_mean_200ms",
+              "p95Ratio": 0.7645,
+              "validFrames": 101,
+              "observableFrames": 101,
+              "frameCount": 101,
+              "state": "clear",
+              "alertRuns": 0,
+              "durationAboveMs": 0.0,
+              "longestRunMs": 0,
+              "excessRatioSeconds": 0.0,
+              "firstAlertMs": null
+            },
+            "combined": {
+              "peakRatio": 0.7757,
+              "peakMs": 1133.33,
+              "peakFeature": "jaw_shape_mean_200ms",
+              "p95Ratio": 0.7645,
+              "validFrames": 101,
+              "observableFrames": 101,
+              "frameCount": 101,
+              "state": "clear",
+              "alertRuns": 0,
+              "durationAboveMs": 0.0,
+              "longestRunMs": 0,
+              "excessRatioSeconds": 0.0,
+              "firstAlertMs": null
+            }
+          }
+        }
+      }
+    },
+    {
+      "version": "current",
+      "zone": "right",
+      "localPixelResponse": {
+        "press": {
+          "eventMs": 200.0,
+          "localPlateauMae255": 19.45194,
+          "eventFraction": 0.0,
+          "nextFrameFraction": 0.0543
+        },
+        "reversal": {
+          "eventMs": 1100.0,
+          "localPlateauMae255": 9.92019,
+          "eventFraction": 0.0,
+          "nextFrameFraction": 0.0427
+        },
+        "release": {
+          "eventMs": 1400.0,
+          "localPlateauMae255": 29.7284,
+          "eventFraction": 0.0,
+          "nextFrameFraction": 0.0235
+        }
+      },
+      "framesSha256": "44809eac03909d71f97b627a36733d547f63bfc778446cabe9a5add1931d3f37",
+      "byHz": {
+        "30": {
+          "sampleCount": 51,
+          "minAnchorNcc": 0.9563,
+          "groups": {
+            "raw": {
+              "peakRatio": 0.5161,
+              "peakMs": 1500.0,
+              "peakFeature": "raw_full_mae_per_s",
+              "p95Ratio": 0.4033,
+              "validFrames": 51,
+              "observableFrames": 51,
+              "frameCount": 51,
+              "state": "clear",
+              "alertRuns": 0,
+              "durationAboveMs": 0.0,
+              "longestRunMs": 0,
+              "excessRatioSeconds": 0.0,
+              "firstAlertMs": null
+            },
+            "aligned_rgb": {
+              "peakRatio": 0.8021,
+              "peakMs": 233.33,
+              "peakFeature": "comp_face_mae_per_s",
+              "p95Ratio": 0.7338,
+              "validFrames": 51,
+              "observableFrames": 51,
+              "frameCount": 51,
+              "state": "clear",
+              "alertRuns": 0,
+              "durationAboveMs": 0.0,
+              "longestRunMs": 0,
+              "excessRatioSeconds": 0.0,
+              "firstAlertMs": null
+            },
+            "adjacent_geometry": {
+              "peakRatio": 0.7548,
+              "peakMs": 1466.67,
+              "peakFeature": "face_contour_accel_iod_s2",
+              "p95Ratio": 0.557,
+              "validFrames": 51,
+              "observableFrames": 51,
+              "frameCount": 51,
+              "state": "clear",
+              "alertRuns": 0,
+              "durationAboveMs": 0.0,
+              "longestRunMs": 0,
+              "excessRatioSeconds": 0.0,
+              "firstAlertMs": null
+            },
+            "reference_shape": {
+              "peakRatio": 0.7933,
+              "peakMs": 966.67,
+              "peakFeature": "jaw_width_error_iod",
+              "p95Ratio": 0.7889,
+              "validFrames": 51,
+              "observableFrames": 51,
+              "frameCount": 51,
+              "state": "clear",
+              "alertRuns": 0,
+              "durationAboveMs": 0.0,
+              "longestRunMs": 0,
+              "excessRatioSeconds": 0.0,
+              "firstAlertMs": null
+            },
+            "combined": {
+              "peakRatio": 0.7933,
+              "peakMs": 966.67,
+              "peakFeature": "jaw_width_error_iod",
+              "p95Ratio": 0.7889,
+              "validFrames": 51,
+              "observableFrames": 51,
+              "frameCount": 51,
+              "state": "clear",
+              "alertRuns": 0,
+              "durationAboveMs": 0.0,
+              "longestRunMs": 0,
+              "excessRatioSeconds": 0.0,
+              "firstAlertMs": null
+            }
+          }
+        },
+        "60": {
+          "sampleCount": 101,
+          "minAnchorNcc": 0.9563,
+          "groups": {
+            "raw": {
+              "peakRatio": 0.4787,
+              "peakMs": 1500.0,
+              "peakFeature": "raw_full_mae_per_s",
+              "p95Ratio": 0.3587,
+              "validFrames": 101,
+              "observableFrames": 101,
+              "frameCount": 101,
+              "state": "clear",
+              "alertRuns": 0,
+              "durationAboveMs": 0.0,
+              "longestRunMs": 0,
+              "excessRatioSeconds": 0.0,
+              "firstAlertMs": null
+            },
+            "aligned_rgb": {
+              "peakRatio": 0.8194,
+              "peakMs": 233.33,
+              "peakFeature": "comp_face_mae_per_s",
+              "p95Ratio": 0.5304,
+              "validFrames": 101,
+              "observableFrames": 101,
+              "frameCount": 101,
+              "state": "clear",
+              "alertRuns": 0,
+              "durationAboveMs": 0.0,
+              "longestRunMs": 0,
+              "excessRatioSeconds": 0.0,
+              "firstAlertMs": null
+            },
+            "adjacent_geometry": {
+              "peakRatio": 0.5895,
+              "peakMs": 283.33,
+              "peakFeature": "face_contour_accel_iod_s2",
+              "p95Ratio": 0.4863,
+              "validFrames": 101,
+              "observableFrames": 101,
+              "frameCount": 101,
+              "state": "clear",
+              "alertRuns": 0,
+              "durationAboveMs": 0.0,
+              "longestRunMs": 0,
+              "excessRatioSeconds": 0.0,
+              "firstAlertMs": null
+            },
+            "reference_shape": {
+              "peakRatio": 0.793,
+              "peakMs": 966.67,
+              "peakFeature": "jaw_width_error_iod",
+              "p95Ratio": 0.7886,
+              "validFrames": 101,
+              "observableFrames": 101,
+              "frameCount": 101,
+              "state": "clear",
+              "alertRuns": 0,
+              "durationAboveMs": 0.0,
+              "longestRunMs": 0,
+              "excessRatioSeconds": 0.0,
+              "firstAlertMs": null
+            },
+            "combined": {
+              "peakRatio": 0.793,
+              "peakMs": 966.67,
+              "peakFeature": "jaw_width_error_iod",
+              "p95Ratio": 0.7886,
+              "validFrames": 101,
+              "observableFrames": 101,
+              "frameCount": 101,
+              "state": "clear",
+              "alertRuns": 0,
+              "durationAboveMs": 0.0,
+              "longestRunMs": 0,
+              "excessRatioSeconds": 0.0,
+              "firstAlertMs": null
+            }
+          }
+        }
+      }
+    }
+  ]
+}

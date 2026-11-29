@@ -21,6 +21,8 @@ Luis 是一个面向上半身虚拟角色的制作与运行项目。仓库分为
 
 [趴窗角色 2.5D 动画管线](development-paths/window-animation/README.md)包含三处可触范围、局部形变、触达前尾帧续片、可运行的制作与验包命令，以及暂未选定的模型工位。
 
+杏栗的制作手册记录如何把发、脸、手和窗沿分别归层，补齐动作会露出的皮肤，再绑定面颊、发束和身体。动作验收同时看屏幕上的外形有没有突然跳动，以及扣除整头运动后眼距、下颌和下巴能否保持角色特征。可以在逐帧页面查看哪段动作触发了哪项指标。[分层与面部骨骼工艺](development-paths/window-animation/skeletal-player/rigging-workflow.md) · [逐帧查看外形和脸型](https://doyoulikelin-wq.github.io/Luis/development-paths/window-animation/skeletal-player/benchmark/temporal/index.html) · [指标、实验设计与复现](development-paths/window-animation/skeletal-player/benchmark/temporal/README.md)
+
 ## 启动与复现
 
 在仓库根目录启动静态网页，浏览器打开 [本机预览](http://127.0.0.1:8774/platform/web/)。无需 API 密钥或安装前端依赖。

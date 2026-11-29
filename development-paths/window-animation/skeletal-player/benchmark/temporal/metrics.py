@@ -226,18 +226,20 @@ class TemporalMetrics:
             acceleration = ((vel[key]-self.previous_velocity[key])/((dt+self.previous_dt)/2)
                             if self.previous_dt else np.zeros_like(series))
             out[key+'_accel_iod_s2'] = float(np.percentile(abs(acceleration),90))
+        out['silhouette_valid'] = float(cur['outer_valid'].all() and ref['outer_valid'].all())
+        out['face_valid'] = float(valid.all() and cur['quality'] >= .65)
         # An edge reacquired after occlusion has no observed preceding position.
         # Keep the screen RGB stream available, but withhold unsupported shape
         # derivatives and restart the rolling shape integral at reacquisition.
-        tracked = bool(out['tracking_valid'])
-        prev_tracked = prev is None or prev['tracked']
-        contiguous_pair = tracked and prev_tracked
-        for key in vel:
-            if not contiguous_pair:
+        observed = {'silhouette': bool(out['silhouette_valid']), 'face_contour': bool(out['face_valid'])}
+        pair_valid = {}
+        for key, current_valid in observed.items():
+            pair_valid[key] = current_valid and (prev is None or prev['observed'][key])
+            if not pair_valid[key]:
                 out[key+'_speed_iod_s'] = float('nan')
-            if not contiguous_pair or (prev is not None and not prev['pair_valid']):
+            if not pair_valid[key] or (prev is not None and not prev['pair_valid'][key]):
                 out[key+'_accel_iod_s2'] = float('nan')
-        if not tracked or not prev_tracked:
+        if not pair_valid['face_contour']:
             self.history.clear()
         # A time-weighted trailing integral. Include the sample before the cutoff
         # to integrate the partial interval (trapezoid + linear interpolation).
@@ -252,6 +254,6 @@ class TemporalMetrics:
         span = times[-1]-times[0]
         integral = np.sum((values[:-1]+values[1:])*.5*np.diff(times))
         out['jaw_shape_mean_200ms'] = float(integral/span if span else values[0])
-        self.previous = {**cur,'outer':outer,'shape':shape,'tracked':tracked,'pair_valid':contiguous_pair}
+        self.previous = {**cur,'outer':outer,'shape':shape,'observed':observed,'pair_valid':pair_valid}
         self.previous_velocity, self.previous_dt, self.last_time = vel, dt, time_ms
         return out

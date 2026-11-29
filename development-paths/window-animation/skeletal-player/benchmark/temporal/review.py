@@ -6,6 +6,7 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
 from fixtures import apply_case
+from decision import observed
 
 
 METRICS = [
@@ -117,8 +118,8 @@ def export_review(out, root, clips, takes, records, limits):
         thresholds = [limits['60'][k] for k,_,_ in METRICS]
         def vector(values):
             return [round(float(x),7) if np.isfinite(x) else None for x in values]
-        values = [vector(series[k]) for k,_,_ in METRICS]
-        ratios = [vector(series[k]/lim) for (k,_,_),lim in zip(METRICS,thresholds)]
+        values = [vector(np.where(observed(series,k),series[k],np.nan)) for k,_,_ in METRICS]
+        ratios = [vector(np.where(observed(series,k),series[k]/lim,np.nan)) for (k,_,_),lim in zip(METRICS,thresholds)]
         cases.append(dict(id=c['id'],kind=c['kind'],level=c['level'],label=LABELS[c['kind']]+
                           (' · 弱' if c['level']=='weak' else ' · 中' if c['level']=='medium' else ''),
                           verdict=record[c['id']]['combined']['state'],focusMs=round(clip['frames'][idx]['tMs'],3),

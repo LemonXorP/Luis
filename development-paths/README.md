@@ -10,6 +10,8 @@ Luis 首版在固定窗口里展示上半身角色。用户应能看到它待机
 
 iOS 版「杏栗小窗」将同一套角色素材和播放器打入 App，可在 iPhone 模拟器离线摸头、揉脸和查看分层。[Xcode 工程与运行方法](window-animation/ios-player/README.md)
 
+从附图复做这一支时，先标注发丝、软颊、指腹和窗沿的遮挡关系，补齐极限姿势会显露的底色，再给脸颊、发根发梢和肩腕分别绑骨。用固定手势回放渲染后的画面，检查单帧错位、持续变窄和渐进下巴漂移。校准轨迹与留出轨迹分开；iOS 回放另存一份跨端测量记录。[分层与绑骨手册](window-animation/skeletal-player/rigging-workflow.md) · [打开逐帧时序矩阵](https://doyoulikelin-wq.github.io/Luis/development-paths/window-animation/skeletal-player/benchmark/temporal/index.html) · [复现时序 benchmark](window-animation/skeletal-player/benchmark/temporal/README.md) · [浏览器实验报告](window-animation/skeletal-player/benchmark/temporal/results/report.json) · [iOS 回放记录](window-animation/skeletal-player/benchmark/temporal/results/ios-replay.json)
+
 ## 互动动画的逐帧验收 · 2026-11-30
 
 杏栗用同样的按住、拖动、反向、松手及换侧事件，对比原始和修订权重。影片 2.70 秒可看左颊被推到最深时的纹理。60 Hz 单版本 463 帧中，发生折叠的帧从 100 降至 0，发生强拉伸的帧从 247 降至 0。眼睛、手指和窗沿的标注区域逐像素稳定。另在真实 Cubism Core 5.1.0 中用官方 Mark 验证三路参数的连续网格输出。杏栗的 Cubism 录像与真人自然度待验。[看连续对照影片](https://doyoulikelin-wq.github.io/Luis/development-paths/window-animation/motion-benchmark/) · [开源库、指标与复现代码](window-animation/motion-benchmark/README.md) · [试用真实 Cubism 模型](https://kem198.github.io/practice-live2d-cubism-sdk-for-web/CubismSdkForWeb-4-r.7/Samples/TypeScript/Demo/index.html) · [看研究样例的角度扫描](https://bunraku-live2d.github.io/loops/wf_fb_00__AngleX.mp4)
