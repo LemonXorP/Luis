@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#f5f3ee" />
+    <title>杏栗 · 2D 骨骼播放器</title>
+    <link rel="stylesheet" href="./player.css" />
+    <link rel="icon" href="data:," />
+    <script
+      defer
+      src="../start-page.js"
+      data-module="./player.mjs"
+      data-page="skeletal-player/"
+      data-status="loading"
+    ></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="navwrap">
+        <a class="home" href="../route/"
+          ><span class="logomark" aria-hidden="true">L</span><b>LAMD</b
+          ><span class="divider"></span>动画技术路线</a
+        ><a class="benchlink" href="https://github.com/doyoulikelin-wq/Luis/tree/main/development-paths/window-animation/skeletal-player/benchmark"
+          >动作基准 <span aria-hidden="true">↗</span></a
+        >
+      </div>
+    </header>
+    <main>
+      <section class="intro">
+        <h1>杏栗<span> / </span>2D 骨骼播放器</h1>
+        <p>按住头顶或脸颊，滑动手指摸头、揉脸，松开后看角色回位。</p>
+      </section>
+      <div class="desk">
+        <section class="monitor" aria-label="角色预览与播放">
+          <div class="monitorbar">
+            <strong>互动预览</strong
+            ><span><i></i><output id="status" aria-live="polite">载入中</output></span>
+          </div>
+          <div
+            id="stage"
+            data-ready="false"
+            data-phase="idle"
+            data-mode="manual"
+            aria-label="杏栗。触摸刘海或头顶、左脸或右脸。"
+          >
+            <div id="art">
+              <img
+                id="poster"
+                src="./reference-skin/neutral.png"
+                width="570"
+                height="475"
+                alt=""
+              /><canvas
+                id="character"
+                width="570"
+                height="475"
+                role="img"
+                aria-label="杏栗趴在窗沿，双手扶住窗沿"
+              ></canvas
+              ><svg id="overlay" viewBox="0 0 570 475" aria-hidden="true">
+                <g id="zone-shapes" hidden></g>
+                <g id="bone-shapes" hidden></g>
+                <g id="pointer" hidden>
+                  <circle r="9.5"></circle>
+                  <circle class="pointer-dot" r="2"></circle>
+                </g>
+              </svg>
+            </div>
+            <div id="loading" role="status">正在准备骨骼与图层…</div>
+          </div>
+          <div class="transport">
+            <button id="play" class="play" type="button" disabled aria-label="播放">
+              <span class="playmark" aria-hidden="true"></span>
+            </button>
+            <div class="scrub">
+              <div class="time-row">
+                <label for="timeline" id="clip-label">完整动作</label
+                ><span><output id="time">0.00</output> / <span id="duration">7.20</span> s</span>
+              </div>
+              <input
+                type="range"
+                id="timeline"
+                min="0"
+                max="7200"
+                step="1"
+                value="0"
+                aria-label="动作时间，毫秒"
+                disabled
+              />
+            </div>
+            <button
+              id="reset"
+              type="button"
+              class="reset"
+              aria-label="复位到静息"
+              title="复位到静息"
+              disabled
+            >
+              <span aria-hidden="true">↺</span><span class="resettext">复位</span>
+            </button>
+          </div>
+        </section>
+        <aside class="panel">
+          <div class="panelgroup">
+            <h2>动作片段</h2>
+            <div class="clips" role="group" aria-label="选择并播放动作">
+              <button type="button" data-clip="full" aria-pressed="true" disabled>
+                <span class="clipicon sequence" aria-hidden="true">▤</span><b>完整动作</b
+                ><span class="cliptime">7.20 s</span>
+              </button>
+              <button type="button" data-clip="head" aria-pressed="false" disabled>
+                <span class="clipicon" aria-hidden="true">⌒</span><b>摸摸头</b
+                ><span class="cliptime">2.40 s</span>
+              </button>
+              <button type="button" data-clip="left" aria-pressed="false" disabled>
+                <span class="clipicon" aria-hidden="true">→</span><b>揉左脸</b
+                ><span class="cliptime">2.40 s</span>
+              </button>
+              <button type="button" data-clip="right" aria-pressed="false" disabled>
+                <span class="clipicon" aria-hidden="true">←</span><b>揉右脸</b
+                ><span class="cliptime">2.40 s</span>
+              </button>
+            </div>
+          </div>
+          <div class="panelgroup layers">
+            <h2>叠加显示</h2>
+            <label for="bones"
+              ><span><b>骨骼</b><small>查看控制骨与固定骨</small></span
+              ><input type="checkbox" id="bones" disabled /><span
+                class="toggle"
+                aria-hidden="true"
+              ></span
+            ></label>
+            <label for="zones"
+              ><span><b>触区</b><small>查看边缘与角色上的起手范围</small></span
+              ><input type="checkbox" id="zones" disabled /><span
+                class="toggle"
+                aria-hidden="true"
+              ></span
+            ></label>
+            <div id="bone-key" class="legend" hidden>
+              <span><i></i>控制骨</span><span><i></i>固定骨</span>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </main>
+  </body>
+</html>

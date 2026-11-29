@@ -4,6 +4,10 @@
 
 [试摸角色并看触区](https://doyoulikelin-wq.github.io/Luis/development-paths/window-animation/demo.html) · [在同一画布试晃动与语音续片](https://doyoulikelin-wq.github.io/Luis/development-paths/window-animation/continuation.html) · [示例角色清单](example/character.json) · [模型工位定义与原始出处](models.json)
 
+## 用附件角色直接试摸 2D 骨骼播放器
+
+本次把用户提供的杏栗截图绑定到 17 个关节。头发、左右脸颊各有两节驱动骨，眼睛、手指和窗沿独立固定。可直接按住、滑动、反向、松手，也可播放三段示范、暂停、拖动时间线，并叠加真实骨骼及起手范围。[打开播放器](https://doyoulikelin-wq.github.io/Luis/development-paths/window-animation/skeletal-player/) · [蒙皮、输入输出与复现](skeletal-player/README.md) · [观看角色与骨架同帧录像](https://doyoulikelin-wq.github.io/Luis/development-paths/window-animation/skeletal-player/interaction.mp4)
+
 ## 先看一次完整揉脸与回位
 
 杏栗用同样的按住、拖动、反向、松手及换侧事件，对比原始和修订权重。影片 2.70 秒可看左颊被推到最深时的纹理。60 Hz 单版本 463 帧中，发生折叠的帧从 100 降至 0，发生强拉伸的帧从 247 降至 0。眼睛、手指和窗沿的标注区域逐像素稳定。另在真实 Cubism Core 5.1.0 中用官方 Mark 验证三路参数的连续网格输出。杏栗的 Cubism 录像与真人自然度待验。[播放影片并定位到指定动作](https://doyoulikelin-wq.github.io/Luis/development-paths/window-animation/motion-benchmark/) · [库、研究基准与两种运行时的实测](motion-benchmark/README.md) · [试用真实 Cubism 模型](https://kem198.github.io/practice-live2d-cubism-sdk-for-web/CubismSdkForWeb-4-r.7/Samples/TypeScript/Demo/index.html) · [看研究样例的角度扫描](https://bunraku-live2d.github.io/loops/wf_fb_00__AngleX.mp4)
@@ -12,7 +16,7 @@
 
 [打开后端对应技术路线](https://8.160.185.134/lamd/tech/backend#tech-back-visual) · [交互流程图、三处触区与逐步证据](https://doyoulikelin-wq.github.io/Luis/development-paths/window-animation/route/) · [复现身份交接与动作 benchmark](route/README.md)
 
-先用 `node pipeline.mjs identity examples/apricot/character.json` 核对三份原图，再用 `review` 将最终中性图同匿名评票关联。四张新候选尚无真人票。此前选定的杏栗用同一套 18 层原画走两条绑定路线。本地分层 v0.1.1 的 36 个受测姿势中，网格翻折和强拉伸均为 0，116 项分层检查通过。Live2D 有可编辑的同源 PSD、六参数触摸驱动和导出预检，杏栗原生模型及实屏观感待验。[本地实帧对照](master-image/benchmark/diagnostics/README.md) · [Cubism 交接](live2d/README.md)
+先用 `node pipeline.mjs identity examples/apricot/character.json` 核对三份原图，再用 `review` 将最终中性图同匿名评票关联。四张新候选尚无真人票。此前选定的杏栗已有本地分层与 Cubism 两种绑定记录，本轮另以附件制作可交互的 04C 骨骼绑定。本地分层 v0.1.1 的 36 个受测姿势中，网格翻折和强拉伸均为 0，116 项分层检查通过。Live2D 有可编辑的同源 PSD、六参数触摸驱动和导出预检，杏栗原生模型及实屏观感待验。[本地实帧对照](master-image/benchmark/diagnostics/README.md) · [Cubism 交接](live2d/README.md)
 
 ## 节点一 · 从一张角色图到趴窗母版
 

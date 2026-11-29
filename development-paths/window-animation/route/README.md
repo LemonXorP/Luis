@@ -13,7 +13,9 @@ flowchart TD
     L --> A[04A 本地 RGBA 层与位移权重]
     L --> B[04B PSD → Cubism Editor 网格、参数与导出]
     A --> T[05 普通和极限触摸、固定区和回中]
+    L --> C[04C 附件贴图 → 2D 骨骼层级与三角蒙皮]
     B --> T
+    C --> T
     T -->|触摸| R[按下、持续按住、滑动与释放]
     R --> T
     T -->|非触屏事件| V[06 触达前已呈现帧 → 续片 → 校验接缝及出口]
@@ -56,7 +58,9 @@ node pipeline.mjs review examples/apricot/character.json master-image/benchmark/
 
 [看修正前后的实帧与复现命令](../master-image/benchmark/diagnostics/README.md) · [拆层与补绘记录](../layering/README.md) · [在实际窗口试摸](https://doyoulikelin-wq.github.io/Luis/development-paths/window-animation/demo.html?manifest=./examples/apricot/character.json)
 
-## 两种绑定共用哪些输入
+## 三种绑定共用哪些输入
+
+04C 将用户的截图配准回同画布取景。左颊、右颊和前发分别用两节驱动骨进行线性混合蒙皮，17 个关节同时服务手动互动和示范片段。导出中性贴图后先逐像素回比截图，再进入第 05 步做常规和限位回放。[试摸骨骼播放器](../skeletal-player/) · [实现与验收](../skeletal-player/README.md)
 
 本地分层读取 18 张色层、21 张补绘遮罩和 3 张驱动权重。Live2D 读取同源分层 PSD，在 Cubism Editor 中为发束和两颊建立独立网格，作者绘制各参数的中性及两端关键形态。每个区域有横、纵两个驱动量，合计六个。固定指组、窗沿和眼部独立于受力变形器。导出真实模型后还需在中性、按住、双向极限、组合拖动与释放时逐项复测。优先比较同一个角色、同一幅静息画面、同一组输入轨迹。[Cubism 制作与预检](../live2d/README.md)
 

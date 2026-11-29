@@ -1,0 +1,21 @@
+{
+  "sourceFile": "source.png",
+  "sourceSHA256": "019a652cde5f0170bfca603bab3a8cb55f9d03317a573919598f2c3028943223",
+  "sourceSize": [
+    948,
+    732
+  ],
+  "canvasSize": [
+    570,
+    475
+  ],
+  "visibleRectXYWH": [
+    24,
+    15,
+    537,
+    415
+  ],
+  "layerCount": 18,
+  "matteRegistration": "TV-L1 from reference to original neutral, source color on visible texels",
+  "oldNeutralSHA256": "da59bad79bb5da577f63646fa8a1376e965c246493d26a619d361c4ff7ec8422"
+}

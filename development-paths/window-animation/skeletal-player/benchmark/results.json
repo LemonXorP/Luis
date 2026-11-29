@@ -1,0 +1,993 @@
+{
+  "schema": "luis.skeletal-touch-benchmark.v1",
+  "sourceSha256": "258d3724aa259cfb640fe67371b66fff3d8aeed07c53fce91caf8c8df7614d48",
+  "codeSha256": {
+    "../rig.mjs": "fc282b6cee7c27050e47efcaff27a3ffab31f06974e1952eb0816a06ec70e720",
+    "../renderer.mjs": "7b75808374e44bdc362cbcf940319e54c752ccbeee5016413dd5341edb071fd9",
+    "../gesture.mjs": "382e89101a862198365c12d4bc1986b0f7bc1093f87453ef6026eb9067b2f4f7",
+    "../player.mjs": "1c75786e0d3531f047cc82e6429eeeafa2bf39463a4efb3016314219c5f70b42",
+    "../../motion-benchmark/trace.mjs": "495197ccdc65e1ca9f07b32d657dd19403a1abd8605f1c368e3aef608c6ee275",
+    "../../touch.mjs": "0c64484e8f3d39ae3fc3abc59605b99f63e74eb5f9de4fd490368d715bc2a646"
+  },
+  "browser": "158.0.8127.37",
+  "method": "Same 7.7 s WindowTouchModel trajectory at 30 and 60 Hz, full forward-skinned triangles, 570×475 final RGBA. Independent desktop/mobile web UI checks. Controlled sampling does not measure device FPS.",
+  "geometryLimits": {
+    "minSignedAreaRatioExclusive": 0,
+    "maxAxisRatioExclusive": 3
+  },
+  "pixelLimits": {
+    "fixedLandmarksAndRest": 0,
+    "eachChannelNoiseOnActiveLandmark": 2,
+    "minActivePixelsExclusive": 8
+  },
+  "direction": "Mean of skinned vertices within radii 42/24/24 design px of the three pre-defined master force anchors. Press moves down/inward, then forward and reverse x excursions exceed 0.25 px.",
+  "runs": [
+    {
+      "hz": 30,
+      "frames": 232,
+      "extremes": {
+        "tested": 27,
+        "minAreaRatio": 0.39218,
+        "maxAxisRatio": 2.74398,
+        "foldedTriangles": 0,
+        "stretchedTriangles": 0
+      },
+      "topology": [
+        {
+          "zone": "head",
+          "vertices": 1190,
+          "triangles": 2244
+        },
+        {
+          "zone": "left",
+          "vertices": 399,
+          "triangles": 720
+        },
+        {
+          "zone": "right",
+          "vertices": 460,
+          "triangles": 836
+        }
+      ],
+      "skeleton": [
+        {
+          "id": "root",
+          "parent": null,
+          "locked": true
+        },
+        {
+          "id": "skull",
+          "parent": "root",
+          "locked": true
+        },
+        {
+          "id": "crownBase",
+          "parent": "skull",
+          "locked": true
+        },
+        {
+          "id": "crown",
+          "parent": "crownBase",
+          "locked": false
+        },
+        {
+          "id": "fringeTip",
+          "parent": "crown",
+          "locked": false
+        },
+        {
+          "id": "leftBase",
+          "parent": "skull",
+          "locked": true
+        },
+        {
+          "id": "leftPad",
+          "parent": "leftBase",
+          "locked": false
+        },
+        {
+          "id": "leftInner",
+          "parent": "leftPad",
+          "locked": false
+        },
+        {
+          "id": "rightBase",
+          "parent": "skull",
+          "locked": true
+        },
+        {
+          "id": "rightPad",
+          "parent": "rightBase",
+          "locked": false
+        },
+        {
+          "id": "rightInner",
+          "parent": "rightPad",
+          "locked": false
+        },
+        {
+          "id": "eyeLeft",
+          "parent": "skull",
+          "locked": true
+        },
+        {
+          "id": "eyeRight",
+          "parent": "skull",
+          "locked": true
+        },
+        {
+          "id": "starClip",
+          "parent": "skull",
+          "locked": true
+        },
+        {
+          "id": "sill",
+          "parent": "root",
+          "locked": true
+        },
+        {
+          "id": "fingersLeft",
+          "parent": "sill",
+          "locked": true
+        },
+        {
+          "id": "fingersRight",
+          "parent": "sill",
+          "locked": true
+        }
+      ],
+      "regionSizes": {
+        "eyeLeft": 1072,
+        "eyeRight": 1072,
+        "starInterior": 148,
+        "fingersLeft": 2376,
+        "fingersRight": 2410,
+        "sill": 28272,
+        "background": 40467,
+        "head": 9648,
+        "left": 1796,
+        "right": 1796
+      },
+      "minTriangleAreaRatio": 0.58081,
+      "maxTriangleAxisRatio": 1.87061,
+      "maxLockedJointDriftPx": 0,
+      "interiorMaskPixels": 67805,
+      "maxNewBlackOrTransparentInteriorPixels": 0,
+      "maxReleaseIncreasePx": 0,
+      "maxIdleChangedPixels": 0,
+      "maxHoldChangedPixels": 0,
+      "fixedPeak": {
+        "eyeLeft": 0,
+        "eyeRight": 0,
+        "starInterior": 0,
+        "fingersLeft": 0,
+        "fingersRight": 0,
+        "sill": 0,
+        "background": 0
+      },
+      "samples": {
+        "head": {
+          "press": {
+            "x": 0,
+            "y": 4.12439,
+            "vertexCount": 85,
+            "localChangedPixels": 3923,
+            "frame": 6
+          },
+          "forward": {
+            "x": 5.75581,
+            "y": 4.18279,
+            "vertexCount": 85,
+            "localChangedPixels": 4928,
+            "frame": 27
+          },
+          "reverse": {
+            "x": -1.95075,
+            "y": 5.70763,
+            "vertexCount": 85,
+            "localChangedPixels": 4352,
+            "frame": 42
+          }
+        },
+        "left": {
+          "press": {
+            "x": 3.50024,
+            "y": 0.67295,
+            "vertexCount": 28,
+            "localChangedPixels": 1094,
+            "frame": 60
+          },
+          "forward": {
+            "x": 7.65702,
+            "y": 0.70561,
+            "vertexCount": 28,
+            "localChangedPixels": 1299,
+            "frame": 81
+          },
+          "reverse": {
+            "x": 2.19132,
+            "y": 0.06241,
+            "vertexCount": 28,
+            "localChangedPixels": 586,
+            "frame": 96
+          }
+        },
+        "right": {
+          "press": {
+            "x": -3.54726,
+            "y": 0.6653,
+            "vertexCount": 28,
+            "localChangedPixels": 1199,
+            "frame": 114
+          },
+          "forward": {
+            "x": -7.75849,
+            "y": 0.68713,
+            "vertexCount": 28,
+            "localChangedPixels": 1520,
+            "frame": 135
+          },
+          "reverse": {
+            "x": -2.21903,
+            "y": 0.05685,
+            "vertexCount": 28,
+            "localChangedPixels": 665,
+            "frame": 150
+          }
+        }
+      },
+      "directions": {
+        "head": {
+          "pressProjectionPx": 4.12439,
+          "forwardProjectionPx": 5.75581,
+          "reverseProjectionPx": 7.70656,
+          "passed": true
+        },
+        "left": {
+          "pressProjectionPx": 3.50024,
+          "forwardProjectionPx": 4.15678,
+          "reverseProjectionPx": 5.4657,
+          "passed": true
+        },
+        "right": {
+          "pressProjectionPx": 3.54726,
+          "forwardProjectionPx": 4.21123,
+          "reverseProjectionPx": 5.53946,
+          "passed": true
+        }
+      },
+      "cheekScanRows": [
+        330,
+        335,
+        340,
+        345,
+        350
+      ],
+      "contours": {
+        "left": {
+          "restX": [
+            187.6754,
+            189.7586,
+            192.2472,
+            194.8349,
+            198.3364
+          ],
+          "poseX": {
+            "press": [
+              190.5545,
+              192.7474,
+              195.1148,
+              197.6907,
+              200.802
+            ],
+            "forward": [
+              194.1912,
+              196.5368,
+              198.8427,
+              201.4222,
+              204.3429
+            ],
+            "reverse": [
+              189.6,
+              191.7339,
+              194.2024,
+              196.7647,
+              200.1358
+            ]
+          },
+          "press": {
+            "signedPx": [
+              2.8791,
+              2.9888,
+              2.8676,
+              2.8558,
+              2.4656
+            ],
+            "medianPx": 2.8676,
+            "passed": true
+          },
+          "additionalInwardDrag": {
+            "signedPx": [
+              3.6367,
+              3.7894,
+              3.7279,
+              3.7315,
+              3.5409
+            ],
+            "medianPx": 3.7279,
+            "passed": true
+          },
+          "relaxAfterReversal": {
+            "signedPx": [
+              4.5912,
+              4.8029,
+              4.6403,
+              4.6575,
+              4.2071
+            ],
+            "medianPx": 4.6403,
+            "passed": true
+          },
+          "passed": true
+        },
+        "right": {
+          "restX": [
+            385.7174,
+            383.5431,
+            381.2677,
+            378.4419,
+            375.1034
+          ],
+          "poseX": {
+            "press": [
+              381.3659,
+              379.2326,
+              377.2841,
+              374.9577,
+              372.1444
+            ],
+            "forward": [
+              375.9,
+              373.7397,
+              372.0864,
+              370.2688,
+              368.1739
+            ],
+            "reverse": [
+              382.825,
+              380.63,
+              378.4842,
+              376.0795,
+              373.0935
+            ]
+          },
+          "press": {
+            "signedPx": [
+              4.3515,
+              4.3105,
+              3.9836,
+              3.4842,
+              2.959
+            ],
+            "medianPx": 3.9836,
+            "passed": true
+          },
+          "additionalInwardDrag": {
+            "signedPx": [
+              5.4659,
+              5.4929,
+              5.1977,
+              4.6889,
+              3.9705
+            ],
+            "medianPx": 5.1977,
+            "passed": true
+          },
+          "relaxAfterReversal": {
+            "signedPx": [
+              6.925,
+              6.8903,
+              6.3978,
+              5.8107,
+              4.9196
+            ],
+            "medianPx": 6.3978,
+            "passed": true
+          },
+          "passed": true
+        }
+      },
+      "releases": [
+        {
+          "event": "up",
+          "delayMs": 200,
+          "neutralChangedPixels": 0
+        },
+        {
+          "event": "up",
+          "delayMs": 200,
+          "neutralChangedPixels": 0
+        },
+        {
+          "event": "up",
+          "delayMs": 200,
+          "neutralChangedPixels": 0
+        },
+        {
+          "event": "up",
+          "interruptedAfterMs": 100
+        },
+        {
+          "event": "cancel",
+          "delayMs": 200,
+          "neutralChangedPixels": 0
+        }
+      ],
+      "checks": {
+        "lockedBones": {
+          "tested": 232,
+          "failedFrames": []
+        },
+        "meshOrientation": {
+          "tested": 232,
+          "failedFrames": []
+        },
+        "meshAxisRatioBelow3": {
+          "tested": 232,
+          "failedFrames": []
+        },
+        "fixedLandmarksPixelExact": {
+          "tested": 232,
+          "failedFrames": []
+        },
+        "noNewBlackOrTransparentInterior": {
+          "tested": 232,
+          "failedFrames": []
+        },
+        "inactiveCheekPixelExact": {
+          "tested": 324,
+          "failedFrames": []
+        },
+        "restIsSourceArtwork": {
+          "tested": 49,
+          "failedFrames": []
+        },
+        "localVisibleResponse": {
+          "tested": 9,
+          "failedFrames": []
+        },
+        "heldPosePixelExact": {
+          "tested": 85,
+          "failedFrames": []
+        },
+        "releasePeakSkinTravelDecays": {
+          "tested": 22,
+          "failedFrames": []
+        },
+        "releaseReturnsToArtworkOnTime": {
+          "tested": 4,
+          "failedFrames": []
+        },
+        "visibleCheekContourResponds": {
+          "tested": 6,
+          "failedFrames": []
+        },
+        "skinFollowsForwardAndReverse": {
+          "tested": 3,
+          "failedFrames": []
+        }
+      },
+      "passed": true
+    },
+    {
+      "hz": 60,
+      "frames": 463,
+      "extremes": {
+        "tested": 27,
+        "minAreaRatio": 0.39218,
+        "maxAxisRatio": 2.74398,
+        "foldedTriangles": 0,
+        "stretchedTriangles": 0
+      },
+      "topology": [
+        {
+          "zone": "head",
+          "vertices": 1190,
+          "triangles": 2244
+        },
+        {
+          "zone": "left",
+          "vertices": 399,
+          "triangles": 720
+        },
+        {
+          "zone": "right",
+          "vertices": 460,
+          "triangles": 836
+        }
+      ],
+      "skeleton": [
+        {
+          "id": "root",
+          "parent": null,
+          "locked": true
+        },
+        {
+          "id": "skull",
+          "parent": "root",
+          "locked": true
+        },
+        {
+          "id": "crownBase",
+          "parent": "skull",
+          "locked": true
+        },
+        {
+          "id": "crown",
+          "parent": "crownBase",
+          "locked": false
+        },
+        {
+          "id": "fringeTip",
+          "parent": "crown",
+          "locked": false
+        },
+        {
+          "id": "leftBase",
+          "parent": "skull",
+          "locked": true
+        },
+        {
+          "id": "leftPad",
+          "parent": "leftBase",
+          "locked": false
+        },
+        {
+          "id": "leftInner",
+          "parent": "leftPad",
+          "locked": false
+        },
+        {
+          "id": "rightBase",
+          "parent": "skull",
+          "locked": true
+        },
+        {
+          "id": "rightPad",
+          "parent": "rightBase",
+          "locked": false
+        },
+        {
+          "id": "rightInner",
+          "parent": "rightPad",
+          "locked": false
+        },
+        {
+          "id": "eyeLeft",
+          "parent": "skull",
+          "locked": true
+        },
+        {
+          "id": "eyeRight",
+          "parent": "skull",
+          "locked": true
+        },
+        {
+          "id": "starClip",
+          "parent": "skull",
+          "locked": true
+        },
+        {
+          "id": "sill",
+          "parent": "root",
+          "locked": true
+        },
+        {
+          "id": "fingersLeft",
+          "parent": "sill",
+          "locked": true
+        },
+        {
+          "id": "fingersRight",
+          "parent": "sill",
+          "locked": true
+        }
+      ],
+      "regionSizes": {
+        "eyeLeft": 1072,
+        "eyeRight": 1072,
+        "starInterior": 148,
+        "fingersLeft": 2376,
+        "fingersRight": 2410,
+        "sill": 28272,
+        "background": 40467,
+        "head": 9648,
+        "left": 1796,
+        "right": 1796
+      },
+      "minTriangleAreaRatio": 0.58081,
+      "maxTriangleAxisRatio": 1.87061,
+      "maxLockedJointDriftPx": 0,
+      "interiorMaskPixels": 67805,
+      "maxNewBlackOrTransparentInteriorPixels": 0,
+      "maxReleaseIncreasePx": 0,
+      "maxIdleChangedPixels": 0,
+      "maxHoldChangedPixels": 0,
+      "fixedPeak": {
+        "eyeLeft": 0,
+        "eyeRight": 0,
+        "starInterior": 0,
+        "fingersLeft": 0,
+        "fingersRight": 0,
+        "sill": 0,
+        "background": 0
+      },
+      "samples": {
+        "head": {
+          "press": {
+            "x": 0,
+            "y": 4.12439,
+            "vertexCount": 85,
+            "localChangedPixels": 3923,
+            "frame": 12
+          },
+          "forward": {
+            "x": 5.75581,
+            "y": 4.18279,
+            "vertexCount": 85,
+            "localChangedPixels": 4928,
+            "frame": 54
+          },
+          "reverse": {
+            "x": -1.95075,
+            "y": 5.70763,
+            "vertexCount": 85,
+            "localChangedPixels": 4352,
+            "frame": 84
+          }
+        },
+        "left": {
+          "press": {
+            "x": 3.50024,
+            "y": 0.67295,
+            "vertexCount": 28,
+            "localChangedPixels": 1094,
+            "frame": 120
+          },
+          "forward": {
+            "x": 7.65702,
+            "y": 0.70561,
+            "vertexCount": 28,
+            "localChangedPixels": 1299,
+            "frame": 162
+          },
+          "reverse": {
+            "x": 2.19132,
+            "y": 0.06241,
+            "vertexCount": 28,
+            "localChangedPixels": 586,
+            "frame": 192
+          }
+        },
+        "right": {
+          "press": {
+            "x": -3.54726,
+            "y": 0.6653,
+            "vertexCount": 28,
+            "localChangedPixels": 1199,
+            "frame": 228
+          },
+          "forward": {
+            "x": -7.75849,
+            "y": 0.68713,
+            "vertexCount": 28,
+            "localChangedPixels": 1520,
+            "frame": 270
+          },
+          "reverse": {
+            "x": -2.21903,
+            "y": 0.05685,
+            "vertexCount": 28,
+            "localChangedPixels": 665,
+            "frame": 300
+          }
+        }
+      },
+      "directions": {
+        "head": {
+          "pressProjectionPx": 4.12439,
+          "forwardProjectionPx": 5.75581,
+          "reverseProjectionPx": 7.70656,
+          "passed": true
+        },
+        "left": {
+          "pressProjectionPx": 3.50024,
+          "forwardProjectionPx": 4.15678,
+          "reverseProjectionPx": 5.4657,
+          "passed": true
+        },
+        "right": {
+          "pressProjectionPx": 3.54726,
+          "forwardProjectionPx": 4.21123,
+          "reverseProjectionPx": 5.53946,
+          "passed": true
+        }
+      },
+      "cheekScanRows": [
+        330,
+        335,
+        340,
+        345,
+        350
+      ],
+      "contours": {
+        "left": {
+          "restX": [
+            187.6754,
+            189.7586,
+            192.2472,
+            194.8349,
+            198.3364
+          ],
+          "poseX": {
+            "press": [
+              190.5545,
+              192.7474,
+              195.1148,
+              197.6907,
+              200.802
+            ],
+            "forward": [
+              194.1912,
+              196.5368,
+              198.8427,
+              201.4222,
+              204.3429
+            ],
+            "reverse": [
+              189.6,
+              191.7339,
+              194.2024,
+              196.7647,
+              200.1358
+            ]
+          },
+          "press": {
+            "signedPx": [
+              2.8791,
+              2.9888,
+              2.8676,
+              2.8558,
+              2.4656
+            ],
+            "medianPx": 2.8676,
+            "passed": true
+          },
+          "additionalInwardDrag": {
+            "signedPx": [
+              3.6367,
+              3.7894,
+              3.7279,
+              3.7315,
+              3.5409
+            ],
+            "medianPx": 3.7279,
+            "passed": true
+          },
+          "relaxAfterReversal": {
+            "signedPx": [
+              4.5912,
+              4.8029,
+              4.6403,
+              4.6575,
+              4.2071
+            ],
+            "medianPx": 4.6403,
+            "passed": true
+          },
+          "passed": true
+        },
+        "right": {
+          "restX": [
+            385.7174,
+            383.5431,
+            381.2677,
+            378.4419,
+            375.1034
+          ],
+          "poseX": {
+            "press": [
+              381.3659,
+              379.2326,
+              377.2841,
+              374.9577,
+              372.1444
+            ],
+            "forward": [
+              375.9,
+              373.7397,
+              372.0864,
+              370.2688,
+              368.1739
+            ],
+            "reverse": [
+              382.825,
+              380.63,
+              378.4842,
+              376.0795,
+              373.0935
+            ]
+          },
+          "press": {
+            "signedPx": [
+              4.3515,
+              4.3105,
+              3.9836,
+              3.4842,
+              2.959
+            ],
+            "medianPx": 3.9836,
+            "passed": true
+          },
+          "additionalInwardDrag": {
+            "signedPx": [
+              5.4659,
+              5.4929,
+              5.1977,
+              4.6889,
+              3.9705
+            ],
+            "medianPx": 5.1977,
+            "passed": true
+          },
+          "relaxAfterReversal": {
+            "signedPx": [
+              6.925,
+              6.8903,
+              6.3978,
+              5.8107,
+              4.9196
+            ],
+            "medianPx": 6.3978,
+            "passed": true
+          },
+          "passed": true
+        }
+      },
+      "releases": [
+        {
+          "event": "up",
+          "delayMs": 183.33333,
+          "neutralChangedPixels": 0
+        },
+        {
+          "event": "up",
+          "delayMs": 183.33333,
+          "neutralChangedPixels": 0
+        },
+        {
+          "event": "up",
+          "delayMs": 183.33333,
+          "neutralChangedPixels": 0
+        },
+        {
+          "event": "up",
+          "interruptedAfterMs": 100
+        },
+        {
+          "event": "cancel",
+          "delayMs": 183.33333,
+          "neutralChangedPixels": 0
+        }
+      ],
+      "checks": {
+        "lockedBones": {
+          "tested": 463,
+          "failedFrames": []
+        },
+        "meshOrientation": {
+          "tested": 463,
+          "failedFrames": []
+        },
+        "meshAxisRatioBelow3": {
+          "tested": 463,
+          "failedFrames": []
+        },
+        "fixedLandmarksPixelExact": {
+          "tested": 463,
+          "failedFrames": []
+        },
+        "noNewBlackOrTransparentInterior": {
+          "tested": 463,
+          "failedFrames": []
+        },
+        "inactiveCheekPixelExact": {
+          "tested": 648,
+          "failedFrames": []
+        },
+        "restIsSourceArtwork": {
+          "tested": 101,
+          "failedFrames": []
+        },
+        "localVisibleResponse": {
+          "tested": 9,
+          "failedFrames": []
+        },
+        "heldPosePixelExact": {
+          "tested": 178,
+          "failedFrames": []
+        },
+        "releasePeakSkinTravelDecays": {
+          "tested": 45,
+          "failedFrames": []
+        },
+        "releaseReturnsToArtworkOnTime": {
+          "tested": 4,
+          "failedFrames": []
+        },
+        "visibleCheekContourResponds": {
+          "tested": 6,
+          "failedFrames": []
+        },
+        "skinFollowsForwardAndReverse": {
+          "tested": 3,
+          "failedFrames": []
+        }
+      },
+      "passed": true
+    }
+  ],
+  "ui": [
+    {
+      "viewportWidth": 1280,
+      "input": "Chromium mouse",
+      "checks": {
+        "drawing-head": true,
+        "drawing-left": true,
+        "drawing-right": true,
+        "edge-head": true,
+        "edge-left": true,
+        "edge-right": true,
+        "outsideStaysUnclaimed": true,
+        "bonesToggle": true,
+        "zonesToggle": true,
+        "playPause-head": true,
+        "playPause-left": true,
+        "playPause-right": true,
+        "playPause-full": true,
+        "seekReproducesPose": true,
+        "touchInterruptsPlayback": true,
+        "resetIsNeutral": true
+      },
+      "passed": true
+    },
+    {
+      "viewportWidth": 390,
+      "input": "Chromium CDP touch; includes touchCancel",
+      "checks": {
+        "drawing-head": true,
+        "drawing-left": true,
+        "drawing-right": true,
+        "edge-head": true,
+        "edge-left": true,
+        "edge-right": true,
+        "outsideStaysUnclaimed": true,
+        "bonesToggle": true,
+        "zonesToggle": true,
+        "playPause-head": true,
+        "playPause-left": true,
+        "playPause-right": true,
+        "playPause-full": true,
+        "seekReproducesPose": true,
+        "touchInterruptsPlayback": true,
+        "resetIsNeutral": true
+      },
+      "passed": true
+    }
+  ],
+  "commonSampleImages": {
+    "compared": 232,
+    "unequalFrames": []
+  },
+  "passed": true
+}

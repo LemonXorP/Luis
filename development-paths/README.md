@@ -4,6 +4,10 @@ Luis 首版在固定窗口里展示上半身角色。用户应能看到它待机
 
 **建议先用视频验证固定窗口的体验，同时把同一批画面导出为序列帧做对照。** 这样只需制作一次动作，就能测出两种播放器在中途打断、透明边缘、包体和内存上的差异。3D 单独做一次建模与绑骨小试，优先回答最影响投入的问题：普通用户只有上半身立绘时，能否在可接受的返工量内，得到肩、肘、腕和嘴形都可驱动的角色？如果首版就要求连续跟手、任意台词口型或多个视角，应把 3D 小试提前。
 
+## 用附件角色直接试摸 2D 骨骼播放器
+
+本次把用户提供的杏栗截图绑定到 17 个关节。头发、左右脸颊各有两节驱动骨，眼睛、手指和窗沿独立固定。可直接按住、滑动、反向、松手，也可播放三段示范、暂停、拖动时间线，并叠加真实骨骼及起手范围。[打开播放器](https://doyoulikelin-wq.github.io/Luis/development-paths/window-animation/skeletal-player/) · [蒙皮、输入输出与复现](window-animation/skeletal-player/README.md) · [观看角色与骨架同帧录像](https://doyoulikelin-wq.github.io/Luis/development-paths/window-animation/skeletal-player/interaction.mp4)
+
 ## 互动动画的逐帧验收 · 2026-11-30
 
 杏栗用同样的按住、拖动、反向、松手及换侧事件，对比原始和修订权重。影片 2.70 秒可看左颊被推到最深时的纹理。60 Hz 单版本 463 帧中，发生折叠的帧从 100 降至 0，发生强拉伸的帧从 247 降至 0。眼睛、手指和窗沿的标注区域逐像素稳定。另在真实 Cubism Core 5.1.0 中用官方 Mark 验证三路参数的连续网格输出。杏栗的 Cubism 录像与真人自然度待验。[看连续对照影片](https://doyoulikelin-wq.github.io/Luis/development-paths/window-animation/motion-benchmark/) · [开源库、指标与复现代码](window-animation/motion-benchmark/README.md) · [试用真实 Cubism 模型](https://kem198.github.io/practice-live2d-cubism-sdk-for-web/CubismSdkForWeb-4-r.7/Samples/TypeScript/Demo/index.html) · [看研究样例的角度扫描](https://bunraku-live2d.github.io/loops/wf_fb_00__AngleX.mp4)

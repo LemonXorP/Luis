@@ -1,0 +1,176 @@
+import {CHEEK_TOP, HEIGHT, WIDTH, createSkinMesh, skinVertices, solvePose, zones} from './rig.mjs';
+
+const manifestURL = new URL('../examples/apricot/layers/manifest.json', import.meta.url);
+const portraitURL = new URL('./reference-skin/', import.meta.url);
+const makeCanvas = () => Object.assign(document.createElement('canvas'), {width:WIDTH,height:HEIGHT});
+const readContext = canvas => canvas.getContext('2d',{willReadFrequently:true});
+
+async function readTexture(relative, base) {
+  const img = new Image();
+  img.src = new URL(relative,base).href;
+  try { await img.decode(); } catch { throw Error('角色图层载入失败 · '+relative); }
+  if (img.naturalWidth!==WIDTH || img.naturalHeight!==HEIGHT) throw Error('角色图层画幅不一致 · '+relative);
+  return img;
+}
+
+function fieldFromImage(img) {
+  const ctx=readContext(makeCanvas());
+  ctx.drawImage(img,0,0);
+  const rgba=ctx.getImageData(0,0,WIDTH,HEIGHT).data, values=new Uint8Array(WIDTH*HEIGHT);
+  let left=WIDTH, right=-1, top=HEIGHT, bottom=-1;
+  for (let p=0;p<values.length;p++) {
+    const weight=Math.round(rgba[4*p]*rgba[4*p+3]/255);
+    values[p]=weight;
+    if (!weight) continue;
+    const x=p%WIDTH,y=Math.floor(p/WIDTH);
+    left=Math.min(left,x); right=Math.max(right,x);
+    top=Math.min(top,y); bottom=Math.max(bottom,y);
+  }
+  if (right<left) throw Error('骨骼蒙皮权重图为空');
+  return {values,left,right,top,bottom};
+}
+
+// Rasterize the *posed* triangle and interpolate its rest UV from barycentric coordinates.
+// The fixed ring around each mesh makes this a bounded replacement in the material texture.
+function remap(mesh, vertices) {
+  const [left,top,right,bottom]=mesh.bounds, width=right-left;
+  const count=width*(bottom-top), sx=new Float32Array(count), sy=new Float32Array(count);
+  sx.fill(-1);
+  const {indices,rest}=mesh;
+  for (let k=0;k<indices.length;k+=3) {
+    const a=indices[k]*2, b=indices[k+1]*2, c=indices[k+2]*2;
+    const ax=vertices[a], ay=vertices[a+1];
+    const bx=vertices[b], by=vertices[b+1], cx=vertices[c], cy=vertices[c+1];
+    if (ax===rest[a] && ay===rest[a+1] && bx===rest[b] && by===rest[b+1] &&
+        cx===rest[c] && cy===rest[c+1]) continue;
+    const abx=bx-ax, aby=by-ay, acx=cx-ax, acy=cy-ay;
+    const det=abx*acy-aby*acx;
+    if (!(det>0)) throw Error('骨骼网格翻折 · '+mesh.zone);
+    const xmin=Math.max(left,Math.ceil(Math.min(ax,bx,cx)-.5));
+    const xmax=Math.min(right-1,Math.floor(Math.max(ax,bx,cx)-.5));
+    const ymin=Math.max(top,Math.ceil(Math.min(ay,by,cy)-.5));
+    const ymax=Math.min(bottom-1,Math.floor(Math.max(ay,by,cy)-.5));
+    const ub=rest[b]-rest[a], vb=rest[b+1]-rest[a+1], uc=rest[c]-rest[a], vc=rest[c+1]-rest[a+1];
+    for (let y=ymin;y<=ymax;y++) {
+      const offY=y+.5-ay;
+      for (let x=xmin;x<=xmax;x++) {
+        const offX=x+.5-ax;
+        const u=(offX*acy-offY*acx)/det, v=(abx*offY-aby*offX)/det;
+        if (u<-.000001 || v<-.000001 || u+v>1.000001) continue;
+        const p=(y-top)*width+x-left;
+        sx[p]=rest[a]+u*ub+v*uc-.5;
+        sy[p]=rest[a+1]+u*vb+v*vc-.5;
+      }
+    }
+  }
+  return {left,top,width,sx,sy};
+}
+
+// Straight RGBA in ImageData must be interpolated in premultiplied-alpha space.
+function sample(src,x,y,dst,d) {
+  const ix=Math.floor(x), iy=Math.floor(y);
+  const a=(iy*WIDTH+ix)*4,b=a+4,c=a+WIDTH*4,e=c+4;
+  const fx=x-ix,fy=y-iy;
+  const w00=(1-fx)*(1-fy)*src[a+3], w10=fx*(1-fy)*src[b+3];
+  const w01=(1-fx)*fy*src[c+3], w11=fx*fy*src[e+3];
+  const alpha=w00+w10+w01+w11;
+  dst[d+3]=alpha;
+  if (!alpha) {dst[d]=dst[d+1]=dst[d+2]=0;return;}
+  for (let i=0;i<3;i++) dst[d+i]=(src[a+i]*w00+src[b+i]*w10+src[c+i]*w01+src[e+i]*w11)/alpha;
+}
+
+function bindMaterial(layer, meshes, zonesForLayer) {
+  if (!zonesForLayer.length) return {image:layer.image,zones:[]};
+  const bounds=meshes.filter(mesh=>zonesForLayer.includes(mesh.zone)).map(mesh=>mesh.bounds);
+  const left=Math.min(...bounds.map(b=>b[0])),top=Math.min(...bounds.map(b=>b[1]));
+  const right=Math.max(...bounds.map(b=>b[2])),bottom=Math.max(...bounds.map(b=>b[3]));
+  const raster=makeCanvas(),ctx=readContext(raster);
+  ctx.drawImage(layer.image,0,0);
+  const src=ctx.getImageData(0,0,WIDTH,HEIGHT).data;
+  const original=ctx.getImageData(left,top,right-left,bottom-top);
+  const patch=ctx.createImageData(original.width,original.height);
+  return {image:layer.image,zones:zonesForLayer,skin(maps) {
+    patch.data.set(original.data);
+    for (const zone of zonesForLayer) {
+      const map=maps.get(zone);
+      if (!map) continue;
+      const dx=map.left-left, dy=map.top-top;
+      for (let i=0;i<map.sx.length;i++) {
+        if (map.sx[i]<0) continue;
+        const x=i%map.width+dx, y=Math.floor(i/map.width)+dy;
+        sample(src,map.sx[i],map.sy[i],patch.data,(y*patch.width+x)*4);
+      }
+    }
+    ctx.putImageData(patch,left,top);
+    return raster;
+  }};
+}
+
+export async function createSkeletalRenderer(canvas) {
+  const res=await fetch(manifestURL);
+  if (!res.ok) throw Error('角色骨骼图层清单读取失败 · '+res.status);
+  const manifest=await res.json();
+  if (manifest.schema!=='luis.window-layers.v1' || manifest.canvas.width!==WIDTH || manifest.canvas.height!==HEIGHT)
+    throw Error('骨骼和原画坐标系不匹配');
+  const [neutral,layers,weights]=await Promise.all([
+    readTexture('neutral.png',portraitURL),
+    Promise.all(manifest.layers.map(async layer=>({...layer,image:await readTexture(layer.file,portraitURL)}))),
+    Promise.all(zones.map(zone=>readTexture(manifest.weights[zone],manifestURL).then(fieldFromImage)))
+  ]);
+  canvas.width=WIDTH; canvas.height=HEIGHT;
+  const ctx=canvas.getContext('2d');
+  if (!ctx) throw Error('设备无法创建骨骼画布');
+  const meshes=zones.map((zone,i)=>createSkinMesh(zone,weights[i]));
+  // Keep the semi-transparent hairs and the sticky skin/lock boundary in register.
+  const hairSubstrate=new Set(['backHair','face','frontHair','copperFringe']);
+  const materials=layers.map(layer=>bindMaterial(layer,meshes,hairSubstrate.has(layer.id)?['head']:[]));
+  // The cheek line crosses the face, the curl and the ear. These contacting surfaces
+  // share one precomposited texture inside the cheek mesh so sampling their coloured
+  // antialias fringe never reveals transparent pixels between formerly adjacent plates.
+  // The two independent cheek meshes have fixed borders below the eyes and above the hands.
+  const cheeks=bindMaterial({image:neutral},meshes,['left','right']);
+  const deform=pose=>meshes.map(mesh=>skinVertices(mesh,pose));
+  let previous;
+  function draw(offsets) {
+    const pose=solvePose(offsets);
+    if (previous && zones.every(zone=>pose.commands[zone].every((value,i)=>value===previous.commands[zone][i])))
+      return previous;
+    previous=pose;
+    ctx.drawImage(neutral,0,0);
+    const maps=new Map();
+    for (const mesh of meshes) {
+      if (pose.commands[mesh.zone].some(value=>value!==0))
+        maps.set(mesh.zone,remap(mesh,skinVertices(mesh,pose)));
+    }
+    if (!maps.size) return pose;
+    const head=maps.get('head');
+    if (head) {
+      const [x0,y0,x1,y1]=meshes[0].bounds;
+      ctx.save();
+      ctx.beginPath();
+      ctx.rect(x0,y0,x1-x0,y1-y0);
+      ctx.clip();
+      ctx.clearRect(0,0,WIDTH,HEIGHT);
+      for (const material of materials) {
+        ctx.drawImage(material.zones.length ? material.skin(maps) : material.image,0,0);
+      }
+      ctx.restore();
+    }
+    if (maps.has('left') || maps.has('right')) {
+      ctx.save();
+      ctx.beginPath();
+      for (const mesh of meshes) {
+        if (mesh.zone==='head' || !maps.has(mesh.zone)) continue;
+        const [x0,y0,x1,y1]=mesh.bounds;
+        const top=Math.max(y0,CHEEK_TOP);
+        ctx.rect(x0,top,x1-x0,y1-top);
+      }
+      ctx.clip();
+      ctx.drawImage(cheeks.skin(maps),0,0);
+      ctx.restore();
+    }
+    return pose;
+  }
+  draw();
+  return {draw,deform,meshes};
+}
