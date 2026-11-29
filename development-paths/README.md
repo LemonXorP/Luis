@@ -10,6 +10,8 @@ Luis 首版在固定窗口里展示上半身角色。用户应能看到它待机
 
 [详细设计、模型候选与本次验证](window-animation/README.md) · [触区校准](https://doyoulikelin-wq.github.io/Luis/development-paths/window-animation/demo.html) · [晃动 / 语音续片演示](https://doyoulikelin-wq.github.io/Luis/development-paths/window-animation/continuation.html) · [示例角色清单](window-animation/example/character.json)
 
+本次节点细化补入了[从用户参考图生成趴窗母版的工艺](window-animation/master-image/README.md)。可以直接使用无身份构图稿和身份特征表对照出图，再按手指遮挡、脸颊受力面与小尺寸辨识度验收。输入样例和图像已校验，模型效果待试产。
+
 本目录每次更新都要在同一提交同步本 README，记录改动、验证结果和复现入口。窗口动画的详细契约随对应实现一起修订。[目录维护约定](AGENTS.md)
 
 ## 路线对照

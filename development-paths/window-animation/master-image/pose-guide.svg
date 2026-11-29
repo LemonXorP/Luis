@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     viewBox="0 0 1140 950" width="1140" height="950">
+  <rect width="1140" height="950" fill="#000"/>
+  <defs>
+    <path id="forearm" d="M253 854 C262 825 282 800 310 790
+      C333 782 356 783 378 792 C393 798 410 809 417 823
+      L396 858 L271 872 Z"/>
+    <path id="hand" d="M349 849 C347 836 353 824 365 816
+      C381 804 401 799 420 800 C442 801 457 813 463 830
+      C467 842 466 857 461 867 C457 875 448 875 444 869
+      C442 865 441 856 441 850
+      C443 868 439 881 431 884 C423 887 416 880 414 862
+      C416 882 411 891 401 890 C389 889 387 873 386 860
+      C388 875 384 883 377 882 C367 881 364 864 363 854
+      C359 859 351 858 349 849 Z"/>
+  </defs>
+  <g stroke-linecap="round" stroke-linejoin="round">
+    <path d="M502 725 C502 751 480 767 445 769
+      C387 772 344 784 307 808 C283 823 268 844 261 871
+      H879 C872 844 857 823 833 808 C796 784 753 772 695 769
+      C660 767 638 751 638 725 Z" fill="#191919" stroke="#8a8a8a" stroke-width="6"/>
+    <g fill="#292929" stroke="#a5a5a5" stroke-width="6">
+      <use xlink:href="#forearm"/>
+      <use xlink:href="#forearm" transform="translate(1140) scale(-1 1)"/>
+    </g>
+    <path d="M570 78 C414 78 294 142 239 261
+      C187 372 187 521 225 622 C251 691 307 739 383 774
+      C455 808 527 821 570 823 C613 821 685 808 757 774
+      C833 739 889 691 915 622 C953 521 953 372 901 261
+      C846 142 726 78 570 78 Z" fill="#252525" stroke="#d1d1d1" stroke-width="7"/>
+    <path d="M0 854 H1140 V950 H0 Z" fill="#252525"/>
+    <path d="M0 854 H1140" fill="none" stroke="#b3b3b3" stroke-width="6"/>
+    <path d="M0 868 H1140" fill="none" stroke="#646464" stroke-width="3"/>
+    <g transform="translate(0 14)" fill="#3b3b3b" stroke="#dedede" stroke-width="6">
+      <use xlink:href="#hand"/>
+      <use xlink:href="#hand" transform="translate(1140) scale(-1 1)"/>
+    </g>
+  </g>
+</svg>

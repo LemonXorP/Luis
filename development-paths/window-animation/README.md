@@ -4,6 +4,10 @@
 
 [试摸角色并看触区](https://doyoulikelin-wq.github.io/Luis/development-paths/window-animation/demo.html) · [在同一画布试晃动与语音续片](https://doyoulikelin-wq.github.io/Luis/development-paths/window-animation/continuation.html) · [示例角色清单](example/character.json) · [模型工位定义与原始出处](models.json)
 
+## 节点一 · 从一张角色图到趴窗母版
+
+[节点工艺与可复制的提示词](master-image/README.md)说明怎样锁定身份特征、安排两只手跨过窗沿、给头发与双颊留出局部变形空间，并定义可交给拆层师的中性母版。配套提供[输入示例](master-image/brief.example.json)、[无身份姿势参考图](master-image/pose-guide.png)和[蓝发样角验收标注图](master-image/review-guide.png)。本次校验输入字段、图片尺寸和现有渲染器的可动范围；候选编辑模型仍待同图试产。
+
 ## 从参考图到角色包
 
 | 阶段 | 制作输入与操作 | 应交付的内容 |

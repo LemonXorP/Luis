@@ -1,0 +1,26 @@
+{
+  "node": "masterImage",
+  "model": null,
+  "referenceImage": "../../../platform/web/window/assets/blue-companion.webp",
+  "windowPoseGuide": "pose-guide.png",
+  "compositionBrief": "正对固定镜头，纯黑小窗，大头贴近下沿，两只小手分别从窗后越过同一窗沿，指尖扣在其前面。中性睁眼，双颊可以受力。",
+  "identityNotes": {
+    "orientation": "按未经水平翻转的参考图，以观看者左右为准",
+    "keep": [
+      "蓝紫色短发，中央一束长刘海尖落在双眼之间",
+      "头顶一绺向一侧回钩的呆毛和一道白色褶边发带",
+      "双侧各一只蓝色蝴蝶结，中央为暖金色",
+      "虹膜由深蓝向下过渡为浅青，保留原来的眼裂轮廓和高光方向"
+    ],
+    "maySimplify": ["细碎发丝的数量", "极小的高光点数"],
+    "unknownOrOccluded": ["身体被窗沿遮挡，不需要补定下装或鞋子的样式"]
+  },
+  "canvasSpec": {
+    "aspect": [6, 5],
+    "workingSizePx": [1140, 950],
+    "runtimeSizePx": [570, 475],
+    "colorSpace": "sRGB",
+    "background": "#000000",
+    "deliverAs": "opaque PNG"
+  }
+}
