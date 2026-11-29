@@ -90,6 +90,10 @@ if (receipt.state === 'ready') {
 
 ## 复现方法
 
+双击本地 `demo.html`、`continuation.html` 或 `layering/index.html` 时，内置样角会自动打开已发布的对应页面，需要联网。原先浏览器会在 `file://` 下拦截 ES 模块，页面停在载入状态。离线或使用自定义角色时，从下面的本机 HTTP 服务打开。自定义清单路径留在本机。[直接试摸杏栗](https://doyoulikelin-wq.github.io/Luis/development-paths/window-animation/demo.html?manifest=./examples/apricot/character.json)
+
+在本目录运行 `node browser-file-check.mjs` 可复查 7 个本地文件入口场景。它使用 Chromium 打开磁盘上的 HTML，并用同一份检出的文件响应发布站的请求，验证进入静息、拖动回位和自定义路径提示。Playwright 与 Chromium 的路径变量见下文。[双击入口回归](browser-file-check.mjs)
+
 在仓库根目录运行静态服务。查看网页需要支持 Canvas、ES 模块与 H.264 的浏览器。CLI 使用 Node 20+，封包与验包均需 `ffprobe` 实际解码 PNG 和 MP4；复跑含视频重封装的回归或烘焙样片另需 `ffmpeg`。
 
 ```sh

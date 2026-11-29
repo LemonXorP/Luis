@@ -16,6 +16,8 @@ Luis 首版在固定窗口里展示上半身角色。用户应能看到它待机
 
 杏栗通过了 116 项分层浏览器检查，包含 27 个按压/极限姿势、关补底的故障对照和右颊雀斑保形。常规 Node 回归目前为 24 项。戒指真机与真人观感仍待测试。[逐项验收证据](window-animation/layering/tests/evidence.json)
 
+修复了双击本地 HTML 后一直显示「载入角色中」的问题。内置角色会在对应的线上演示中打开，自定义角色包使用本机服务。7 条浏览器回归覆盖双击入口、角色选择及自定义路径。[直接试摸杏栗](https://doyoulikelin-wq.github.io/Luis/development-paths/window-animation/demo.html?manifest=./examples/apricot/character.json) · [本地打开方式与复现](window-animation/README.md#复现方法)
+
 本目录每次更新都要在同一提交同步本 README，记录改动、验证结果和复现入口。窗口动画的详细契约随对应实现一起修订。[目录维护约定](AGENTS.md)
 
 ## 路线对照
