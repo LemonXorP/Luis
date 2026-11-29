@@ -63,6 +63,7 @@
       {"label": "第 05 步 · 互动开源库、研究基准、测量方法与复跑代码", "url": "https://github.com/doyoulikelin-wq/Luis/tree/main/development-paths/window-animation/motion-benchmark"},
       {"label": "第 05 步 · 60 Hz 的 463 帧数据", "url": "https://doyoulikelin-wq.github.io/Luis/development-paths/window-animation/motion-benchmark/results-60hz.json"},
       {"label": "第 04B 步 · 官方 Mark 的原生网格实测", "url": "https://doyoulikelin-wq.github.io/Luis/development-paths/window-animation/motion-benchmark/cubism/mark-results.json"},
+      {"label": "第 04B 步 · 可试用的社区 Cubism SDK 实时模型", "url": "https://kem198.github.io/practice-live2d-cubism-sdk-for-web/CubismSdkForWeb-4-r.7/Samples/TypeScript/Demo/index.html"},
       {"label": "研究对照 · Bunraku 的 Live2D 关键形效果与拖动演示", "url": "https://bunraku-live2d.github.io/"},
       {"label": "第 02 步 · 社区提示词、模型匹配、原图与测试结果", "url": "https://doyoulikelin-wq.github.io/Luis/development-paths/window-animation/master-image/benchmark/community-test/"},
       {"label": "社区复测 B/C 最终取景图 · 真人匿名审核", "url": "https://doyoulikelin-wq.github.io/Luis/development-paths/window-animation/master-image/benchmark/community-test/delivery/review/"},

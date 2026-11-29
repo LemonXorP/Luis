@@ -6,7 +6,7 @@
 
 ## 先看一次完整揉脸与回位
 
-杏栗用同样的按住、拖动、反向、松手及换侧事件，对比原始和修订权重。影片 2.70 秒可看左颊被推到最深时的纹理。60 Hz 单版本 463 帧中，发生折叠的帧从 100 降至 0，发生强拉伸的帧从 247 降至 0。眼睛、手指和窗沿的标注区域逐像素稳定。另在真实 Cubism Core 5.1.0 中用官方 Mark 验证三路参数的连续网格输出。杏栗的 Cubism 录像与真人自然度待验。[播放影片并定位到指定动作](https://doyoulikelin-wq.github.io/Luis/development-paths/window-animation/motion-benchmark/) · [库、研究基准与两种运行时的实测](motion-benchmark/README.md)
+杏栗用同样的按住、拖动、反向、松手及换侧事件，对比原始和修订权重。影片 2.70 秒可看左颊被推到最深时的纹理。60 Hz 单版本 463 帧中，发生折叠的帧从 100 降至 0，发生强拉伸的帧从 247 降至 0。眼睛、手指和窗沿的标注区域逐像素稳定。另在真实 Cubism Core 5.1.0 中用官方 Mark 验证三路参数的连续网格输出。杏栗的 Cubism 录像与真人自然度待验。[播放影片并定位到指定动作](https://doyoulikelin-wq.github.io/Luis/development-paths/window-animation/motion-benchmark/) · [库、研究基准与两种运行时的实测](motion-benchmark/README.md) · [试用真实 Cubism 模型](https://kem198.github.io/practice-live2d-cubism-sdk-for-web/CubismSdkForWeb-4-r.7/Samples/TypeScript/Demo/index.html)
 
 ## 完整技术路线与验收顺序
 

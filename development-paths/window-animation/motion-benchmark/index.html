@@ -25,6 +25,7 @@
 <p>60 Hz 下，修订版有 145 个稳定保持样本，逐像素比较均无漂移。两手、窗沿和眼睛的标注固定区变化为 0 像素。三次正常松手与一次系统取消后，首个完全回到静息画面的样本都在 183.33 毫秒。实际设备的延迟和真人对力度的评价仍待测量。</p>
 <div class="links"><a href="results-30hz.json">30 Hz 报告</a><a href="results-60hz.json">60 Hz 报告</a><a href="trajectory-60hz.csv">逐帧 CSV</a><a href="https://github.com/doyoulikelin-wq/Luis/tree/main/development-paths/window-animation/motion-benchmark">代码与复跑方法</a></div></section>
 <section><h2>Live2D 项目怎样驱动角色？</h2>
+<p><a href="https://kem198.github.io/practice-live2d-cubism-sdk-for-web/CubismSdkForWeb-4-r.7/Samples/TypeScript/Demo/index.html">试用真实 Cubism 角色</a>。这个社区托管的 SDK 示例会加载角色模型、纹理和动作，接收指针的位置。下面的 Bunraku 页面可另看逐个关键形的预渲染对照。</p>
 <ul><li><strong>Cubism Web Framework / Samples</strong> 展示命中区域、拖动、参数、动作与渲染的接线。趴窗角色可用六个局部参数分别驱动前发与两颊，手指和窗沿不继承这些变形器。框架源码公开，Core 单独按专有许可提供。<a href="https://github.com/Live2D/CubismWebFramework/tree/5-r.5">框架源码</a> · <a href="https://github.com/Live2D/CubismWebSamples/blob/5-r.5/Samples/TypeScript/Demo/src/lapplive2dmanager.ts">官方触摸处理</a></li>
 <li><strong>pixi-live2d-display</strong> 提供 PixiJS 6 的 MIT 封装。可参考追视和命中事件，连续揉脸需要角色自己的参数和拖动映射。<a href="https://guansss.github.io/pixi-live2d-display/interactions/">交互 API</a> · <a href="https://github.com/guansss/pixi-live2d-display">项目与版本说明</a></li>
 <li><strong>Inochi2D</strong> 提供另一套分层、网格、参数与实时渲染工具，运行库使用 BSD-2-Clause。沿用同一份 PSD 时需要重新绑定为 Inochi2D 角色。<a href="https://github.com/Inochi2D/inochi2d">运行库</a> · <a href="https://github.com/Inochi2D/inochi-creator">绑定编辑器</a></li></ul>

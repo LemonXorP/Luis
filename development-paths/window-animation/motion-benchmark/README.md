@@ -34,6 +34,8 @@
 | **pixi-live2d-display** | MIT 的 PixiJS 6 封装，有追视、命中事件、动作和表情接口；原项目列出 Cubism 2.1/4 两种加载方式和各自的 Core。 | 适合已有 Pixi 画布的项目。把命中事件接入起手部位，持续拖动和取消由自己的手势控制器处理，真实响应取决于角色绑定。[源码与兼容说明](https://github.com/guansss/pixi-live2d-display) · [交互 API](https://guansss.github.io/pixi-live2d-display/interactions/) |
 | **Inochi2D / Inochi Creator** | 可查看分层角色到参数、网格及运行时变形的完整思路；运行库使用 BSD-2-Clause。 | 适合要求采用开放运行库的分支。同一 PSD 可以作为起点，须另建 Inochi2D 绑定和模型，单独跑同一手势。[运行库](https://github.com/Inochi2D/inochi2d) · [绑定编辑器](https://github.com/Inochi2D/inochi-creator) · [官方迁移说明](https://github.com/Inochi2D/inochi2d-docs/blob/main/docs/source/inochi2d/faq.rst) |
 
+**可直接打开的实时样例。** 浏览器实测社区托管的 Cubism Web 4-r.7 示例成功载入 Modane 的 .model3.json、.moc3、纹理、物理和动作文件，运行时收到了两次不同位置的指针点击。可用它看 SDK 实际加载和接收输入，再用本页杏栗影片检查左右脸独立受力。[打开实时模型](https://kem198.github.io/practice-live2d-cubism-sdk-for-web/CubismSdkForWeb-4-r.7/Samples/TypeScript/Demo/index.html) · [样例项目](https://github.com/kem198/practice-live2d-cubism-sdk-for-web)
+
 ### 研究基准与原生实测
 
 **Bunraku / Live2D-Bench** 公布了评估分层、网格与动作的协议，全基准固定池为 120 个样例。论文表 3 的关键形实验使用 50 个留出角色，把预测的顶点位移与画师绑定比较。作者报告方向余弦均值 0.7676、中位数 0.8278，幅度比中位数 1.234（理想为 1），31/50 个角色的方向余弦达到 0.8。作者展示页的滑杆可检查预渲染的关键形插值。论文中的整脸旋转、关键形误差无法回答触摸时一只手是否跟着脸动，故这里单测手窗、反向、取消、回中；将来有杏栗画师认可的目标顶点后再加方向和幅度两项。当前上游仓库可查看 README，论文结果由作者报告。[论文 §4.3 表 3](https://arxiv.org/html/2607.27348v1#S4.SS3) · [作者可拖动的样例](https://bunraku-live2d.github.io/) · [作者仓库](https://github.com/SparcAI-Inc/Bunraku)
