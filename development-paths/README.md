@@ -4,6 +4,14 @@ Luis 首版在固定窗口里展示上半身角色。用户应能看到它待机
 
 **建议先用视频验证固定窗口的体验，同时把同一批画面导出为序列帧做对照。** 这样只需制作一次动作，就能测出两种播放器在中途打断、透明边缘、包体和内存上的差异。3D 单独做一次建模与绑骨小试，优先回答最影响投入的问题：普通用户只有上半身立绘时，能否在可接受的返工量内，得到肩、肘、腕和嘴形都可驱动的角色？如果首版就要求连续跟手、任意台词口型或多个视角，应把 3D 小试提前。
 
+## 窗口角色动画管线 · 2026-11-29
+
+趴窗角色目前有一条可执行的 2.5D 打样路线。母版按头顶和左右脸注册三块输入区，按下就有局部形变，移动后可连续摸头或揉脸。晃动和语音从触达前的已呈现帧查找后续视频。附带的两个 24 帧视频用现有角色渲染器烘焙，六个模型工位保持空置。23 项 Node 回归通过；Chromium 的 390 与 1152 像素视口验证了从真实小样中途取帧并导出。制作 CLI 可以从参考图出工单、把准备好的素材组包、核对媒体规格和 SHA-256。
+
+[详细设计、模型候选与本次验证](window-animation/README.md) · [触区校准](https://doyoulikelin-wq.github.io/Luis/development-paths/window-animation/demo.html) · [晃动 / 语音续片演示](https://doyoulikelin-wq.github.io/Luis/development-paths/window-animation/continuation.html) · [示例角色清单](window-animation/example/character.json)
+
+本目录每次更新都要在同一提交同步本 README，记录改动、验证结果和复现入口。窗口动画的详细契约随对应实现一起修订。[目录维护约定](AGENTS.md)
+
 ## 路线对照
 
 | 决策项 | A · Tripo 建模与实时 3D 骨骼 | B · 预生成动作视频与状态切换 | C · 序列帧动画与图集 |
@@ -28,7 +36,9 @@ Luis 首版在固定窗口里展示上半身角色。用户应能看到它待机
 
 **从三个姿态开始。** 先定「中性」「抬手」「聆听」三张标准姿态图，锁定相机、脸的位置、双手范围、背景与照明。把挥手拆成「中性→抬手」「抬手循环」「抬手→中性」。需要打断时再增加「抬手→聆听」。相邻片段复用同一张锚图，并检查接缝前后几帧的手腕速度、运动方向与停顿。两段各自保留同一停留帧还可能多停一拍。六个状态全互连需 30 条有向过渡，围绕一个中性姿态往返只需 10 条，但经中性绕行会延迟反应。把新边优先留给频繁发生的打断。
 
-**H3 和首尾帧控制是两个制作节点。** H3 可用参考图、动作视频和指令替换主体。已核对的 v2.51 短片分支产出无透明通道的 H.264 MP4，沿用母片音轨。长片分支的重叠帧用于接续同次表演。需要独立指定单段两个端点时，可试支持 first/last frame 的 Wan FLF2V，或从受控母片制作进出段。社区 dsh-pet 对入睡、循环与醒来已有类似制作约定，播放器另行处理取消、抢占和切片。其固定版本的 WebM 目录含 114 段、合计 55.2 MiB，可作内容库规模参照。H3 的开放权重和输出有地域限制，按拟发行地区核实。[H3 工作流](https://github.com/LoveWood233/ComfyUI-H3-Subject-Replace/tree/eb0920225a7c402d82586e20791fd69f931b1052) · [H3 权重协议](https://huggingface.co/MiniMaxAI/MiniMax-H3/blob/main/LICENSE) · [Wan FLF2V](https://github.com/Wan-Video/Wan2.1#run-first-last-frame-to-video-generation) · [dsh-pet 制作规范](https://github.com/PC2005-cloud/dsh-pet/blob/fb38ce620576f5ed3735a99536d2b1a4a9eb313f/MAKE-YOUR-OWN-PET.md#L19-L29) · [其资产树](https://api.github.com/repos/PC2005-cloud/dsh-pet/git/trees/fb38ce620576f5ed3735a99536d2b1a4a9eb313f?recursive=1)
+**H3 和首尾帧控制是两个制作节点。** H3 可用参考图、动作视频和指令替换主体。已核对的 v2.51 短片分支产出无透明通道的 H.264 MP4，沿用母片音轨。长片分支的重叠帧用于接续同次表演。更新版 H3 短片工作流可通过 648/649 输入首尾引导图，仍需提供源动作视频。只有两张端点图时可评估 Wan FLF2V。两条路线都要复验编码后的首尾和邻近帧。[H3 端点操作说明](https://github.com/LoveWood233/ComfyUI-H3-Subject-Replace#给短片指定首帧和尾帧)
+
+社区 dsh-pet 对入睡、循环与醒来已有类似制作约定，播放器另行处理取消、抢占和切片。其固定版本的 WebM 目录含 114 段、合计 55.2 MiB，可作内容库规模参照。H3 的开放权重和输出有地域限制，按拟发行地区核实。[H3 工作流](https://github.com/LoveWood233/ComfyUI-H3-Subject-Replace/tree/eb0920225a7c402d82586e20791fd69f931b1052) · [H3 权重协议](https://huggingface.co/MiniMaxAI/MiniMax-H3/blob/main/LICENSE) · [Wan FLF2V](https://github.com/Wan-Video/Wan2.1#run-first-last-frame-to-video-generation) · [dsh-pet 制作规范](https://github.com/PC2005-cloud/dsh-pet/blob/fb38ce620576f5ed3735a99536d2b1a4a9eb313f/MAKE-YOUR-OWN-PET.md#L19-L29) · [其资产树](https://api.github.com/repos/PC2005-cloud/dsh-pet/git/trees/fb38ce620576f5ed3735a99536d2b1a4a9eb313f?recursive=1)
 
 | 触发 | 建议调度 | 用户容易察觉的缺陷 |
 | --- | --- | --- |

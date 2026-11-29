@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>窗口角色 · 触摸演示</title>
+  <link rel="stylesheet" href="./demo.css">
+  <script type="module" src="./demo.mjs"></script>
+</head>
+<body>
+  <main>
+    <nav aria-label="动画实验"><a href="../../platform/web/window/">Luis 角色小窗</a><a href="./continuation.html">非触屏续片 →</a></nav>
+    <header>
+      <h1>趴窗角色触摸演示</h1>
+      <p>按窗顶摸头，按左右边缘戳脸。手指滑过阈值后，角色会跟着手指的方向动。</p>
+    </header>
+    <div class="layout">
+      <figure>
+        <div id="surface" tabindex="0" role="group" aria-label="角色互动窗" aria-describedby="key-help">
+          <canvas id="actor" width="570" height="475" aria-label="窗口角色净画面"></canvas>
+          <svg id="guides" viewBox="0 0 570 475" aria-hidden="true">
+            <g id="zones"></g>
+            <g id="trace" hidden><path></path><circle r="6"></circle></g>
+          </svg>
+        </div>
+        <figcaption>虚线是可按下的位置，圆点是受力部位。左右以观看者为准，窗沿和双手保持固定。</figcaption>
+      </figure>
+      <aside>
+        <div class="status"><span>当前动作</span><strong id="state" role="status" aria-live="polite">载入角色中</strong><output id="metrics"></output></div>
+        <button id="guides-toggle" type="button" aria-pressed="true">显示触区与作用点</button>
+        <div class="keys"><b>键盘预览起点</b><div id="choices"></div></div>
+        <p id="key-help">选择起点后按住空格，按方向键滑动，放开空格回位。画布获得焦点时也可以用 1、2、3 切换起点。</p>
+      </aside>
+    </div>
+  </main>
+</body>
+</html>

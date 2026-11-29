@@ -1,0 +1,138 @@
+// Node 20+. A job plan needs only Node. Packaging verifies decodable media with ffprobe.
+import { createHash } from 'node:crypto';
+import { spawnSync } from 'node:child_process';
+import { tmpdir } from 'node:os';
+import { validateTouchZones } from './touch.mjs';
+import { mkdir, mkdtemp, readFile, realpath, rename, rm, stat, writeFile } from 'node:fs/promises';
+import path from 'node:path';
+
+const sha = bytes => createHash('sha256').update(bytes).digest('hex');
+const loadJSON = async file => JSON.parse(await readFile(file,'utf8'));
+const fail = message => { throw new Error(message); };
+const order = ['masterImage','visibleMask','hiddenFill','rigAnchors','eventVideo','endpointVideo'];
+const nonempty = value => typeof value === 'string' && value.trim().length > 0;
+
+async function plan(reference) {
+  const models = await loadJSON(new URL('./models.json', import.meta.url));
+  const bytes = await readFile(reference);
+  if (!bytes.length) fail('参考图为空');
+  return {
+    schema:'luis.window-animation.work-plan.v1',
+    reference:{name:path.basename(reference),sha256:sha(bytes)},
+    steps:order.map(id=>{
+      const slot=models.slots[id];
+      return {id,selectedModel:slot.model,state:slot.model?'adapter-required':'awaiting-manual-input-or-model',
+        inputs:slot.requiredInputs,optionalInputs:slot.optionalInputs ?? [],outputs:slot.outputs,
+        candidates:slot.candidates,manual:slot.manualFallback,acceptance:slot.acceptance};
+    })
+  };
+}
+
+function validateCharacter(m) {
+  if (m?.schema !== 'luis.window-animation.v1' || !nonempty(m.characterId) || !nonempty(m.version)) fail('角色格式、ID 或版本无效');
+  if (![m.canvas?.width,m.canvas?.height].every(n=>Number.isSafeInteger(n)&&n>0)) fail('画布尺寸无效');
+  validateTouchZones(m.touchZones);
+  const ttl = m.interruptRules?.eventTtlMs;
+  if (!Array.isArray(m.motions) || !Number.isFinite(ttl) || ttl<=0 || ttl>2147483647) fail('动作或打断配置无效');
+  const edges=new Set();
+  for(const edge of m.motions){
+    if(!nonempty(edge?.event) || !nonempty(edge.entryMotion) || !Number.isSafeInteger(edge.frames) || edge.frames<2 ||
+      !Number.isFinite(edge.fps) || edge.fps<=0 || !Number.isInteger(edge.firstNovelFrame) ||
+      edge.firstNovelFrame<=0 || edge.firstNovelFrame>=edge.frames) fail('动作时序无效');
+    const key=JSON.stringify([edge.event,edge.entry,edge.entryMotion]);
+    if(edges.has(key)) fail('动作入口重复 '+key);
+    edges.add(key);
+  }
+}
+
+async function getAsset(root, name, extension) {
+  if(typeof name!=='string' || !name.endsWith(extension) ||
+    !name.split('/').every(part=>/^[a-z\d_-][a-z\d_.-]*$/i.test(part))) fail('非法资产路径 '+name);
+  const file=await realpath(path.join(root,name));
+  if(!file.startsWith(root+path.sep)) fail('资产越出角色目录 '+name);
+  return readFile(file);
+}
+// ffprobe needs random access for standard MP4 files with their index at the end.
+// Probe a seekable copy of the exact bytes that will be hashed and packaged.
+async function probeMedia(bytes, scratchPath, name) {
+  await writeFile(scratchPath, bytes);
+  const result = spawnSync(process.env.FFPROBE || 'ffprobe', [
+    '-v','error','-err_detect','crccheck+explode','-select_streams','v:0','-count_frames',
+    '-show_entries','stream=codec_name,width,height,avg_frame_rate,nb_read_frames:format=format_name',
+    '-of','json',scratchPath,
+  ], {encoding:'utf8'});
+  if (result.error) throw result.error;
+  if (result.status!==0 || result.stderr.trim()) fail('媒体解码失败 '+name+' '+result.stderr.trim());
+  const data=JSON.parse(result.stdout);
+  if (!data.streams?.[0]) fail('媒体没有画面 '+name);
+  return {stream:data.streams[0], formats:data.format.format_name.split(',')};
+}
+
+function checkVideo(probe, canvas, edge) {
+  const {stream,formats}=probe;
+  const [num,den]=stream.avg_frame_rate.split('/').map(Number);
+  const rate=num/den;
+  const fits=(encoded,visible)=>encoded===visible || encoded===Math.ceil(visible/2)*2;
+  if(!formats.includes('mp4') || stream.codec_name!=='h264' || !fits(stream.width,canvas.width) ||
+     !fits(stream.height,canvas.height) || Number(stream.nb_read_frames)!==edge.frames ||
+     !Number.isFinite(rate) || Math.abs(rate-edge.fps)>0.001) fail('视频编码、尺寸、帧数或帧率不匹配 '+edge.clip);
+}
+async function collect(input){
+  const root=await realpath(path.dirname(input));
+  const m=await loadJSON(input);
+  validateCharacter(m);
+  const assets=new Map();
+  const probes=new Map();
+  const scratch=await mkdtemp(path.join(tmpdir(),'luis-media-probe-'));
+  try {
+    for(const name of new Set([m.portrait,...m.motions.flatMap(e=>[e.entry,e.exit])])){
+      const bytes=await getAsset(root,name,'.png');
+      const {stream}=await probeMedia(bytes,path.join(scratch,'frame.png'),name);
+      if(stream.codec_name!=='png' || Number(stream.nb_read_frames)!==1 ||
+         stream.width!==m.canvas.width || stream.height!==m.canvas.height) fail('PNG 或登记尺寸无效 '+name);
+      assets.set(name,bytes);
+    }
+    for(const edge of m.motions){
+      if (!probes.has(edge.clip)) {
+        const bytes=await getAsset(root,edge.clip,'.mp4');
+        probes.set(edge.clip,await probeMedia(bytes,path.join(scratch,'clip.mp4'),edge.clip));
+        assets.set(edge.clip,bytes);
+      }
+      checkVideo(probes.get(edge.clip),m.canvas,edge);
+    }
+  } finally {
+    await rm(scratch,{recursive:true,force:true});
+  }
+  const checksums=Object.fromEntries([...assets].map(([name,bytes])=>[name,sha(bytes)]));
+  return {manifest:m,assets,checksums};
+}
+async function pack(input,output){
+  const {manifest,assets,checksums}=await collect(input);
+  const target=path.resolve(output);
+  if(await stat(target).then(()=>true,e=>{if(e.code==='ENOENT')return false;throw e;})) fail('输出目录已存在 '+target);
+  await mkdir(path.dirname(target),{recursive:true});
+  const stage=await mkdtemp(path.join(path.dirname(target),'.luis-window-'));
+  try{
+    for(const [name,bytes] of assets){
+      const dst=path.join(stage,name);await mkdir(path.dirname(dst),{recursive:true});await writeFile(dst,bytes);
+    }
+    await writeFile(path.join(stage,'manifest.json'),JSON.stringify({...manifest,checksums},null,2)+'\n');
+    await rename(stage,target);
+    return {directory:target,assets:assets.size};
+  }finally{await rm(stage,{recursive:true,force:true});}
+}
+async function verify(manifestFile){
+  const {manifest,checksums}=await collect(manifestFile);
+  if(!manifest.checksums || Object.keys(manifest.checksums).length!==Object.keys(checksums).length ||
+    Object.entries(checksums).some(([name,digest])=>manifest.checksums[name]!==digest)) fail('交付包 SHA-256 校验失败');
+  return {verified:true,characterId:manifest.characterId,version:manifest.version,assets:Object.keys(checksums).length};
+}
+const [command,...args]=process.argv.slice(2);
+try {
+  let result;
+  if(command==='plan' && args.length===1) result=await plan(args[0]);
+  else if(command==='pack' && args.length===2) result=await pack(...args);
+  else if(command==='verify' && args.length===1) result=await verify(args[0]);
+  else fail('Usage: node pipeline.mjs plan REFERENCE_IMAGE | pack CHARACTER_JSON NEW_DIR | verify MANIFEST_JSON');
+  console.log(JSON.stringify(result,null,2));
+}catch(error){console.error(error.message);process.exitCode=1;}

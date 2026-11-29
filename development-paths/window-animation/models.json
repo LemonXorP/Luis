@@ -1,0 +1,169 @@
+{
+  "schemaVersion": 1,
+  "verifiedOn": "2026-11-29",
+  "selection": "每个 model 独立留空。人工可交付相同产物。candidates 记录可评估的候选及其已公开输入能力；指定候选 ID 只表示选型，执行仍需接入适配器。各步骤的输出经过对齐和审核后才进入下一步。",
+  "slots": {
+    "masterImage": {
+      "label": "参考图生成趴窗母版",
+      "model": null,
+      "requiredInputs": ["referenceImage", "compositionBrief", "identityNotes", "canvasSpec"],
+      "optionalInputs": ["windowPoseGuide"],
+      "outputs": ["neutralMaster", "referenceToMasterTransform"],
+      "candidates": ["qwen-image-edit-2511", "flux-kontext-dev"],
+      "acceptance": "接受审核选定的正视无损母版与取景信息。检查两只手都搭在同一窗沿、饰品方向、黑背景以及戒面大小下的可读性。",
+      "manualFallback": "原画按参考图重绘，或导入已经确认的趴窗母版，记录构图和镜像情况。"
+    },
+    "visibleMask": {
+      "label": "逐层划出可见部件",
+      "model": null,
+      "requiredInputs": ["neutralMaster", "layerNames"],
+      "optionalInputs": ["positivePoints", "negativePoints", "boxes", "previousMask"],
+      "outputs": ["visibleLayerMasks", "occlusionOrder"],
+      "candidates": ["sam2.1-hiera-large"],
+      "acceptance": "遮罩与母版同坐标。分别核查眼、额发、手指等相交轮廓；美术标明部件名和遮挡次序。",
+      "manualFallback": "用笔刷或矢量路径描出每个部件的可见轮廓，逐层写入前后顺序。"
+    },
+    "hiddenFill": {
+      "label": "补画移动后会显露的底层",
+      "model": null,
+      "requiredInputs": ["neutralMaster", "targetLayer", "revealMask", "fillBrief"],
+      "optionalInputs": ["protectedMask", "colorSwatches"],
+      "outputs": ["completedLayerImage"],
+      "candidates": ["sdxl-inpaint-01"],
+      "acceptance": "只取允许补画区域，把生成区域合成回原坐标，保留已批准像素。在四向极限位移及半眨眼时检查接缝、透黑、重影。",
+      "manualFallback": "手绘虹膜后方眼白、刘海下的肤色、指缝及袖口；以同画布 RGBA 交件。"
+    },
+    "rigAnchors": {
+      "label": "定位锚点并完成局部绑定",
+      "model": null,
+      "requiredInputs": ["neutralMaster", "approvedLayers", "landmarkNames", "canvasSpec"],
+      "optionalInputs": ["approvedLandmarkOverrides"],
+      "outputs": ["anchors", "touchZones", "weights", "fixedContacts"],
+      "candidates": ["qwen2.5-vl-7b-points"],
+      "acceptance": "坐标转换回母版并逐点复核。头顶、观看者左右脸的受力点和边缘起手矩形分别标注。固定两手与窗沿并实际拖动，校验局部权重。",
+      "manualFallback": "技术美术直接在母版点取地标，手绘权重和边界。按同一套手势预览调校，不需要视觉模型。"
+    },
+    "eventVideo": {
+      "label": "从触达前已呈现帧生成动作",
+      "model": null,
+      "requiredInputs": ["presentedParentFrame", "parentFrameMetadata", "actionBrief", "canvasSpec"],
+      "optionalInputs": ["recentMotion", "identityReference", "exitPose"],
+      "outputs": ["reactionClip", "entryExitEvidence"],
+      "candidates": ["wan2.2-i2v-a14b", "cogvideox-5b-i2v"],
+      "acceptance": "保留输入父帧及版本，检查解码后的首几帧与父段末几帧。后台可保留速度与出口作为审核条件；仅把候选明确接受的控制量传给模型。",
+      "manualFallback": "以该父帧为起点，由动画师制作短片或导入同一入口的已审片。没有合格片时记录未播并保留本地互动。"
+    },
+    "endpointVideo": {
+      "label": "可选的首尾约束与归位过渡",
+      "model": null,
+      "requiredInputs": ["presentedParentFrame", "parentFrameMetadata", "targetExitFrame", "actionBrief", "canvasSpec"],
+      "optionalInputs": ["recentMotion", "identityReference", "sourceMotionVideo"],
+      "outputs": ["endpointConditionedClip", "entryExitEvidence"],
+      "candidates": ["wan2.1-flf2v-720p", "h3-subject-replace-short"],
+      "acceptance": "有明确出口时，可用本工序替代单首图续片，或另做一个归位桥段。将解码后的入口、出口及其相邻帧与上下段逐帧对照，检验速度和方向。",
+      "manualFallback": "逐帧绘制可接回中性姿势的收势，或用已有分层资产烘焙，经审核后导入。"
+    }
+  },
+  "candidates": {
+    "qwen-image-edit-2511": {
+      "name": "Qwen-Image-Edit-2511",
+      "kind": "model",
+      "nativeInputs": ["一张或多张参考图", "文字编辑指令"],
+      "nativeOutputs": ["编辑后的候选图像"],
+      "limits": "可把角色图、趴窗草图与姿势说明一起输入。视角、窗沿接触关系、身份细节需要选稿；取景变换与分层需另外制作。",
+      "source": "https://github.com/QwenLM/Qwen-Image",
+      "modelCard": "https://huggingface.co/Qwen/Qwen-Image-Edit-2511",
+      "codeLicense": {"name": "Apache-2.0（Diffusers 推理代码）", "source": "https://github.com/huggingface/diffusers/blob/main/LICENSE"},
+      "weightsLicense": {"name": "Apache-2.0", "source": "https://huggingface.co/Qwen/Qwen-Image-Edit-2511"}
+    },
+    "flux-kontext-dev": {
+      "name": "FLUX.1 Kontext [dev]",
+      "kind": "model",
+      "nativeInputs": ["参考图", "文字编辑指令"],
+      "nativeOutputs": ["编辑后的候选母版"],
+      "limits": "首轮用于与 Qwen 同图同工单比较脸形、饰品和两手扣窗成功率。权重使用按 dev 授权核对。",
+      "source": "https://github.com/black-forest-labs/flux",
+      "modelCard": "https://huggingface.co/black-forest-labs/FLUX.1-Kontext-dev",
+      "codeLicense": {"name":"Apache-2.0", "source":"https://github.com/black-forest-labs/flux"},
+      "weightsLicense": {"name":"FLUX.1 [dev] Non-Commercial License", "source":"https://huggingface.co/black-forest-labs/FLUX.1-Kontext-dev"}
+    },
+    "cogvideox-5b-i2v": {
+      "name": "CogVideoX-5B-I2V",
+      "kind": "model",
+      "nativeInputs": ["首图", "动作提示词"],
+      "nativeOutputs": ["图生视频帧"],
+      "limits": "与 Wan 使用同一父帧作对照。归位、固定窗沿与下段方向须逐段验收；模型自己的输出规格须适配角色包时基与取景。",
+      "source": "https://github.com/zai-org/CogVideo",
+      "modelCard": "https://huggingface.co/zai-org/CogVideoX-5b-I2V",
+      "codeLicense": {"name":"Apache-2.0", "source":"https://github.com/zai-org/CogVideo/blob/main/LICENSE"},
+      "weightsLicense": {"name":"CogVideoX LICENSE（5B I2V）", "source":"https://huggingface.co/zai-org/CogVideoX-5b-I2V#model-license"}
+    },
+    "sam2.1-hiera-large": {
+      "name": "SAM 2.1 Hiera Large",
+      "kind": "model",
+      "nativeInputs": ["RGB 母版", "前景/背景点或部件框，可追加前次遮罩提示"],
+      "nativeOutputs": ["候选可见遮罩和预测质量分数"],
+      "limits": "部件名、图层先后和不可见区域须另行提供。细发、眼线、指缝的分割边缘需要人工修整；分割概率需加工为美术遮罩。",
+      "source": "https://github.com/facebookresearch/sam2",
+      "modelCard": "https://huggingface.co/facebook/sam2.1-hiera-large",
+      "codeLicense": {"name": "Apache-2.0（SAM 2 主代码）", "source": "https://github.com/facebookresearch/sam2#license"},
+      "weightsLicense": {"name": "Apache-2.0", "source": "https://huggingface.co/facebook/sam2.1-hiera-large"}
+    },
+    "sdxl-inpaint-01": {
+      "name": "SDXL 1.0 Inpainting 0.1",
+      "kind": "model",
+      "nativeInputs": ["原图", "需要重绘的遮罩", "补画描述"],
+      "nativeOutputs": ["补画候选图像"],
+      "limits": "遮挡区由模型推测。只回贴选定区域，原画中已确认的眼睛、发饰和窗沿继续使用原像素。模型卡将预期用途列为研究。",
+      "source": "https://huggingface.co/diffusers/stable-diffusion-xl-1.0-inpainting-0.1",
+      "modelCard": "https://huggingface.co/diffusers/stable-diffusion-xl-1.0-inpainting-0.1",
+      "codeLicense": {"name": "Apache-2.0（Diffusers）", "source": "https://github.com/huggingface/diffusers/blob/main/LICENSE"},
+      "weightsLicense": {"name": "CreativeML Open RAIL++-M（含用途条件）", "source": "https://huggingface.co/stabilityai/stable-diffusion-xl-base-1.0/blob/main/LICENSE.md"}
+    },
+    "qwen2.5-vl-7b-points": {
+      "name": "Qwen2.5-VL-7B-Instruct",
+      "kind": "model",
+      "nativeInputs": ["角色母版", "待定位部件列表及所求坐标格式"],
+      "nativeOutputs": ["含候选点或框坐标的文本"],
+      "limits": "仅作为可见地标初标。解析原始坐标、还原模型缩放、标明左右；再手工确定受力区、遮挡部位、网格权重与固定支点。对新 Q 版脸型的精度待测。",
+      "source": "https://huggingface.co/Qwen/Qwen2.5-VL-7B-Instruct#key-enhancements",
+      "modelCard": "https://huggingface.co/Qwen/Qwen2.5-VL-7B-Instruct",
+      "codeLicense": {"name": "Apache-2.0（Transformers）", "source": "https://github.com/huggingface/transformers/blob/main/LICENSE"},
+      "weightsLicense": {"name": "Apache-2.0（指定 7B 版本）", "source": "https://huggingface.co/Qwen/Qwen2.5-VL-7B-Instruct"}
+    },
+    "wan2.2-i2v-a14b": {
+      "name": "Wan2.2 I2V-A14B",
+      "kind": "model",
+      "nativeInputs": ["一张起始图", "动作提示词"],
+      "nativeOutputs": ["图生视频候选"],
+      "limits": "官方 I2V 入口示范单图与提示词，列出 480P、720P。前几帧的光流、双手遮罩、另一张身份图及独立尾图均不能在此入口假定成原生控制；首尾一致性、相机稳定和可接受耗时需打样。",
+      "source": "https://github.com/Wan-Video/Wan2.2",
+      "modelCard": "https://huggingface.co/Wan-AI/Wan2.2-I2V-A14B",
+      "codeLicense": {"name": "Apache-2.0", "source": "https://github.com/Wan-Video/Wan2.2/blob/main/LICENSE.txt"},
+      "weightsLicense": {"name": "Apache-2.0", "source": "https://huggingface.co/Wan-AI/Wan2.2-I2V-A14B"}
+    },
+    "wan2.1-flf2v-720p": {
+      "name": "Wan2.1 FLF2V-14B-720P",
+      "kind": "model",
+      "nativeInputs": ["首图", "尾图", "动作提示词"],
+      "nativeOutputs": ["受首尾图约束的视频候选"],
+      "limits": "官方 FLF2V 提供 720P 面积档位，按输入图比例构图。两端给图仍需检查解码像素、邻近帧速度、指尖和窗沿；出口需在上游先确定。",
+      "source": "https://github.com/Wan-Video/Wan2.1",
+      "modelCard": "https://huggingface.co/Wan-AI/Wan2.1-FLF2V-14B-720P",
+      "codeLicense": {"name": "Apache-2.0", "source": "https://github.com/Wan-Video/Wan2.1/blob/main/LICENSE.txt"},
+      "weightsLicense": {"name": "Apache-2.0", "source": "https://huggingface.co/Wan-AI/Wan2.1-FLF2V-14B-720P"}
+    },
+    "h3-subject-replace-short": {
+      "name": "ComfyUI H3 人物替换 v2.51 · 短片工作流",
+      "kind": "workflow",
+      "additionalRequiredInputs": ["identityReference", "sourceMotionVideo"],
+      "nativeInputs": ["角色身份图", "已有动作源视频", "替换提示词", "可选独立首图和尾图"],
+      "nativeOutputs": ["沿用源表演的替换短片"],
+      "limits": "本工序需启用短片首尾引导。项目的 215 接身份图、286 接源视频、648/649 分别控制首尾姿势，默认旁路。短片在裁帧后、编码前固定所选端点，压缩和相邻帧仍要复核。长片循环另有路径。仅持有一张事件父帧时选用其他候选。",
+      "source": "https://github.com/LoveWood233/ComfyUI-H3-Subject-Replace",
+      "modelCard": null,
+      "codeLicense": {"name": "组合工作流和外部自定义节点需按组件核对，未确认整套统一授权", "source": "https://github.com/LoveWood233/ComfyUI-H3-Subject-Replace"},
+      "weightsLicense": {"name": "多来源权重，包括混合主模型、LoRA、编码器及 VAE；整体授权未核实", "source": "https://github.com/LoveWood233/ComfyUI-H3-Subject-Replace#首次运行需要补齐的模型"}
+    }
+  }
+}

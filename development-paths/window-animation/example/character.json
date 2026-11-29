@@ -1,0 +1,17 @@
+{
+  "schema": "luis.window-animation.v1",
+  "characterId": "blue-companion",
+  "version": "0.1.0",
+  "canvas": { "width": 570, "height": 475 },
+  "portrait": "idle.png",
+  "touchZones": [
+    { "id": "head", "rect": [0.16, 0, 0.84, 0.30], "anchor": [0.480, 0.310] },
+    { "id": "left", "rect": [0, 0.47, 0.27, 0.84], "anchor": [0.387, 0.813] },
+    { "id": "right", "rect": [0.73, 0.47, 1, 0.84], "anchor": [0.632, 0.789] }
+  ],
+  "motions": [
+    { "event": "motion.shake", "clip": "shake.mp4", "entry": "idle.png", "exit": "idle.png", "fps": 24, "frames": 24, "entryMotion": "still", "firstNovelFrame": 1, "source": "procedural-reference" },
+    { "event": "voice.start", "clip": "listen.mp4", "entry": "idle.png", "exit": "idle.png", "fps": 24, "frames": 24, "entryMotion": "still", "firstNovelFrame": 1, "source": "procedural-reference" }
+  ],
+  "interruptRules": { "touchOwnsIdle": true, "eventTtlMs": 1500, "touchReturnMs": 180, "videoTouch": "at-idle-exit" }
+}

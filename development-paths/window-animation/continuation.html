@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>窗口角色 · 尾帧续片</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./demo.css">
+  <style>
+    .actions{display:flex;flex-wrap:wrap;gap:8px}.actions button:first-child{border-color:#337a89}
+    #actor-window{display:block;width:100%;height:auto;background:#000;border-radius:8px;touch-action:none;user-select:none}
+    #details{display:grid;gap:8px;margin:0;width:100%}#details div{border-bottom:1px solid #cfdae0;padding-bottom:8px}
+    #details dt{font-size:13px;color:#4b6372}#details dd{margin:.2em 0 0;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+    .subtle{font-size:13px}.more{margin-top:16px}.log{margin:8px 0 0;padding-left:1.4em;color:#3b5564}
+    .log li{padding-bottom:4px}button:disabled{opacity:.55;cursor:default}
+    #order{color:#1b607b}#screen-status{margin-top:9px}aside{gap:13px}
+  </style>
+  <script type="module" src="./continuation-demo.mjs"></script>
+</head>
+<body><main>
+  <nav><a href="https://github.com/doyoulikelin-wq/Luis/tree/main/development-paths">Luis / 动画路线</a><a id="touch-link" href="./demo.html">触区校准 →</a></nav>
+  <header><h1>触达以后，接哪一帧</h1>
+    <p>静息时可在窗顶按头、两侧戳脸并滑动。用按钮模拟晃动或开口，角色会从当前画面寻找可接的短片。播放中再触发一次，可查看那一刻的父帧。</p></header>
+  <div class="layout">
+    <figure><canvas id="actor-window" width="570" height="475" aria-label="趴窗角色，静息时可按头或揉脸"></canvas>
+      <figcaption id="screen-status">读取角色包……</figcaption></figure>
+    <aside>
+      <div class="actions"><button id="shake" disabled>模拟晃动</button><button id="voice" disabled>模拟开口</button><button id="cancel" disabled>取消待播</button></div>
+      <p class="subtle">按 S 或 V 也可触发。可边按住角色边按键，检查触摸优先；播放中的片段在合格出口归位。</p>
+      <div class="status"><span>最近一次非触屏事件</span><strong id="state" role="status">尚未触发</strong><output id="reason"></output></div>
+      <dl id="details"><div><dt>触达前的来源与呈现时间</dt><dd id="parent">—</dd></div>
+        <div><dt>父帧 RGBA · SHA-256</dt><dd id="hash">—</dd></div>
+        <div><dt>解码接缝检查</dt><dd id="quality">等待动作</dd></div></dl>
+      <a id="order" hidden download>下载此次工单（含父帧 PNG）</a>
+    </aside>
+  </div>
+  <details class="more"><summary>查看事件记录与核对方式</summary>
+    <p class="subtle">两段样片由本地角色参数烘焙。浏览器读取 MP4 并将实际解码帧逐帧画入窗口。事件时钟采用本地单调时钟。归位时先呈现经验证的视频末帧，再绘制清单指定的无损出口图。工单里的 PNG 保留触达时最新一张已提交画布，设备实际发光时间尚需真机校准。</p>
+    <ol class="log" id="log"></ol>
+  </details>
+</main></body></html>
