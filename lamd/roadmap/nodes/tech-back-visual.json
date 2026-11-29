@@ -34,15 +34,15 @@
       },
       {
         "title": "04B 绑定 Live2D Cubism",
-        "status": "已有 PSD、六参数驱动和预检 · 杏栗模型待交",
+        "status": "官方 Mark 原生网格已实测 · 杏栗 Cubism 模型待交",
         "method": "输入同一张经审母版及分层稿，在 Cubism Editor 内单独为前发、两颊建立 ArtMesh 与变形器，设置中性和正负限位关键形态。眼睛、双手指组和窗沿使用固定或独立的网格，避免共用会移动它们的父变形器。导出角色自己的模型与纹理，由 Web 端把同一触摸姿态映射到该模型实际定义的参数。",
-        "delivery": "工作台提供杏栗同源分层 PSD、六参数绑定表和本地导出目录预检。Cubism 的 Mark 示例已核对 12 份文件的引用和摘要。杏栗建模后须交 .model3.json、.moc3、纹理和参数映射，在带 Cubism Core 的 SDK 宿主内加载。审核中性与母版的差异，用同一触摸轨迹检查网格翻折、遮挡、手窗稳定及回中。杏栗的真实 Cubism 模型与 SDK 画面尚待验收。"
+        "delivery": "工作台提供杏栗同源分层 PSD、六参数绑定表和本地导出目录预检。Cubism 的 Mark 示例已核对 12 份文件的引用和摘要。杏栗建模后须交 .model3.json、.moc3、纹理和参数映射，在带 Cubism Core 的 SDK 宿主内加载。审核中性与母版的差异，用同一触摸轨迹检查网格翻折、遮挡、手窗稳定及回中。杏栗的真实 Cubism 模型与 SDK 画面尚待验收。 本轮在 Cubism Core 5.1.0 中直接载入 Mark.moc3。前发、眼球与头部三路参数分别在 30/60 Hz 驱动 1,703 个顶点，三路均有响应，保持、回中和同刻跨采样率偏差均为零。该项目独立记录原生参数到网格，未开启物理或动作混合。"
       },
       {
         "title": "05 回放触摸并测量变形",
-        "status": "杏栗本地分层 36/36 个姿势通过几何筛查",
-        "method": "输入已绑定角色、触区和轨迹。按观看者方向，以画布左上为原点标出三个起手区。头顶 u=0.16–0.84、v=0–0.30，左颊 u=0–0.27、右颊 u=0.73–1，两侧 v=0.47–0.84。点按或长按保持压姿，滑动到门槛再沿同一区摸或揉。240 × 200 CSS 像素窗口的门槛为 7 像素。普通与极限姿势分别测可见受力区三角形的有向面积和拉伸比，并逐像素比较固定区与回中帧。",
-        "delivery": "交触区示意、真实拖动实帧、极限姿势和逐项报告。旧版左颊向内拖 30 CSS 像素时出现 24 个折叠或退化三角形、1,440 个正向三角形拉伸比 ≥3。杏栗 v0.1.1 在 36 个姿势中两项均为 0，最小面积比 0.4431，最大拉伸比 2.3395。三颗雀斑位移的最大差为 0.33 设计像素。真人原速盲审与戒指实机复核待做。"
+        "status": "杏栗 30/60 Hz 连续回放已测 · 影片可逐段检查",
+        "method": "输入已绑定角色、触区和轨迹。按观看者方向，以画布左上为原点标出三个起手区。头顶 u=0.16–0.84、v=0–0.30，左颊 u=0–0.27、右颊 u=0.73–1，两侧 v=0.47–0.84。点按或长按保持压姿，滑动到门槛再沿同一区摸或揉。240 × 200 CSS 像素窗口的门槛为 7 像素。普通与极限姿势分别测可见受力区三角形的有向面积和拉伸比，并逐像素比较固定区与回中帧。 连续测试固定 42 个美术文件，在 Chromium 产品页以受控时钟和指针事件重放 7.70 秒。三张权重以外输入相同。按下静止 400 ms 后滑动并反向，另外测回弹中换侧、系统取消和区外起手。每个样本抓取实际 Canvas，检查局部响应、可见三角形折叠、固定区 RGBA 与回中时间。对照原速影片另收动作观感。",
+        "delivery": "交触区示意、真实拖动实帧、极限姿势和逐项报告。旧版左颊向内拖 30 CSS 像素时出现 24 个折叠或退化三角形、1,440 个正向三角形拉伸比 ≥3。杏栗 v0.1.1 在 36 个姿势中两项均为 0，最小面积比 0.4431，最大拉伸比 2.3395。三颗雀斑位移的最大差为 0.33 设计像素。真人原速盲审与戒指实机复核待做。 连续影片 2.70 秒可对照左颊内推特写。30 Hz 每版 232 帧，旧版折叠 50 帧、强拉伸 125 帧，修订版均为 0；60 Hz 每版 463 帧，对应 100/247 帧降至 0/0。修订版保持不漂移，手窗标注区变化 0 像素。180 ms 回位在 60 Hz 首次采到完整中性帧为 183.33 ms。附 MP4、逐帧 CSV、开源库与 Live2D 论文对照。"
       },
       {
         "title": "06 从非触屏事件前的帧续片",
@@ -59,6 +59,11 @@
     ],
     "sources": [
       {"label": "打开完整动画路线图", "url": "https://doyoulikelin-wq.github.io/Luis/development-paths/window-animation/route/"},
+      {"label": "第 05 步 · 播放摸头、揉脸、换侧和取消的对照影片", "url": "https://doyoulikelin-wq.github.io/Luis/development-paths/window-animation/motion-benchmark/"},
+      {"label": "第 05 步 · 互动开源库、研究基准、测量方法与复跑代码", "url": "https://github.com/doyoulikelin-wq/Luis/tree/main/development-paths/window-animation/motion-benchmark"},
+      {"label": "第 05 步 · 60 Hz 的 463 帧数据", "url": "https://doyoulikelin-wq.github.io/Luis/development-paths/window-animation/motion-benchmark/results-60hz.json"},
+      {"label": "第 04B 步 · 官方 Mark 的原生网格实测", "url": "https://doyoulikelin-wq.github.io/Luis/development-paths/window-animation/motion-benchmark/cubism/mark-results.json"},
+      {"label": "研究对照 · Bunraku 的 Live2D 关键形效果与拖动演示", "url": "https://bunraku-live2d.github.io/"},
       {"label": "第 02 步 · 社区提示词、模型匹配、原图与测试结果", "url": "https://doyoulikelin-wq.github.io/Luis/development-paths/window-animation/master-image/benchmark/community-test/"},
       {"label": "社区复测 B/C 最终取景图 · 真人匿名审核", "url": "https://doyoulikelin-wq.github.io/Luis/development-paths/window-animation/master-image/benchmark/community-test/delivery/review/"},
       {"label": "Codex 内置图像编辑器的社区身份卡方法 · 固定版本", "url": "https://github.com/hechucaixuanzhi/character-anchor-skill/blob/ad91076cd478a3331230958bc7ba31724ddd3d55/SKILL.md#L186-L226"},

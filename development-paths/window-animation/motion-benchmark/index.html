@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>摸头与揉脸 · 动作对照台</title>
+<style>
+:root{color-scheme:light;--ink:#142a24;--green:#00624c;--line:#cbd5c9;--paper:#f5f6ef}*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.65 "Source Sans 3","PingFang SC",system-ui,sans-serif}main{max-width:1080px;margin:auto;padding:28px clamp(16px,4vw,52px) 70px}header{border-bottom:1px solid var(--line);margin-bottom:20px}a{color:var(--green);text-underline-offset:3px}nav{display:flex;gap:20px;flex-wrap:wrap;font-size:.92rem}h1{font-size:clamp(2rem,5.2vw,3.7rem);letter-spacing:-.035em;line-height:1.12;margin:32px 0 12px}h2{font-size:clamp(1.4rem,3.5vw,2rem);margin:34px 0 10px;line-height:1.25}p{margin:8px 0 16px}figure{margin:0}video{background:#15241f;width:100%;height:auto;max-height:72vh;display:block;border-radius:6px}figcaption{margin:10px 0}.seek{border:0;padding:0;margin:12px 0}.seek legend{font-size:.9rem;font-weight:650;margin-bottom:4px}.seek button{appearance:none;cursor:pointer;border:1px solid #92a79a;background:white;color:var(--ink);font:inherit;font-size:.92rem;padding:.48em .8em;margin:0 4px 7px 0;border-radius:5px}.seek button:hover,.seek button:focus-visible{background:#e2efe5;border-color:var(--green)}table{width:100%;border-collapse:collapse;text-align:left;font-variant-numeric:tabular-nums}th,td{border-bottom:1px solid var(--line);padding:8px 10px}thead{background:#e6eddf}ul{padding-left:1.4em}li{margin:8px 0}.links{display:flex;gap:8px 19px;flex-wrap:wrap}.caption{color:#3b5348}.data{overflow-x:auto}footer{margin-top:30px;border-top:1px solid var(--line);padding-top:12px}@media(max-width:640px){main{padding-top:16px}h1{margin-top:22px}th,td{padding:6px;font-size:.85rem}video{max-height:none}}
+</style>
+</head>
+<body><main>
+<nav aria-label="技术路线"><a href="../route/#step-05">动画技术路线</a><a href="../demo.html?manifest=./examples/apricot/character.json">亲手试摸杏栗</a></nav>
+<header><h1>摸头与揉脸的动作对照</h1>
+<p>同一张杏栗母版，同一条触摸轨迹。看屏幕左侧的原始权重和右侧的修订权重怎样带动刘海、腮红与雀斑。</p></header>
+<figure>
+<video controls playsinline preload="metadata" width="960" height="720" poster="./film/poster.jpg" aria-label="杏栗新旧绑定并排触摸回放"><source src="./film/touch-comparison.mp4" type="video/mp4"></video>
+<figcaption class="caption">白圈是屏幕触点，绿色十字是母版受力位置。下排放大同一帧的局部。<a href="./film/touch-comparison.mp4">打开 MP4</a></figcaption></figure>
+<fieldset class="seek"><legend>暂停到指定动作</legend>
+<button type="button" data-time="0.90">0.90 秒 · 摸头</button><button type="button" data-time="2.70">2.70 秒 · 左颊内推</button><button type="button" data-time="4.50">4.50 秒 · 右颊雀斑</button><button type="button" data-time="6.00">6.00 秒 · 换侧</button><button type="button" data-time="6.90">6.90 秒 · 取消触摸</button><span id="seek-status" role="status"></span></fieldset>
+<section><h2>哪些帧发生了扭曲？</h2>
+<p>两版共用 42 个美术文件，仅更换头顶、左颊、右颊的三张权重图。网格折回或压成线记为折叠；正向三角形两个主轴的拉伸比达到 3，记为强拉伸。一帧可同时触发两项。</p>
+<div class="data"><table><thead><tr><th>采样与单版帧数</th><th>原版折叠帧</th><th>修订折叠帧</th><th>原版强拉伸帧</th><th>修订强拉伸帧</th></tr></thead><tbody>
+<tr><th>30 Hz · 232 帧</th><td>50</td><td>0</td><td>125</td><td>0</td></tr>
+<tr><th>60 Hz · 463 帧</th><td>100</td><td>0</td><td>247</td><td>0</td></tr></tbody></table></div>
+<p>60 Hz 下，修订版有 145 个稳定保持样本，逐像素比较均无漂移。两手、窗沿和眼睛的标注固定区变化为 0 像素。三次正常松手与一次系统取消后，首个完全回到静息画面的样本都在 183.33 毫秒。实际设备的延迟和真人对力度的评价仍待测量。</p>
+<div class="links"><a href="results-30hz.json">30 Hz 报告</a><a href="results-60hz.json">60 Hz 报告</a><a href="trajectory-60hz.csv">逐帧 CSV</a><a href="https://github.com/doyoulikelin-wq/Luis/tree/main/development-paths/window-animation/motion-benchmark">代码与复跑方法</a></div></section>
+<section><h2>Live2D 项目怎样驱动角色？</h2>
+<ul><li><strong>Cubism Web Framework / Samples</strong> 展示命中区域、拖动、参数、动作与渲染的接线。趴窗角色可用六个局部参数分别驱动前发与两颊，手指和窗沿不继承这些变形器。框架源码公开，Core 单独按专有许可提供。<a href="https://github.com/Live2D/CubismWebFramework/tree/5-r.5">框架源码</a> · <a href="https://github.com/Live2D/CubismWebSamples/blob/5-r.5/Samples/TypeScript/Demo/src/lapplive2dmanager.ts">官方触摸处理</a></li>
+<li><strong>pixi-live2d-display</strong> 提供 PixiJS 6 的 MIT 封装。可参考追视和命中事件，连续揉脸需要角色自己的参数和拖动映射。<a href="https://guansss.github.io/pixi-live2d-display/interactions/">交互 API</a> · <a href="https://github.com/guansss/pixi-live2d-display">项目与版本说明</a></li>
+<li><strong>Inochi2D</strong> 提供另一套分层、网格、参数与实时渲染工具，运行库使用 BSD-2-Clause。沿用同一份 PSD 时需要重新绑定为 Inochi2D 角色。<a href="https://github.com/Inochi2D/inochi2d">运行库</a> · <a href="https://github.com/Inochi2D/inochi-creator">绑定编辑器</a></li></ul>
+<p><strong>原生网格实测。</strong> 在 Cubism Core 5.1.0 中载入官方 Mark，连续驱动前发、眼球水平和头部水平。1,703 个顶点中，前发参数的最大位移为 16.74 模型画布像素。三路在保持、回零和 30/60 Hz 共同时间点的顶点误差均为 0。此项只测参数到网格；杏栗影片来自分层 Canvas，杏栗自己的 Cubism 绑定待交。<a href="cubism/mark-results.json">原生测量</a> · <a href="../live2d/">杏栗绑定交接</a></p></section>
+<section><h2>如何量动作方向和力度？</h2><p>Bunraku 的 Live2D 研究在 50 个留出角色上，把生成的顶点位移对齐画师关键形，测方向余弦和位移长度比。作者报告平均方向余弦 0.7676、幅度比中位数 1.234（理想值 1）。项目页可拖动滑杆看预渲染姿势。给杏栗补上画师认可的按压关键形后，可以用同样的方法给揉脸方向、深度打分。<a href="https://arxiv.org/html/2607.27348v1#S4.SS3">论文 §4.3、表 3</a> · <a href="https://bunraku-live2d.github.io/">拖动作者样例</a></p></section>
+<footer><a href="https://8.160.185.134/lamd/tech/backend#tech-back-visual">LAMD 后端技术路线</a></footer>
+</main><script>
+const player = document.querySelector('video');
+const source = player.querySelector('source').src;
+let download, selected = 0;
+function metadata() {
+  if (player.readyState >= 1) return Promise.resolve();
+  return new Promise((resolve, reject) => {
+    const finish = event => {
+      player.removeEventListener('loadedmetadata',finish);
+      player.removeEventListener('error',finish);
+      if (event.type === 'error') reject(player.error);
+      else resolve();
+    };
+    player.addEventListener('loadedmetadata',finish);
+    player.addEventListener('error',finish);
+  });
+}
+async function loadSeekableCopy() {
+  const response = await fetch(source);
+  if (!response.ok) throw Error('HTTP ' + response.status);
+  const bytes = await response.blob();
+  player.src = URL.createObjectURL(bytes);
+  player.load();
+  await metadata();
+}
+async function pauseAt(time) {
+  const request = ++selected;
+  player.pause();
+  try {
+    await metadata();
+    const ranges = player.seekable;
+    if (download || !ranges.length || ranges.end(ranges.length-1) < time) {
+      // A simple static server may only offer progressive playback.
+      download ??= loadSeekableCopy();
+      await download;
+    }
+    if (request === selected) player.currentTime = time;
+  } catch {
+    download = undefined;
+    document.querySelector('#seek-status').textContent = '此浏览器无法跳到指定帧，可使用“打开 MP4”播放。';
+  }
+}
+for (const button of document.querySelectorAll('button[data-time]')) {
+  button.addEventListener('click', () => pauseAt(Number(button.dataset.time)));
+}
+</script></body></html>

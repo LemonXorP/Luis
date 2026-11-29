@@ -4,6 +4,10 @@ Luis 首版在固定窗口里展示上半身角色。用户应能看到它待机
 
 **建议先用视频验证固定窗口的体验，同时把同一批画面导出为序列帧做对照。** 这样只需制作一次动作，就能测出两种播放器在中途打断、透明边缘、包体和内存上的差异。3D 单独做一次建模与绑骨小试，优先回答最影响投入的问题：普通用户只有上半身立绘时，能否在可接受的返工量内，得到肩、肘、腕和嘴形都可驱动的角色？如果首版就要求连续跟手、任意台词口型或多个视角，应把 3D 小试提前。
 
+## 互动动画的逐帧验收 · 2026-11-30
+
+杏栗用同样的按住、拖动、反向、松手及换侧事件，对比原始和修订权重。影片 2.70 秒可看左颊被推到最深时的纹理。60 Hz 单版本 463 帧中，发生折叠的帧从 100 降至 0，发生强拉伸的帧从 247 降至 0。眼睛、手指和窗沿的标注区域逐像素稳定。另在真实 Cubism Core 5.1.0 中用官方 Mark 验证三路参数的连续网格输出。杏栗的 Cubism 录像与真人自然度待验。[看连续对照影片](https://doyoulikelin-wq.github.io/Luis/development-paths/window-animation/motion-benchmark/) · [开源库、指标与复现代码](window-animation/motion-benchmark/README.md)
+
 ## 窗口角色动画管线 · 2026-11-29
 
 固定杏栗原图与姿势稿，在同一个 Codex 出图入口重测旧提示、社区角色身份卡与贴窗纠错。两张社区首图下巴离窗沿 59/62 像素，纠错后为 14/7 像素。六张首图都至少有一条取景线出带，统一等比取景后六张均进入发顶和窗沿两项目标带。最终母版仍待真人盲审。另以开源 FLUX.2 Klein 4B 在本机固定种子生成三张，纠错图仍露胸针和悬空横杆；已归档推理参数、权重摘要和原图。[实际出图与对照](https://doyoulikelin-wq.github.io/Luis/development-paths/window-animation/master-image/benchmark/community-test/) · [模型、提示词、复现代码](window-animation/master-image/benchmark/community-test/README.md)

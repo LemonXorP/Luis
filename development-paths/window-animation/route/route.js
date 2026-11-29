@@ -6,8 +6,8 @@ const materials = {
   '02': [['社区工作流与同批对照','../master-image/benchmark/community-test/'],['本轮匿名评审','../master-image/benchmark/community-test/review/'],['首轮匿名评审','../master-image/benchmark/pilot/review/'],['首轮提示词 A',github+'master-image/benchmark/prompts/apricot-A.txt'],['首轮提示词 B',github+'master-image/benchmark/prompts/apricot-B.txt'],['首轮票数','../master-image/benchmark/pilot/score.json']],
   '03': [['图层、权重与补底查看器','../layering/'],['工艺与复现',github+'layering/README.md']],
   '04A': [['打开触摸角色','../demo.html?manifest=./examples/apricot/character.json'],['逐姿势实帧','../master-image/benchmark/diagnostics/apricot-poses-current.png']],
-  '04B': [['查看交接及预检','../live2d/'],['下载杏栗 PSD','../live2d/apricot.psd'],['参数表','../live2d/apricot.binding.json']],
-  '05': [['修正前的网格','../master-image/benchmark/diagnostics/apricot-warp.png'],['修正后的网格','../master-image/benchmark/diagnostics/apricot-warp-current.png'],['逐项测量','../master-image/benchmark/diagnostics/apricot-warp-current.json']],
+  '04B': [['真实 Cubism 样模的逐顶点结果','../motion-benchmark/cubism/mark-results.json'],['查看交接及预检','../live2d/'],['下载杏栗 PSD','../live2d/apricot.psd'],['参数表','../live2d/apricot.binding.json']],
+  '05': [['看连续动作与两版特写','../motion-benchmark/'],['60 Hz 逐帧报告','../motion-benchmark/results-60hz.json'],['修正前的网格','../master-image/benchmark/diagnostics/apricot-warp.png'],['修正后的网格','../master-image/benchmark/diagnostics/apricot-warp-current.png'],['逐项测量','../master-image/benchmark/diagnostics/apricot-warp-current.json']],
   '06': [['试晃动与语音续片','../continuation.html'],['尾帧调度代码',github+'continuation.mjs']],
   '07': [['封包与校验代码',github+'pipeline.mjs'],['复现命令',github+'README.md']]
 };

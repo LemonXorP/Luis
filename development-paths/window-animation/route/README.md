@@ -21,6 +21,10 @@ flowchart TD
     V --> P
 ```
 
+## 第 05 步的连续动作回放
+
+固定杏栗的 42 个美术文件，分别以 30 和 60 Hz 重放同一条完整手势。影片支持按时间跳转到摸头、左颊、右颊、换侧和取消；两版的逐帧数据可以下载。Live2D 分支另有官方样模的原生顶点实验，以及画师关键形的方向、幅度对照协议。[动画对照台](../motion-benchmark/) · [方法、开源库与复跑](../motion-benchmark/README.md)
+
 ## 第一关　换姿势后还能否认出角色
 
 [打开杏栗最新社区工作流实测](https://doyoulikelin-wq.github.io/Luis/development-paths/window-animation/master-image/benchmark/community-test/)。除分项身份和取景外，开始记录下巴到窗沿的间距；窗沿有两组指尖接触仍可能画成站姿。每张都可核对原图、提示词和取景后的交付版本。

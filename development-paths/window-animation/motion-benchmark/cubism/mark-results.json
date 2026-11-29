@@ -1,0 +1,166 @@
+{
+  "model": "Live2D official Mark",
+  "modelSha256": "f6351429bd3dd655ac95d1027e463ae415e99e2b1b43431a9662fcd316373e9e",
+  "coreSha256": "25ae938cb4fe282ce189b357bcc97e603d1e1f7ec78bf04150d401c23cdc792f",
+  "chromium": "158.0.8127.37",
+  "method": "Direct Core parameter evaluation, all drawable vertices, model canvas pixels",
+  "coreVersion": "5.1.0",
+  "trackKeysAt60Hz": [
+    [
+      0,
+      0
+    ],
+    [
+      12,
+      0
+    ],
+    [
+      36,
+      0.65
+    ],
+    [
+      54,
+      0.65
+    ],
+    [
+      78,
+      -0.55
+    ],
+    [
+      96,
+      -0.55
+    ],
+    [
+      108,
+      0
+    ],
+    [
+      120,
+      0
+    ]
+  ],
+  "tolerances": {
+    "minimumResponseCanvasPx": 0.1,
+    "maximumResidualCanvasPx": 0.001
+  },
+  "cases": [
+    {
+      "id": "ParamHairFront",
+      "runs": [
+        {
+          "hz": 30,
+          "frames": 61,
+          "parameterRange": [
+            -1,
+            0,
+            1
+          ],
+          "drawables": 30,
+          "vertices": 1703,
+          "pixelsPerUnit": 2400,
+          "maxTravelCanvasPx": 16.737202,
+          "maxHoldDriftCanvasPx": 0,
+          "maxReturnResidualCanvasPx": 0,
+          "maxCommonTimeDeltaCanvasPx": null,
+          "passed": true
+        },
+        {
+          "hz": 60,
+          "frames": 121,
+          "parameterRange": [
+            -1,
+            0,
+            1
+          ],
+          "drawables": 30,
+          "vertices": 1703,
+          "pixelsPerUnit": 2400,
+          "maxTravelCanvasPx": 16.737202,
+          "maxHoldDriftCanvasPx": 0,
+          "maxReturnResidualCanvasPx": 0,
+          "maxCommonTimeDeltaCanvasPx": 0,
+          "passed": true
+        }
+      ]
+    },
+    {
+      "id": "ParamEyeBallX",
+      "runs": [
+        {
+          "hz": 30,
+          "frames": 61,
+          "parameterRange": [
+            -1,
+            0,
+            1
+          ],
+          "drawables": 30,
+          "vertices": 1703,
+          "pixelsPerUnit": 2400,
+          "maxTravelCanvasPx": 48.25936,
+          "maxHoldDriftCanvasPx": 0,
+          "maxReturnResidualCanvasPx": 0,
+          "maxCommonTimeDeltaCanvasPx": null,
+          "passed": true
+        },
+        {
+          "hz": 60,
+          "frames": 121,
+          "parameterRange": [
+            -1,
+            0,
+            1
+          ],
+          "drawables": 30,
+          "vertices": 1703,
+          "pixelsPerUnit": 2400,
+          "maxTravelCanvasPx": 48.25936,
+          "maxHoldDriftCanvasPx": 0,
+          "maxReturnResidualCanvasPx": 0,
+          "maxCommonTimeDeltaCanvasPx": 0,
+          "passed": true
+        }
+      ]
+    },
+    {
+      "id": "ParamAngleX",
+      "runs": [
+        {
+          "hz": 30,
+          "frames": 61,
+          "parameterRange": [
+            -30,
+            0,
+            30
+          ],
+          "drawables": 30,
+          "vertices": 1703,
+          "pixelsPerUnit": 2400,
+          "maxTravelCanvasPx": 9.658581,
+          "maxHoldDriftCanvasPx": 0,
+          "maxReturnResidualCanvasPx": 0,
+          "maxCommonTimeDeltaCanvasPx": null,
+          "passed": true
+        },
+        {
+          "hz": 60,
+          "frames": 121,
+          "parameterRange": [
+            -30,
+            0,
+            30
+          ],
+          "drawables": 30,
+          "vertices": 1703,
+          "pixelsPerUnit": 2400,
+          "maxTravelCanvasPx": 9.658581,
+          "maxHoldDriftCanvasPx": 0,
+          "maxReturnResidualCanvasPx": 0,
+          "maxCommonTimeDeltaCanvasPx": 0,
+          "passed": true
+        }
+      ]
+    }
+  ],
+  "passed": true
+}

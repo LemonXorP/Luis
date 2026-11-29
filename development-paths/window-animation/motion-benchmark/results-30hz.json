@@ -1,0 +1,553 @@
+{
+  "schema": "luis.window.motion-stability.v1",
+  "character": "apricot",
+  "rigVersion": "0.1.1",
+  "renderer": "Canvas 2D • demo.html / bindWindowTouch / WindowTouchModel / createLayerRenderer",
+  "browser": "158.0.8127.37",
+  "recorded": "Synthetic DOM PointerEvents with virtual performance.now() and rAF. Each sampled actual demo frame and phase is checked against the shared trace using the production compositor.",
+  "hz": 30,
+  "durationMs": 7700,
+  "framesPerVariant": 232,
+  "canvasDesignPx": {
+    "width": 570,
+    "height": 475
+  },
+  "windowCssPx": [
+    240,
+    200
+  ],
+  "traceSha256": "050912a8df0a8af152dcff90e235758d512be45c2271f40e8f70cb473b3200a2",
+  "legacyWeightCommit": "c91327a413d8cd03a38fcfbd0cf3517a43f914a7",
+  "artFilesCompared": 42,
+  "identicalArtSha256": "a4420ec6eb9bbba48736fe4e3d9642d8cd5f4d44127fb7f1c942d2900bddc8bb",
+  "thresholds": {
+    "geometry": "Two inverse-map triangles per design-pixel square. Test nonconstant gradients whose three posed driver-opacity contributions are each >=0.10. Reject det<=0 or positive singular-value ratio>=3.",
+    "fixed": "Any RGBA difference from idle in the labelled eyes, clip interior, fingers, sill, background or inactive cheek. Interior foreground alpha falling from >=250 to <250 is a hole.",
+    "response": "In each zone a press changes >8 local ROI pixels by >2 intensity units at its input sample. At least two sweep samples change >8 local pixels from the previous frame, and the peak frame changes >8 from idle.",
+    "temporal": "Steady sampled holds are byte-exact; up, cancel and a down during release have zero instantaneous displacement. Uninterrupted release reaches model idle and exact idle RGBA on the first sampling opportunity at or after 180 ms (one sample of tolerance).",
+    "path": "Per move the driver vector step is bounded by max(axis gain per CSS px) times input step, from the production tanh controller. This synthetic path limits discontinuity, not perceived comfort."
+  },
+  "roiSource": "layering/tests/evidence.json#/sourceAnnotations",
+  "variants": {
+    "legacy": {
+      "weightsSha256": {
+        "weight-head.png": "beef160769c98e301a2ad3a3491dce0d8b71e0bdaee106457ff449624647b629",
+        "weight-left.png": "5fdec4593735e2ab73cc59b5e9eb10f21c98245e7b451eb86122faa375cce43e",
+        "weight-right.png": "8728091c63713066b7b4633d8445b6f0200dd7ac4409c5dd331205ea85da63c2"
+      },
+      "pass": false,
+      "checks": {
+        "noMeshFold": {
+          "pass": false,
+          "failedFrames": [
+            60,
+            61,
+            62,
+            63,
+            64,
+            65,
+            66,
+            67,
+            68,
+            69,
+            70,
+            71,
+            72,
+            73,
+            74,
+            75,
+            76,
+            77,
+            78,
+            79,
+            80,
+            81,
+            82,
+            83,
+            84,
+            85,
+            86,
+            87,
+            88,
+            89,
+            90,
+            91,
+            92,
+            93,
+            94,
+            165,
+            166,
+            167,
+            168,
+            169,
+            170,
+            171,
+            172,
+            173,
+            174,
+            175,
+            176,
+            177,
+            178,
+            179
+          ]
+        },
+        "noPositiveAnisotropyAtLeast3": {
+          "pass": false,
+          "failedFrames": [
+            60,
+            61,
+            62,
+            63,
+            64,
+            65,
+            66,
+            67,
+            68,
+            69,
+            70,
+            71,
+            72,
+            73,
+            74,
+            75,
+            76,
+            77,
+            78,
+            79,
+            80,
+            81,
+            82,
+            83,
+            84,
+            85,
+            86,
+            87,
+            88,
+            89,
+            90,
+            91,
+            92,
+            93,
+            94,
+            95,
+            96,
+            97,
+            98,
+            99,
+            114,
+            115,
+            116,
+            117,
+            118,
+            119,
+            120,
+            121,
+            122,
+            123,
+            124,
+            125,
+            126,
+            127,
+            128,
+            129,
+            130,
+            131,
+            132,
+            133,
+            134,
+            135,
+            136,
+            137,
+            138,
+            139,
+            140,
+            141,
+            142,
+            143,
+            144,
+            145,
+            146,
+            147,
+            148,
+            149,
+            150,
+            151,
+            152,
+            153,
+            165,
+            166,
+            167,
+            168,
+            169,
+            170,
+            171,
+            172,
+            173,
+            174,
+            175,
+            176,
+            177,
+            178,
+            179,
+            180,
+            181,
+            182,
+            183,
+            184,
+            185,
+            186,
+            187,
+            188,
+            189,
+            190,
+            191,
+            192,
+            193,
+            194,
+            195,
+            196,
+            197,
+            198,
+            199,
+            200,
+            201,
+            202,
+            203,
+            204,
+            205,
+            206,
+            207,
+            208,
+            209
+          ]
+        },
+        "fixedLandmarksStayPixelExact": {
+          "pass": true,
+          "failedFrames": []
+        },
+        "noExposedInteriorAlpha": {
+          "pass": true,
+          "failedFrames": []
+        },
+        "outsideAndIdleAreApprovedPortrait": {
+          "pass": true,
+          "failedFrames": []
+        },
+        "steadyHoldPixelExact": {
+          "pass": true,
+          "failedFrames": []
+        },
+        "allThreePressesRespond": {
+          "pass": true,
+          "failedFrames": []
+        },
+        "allThreeSweepsRespond": {
+          "pass": true,
+          "failedFrames": []
+        },
+        "releaseAndHandoffNoInstantJump": {
+          "pass": true,
+          "failedFrames": []
+        },
+        "dragStepWithinControllerGain": {
+          "pass": true,
+          "failedFrames": []
+        },
+        "dragFollowsStrokeAndReversal": {
+          "pass": true,
+          "failedFrames": []
+        },
+        "releaseMonotoneAndBackOnTime": {
+          "pass": true,
+          "failedFrames": []
+        },
+        "inactiveCheekPixelExact": {
+          "pass": true,
+          "failedFrames": []
+        }
+      },
+      "foldedFrames": 50,
+      "stretchedFrames": 125,
+      "peakFoldedTriangles": 59,
+      "peakStretchedTriangles": 1440,
+      "minimumDeterminant": -1.0114,
+      "maximumPositiveAnisotropy": 2396.0488,
+      "fixedPeaks": {
+        "eyeLeft": 0,
+        "eyeRight": 0,
+        "starInterior": 0,
+        "fingersLeft": 0,
+        "fingersRight": 0,
+        "sill": 0,
+        "background": 0
+      },
+      "peakInteriorHoles": 0,
+      "press": {
+        "head": {
+          "frame": 6,
+          "localChanged": 5844,
+          "firstResponseMs": 0
+        },
+        "left": {
+          "frame": 60,
+          "localChanged": 1262,
+          "firstResponseMs": 0
+        },
+        "right": {
+          "frame": 114,
+          "localChanged": 1206,
+          "firstResponseMs": 0
+        }
+      },
+      "peakCheckpoint": {
+        "head": {
+          "frame": 27,
+          "localChanged": 8014,
+          "changedSamplesDuringSweep": 7
+        },
+        "left": {
+          "frame": 81,
+          "localChanged": 1454,
+          "changedSamplesDuringSweep": 7
+        },
+        "right": {
+          "frame": 135,
+          "localChanged": 1397,
+          "changedSamplesDuringSweep": 7
+        }
+      },
+      "steadyHoldSamples": 70,
+      "maxSteadyHoldChangedPixels": 0,
+      "steadyPathSamples": 75,
+      "maxDragStepDesignPx": 3.9267,
+      "maxDragGainDesignPxPerCssPx": 0.9217,
+      "maxInstantReleaseOrHandoffStepDesignPx": 0,
+      "releases": [
+        {
+          "index": 45,
+          "scenario": "head",
+          "event": "up",
+          "monotone": true,
+          "interrupted": false,
+          "expectedInterruption": true,
+          "firstIdleAndNeutralMs": 200
+        },
+        {
+          "index": 99,
+          "scenario": "left",
+          "event": "up",
+          "monotone": true,
+          "interrupted": false,
+          "expectedInterruption": true,
+          "firstIdleAndNeutralMs": 200
+        },
+        {
+          "index": 153,
+          "scenario": "right",
+          "event": "up",
+          "monotone": true,
+          "interrupted": false,
+          "expectedInterruption": true,
+          "firstIdleAndNeutralMs": 200
+        },
+        {
+          "index": 177,
+          "scenario": "handoff",
+          "event": "up",
+          "monotone": true,
+          "interrupted": true,
+          "expectedInterruption": true,
+          "firstIdleAndNeutralMs": null
+        },
+        {
+          "index": 207,
+          "scenario": "handoff",
+          "event": "cancel",
+          "monotone": true,
+          "interrupted": false,
+          "expectedInterruption": true,
+          "firstIdleAndNeutralMs": 200
+        }
+      ]
+    },
+    "current": {
+      "weightsSha256": {
+        "weight-head.png": "36399649871450c27d59245b0466798435ab6a600a876b2360998c0d8c7c6b99",
+        "weight-left.png": "e0b128a212131b2d7a8b352ccf9c7b5cba4561583378b2b85098908b58a0de3d",
+        "weight-right.png": "ef528b0ebfbd526f3ae8b52a88b3338062a1f59eb32092f61712264eb8665353"
+      },
+      "pass": true,
+      "checks": {
+        "noMeshFold": {
+          "pass": true,
+          "failedFrames": []
+        },
+        "noPositiveAnisotropyAtLeast3": {
+          "pass": true,
+          "failedFrames": []
+        },
+        "fixedLandmarksStayPixelExact": {
+          "pass": true,
+          "failedFrames": []
+        },
+        "noExposedInteriorAlpha": {
+          "pass": true,
+          "failedFrames": []
+        },
+        "outsideAndIdleAreApprovedPortrait": {
+          "pass": true,
+          "failedFrames": []
+        },
+        "steadyHoldPixelExact": {
+          "pass": true,
+          "failedFrames": []
+        },
+        "allThreePressesRespond": {
+          "pass": true,
+          "failedFrames": []
+        },
+        "allThreeSweepsRespond": {
+          "pass": true,
+          "failedFrames": []
+        },
+        "releaseAndHandoffNoInstantJump": {
+          "pass": true,
+          "failedFrames": []
+        },
+        "dragStepWithinControllerGain": {
+          "pass": true,
+          "failedFrames": []
+        },
+        "dragFollowsStrokeAndReversal": {
+          "pass": true,
+          "failedFrames": []
+        },
+        "releaseMonotoneAndBackOnTime": {
+          "pass": true,
+          "failedFrames": []
+        },
+        "inactiveCheekPixelExact": {
+          "pass": true,
+          "failedFrames": []
+        }
+      },
+      "foldedFrames": 0,
+      "stretchedFrames": 0,
+      "peakFoldedTriangles": 0,
+      "peakStretchedTriangles": 0,
+      "minimumDeterminant": 0.6929,
+      "maximumPositiveAnisotropy": 1.4852,
+      "fixedPeaks": {
+        "eyeLeft": 0,
+        "eyeRight": 0,
+        "starInterior": 0,
+        "fingersLeft": 0,
+        "fingersRight": 0,
+        "sill": 0,
+        "background": 0
+      },
+      "peakInteriorHoles": 0,
+      "press": {
+        "head": {
+          "frame": 6,
+          "localChanged": 4749,
+          "firstResponseMs": 0
+        },
+        "left": {
+          "frame": 60,
+          "localChanged": 1102,
+          "firstResponseMs": 0
+        },
+        "right": {
+          "frame": 114,
+          "localChanged": 1132,
+          "firstResponseMs": 0
+        }
+      },
+      "peakCheckpoint": {
+        "head": {
+          "frame": 27,
+          "localChanged": 6872,
+          "changedSamplesDuringSweep": 7
+        },
+        "left": {
+          "frame": 81,
+          "localChanged": 1365,
+          "changedSamplesDuringSweep": 7
+        },
+        "right": {
+          "frame": 135,
+          "localChanged": 1345,
+          "changedSamplesDuringSweep": 7
+        }
+      },
+      "steadyHoldSamples": 70,
+      "maxSteadyHoldChangedPixels": 0,
+      "steadyPathSamples": 75,
+      "maxDragStepDesignPx": 3.9267,
+      "maxDragGainDesignPxPerCssPx": 0.9217,
+      "maxInstantReleaseOrHandoffStepDesignPx": 0,
+      "releases": [
+        {
+          "index": 45,
+          "scenario": "head",
+          "event": "up",
+          "monotone": true,
+          "interrupted": false,
+          "expectedInterruption": true,
+          "firstIdleAndNeutralMs": 200
+        },
+        {
+          "index": 99,
+          "scenario": "left",
+          "event": "up",
+          "monotone": true,
+          "interrupted": false,
+          "expectedInterruption": true,
+          "firstIdleAndNeutralMs": 200
+        },
+        {
+          "index": 153,
+          "scenario": "right",
+          "event": "up",
+          "monotone": true,
+          "interrupted": false,
+          "expectedInterruption": true,
+          "firstIdleAndNeutralMs": 200
+        },
+        {
+          "index": 177,
+          "scenario": "handoff",
+          "event": "up",
+          "monotone": true,
+          "interrupted": true,
+          "expectedInterruption": true,
+          "firstIdleAndNeutralMs": null
+        },
+        {
+          "index": 207,
+          "scenario": "handoff",
+          "event": "cancel",
+          "monotone": true,
+          "interrupted": false,
+          "expectedInterruption": true,
+          "firstIdleAndNeutralMs": 200
+        }
+      ]
+    }
+  },
+  "roiSizes": {
+    "eyeLeft": 1072,
+    "eyeRight": 1072,
+    "starInterior": 148,
+    "fingersLeft": 2376,
+    "fingersRight": 2410,
+    "sill": 28272,
+    "background": 40467,
+    "head": 9648,
+    "left": 1796,
+    "right": 1796,
+    "internal": 67805
+  }
+}
