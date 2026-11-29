@@ -1,0 +1,35 @@
+{
+  "startedUTC": "2026-11-29T15:04:50+00:00",
+  "recipe": "qwen2509",
+  "seed": 42101,
+  "inputs": [
+    {
+      "file": "examples/apricot/reference.png",
+      "sha256": "b1046e87de43667f1fefa2b0b9b33c1d795d527084949f97f03b82fc2461ceb0"
+    },
+    {
+      "file": "master-image/pose-guide.png",
+      "sha256": "2b05a14c18312cb4098b1c066fd77730244360caf9cf509a554a9bc2c9635b71"
+    }
+  ],
+  "space": "Qwen/Qwen-Image-Edit-2509",
+  "spaceRevision": "757d88f5bcaf8959f3e2c3e5d6052c22df2c7b8c",
+  "host": "https://qwen-qwen-image-edit-2509.hf.space",
+  "promptSHA256": "e3017713b835e782df0d6f1cbc901a658a69605cf65e52f79d29c1e852f45e95",
+  "rewritePrompt": false,
+  "randomizeSeed": false,
+  "cfg": 4.0,
+  "steps": 40,
+  "width": 1152,
+  "height": 960,
+  "eventId": "e87ea54a900948ccaee83ba9139b0f7d",
+  "gradioVersion": "5.46.1",
+  "providerError": {
+    "error": "The requested GPU duration (600s) is larger than the maximum allowed",
+    "duration": 10,
+    "visible": true,
+    "title": "ZeroGPU illegal duration"
+  },
+  "generated": false,
+  "finishedUTC": "2026-11-29T15:05:28+00:00"
+}

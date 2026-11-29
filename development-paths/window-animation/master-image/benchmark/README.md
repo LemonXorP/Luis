@@ -1,5 +1,7 @@
 # 节点一基准 v1 · 从用户角色图到可制作的趴窗母版
 
+[社区工作流复测](community-test/README.md)记录另一次完整的节点一实验。同一内置生成入口先比较旧提示与开源身份卡，再针对下巴和肩部的偏差纠错。保留六张独立输出、首图与等比取景两套成绩，以及外部模型的运行记录。[在线比较样图](https://doyoulikelin-wq.github.io/Luis/development-paths/window-animation/master-image/benchmark/community-test/)
+
 要比较的是**同一张参考图进入工序后，有多少次能直接交出可拆层的中性母版，有多少次需要重新取景、返修或重出**。这次用杏栗建基线。杏栗 0.1.0 的左颊在普通拖动下曾出现局部折叠，0.1.1 的修正与动作对照另有记录。四张新母版的静态评审从零票开始。
 
 [打开匿名审稿页](https://doyoulikelin-wq.github.io/Luis/development-paths/window-animation/master-image/benchmark/pilot/review/) · [评审规则与中文提示词](protocol.md) · [新旧绑定动作对照](diagnostics/README.md)

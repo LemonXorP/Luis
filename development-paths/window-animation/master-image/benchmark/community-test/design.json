@@ -1,0 +1,31 @@
+{
+  "modelInterface": "Codex built-in image_gen, opaque edit",
+  "modelRevision": null,
+  "seeds": null,
+  "referenceSHA256": "b1046e87de43667f1fefa2b0b9b33c1d795d527084949f97f03b82fc2461ceb0",
+  "guideSHA256": "2b05a14c18312cb4098b1c066fd77730244360caf9cf509a554a9bc2c9635b71",
+  "inputOrder": [
+    "identity original",
+    "identity-free pose guide"
+  ],
+  "case": "apricot",
+  "order": [
+    "A1",
+    "B1",
+    "B2",
+    "A2"
+  ],
+  "repeatsPerArm": 2,
+  "A": {
+    "source": "../prompts/apricot-B.txt",
+    "sha256": "b21fad648e8ed2b0ec0b94d4e3017aaead21f38ca6c55a0cef2b44e69f99c6c7",
+    "description": "Fresh repeat of previous longer B instruction"
+  },
+  "B": {
+    "source": "prompts/character-anchor.txt",
+    "sha256": "32e8ddd4a63cad044269919c6894195c78251c4a6268eb1d57469c0e6a0e4601",
+    "upstream": "https://github.com/hechucaixuanzhi/character-anchor-skill/tree/ad91076cd478a3331230958bc7ba31724ddd3d55",
+    "description": "Single-reference adaptation of character anchor workflow, authored identity card, allowed changes, numeric layout"
+  },
+  "readout": "All native outputs retained. Same registration, static gates and blind ballot as pilot. No post hoc art edits or prompt selection by a single reviewer."
+}

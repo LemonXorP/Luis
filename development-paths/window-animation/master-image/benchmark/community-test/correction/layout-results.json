@@ -1,0 +1,98 @@
+{
+  "canvas": [
+    570,
+    475
+  ],
+  "coordinateOrigin": "top-left",
+  "status": "screening-only",
+  "rows": [
+    {
+      "caseId": "apricot",
+      "arm": "A",
+      "repeat": 1,
+      "nativeSize": [
+        1374,
+        1145
+      ],
+      "nativeAspectErrorPercent": 0.0,
+      "crownTopY": 38,
+      "crownHeadroomPercent": 8.0,
+      "railYLeftRight": [
+        408,
+        408
+      ],
+      "railPercentLeftRight": [
+        85.89,
+        85.89
+      ],
+      "crownInGuideBand": true,
+      "bothRailEdgesInGuideBand": false
+    },
+    {
+      "caseId": "apricot",
+      "arm": "A",
+      "repeat": 2,
+      "nativeSize": [
+        1374,
+        1145
+      ],
+      "nativeAspectErrorPercent": 0.0,
+      "crownTopY": 33,
+      "crownHeadroomPercent": 6.95,
+      "railYLeftRight": [
+        410,
+        410
+      ],
+      "railPercentLeftRight": [
+        86.32,
+        86.32
+      ],
+      "crownInGuideBand": true,
+      "bothRailEdgesInGuideBand": false
+    },
+    {
+      "caseId": "apricot",
+      "arm": "B",
+      "repeat": 1,
+      "nativeSize": [
+        1374,
+        1145
+      ],
+      "nativeAspectErrorPercent": 0.0,
+      "crownTopY": 28,
+      "crownHeadroomPercent": 5.89,
+      "railYLeftRight": [
+        408,
+        408
+      ],
+      "railPercentLeftRight": [
+        85.89,
+        85.89
+      ],
+      "crownInGuideBand": true,
+      "bothRailEdgesInGuideBand": false
+    },
+    {
+      "caseId": "apricot",
+      "arm": "B",
+      "repeat": 2,
+      "nativeSize": [
+        1374,
+        1145
+      ],
+      "nativeAspectErrorPercent": 0.0,
+      "crownTopY": 29,
+      "crownHeadroomPercent": 6.11,
+      "railYLeftRight": [
+        394,
+        394
+      ],
+      "railPercentLeftRight": [
+        82.95,
+        82.95
+      ],
+      "crownInGuideBand": true,
+      "bothRailEdgesInGuideBand": false
+    }
+  ]
+}

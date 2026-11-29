@@ -1,0 +1,54 @@
+{
+  "model": "black-forest-labs/FLUX.2-klein-4B",
+  "quantizationRepository": "mlx-community/FLUX.2-Klein-4B-4bit",
+  "revision": "1cebb9b45c21ece14a42615b16bf5fa4de9b56da",
+  "bits": 4,
+  "inputs": [
+    {
+      "file": "examples/apricot/reference.png",
+      "sha256": "b1046e87de43667f1fefa2b0b9b33c1d795d527084949f97f03b82fc2461ceb0",
+      "width": 1254,
+      "height": 1254
+    },
+    {
+      "file": "master-image/pose-guide.png",
+      "sha256": "2b05a14c18312cb4098b1c066fd77730244360caf9cf509a554a9bc2c9635b71",
+      "width": 1140,
+      "height": 950
+    }
+  ],
+  "promptSHA256": "56bcf930efedc67f28dd6907e734f1de67c6b03dff8dc426927b8fbf1bc1cd79",
+  "utc": "2026-11-29T15:29:06.798229+00:00",
+  "platform": "macOS-26.2-arm64-arm-64bit",
+  "python": "3.12.7",
+  "packageVersions": {
+    "mflux": "0.19.0",
+    "mlx": "0.32.5",
+    "mlx-metal": "0.32.5",
+    "transformers": "5.24.1",
+    "torch": "2.15.0",
+    "pillow": "12.3.0"
+  },
+  "parameters": {
+    "width": 960,
+    "height": 800,
+    "num_inference_steps": 4,
+    "guidance": 1.0,
+    "scheduler": "flow_match_euler_discrete"
+  },
+  "loadSeconds": 1.23,
+  "attempts": [
+    {
+      "seed": 42101,
+      "file": "native-42101.png",
+      "sha256": "be4d1c5732bd4ac471a5d30b3de1522675996e935323436513d1caf4b3bfe99b",
+      "seconds": 162.79
+    },
+    {
+      "seed": 42102,
+      "file": "native-42102.png",
+      "sha256": "56781961a0d04a8de9ae611e555863d534680c3cd3ac93cb89b35698465019b7",
+      "seconds": 156.63
+    }
+  ]
+}

@@ -1,0 +1,329 @@
+{
+  "schema": "window-master-report/v1",
+  "protocol": "community-anchor/apricot-v1",
+  "runSHA256": "f92d6f475e3c20675d5a511e59f9e616c9fb699c77b33a401a0d117a39f28b61",
+  "guideSHA256": "2b05a14c18312cb4098b1c066fd77730244360caf9cf509a554a9bc2c9635b71",
+  "generator": {
+    "name": "Codex built-in ImageGen",
+    "revision": null,
+    "settings": {
+      "inputOrder": [
+        "identity reference",
+        "pose guide"
+      ],
+      "transparent_background": false,
+      "seed": null,
+      "requestedCanvas": "6:5 via prompt",
+      "registration": "layout.py register: EXIF transpose and uniform Lanczos fit into 570x475, center black pad; no retouch or per-candidate adjustment"
+    }
+  },
+  "totals": {
+    "A": {
+      "planned": 2,
+      "generated": 2,
+      "generationFailed": 0,
+      "pendingGeneration": 0,
+      "staticPass": 0,
+      "staticFail": 0,
+      "awaitingReview": 2,
+      "reviewed": 0,
+      "confirmedPassPerPlanned": [
+        0,
+        2
+      ],
+      "confirmedPassPerReviewed": [
+        0,
+        0
+      ]
+    },
+    "B": {
+      "planned": 2,
+      "generated": 2,
+      "generationFailed": 0,
+      "pendingGeneration": 0,
+      "staticPass": 0,
+      "staticFail": 0,
+      "awaitingReview": 2,
+      "reviewed": 0,
+      "confirmedPassPerPlanned": [
+        0,
+        2
+      ],
+      "confirmedPassPerReviewed": [
+        0,
+        0
+      ]
+    }
+  },
+  "pairs": {
+    "bothPass": 0,
+    "onlyA": 0,
+    "onlyB": 0,
+    "neitherPass": 0,
+    "unresolved": 2
+  },
+  "samples": [
+    {
+      "caseId": "apricot",
+      "arm": "A",
+      "repeat": 1,
+      "promptSHA256": "b21fad648e8ed2b0ec0b94d4e3017aaead21f38ca6c55a0cef2b44e69f99c6c7",
+      "referenceSHA256": "b1046e87de43667f1fefa2b0b9b33c1d795d527084949f97f03b82fc2461ceb0",
+      "verdict": "awaitingReview",
+      "nextStage": "reviewIdentity",
+      "humanRaters": 0,
+      "byGate": {
+        "identity": {
+          "pass": 0,
+          "fail": 0,
+          "unrated": 0,
+          "decision": "unrated"
+        },
+        "handContact": {
+          "pass": 0,
+          "fail": 0,
+          "unrated": 0,
+          "decision": "unrated"
+        },
+        "framing": {
+          "pass": 0,
+          "fail": 0,
+          "unrated": 0,
+          "decision": "unrated"
+        },
+        "headAccess": {
+          "pass": 0,
+          "fail": 0,
+          "unrated": 0,
+          "decision": "unrated"
+        },
+        "leftCheekAccess": {
+          "pass": 0,
+          "fail": 0,
+          "unrated": 0,
+          "decision": "unrated"
+        },
+        "rightCheekAccess": {
+          "pass": 0,
+          "fail": 0,
+          "unrated": 0,
+          "decision": "unrated"
+        },
+        "thumbnail": {
+          "pass": 0,
+          "fail": 0,
+          "unrated": 0,
+          "decision": "unrated"
+        }
+      },
+      "ballots": [],
+      "image": {
+        "sha256": "7946b21a14a5ff8588fce75d41fc24263ac4c6ad237f27055ecbb518ea1096ce",
+        "width": 570,
+        "height": 475
+      },
+      "raw": {
+        "sha256": "a8f77ac4837bdc1290aac6a7079e58d3df2d5e69a56e7316effcfcf939d0d7cc",
+        "width": 1374,
+        "height": 1145
+      }
+    },
+    {
+      "caseId": "apricot",
+      "arm": "B",
+      "repeat": 1,
+      "promptSHA256": "32e8ddd4a63cad044269919c6894195c78251c4a6268eb1d57469c0e6a0e4601",
+      "referenceSHA256": "b1046e87de43667f1fefa2b0b9b33c1d795d527084949f97f03b82fc2461ceb0",
+      "verdict": "awaitingReview",
+      "nextStage": "reviewIdentity",
+      "humanRaters": 0,
+      "byGate": {
+        "identity": {
+          "pass": 0,
+          "fail": 0,
+          "unrated": 0,
+          "decision": "unrated"
+        },
+        "handContact": {
+          "pass": 0,
+          "fail": 0,
+          "unrated": 0,
+          "decision": "unrated"
+        },
+        "framing": {
+          "pass": 0,
+          "fail": 0,
+          "unrated": 0,
+          "decision": "unrated"
+        },
+        "headAccess": {
+          "pass": 0,
+          "fail": 0,
+          "unrated": 0,
+          "decision": "unrated"
+        },
+        "leftCheekAccess": {
+          "pass": 0,
+          "fail": 0,
+          "unrated": 0,
+          "decision": "unrated"
+        },
+        "rightCheekAccess": {
+          "pass": 0,
+          "fail": 0,
+          "unrated": 0,
+          "decision": "unrated"
+        },
+        "thumbnail": {
+          "pass": 0,
+          "fail": 0,
+          "unrated": 0,
+          "decision": "unrated"
+        }
+      },
+      "ballots": [],
+      "image": {
+        "sha256": "2ce0e30dde757a1b93d7d27527693d89fee130bd17d0111c9e2195bebd30a968",
+        "width": 570,
+        "height": 475
+      },
+      "raw": {
+        "sha256": "eb760c6752045f3f8c43894876ffc563e42bb5bdd6470669fd5b95ad63d8ed71",
+        "width": 1374,
+        "height": 1145
+      }
+    },
+    {
+      "caseId": "apricot",
+      "arm": "A",
+      "repeat": 2,
+      "promptSHA256": "b21fad648e8ed2b0ec0b94d4e3017aaead21f38ca6c55a0cef2b44e69f99c6c7",
+      "referenceSHA256": "b1046e87de43667f1fefa2b0b9b33c1d795d527084949f97f03b82fc2461ceb0",
+      "verdict": "awaitingReview",
+      "nextStage": "reviewIdentity",
+      "humanRaters": 0,
+      "byGate": {
+        "identity": {
+          "pass": 0,
+          "fail": 0,
+          "unrated": 0,
+          "decision": "unrated"
+        },
+        "handContact": {
+          "pass": 0,
+          "fail": 0,
+          "unrated": 0,
+          "decision": "unrated"
+        },
+        "framing": {
+          "pass": 0,
+          "fail": 0,
+          "unrated": 0,
+          "decision": "unrated"
+        },
+        "headAccess": {
+          "pass": 0,
+          "fail": 0,
+          "unrated": 0,
+          "decision": "unrated"
+        },
+        "leftCheekAccess": {
+          "pass": 0,
+          "fail": 0,
+          "unrated": 0,
+          "decision": "unrated"
+        },
+        "rightCheekAccess": {
+          "pass": 0,
+          "fail": 0,
+          "unrated": 0,
+          "decision": "unrated"
+        },
+        "thumbnail": {
+          "pass": 0,
+          "fail": 0,
+          "unrated": 0,
+          "decision": "unrated"
+        }
+      },
+      "ballots": [],
+      "image": {
+        "sha256": "41d4171a1aad6413640434f2511fcca799911686f30d08fecfce2869bf49c26a",
+        "width": 570,
+        "height": 475
+      },
+      "raw": {
+        "sha256": "01d9714de8157a209fc8e6aaa842d179d6847fd447af47c51ed4fc9e004da8e8",
+        "width": 1374,
+        "height": 1145
+      }
+    },
+    {
+      "caseId": "apricot",
+      "arm": "B",
+      "repeat": 2,
+      "promptSHA256": "32e8ddd4a63cad044269919c6894195c78251c4a6268eb1d57469c0e6a0e4601",
+      "referenceSHA256": "b1046e87de43667f1fefa2b0b9b33c1d795d527084949f97f03b82fc2461ceb0",
+      "verdict": "awaitingReview",
+      "nextStage": "reviewIdentity",
+      "humanRaters": 0,
+      "byGate": {
+        "identity": {
+          "pass": 0,
+          "fail": 0,
+          "unrated": 0,
+          "decision": "unrated"
+        },
+        "handContact": {
+          "pass": 0,
+          "fail": 0,
+          "unrated": 0,
+          "decision": "unrated"
+        },
+        "framing": {
+          "pass": 0,
+          "fail": 0,
+          "unrated": 0,
+          "decision": "unrated"
+        },
+        "headAccess": {
+          "pass": 0,
+          "fail": 0,
+          "unrated": 0,
+          "decision": "unrated"
+        },
+        "leftCheekAccess": {
+          "pass": 0,
+          "fail": 0,
+          "unrated": 0,
+          "decision": "unrated"
+        },
+        "rightCheekAccess": {
+          "pass": 0,
+          "fail": 0,
+          "unrated": 0,
+          "decision": "unrated"
+        },
+        "thumbnail": {
+          "pass": 0,
+          "fail": 0,
+          "unrated": 0,
+          "decision": "unrated"
+        }
+      },
+      "ballots": [],
+      "image": {
+        "sha256": "190ff792852e7526cb122d07209ca799db4387d41e55c4b6a9efd7ea19215d04",
+        "width": 570,
+        "height": 475
+      },
+      "raw": {
+        "sha256": "0043f88118f5066061dac9804e5779b8c3d5ad48bf9a60440c10b21b095b1577",
+        "width": 1374,
+        "height": 1145
+      }
+    }
+  ],
+  "motion": "not measured by this still-image benchmark",
+  "promptSelection": "requires separate preregistered release decision"
+}

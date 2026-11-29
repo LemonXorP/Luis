@@ -6,6 +6,8 @@ Luis 首版在固定窗口里展示上半身角色。用户应能看到它待机
 
 ## 窗口角色动画管线 · 2026-11-29
 
+固定杏栗原图与姿势稿，在同一个 Codex 出图入口重测旧提示、社区角色身份卡与贴窗纠错。两张社区首图下巴离窗沿 59/62 像素，纠错后为 14/7 像素。六张首图都至少有一条取景线出带，统一等比取景后六张均进入发顶和窗沿两项目标带。最终母版仍待真人盲审。另以开源 FLUX.2 Klein 4B 在本机固定种子生成三张，纠错图仍露胸针和悬空横杆；已归档推理参数、权重摘要和原图。[实际出图与对照](https://doyoulikelin-wq.github.io/Luis/development-paths/window-animation/master-image/benchmark/community-test/) · [模型、提示词、复现代码](window-animation/master-image/benchmark/community-test/README.md)
+
 [打开后端的完整技术路线](https://8.160.185.134/lamd/tech/backend#tech-back-visual) · [看分支管线、杏栗原图与触区](https://doyoulikelin-wq.github.io/Luis/development-paths/window-animation/route/) · [验收规则、模型工位与复现](window-animation/route/README.md)
 
 杏栗采用同一工作母版比较本地分层与 Live2D。制作端核验参考图、母版和中性帧，再将最终画面精确匹配真人盲审。四张新候选的身份仍待审。已修正此前选定的杏栗触摸权重：新版 36 个姿势均无采样网格翻折或拉伸比 ≥3，普通拖动仍有连续响应。Cubism 分支提供杏栗同源 PSD、六参数映射和导出预检，真实杏栗 Cubism 模型和设备观感仍待验证。[变形前后证据](window-animation/master-image/benchmark/diagnostics/README.md) · [Live2D 制作交接](window-animation/live2d/README.md)

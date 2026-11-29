@@ -3,7 +3,7 @@
   "title": "制作趴窗角色母版与互动动画",
   "summary": "从用户原图到可摸头、揉脸的角色包。先审角色身份，再让同一张母版经过分层、绑定和动作回放。声音、晃动等事件从当时的画面续片。",
   "status": "杏栗本地分层已测 · 真人身份与动作待审",
-  "detail": "沿 01 → 02 → 03 准备资产，在 04A 本地分层与 04B Live2D Cubism 中选择角色的绑定方式，再进 05 验收触摸。06 从已上屏画面引出视频，07 统一编码、验包和回归。各工位记录输入、方法、产物和已有证据。杏栗的 A/B 新母版目前待审，动作数据来自此前选定的同一张工作母版。",
+  "detail": "沿 01 → 02 → 03 准备资产，在 04A 本地分层与 04B Live2D Cubism 中选择角色的绑定方式，再进 05 验收触摸。06 从已上屏画面引出视频，07 统一编码、验包和回归。各工位记录输入、方法、产物和已有证据。杏栗各批新候选的生成与静态审核记录在 02，后续动作数据来自此前选定的同一张工作母版。",
   "input": "用户角色原图、身份特征与左右约定、双手趴窗姿势稿、目标窗口规格。复测时还需提供已批准的母版版本、部件及其绑定版本。",
   "output": "带版本和校验和的中性图、分层或 Cubism 模型、触区和固定接触点、可选动作片、接缝记录、角色包及分项验收证据。",
   "production": {
@@ -16,9 +16,9 @@
       },
       {
         "title": "02 生成并审核趴窗母版",
-        "status": "A/B 各 2 张 · 4 张待真人审核",
-        "method": "输入角色图、姿势稿和身份工单。指令锁定正面平视、黑底、双手搭同一水平窗沿、头顶完整、两侧软颊可见。B 在 A 末尾追加颊面连续、眼线与侧发分界、掌指扣窗等要求。保留每次原图、实际提示词和配准变换。图像编辑模型位留空，可评 Qwen-Image-Edit-2511 或 FLUX.1 Kontext [dev]。本轮使用 ImageGen。",
-        "delivery": "交原始候选、570 × 475 统一取景图和 114 × 95 小窗。4/4 张的窗沿位于图高 88.00%–89.05%，发顶留白 1.05%–2.74%，均低于约定的 4%–8%。先登记重新取景，再由至少 3 名独立真人分项评身份、双手、取景、发顶、左颊、右颊及小窗可读性。运行 pipeline.mjs review，将候选与角色、原图、身份特征清单、最终中性图匹配。七项均通过且匹配成功，才返回 readyForLayering=true。当前没有胜出提示词。"
+        "status": "Codex 6 张、FLUX.2 Klein 3 张实测 · C1 待真人审核",
+        "method": "固定杏栗参考图与无身份姿势图，在 Codex 内置图像编辑器内做同预算对照。A 重跑上轮长提示。B 采用社区 character-anchor-skill 的同入口方法，原图限定脸型、眼距、铜色发束、右鬓星夹与右颊三颗雀斑，姿势图只控制手窗接触和构图。A、B 各两张。B 露出肩胸后，沿用 B 追加下巴贴窗、肩胸藏在窗后和三条水平线的要求，独立出 C 两张。全部原生图、提示词和配准变换均留存。内置服务未披露模型修订号或种子。另取 BFL 的双图 Pose Guidance 提示法，FLUX.2 Klein 4B 用同一对输入、MLX 社区 4 位权重、4 步和固定种子在本机生成。按 Qwen-Image-Edit 的配套流程请求实际服务，2511 AnyPose 两个部署均报 worker 错误，2509 报 GPU 时长超限，三个请求均无图可评。",
+        "delivery": "在 570 × 475 画布上，A 两图头顶留白仅 3.58% 和 2.11%。B 两图头顶进入 4%–8% 目标带，窗沿却升至图高 85.89% 和 86.32%。以姿势稿下巴距窗沿 14 像素为参照，A 为 22/18、B 为 59/62、C 为 14/7 像素。六张首图双带均未同时达标。统一等比缩放、平移后六张均进入发顶和窗沿目标带。返工后 C1 的发顶留白为 6.11%，窗沿位于 89.89%，下巴距窗沿 14 像素；对齐原图后右颊检出三点、左颊零点，三点中心最大偏差 1.50 对齐像素。六张均为零真人票，C1 优先送审。FLUX.2 Klein 两张首图颏窗距约 92 和 76.5 像素，都露出胸针。第一张多出灰色左窗框，第二张右颊多出第四颗雀斑。用第一张相同种子纠错后，竖框消失，颏窗距降到 62–63 像素，主要是窗沿升至图高 80.63%–80.84%，下方露黑、横杆悬空。FLUX 三张均待返工。交付前至少 3 名独立真人并排核对原图和最终中性帧，分项评身份、双手、取景、发顶、左右软颊及 114 × 95 小窗读图。pipeline.mjs review 将通过的七项选票绑定到确切文件。"
       },
       {
         "title": "03 拆分部件与补绘遮挡",
@@ -59,9 +59,13 @@
     ],
     "sources": [
       {"label": "打开完整动画路线图", "url": "https://doyoulikelin-wq.github.io/Luis/development-paths/window-animation/route/"},
+      {"label": "第 02 步 · 社区提示词、模型匹配、原图与测试结果", "url": "https://doyoulikelin-wq.github.io/Luis/development-paths/window-animation/master-image/benchmark/community-test/"},
+      {"label": "社区复测 B/C 最终取景图 · 真人匿名审核", "url": "https://doyoulikelin-wq.github.io/Luis/development-paths/window-animation/master-image/benchmark/community-test/delivery/review/"},
+      {"label": "Codex 内置图像编辑器的社区身份卡方法 · 固定版本", "url": "https://github.com/hechucaixuanzhi/character-anchor-skill/blob/ad91076cd478a3331230958bc7ba31724ddd3d55/SKILL.md#L186-L226"},
+      {"label": "FLUX.2 双图编辑的姿势引导 · 模型作者原始示例", "url": "https://github.com/black-forest-labs/skills/blob/8907d515b0ac270a988ec7a239add81ee13d6cba/skills/flux-image-best-practices/rules/multi-reference-editing.md#pose-guidance"},
       {"label": "工序、模型位与复现命令", "url": "https://github.com/doyoulikelin-wq/Luis/blob/main/development-paths/window-animation/route/README.md"},
       {"label": "母版 A/B 工单、尺寸与原始结果", "url": "https://github.com/doyoulikelin-wq/Luis/tree/main/development-paths/window-animation/master-image/benchmark"},
-      {"label": "真人匿名审稿页", "url": "https://doyoulikelin-wq.github.io/Luis/development-paths/window-animation/master-image/benchmark/pilot/review/"},
+      {"label": "初轮四张母版的独立匿名审稿页", "url": "https://doyoulikelin-wq.github.io/Luis/development-paths/window-animation/master-image/benchmark/pilot/review/"},
       {"label": "拆层、补绘方法与故障反例", "url": "https://github.com/doyoulikelin-wq/Luis/tree/main/development-paths/window-animation/layering"},
       {"label": "杏栗真实触摸、按住与释放", "url": "https://doyoulikelin-wq.github.io/Luis/development-paths/window-animation/demo.html?manifest=./examples/apricot/character.json"},
       {"label": "Live2D 同源 PSD、六参数与本地预检", "url": "https://doyoulikelin-wq.github.io/Luis/development-paths/window-animation/live2d/"},

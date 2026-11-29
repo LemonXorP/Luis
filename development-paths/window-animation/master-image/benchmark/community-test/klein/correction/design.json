@@ -1,0 +1,13 @@
+{
+  "recordedUTC": "2026-11-29T15:33:38.341028+00:00",
+  "kind": "exploratory paired follow-up after original seed 42101",
+  "observedSourceFile": "../results/native-42101.png",
+  "observedSourceSHA256": "be4d1c5732bd4ac471a5d30b3de1522675996e935323436513d1caf4b3bfe99b",
+  "originalPromptSHA256": "56bcf930efedc67f28dd6907e734f1de67c6b03dff8dc426927b8fbf1bc1cd79",
+  "promptSHA256": "fdfa3b5dacf45ceae9b188ce0274cdcd2a806f6b0c83356e01665e53fa713e3d",
+  "change": "Append one geometry/occlusion paragraph. Reuse both original source images, seed 42101, 960x800, 4 steps, CFG 1.0, same quantization snapshot and runtime.",
+  "referenceVisibleFailure": "Neck and chest brooch visible; dark gray vertical jamb at left. Chin contour at (294,323), right sill y=415 on registered image.",
+  "plannedSeeds": [
+    42101
+  ]
+}

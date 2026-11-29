@@ -23,6 +23,8 @@ flowchart TD
 
 ## 第一关　换姿势后还能否认出角色
 
+[打开杏栗最新社区工作流实测](https://doyoulikelin-wq.github.io/Luis/development-paths/window-animation/master-image/benchmark/community-test/)。除分项身份和取景外，开始记录下巴到窗沿的间距；窗沿有两组指尖接触仍可能画成站姿。每张都可核对原图、提示词和取景后的交付版本。
+
 1. 参考图与工作母版并排核对。把左右和数量写进角色卡。杏栗要保住铜色 S 弯刘海、橄榄绿虹膜、观看者右鬓四角星夹、右颊三颗雀斑。姿势稿只约束正面趴窗、两指组扣住同一条窗沿、发顶和两侧软颊有可动空间。保存提示词原文、原生输出、取景矩阵和每次尝试的结果。[身份与构图工艺](../master-image/README.md) · [候选模型及输入限制](../models.json)
 2. 匿名对照参考和候选，以 114 × 95 与原尺寸复核。每张至少有三名独立真人实际参与。身份、手窗接触、取景、头顶、左右软颊与小窗可读性分别计票；每项至少两票通过且通过多于反对。身份失败先修身份，身份待定先补票。最终图若重画、补饰品或重新取景，要对交接版本复审。[实际评票规则与提示词](../master-image/benchmark/protocol.md) · [四张杏栗候选](https://doyoulikelin-wq.github.io/Luis/development-paths/window-animation/master-image/benchmark/pilot/review/)
 3. `identity` 逐文件核对角色清单登记的参考、工作母版与中性帧。源文件校验也用于制作目录的 `pack`。交付包保留三个摘要和身份特征，设备端用 `verify` 重新解码和校验资产。制作端的 `review` 将角色、参考图摘要、特征清单和最终中性图字节与盲审工单绑定；匹配且静态七项都过，才给出 `readyForLayering: true`。这让旧图、新图和不同角色的选票各归其位。[交接代码](../pipeline.mjs)

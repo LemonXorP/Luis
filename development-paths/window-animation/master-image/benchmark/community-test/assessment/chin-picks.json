@@ -1,0 +1,92 @@
+[
+  {
+    "id": "Pose guide",
+    "source": "../../../pose-guide.png",
+    "sourceSHA256": "2b05a14c18312cb4098b1c066fd77730244360caf9cf509a554a9bc2c9635b71",
+    "chinXY": [
+      285,
+      411
+    ]
+  },
+  {
+    "id": "Working idle",
+    "source": "../../../../examples/apricot/idle.png",
+    "sourceSHA256": "da59bad79bb5da577f63646fa8a1376e965c246493d26a619d361c4ff7ec8422",
+    "chinXY": [
+      285,
+      391
+    ]
+  },
+  {
+    "id": "A1",
+    "source": "../native/a1.png",
+    "sourceSHA256": "a8f77ac4837bdc1290aac6a7079e58d3df2d5e69a56e7316effcfcf939d0d7cc",
+    "chinXY": [
+      285,
+      402
+    ]
+  },
+  {
+    "id": "B1",
+    "source": "../native/b1.png",
+    "sourceSHA256": "eb760c6752045f3f8c43894876ffc563e42bb5bdd6470669fd5b95ad63d8ed71",
+    "chinXY": [
+      285,
+      349
+    ]
+  },
+  {
+    "id": "B2",
+    "source": "../native/b2.png",
+    "sourceSHA256": "0043f88118f5066061dac9804e5779b8c3d5ad48bf9a60440c10b21b095b1577",
+    "chinXY": [
+      285,
+      348
+    ]
+  },
+  {
+    "id": "A2",
+    "source": "../native/a2.png",
+    "sourceSHA256": "01d9714de8157a209fc8e6aaa842d179d6847fd447af47c51ed4fc9e004da8e8",
+    "chinXY": [
+      285,
+      407
+    ]
+  },
+  {
+    "id": "C1",
+    "source": "../native/c1.png",
+    "sourceSHA256": "49adc221eb39fbf73fc3a14989d12171c54e79e8b154f70a6df8c69d1505ee74",
+    "chinXY": [
+      285,
+      394
+    ]
+  },
+  {
+    "id": "C2",
+    "source": "../native/c2.png",
+    "sourceSHA256": "1c9207f072e1f69876e96ca1ccccbd2cb387d3bdb6ba3fce30f6d13eb5d96487",
+    "chinXY": [
+      285,
+      387
+    ]
+  },
+  {
+    "id": "C1-fit",
+    "source": "../fitted/c1.png",
+    "sourceSHA256": "3ad4c29599e6d178ce965c0be1696e7c9e3bbdaa33d653338bafc91f1cc136e3",
+    "chinXY": [
+      285,
+      413
+    ]
+  },
+  {
+    "id": "C2-fit",
+    "source": "../fitted/c2.png",
+    "sourceSHA256": "2d0bd228bc4efd7d644cfb1c8a49dba8fecd29946d0b8b8945662b1015e4aafb",
+    "chinXY": [
+      285,
+      420
+    ]
+  }
+]

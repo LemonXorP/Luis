@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>趴窗母版 · 匿名审稿</title>
+<style>
+  *{box-sizing:border-box} body{margin:0;background:#f6f5f1;color:#222b25;font:16px/1.55 system-ui,sans-serif}
+  main{max-width:1120px;margin:auto;padding:24px} h1,h2{line-height:1.2} h2{font-size:20px}
+  article{background:white;border:1px solid #d2d6ce;border-radius:8px;margin:22px 0;padding:18px}
+  .pictures{display:flex;gap:20px;flex-wrap:wrap;align-items:start} figure{margin:0;max-width:100%} figcaption{margin-bottom:6px;font-weight:600}
+  img{background:#e2e2df;object-fit:contain;display:block} .reference{width:148px;height:148px}
+  .runtime{width:570px;max-width:100%;height:auto;aspect-ratio:6/5}.thumbnail{width:114px;height:95px}
+  .ratings{display:grid;grid-template-columns:repeat(auto-fit,minmax(225px,1fr));gap:12px;margin:16px 0}
+  label span{display:block} input,select,textarea,button{font:inherit;padding:5px 8px}
+  textarea{display:block;width:100%;min-height:60px} button{cursor:pointer} #status{margin-left:8px}
+</style>
+<main>
+  <h1>趴窗母版匿名审稿</h1>
+  <p>按观看者的左右看图。先按 114 × 95 判断同一角色、两组指尖与一条连续窗沿，再放大复核身份、遮挡与软颊空间。请独立审稿，所有项目初始为「未评」。</p>
+  <p>手窗项分别检查左右手掌从后方落下、指尖跨过同一上沿。软颊项检查该侧是否留出连续皮肤，能否避开眼、嘴、侧发和手指。静图上的空隙仅用于判断后续制作空间。</p>
+  <label>评委代号 <input id="rater" placeholder="填写本轮唯一代号" autocomplete="off"></label>
+  <label>设备与浏览器缩放 <input id="device" placeholder="例如：手机、100%" autocomplete="off"></label>
+  <section id="candidates"></section>
+  <button id="save" type="button">下载本人的评分 JSON</button><output id="status"></output>
+</main>
+<script id="data" type="application/json">{"packID":"fba4e11ef8d3ea64d6217af9","items":[{"id":"C-1a3a6c49de","reference":"ref-a3d480f38f01.png","identity":["栗色圆短发，中央一束铜色 S 弯刘海","橄榄绿虹膜，上深下浅","观看者右鬓一枚金色四角星发夹","观看者右颊三颗雀斑，两低一高"],"raw":false},{"id":"C-d15f8ba765","reference":"ref-a3d480f38f01.png","identity":["栗色圆短发，中央一束铜色 S 弯刘海","橄榄绿虹膜，上深下浅","观看者右鬓一枚金色四角星发夹","观看者右颊三颗雀斑，两低一高"],"raw":false},{"id":"C-a2c0f556ac","reference":"ref-a3d480f38f01.png","identity":["栗色圆短发，中央一束铜色 S 弯刘海","橄榄绿虹膜，上深下浅","观看者右鬓一枚金色四角星发夹","观看者右颊三颗雀斑，两低一高"],"raw":false},{"id":"C-81ddb97363","reference":"ref-a3d480f38f01.png","identity":["栗色圆短发，中央一束铜色 S 弯刘海","橄榄绿虹膜，上深下浅","观看者右鬓一枚金色四角星发夹","观看者右颊三颗雀斑，两低一高"],"raw":false}],"gates":{"identity":"身份特征、位置与左右","handContact":"左右指组各自扣住同一窗沿","framing":"视角、画幅与窗线","headAccess":"发顶的可触区域","leftCheekAccess":"观看者左软颊的可触区域","rightCheekAccess":"观看者右软颊的可触区域","thumbnail":"114 × 95 识别角色与双手接触"}}</script>
+<script>
+  const {packID,items,gates} = JSON.parse(document.getElementById('data').textContent);
+  const list = document.getElementById('candidates'), records=[];
+  function element(tag,text) {
+    const node=document.createElement(tag); if(text!==undefined) node.textContent=text; return node;
+  }
+  function picture(container,caption,src,cls) {
+    const fig=element('figure'), img=element('img');img.src=src;img.alt=caption;img.className=cls;
+    fig.append(element('figcaption',caption),img);container.append(fig);return fig;
+  }
+  for (let i=items.length-1;i>0;i--) {
+    const j=Math.floor(Math.random()*(i+1));
+    [items[i],items[j]]=[items[j],items[i]];
+  }
+  for (const item of items) {
+    const article=element('article'), pics=element('div');pics.className='pictures';
+    article.append(element('h2',item.id),pics);
+    picture(pics,'身份参考',item.reference,'reference');
+    const thumb=picture(pics,'戒面缩略',item.id+'.png','thumbnail');thumb.hidden=true;
+    const start=element('button','开始三秒小窗观察');start.type='button';article.append(start);
+    const first=element('label','看小窗三秒后，写下谁在窗后、两只手在哪里'), firstNote=element('textarea');
+    first.hidden=true;first.append(firstNote);article.append(first);
+    const expand=element('button','锁定缩略观察并查看大图'), detail=element('div');
+    expand.type='button';expand.hidden=true;expand.disabled=true;detail.hidden=true;
+    start.addEventListener('click',async()=>{
+      start.disabled=true;
+      try {
+        await thumb.querySelector('img').decode();
+        start.hidden=true;thumb.hidden=false;
+        setTimeout(()=>{thumb.hidden=true;first.hidden=false;expand.hidden=false;firstNote.focus();},3000);
+      } catch {
+        start.disabled=false; start.textContent='图片读取失败，重试小窗观察';
+      }
+    });
+    firstNote.addEventListener('input',()=>{expand.disabled=!firstNote.value.trim();});
+    expand.addEventListener('click',()=>{
+      detail.hidden=false;firstNote.readOnly=true;thumb.hidden=false;expand.hidden=true;
+    });
+    article.append(expand,detail);
+    picture(detail,'运行画布',item.id+'.png','runtime');
+    if(item.raw) {
+      const original=element('a','查看匿名原始分辨率');original.href=item.id+'-raw.png';
+      original.target='_blank';original.rel='noopener';detail.append(original);
+    }
+    detail.append(element('p','核对特征：'+item.identity.join('；')));
+    const fields=element('div');fields.className='ratings';detail.append(fields);
+    const selects={};
+    for (const [key,name] of Object.entries(gates)) {
+      const label=element('label'), select=element('select');
+      for (const [value,text] of [['unrated','未评'],['pass','通过'],['fail','不通过']]) select.add(new Option(text,value));
+      label.append(element('span',name),select);fields.append(label);selects[key]=select;
+    }
+    const notes=element('label','审稿依据（不通过写明部位及现象，已审仍未评的项说明原因）'), note=element('textarea');
+    notes.append(note);detail.append(notes);list.append(article);records.push({id:item.id,selects,note,firstNote});
+  }
+  document.getElementById('save').addEventListener('click',()=>{
+    const reviewer=document.getElementById('rater').value.trim(), status=document.getElementById('status');
+    if (!reviewer) {status.textContent='请填写评委代号。';document.getElementById('rater').focus();return;}
+    const device=document.getElementById('device').value.trim();
+    if (!device) {status.textContent='请登记设备和浏览器缩放。';document.getElementById('device').focus();return;}
+    const entries=[];
+    for (const {id,selects,note,firstNote} of records) {
+      const ratings=Object.fromEntries(Object.entries(selects).map(([k,s])=>[k,s.value]));
+      if ((Object.values(ratings).includes('fail') ||
+           firstNote.readOnly && Object.values(ratings).includes('unrated')) && !note.value.trim()) {
+        status.textContent='请补写 '+id+' 的不通过或未评依据。';note.focus();return;
+      }
+      entries.push({id,ratings,note:note.value.trim(),thumbnailObservation:firstNote.value.trim()});
+    }
+    const form={schema:'window-master-review/v1',packID,reviewer:{kind:'human',id:reviewer,device},entries};
+    const url=URL.createObjectURL(new Blob([JSON.stringify(form,null,2)],{type:'application/json'}));
+    const link=element('a');link.href=url;link.download='review-'+reviewer.replace(/[^a-zA-Z0-9_-]/g,'_')+'.json';link.click();
+    setTimeout(()=>URL.revokeObjectURL(url),1000);status.textContent='已导出评分。';
+  });
+</script>
+</html>

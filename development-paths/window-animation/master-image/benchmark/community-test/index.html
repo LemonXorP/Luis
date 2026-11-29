@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>杏栗 · 趴窗母版对照实验</title>
+<style>
+  * { box-sizing:border-box }
+  :root { font:16px/1.65 "Inter","PingFang SC","Microsoft YaHei",sans-serif; color:#302a26; background:#faf7ef }
+  body { max-width:990px; margin:auto; padding:22px clamp(14px,4vw,48px) 54px }
+  h1 { font-size:clamp(1.9rem,5vw,3.2rem); line-height:1.15; margin:36px 0 10px }
+  h2 { font-size:1.35rem; margin:27px 0 8px }
+  p,figure { margin:8px 0 }
+  nav,a { color:#285b4c; text-underline-offset:3px }
+  .pair { display:grid; grid-template-columns:1fr 1.2fr; gap:clamp(8px,2vw,24px); margin:12px 0 }
+  .pair img { width:100%; height:clamp(160px,33vw,338px); background:#111; object-fit:contain; display:block; border-radius:6px }
+  figcaption { font-size:.9rem; padding:4px 0 }
+  label { display:inline-flex; gap:5px; margin:0 16px 8px 0; align-items:center }
+  select { font:inherit; max-width:100%; padding:4px 7px }
+  table { border-collapse:collapse; width:100%; margin:10px 0 }
+  th,td { padding:7px 6px; text-align:left; border-bottom:1px solid #d6d3c8 }
+  .scroll { overflow:auto }
+  th { white-space:nowrap }
+  .small { color:#514d49; font-size:.9rem }
+  @media(max-width:550px) { body{padding:12px} th,td{padding:5px 4px;font-size:.82rem} }
+</style>
+<nav><a href="../../../route/#step-02">← 趴窗角色制作管线</a></nav>
+<h1>哪种提示词能画出同一个趴窗角色？</h1>
+<p>同一张杏栗肖像、同一张姿势稿。对照原图看眼睛、铜色刘海、右侧星夹与三颗雀斑，再看她的下巴和两只手与窗沿的距离。</p>
+<h2>并排看图</h2>
+<label>候选 <select id="sample"></select></label>
+<label><input type="checkbox" id="fit" checked>查看等比取景返工</label>
+<div class="pair">
+ <figure><img src="../../../examples/apricot/reference.png" alt="用户参考图中的杏栗"><figcaption>人物身份参考</figcaption></figure>
+ <figure><a id="full" href="fitted/c1.png"><img id="candidate" src="fitted/c1.png" alt="杏栗趴窗候选"></a><figcaption id="caption"></figcaption></figure>
+</div>
+<p><a href="review/">进入 A/B 原图匿名审稿</a> · <a href="delivery/review/">进入 B/C 最终取景图匿名审稿</a> · <a href="assessment/chin-gap.png">放大下巴与窗沿标注</a></p>
+<h2>实际测到了什么</h2>
+<p id="finding">C1 最接近这次的趴窗目标。两次社区身份卡出图的下巴离窗沿 59、62 像素，胸针完整可见。追加贴窗纠错后，下巴间距降到 14、7 像素。C1 与姿势稿同为 14 像素，也给眼下的软颊保留了更多空间。六张原生生成图各有一条取景线越界。</p>
+<div class="scroll"><table>
+<thead><tr><th>工作流</th><th>样本</th><th>上方留白</th><th>窗沿上缘</th><th>下巴距窗沿</th></tr></thead>
+<tbody><tr><td>旧提示同批重跑</td><td>A1</td><td>3.58%</td><td>89.26%</td><td>22 px</td></tr>
+<tr><td>旧提示同批重跑</td><td>A2</td><td>2.11%</td><td>89.47%</td><td>18 px</td></tr>
+<tr><td>社区单图身份卡</td><td>B1</td><td>8.00%</td><td>85.89%</td><td>59 px</td></tr>
+<tr><td>社区单图身份卡</td><td>B2</td><td>6.95%</td><td>86.32%</td><td>62 px</td></tr>
+<tr><td>身份卡加贴窗纠错</td><td>C1</td><td>5.89%</td><td>85.89%</td><td>14 px</td></tr>
+<tr><td>身份卡加贴窗纠错</td><td>C2</td><td>6.11%</td><td>82.95%</td><td>7 px</td></tr></tbody></table></div>
+<p class="small">百分比以 570 × 475 画布高度为分母。工单目标为发顶 4%–8%、窗沿 88%–92%。下巴间距取中央颏线到两侧窗沿上边的垂直距离，读数误差约 ±2 像素，作为本轮复看的诊断项。姿势稿 14 像素，此前的工作母版 28 像素。表中均为首轮配准结果。</p>
+<h2>工作流怎样匹配模型</h2>
+<p>A 是上一轮较长提示词的同批重跑。B 采用开源 Character Anchor 的单参考做法，将人物身份、允许改动和取景约束分别写清。上游明确支持 Codex 内置出图，本轮使用相同入口，服务未返回底层模型修订号或种子。C 沿用 B 全文，只追加下巴贴窗、肩胸藏到窗后和三条水平线的姿势指令。每次都重新输入原肖像和姿势稿。</p>
+<p><a href="https://github.com/hechucaixuanzhi/character-anchor-skill/blob/ad91076cd478a3331230958bc7ba31724ddd3d55/SKILL.md">固定版本的社区工作流</a> · <a href="../prompts/apricot-B.txt">A 原文</a> · <a href="prompts/character-anchor.txt">B 原文</a> · <a href="prompts/character-anchor-close.txt">C 原文</a></p>
+<h2>可固定权重和种子的开源模型</h2>
+<p>另用 FLUX.2 Klein 4B、MLX 4-bit、四步采样，在 M3 Pro 上按模型作者的双参考姿势工作流生成。固定两张输入，先试种子 42101 和 42102。两张都画出了扣窗的手，也都露出胸针和上半身；下巴离窗沿分别为 92 和 76.5 设计像素。42101 多出左竖框，自动测量只能读出右侧窗沿；42102 把右颊三颗雀斑画成了四颗。用首个种子作配对纠错后，左侧竖框消失，下巴只从 y=323 移到 321，右端窗沿却从 415 抬到 383。间距缩到约 62–63 像素，胸针仍在，窗沿下新增黑带。</p>
+<p><a href="https://github.com/black-forest-labs/skills/blob/8907d515b0ac270a988ec7a239add81ee13d6cba/skills/flux-image-best-practices/rules/multi-reference-editing.md#pose-guidance">FLUX 作者的姿势工作流</a> · <a href="klein/prompt.txt">FLUX 初始提示词</a> · <a href="klein/correction/prompt.txt">同种子纠错提示词</a> · <a href="klein/results/run.json">实机运行回执与耗时</a> · <a href="assessment/klein-freckles.png">三张开源样件的右颊雀斑</a></p>
+<p>Qwen-Image-Edit-2511 的 AnyPose 两次部署请求均遇到 GPU 服务错误，另一次 Qwen-Image-Edit-2509 请求受运行时长限制。三次都没有返回可评分的图。<a href="https://github.com/doyoulikelin-wq/Luis/tree/main/development-paths/window-animation/master-image/benchmark/community-test/qwen">查看 Qwen 配方和原始回执</a></p>
+<p><a href="https://github.com/doyoulikelin-wq/Luis/tree/main/development-paths/window-animation/master-image/benchmark/community-test">完整实验、代码和复现命令</a> · <a href="assessment/contact-sheet.png">逐张查看 114 × 95 缩略图和关键部位</a> · <a href="fit-results.json">返工前后测量与变换</a></p>
+<script>
+const samples = [{"id": "a1", "label": "A1 · 旧提示同批重跑", "frame": "frames/a1.png", "native": "native/a1.png", "fit": "fitted/a1.png"}, {"id": "a2", "label": "A2 · 旧提示同批重跑", "frame": "frames/a2.png", "native": "native/a2.png", "fit": "fitted/a2.png"}, {"id": "b1", "label": "B1 · 社区单图身份卡", "frame": "frames/b1.png", "native": "native/b1.png", "fit": "fitted/b1.png"}, {"id": "b2", "label": "B2 · 社区单图身份卡", "frame": "frames/b2.png", "native": "native/b2.png", "fit": "fitted/b2.png"}, {"id": "c1", "label": "C1 · 身份卡加贴窗纠错", "frame": "frames/c1.png", "native": "native/c1.png", "fit": "fitted/c1.png"}, {"id": "c2", "label": "C2 · 身份卡加贴窗纠错", "frame": "frames/c2.png", "native": "native/c2.png", "fit": "fitted/c2.png"}, {"id": "k1", "label": "FLUX · 种子 42101", "frame": "klein/results/native-42101.png", "native": "klein/results/native-42101.png", "fit": null}, {"id": "k2", "label": "FLUX · 种子 42102", "frame": "klein/results/native-42102.png", "native": "klein/results/native-42102.png", "fit": null}, {"id": "k3", "label": "FLUX · 同种子 42101 纠错", "frame": "klein/correction/results/native-42101.png", "native": "klein/correction/results/native-42101.png", "fit": null}];
+const select = document.querySelector('#sample');
+const fit = document.querySelector('#fit');
+for (const s of samples) select.add(new Option(s.label, s.id));
+select.value = 'c1';
+function show() {
+  const s = samples.find(item => item.id === select.value);
+  fit.disabled = !s.fit;
+  if (fit.disabled) fit.checked = false;
+  const adjusted = !fit.disabled && fit.checked;
+  const img = document.querySelector('#candidate');
+  img.src = adjusted ? s.fit : s.frame;
+  img.alt = s.label;
+  document.querySelector('#full').href = adjusted ? s.fit : s.native;
+  document.querySelector('#caption').textContent = s.label + (adjusted ? ' · 等比取景返工' : ' · 生成原图等比显示') + '，点图可放大';
+}
+select.addEventListener('change',show);
+fit.addEventListener('change',show);
+show();
+</script>
+</html>

@@ -1,0 +1,267 @@
+{
+  "stage": "exploratory-framing-rework",
+  "canvas": [
+    570,
+    475
+  ],
+  "cases": [
+    {
+      "source": "frames/a1.png",
+      "sourceSHA256": "7946b21a14a5ff8588fce75d41fc24263ac4c6ad237f27055ecbb518ea1096ce",
+      "before": {
+        "crownTopY": 17,
+        "crownHeadroomPercent": 3.58,
+        "railYLeftRight": [
+          424,
+          424
+        ],
+        "railPercentLeftRight": [
+          89.26,
+          89.26
+        ],
+        "crownInGuideBand": false,
+        "bothRailEdgesInGuideBand": true
+      },
+      "status": "framing-repaired",
+      "scaleXY": [
+        0.9803439803439803,
+        0.9803439803439803
+      ],
+      "translationXY": [
+        5.601965601965617,
+        11.834152334152336
+      ],
+      "output": "fitted/a1.png",
+      "outputSHA256": "505cdbca0f5fa7ce7f42a316455256132044c9979fc2502b3e21fa8c20ad3904",
+      "after": {
+        "crownTopY": 28,
+        "crownHeadroomPercent": 5.89,
+        "railYLeftRight": [
+          427,
+          427
+        ],
+        "railPercentLeftRight": [
+          89.89,
+          89.89
+        ],
+        "crownInGuideBand": true,
+        "bothRailEdgesInGuideBand": true
+      }
+    },
+    {
+      "source": "frames/a2.png",
+      "sourceSHA256": "41d4171a1aad6413640434f2511fcca799911686f30d08fecfce2869bf49c26a",
+      "before": {
+        "crownTopY": 10,
+        "crownHeadroomPercent": 2.11,
+        "railYLeftRight": [
+          425,
+          425
+        ],
+        "railPercentLeftRight": [
+          89.47,
+          89.47
+        ],
+        "crownInGuideBand": false,
+        "bothRailEdgesInGuideBand": true
+      },
+      "status": "framing-repaired",
+      "scaleXY": [
+        0.9614457831325302,
+        0.9614457831325302
+      ],
+      "translationXY": [
+        10.987951807228907,
+        18.885542168674696
+      ],
+      "output": "fitted/a2.png",
+      "outputSHA256": "7e28cc4074acedd0800e6c36da43507ade7520ecba844a4b46a379de501ffced",
+      "after": {
+        "crownTopY": 28,
+        "crownHeadroomPercent": 5.89,
+        "railYLeftRight": [
+          428,
+          428
+        ],
+        "railPercentLeftRight": [
+          90.11,
+          90.11
+        ],
+        "crownInGuideBand": true,
+        "bothRailEdgesInGuideBand": true
+      }
+    },
+    {
+      "source": "frames/b1.png",
+      "sourceSHA256": "2ce0e30dde757a1b93d7d27527693d89fee130bd17d0111c9e2195bebd30a968",
+      "before": {
+        "crownTopY": 38,
+        "crownHeadroomPercent": 8.0,
+        "railYLeftRight": [
+          408,
+          408
+        ],
+        "railPercentLeftRight": [
+          85.89,
+          85.89
+        ],
+        "crownInGuideBand": true,
+        "bothRailEdgesInGuideBand": false
+      },
+      "status": "framing-repaired",
+      "scaleXY": [
+        1.0783783783783785,
+        1.0783783783783785
+      ],
+      "translationXY": [
+        -22.337837837837863,
+        -12.47837837837838
+      ],
+      "output": "fitted/b1.png",
+      "outputSHA256": "9b10d752bf336bb75a3082e4ab1624c721fd80d7532581eb7525c05067586d51",
+      "after": {
+        "crownTopY": 29,
+        "crownHeadroomPercent": 6.11,
+        "railYLeftRight": [
+          427,
+          427
+        ],
+        "railPercentLeftRight": [
+          89.89,
+          89.89
+        ],
+        "crownInGuideBand": true,
+        "bothRailEdgesInGuideBand": true
+      }
+    },
+    {
+      "source": "frames/b2.png",
+      "sourceSHA256": "190ff792852e7526cb122d07209ca799db4387d41e55c4b6a9efd7ea19215d04",
+      "before": {
+        "crownTopY": 33,
+        "crownHeadroomPercent": 6.95,
+        "railYLeftRight": [
+          410,
+          410
+        ],
+        "railPercentLeftRight": [
+          86.32,
+          86.32
+        ],
+        "crownInGuideBand": true,
+        "bothRailEdgesInGuideBand": false
+      },
+      "status": "framing-repaired",
+      "scaleXY": [
+        1.0583554376657824,
+        1.0583554376657824
+      ],
+      "translationXY": [
+        -16.631299734747994,
+        -6.42572944297082
+      ],
+      "output": "fitted/b2.png",
+      "outputSHA256": "3e175c7fbdcb3fe3e8b5f1fc04e4361cbf348b2294da5fd5229cd7ca682ee633",
+      "after": {
+        "crownTopY": 29,
+        "crownHeadroomPercent": 6.11,
+        "railYLeftRight": [
+          427,
+          427
+        ],
+        "railPercentLeftRight": [
+          89.89,
+          89.89
+        ],
+        "crownInGuideBand": true,
+        "bothRailEdgesInGuideBand": true
+      }
+    },
+    {
+      "source": "frames/c1.png",
+      "sourceSHA256": "31b75e86275fe2d71e4a67cf13b7781e552008f7cf895745a5d5bdb8d90b88b8",
+      "before": {
+        "crownTopY": 28,
+        "crownHeadroomPercent": 5.89,
+        "railYLeftRight": [
+          408,
+          408
+        ],
+        "railPercentLeftRight": [
+          85.89,
+          85.89
+        ],
+        "crownInGuideBand": true,
+        "bothRailEdgesInGuideBand": false
+      },
+      "status": "framing-repaired",
+      "scaleXY": [
+        1.05,
+        1.05
+      ],
+      "translationXY": [
+        -14.250000000000012,
+        -0.9000000000000021
+      ],
+      "output": "fitted/c1.png",
+      "outputSHA256": "3ad4c29599e6d178ce965c0be1696e7c9e3bbdaa33d653338bafc91f1cc136e3",
+      "after": {
+        "crownTopY": 29,
+        "crownHeadroomPercent": 6.11,
+        "railYLeftRight": [
+          427,
+          427
+        ],
+        "railPercentLeftRight": [
+          89.89,
+          89.89
+        ],
+        "crownInGuideBand": true,
+        "bothRailEdgesInGuideBand": true
+      }
+    },
+    {
+      "source": "frames/c2.png",
+      "sourceSHA256": "85168df2ea93ab43c24bc3998261d590e06272ba4ef8fe3de70d539202daa121",
+      "before": {
+        "crownTopY": 29,
+        "crownHeadroomPercent": 6.11,
+        "railYLeftRight": [
+          394,
+          394
+        ],
+        "railPercentLeftRight": [
+          82.95,
+          82.95
+        ],
+        "crownInGuideBand": true,
+        "bothRailEdgesInGuideBand": false
+      },
+      "status": "framing-repaired",
+      "scaleXY": [
+        1.093150684931507,
+        1.093150684931507
+      ],
+      "translationXY": [
+        -26.54794520547947,
+        -3.2013698630136993
+      ],
+      "output": "fitted/c2.png",
+      "outputSHA256": "2d0bd228bc4efd7d644cfb1c8a49dba8fecd29946d0b8b8945662b1015e4aafb",
+      "after": {
+        "crownTopY": 28,
+        "crownHeadroomPercent": 5.89,
+        "railYLeftRight": [
+          427,
+          427
+        ],
+        "railPercentLeftRight": [
+          89.89,
+          89.89
+        ],
+        "crownInGuideBand": true,
+        "bothRailEdgesInGuideBand": true
+      }
+    }
+  ]
+}

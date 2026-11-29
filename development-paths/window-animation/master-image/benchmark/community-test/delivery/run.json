@@ -1,0 +1,91 @@
+{
+  "schema": "window-master-bench/v1",
+  "protocol": "community-anchor/apricot-registered-handoff-v1",
+  "guide": {
+    "path": "../../../pose-guide.png",
+    "sha256": "2b05a14c18312cb4098b1c066fd77730244360caf9cf509a554a9bc2c9635b71"
+  },
+  "generator": {
+    "name": "Codex built-in ImageGen",
+    "revision": null,
+    "settings": {
+      "inputOrder": [
+        "identity reference",
+        "pose guide"
+      ],
+      "transparent_background": false,
+      "seed": null,
+      "requestedCanvas": "6:5 via prompt",
+      "registration": "layout.py register: EXIF transpose and uniform Lanczos fit into 570x475, center black pad; no retouch or per-candidate adjustment",
+      "postprocessing": "Isotropic framing trial recorded in ../fit-results.json"
+    }
+  },
+  "repeats": 2,
+  "cases": [
+    {
+      "id": "apricot",
+      "reference": {
+        "path": "../../../../examples/apricot/reference.png",
+        "sha256": "b1046e87de43667f1fefa2b0b9b33c1d795d527084949f97f03b82fc2461ceb0"
+      },
+      "identity": [
+        "栗色圆短发，中央一束铜色 S 弯刘海",
+        "橄榄绿虹膜，上深下浅",
+        "观看者右鬓一枚金色四角星发夹",
+        "观看者右颊三颗雀斑，两低一高"
+      ],
+      "prompts": {
+        "A": {
+          "path": "../prompts/character-anchor.txt",
+          "sha256": "32e8ddd4a63cad044269919c6894195c78251c4a6268eb1d57469c0e6a0e4601"
+        },
+        "B": {
+          "path": "../prompts/character-anchor-close.txt",
+          "sha256": "80cd1bfc8aed7e9881182da0dd79d584846bc44e656e40056475ef6d65f52ebd"
+        }
+      }
+    }
+  ],
+  "attempts": [
+    {
+      "caseId": "apricot",
+      "arm": "A",
+      "repeat": 1,
+      "state": "generated",
+      "image": {
+        "path": "../fitted/b1.png",
+        "sha256": "9b10d752bf336bb75a3082e4ab1624c721fd80d7532581eb7525c05067586d51"
+      }
+    },
+    {
+      "caseId": "apricot",
+      "arm": "A",
+      "repeat": 2,
+      "state": "generated",
+      "image": {
+        "path": "../fitted/b2.png",
+        "sha256": "3e175c7fbdcb3fe3e8b5f1fc04e4361cbf348b2294da5fd5229cd7ca682ee633"
+      }
+    },
+    {
+      "caseId": "apricot",
+      "arm": "B",
+      "repeat": 1,
+      "state": "generated",
+      "image": {
+        "path": "../fitted/c1.png",
+        "sha256": "3ad4c29599e6d178ce965c0be1696e7c9e3bbdaa33d653338bafc91f1cc136e3"
+      }
+    },
+    {
+      "caseId": "apricot",
+      "arm": "B",
+      "repeat": 2,
+      "state": "generated",
+      "image": {
+        "path": "../fitted/c2.png",
+        "sha256": "2d0bd228bc4efd7d644cfb1c8a49dba8fecd29946d0b8b8945662b1015e4aafb"
+      }
+    }
+  ]
+}

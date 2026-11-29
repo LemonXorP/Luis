@@ -3,7 +3,7 @@ const zoneOverlay = document.querySelector('#zones');
 const github = 'https://github.com/doyoulikelin-wq/Luis/blob/main/development-paths/window-animation/';
 const materials = {
   '01': [['身份特征与三份原图摘要','../examples/apricot/character.json']],
-  '02': [['匿名评审','../master-image/benchmark/pilot/review/'],['提示词 A',github+'master-image/benchmark/prompts/apricot-A.txt'],['提示词 B',github+'master-image/benchmark/prompts/apricot-B.txt'],['逐候选票数','../master-image/benchmark/pilot/score.json']],
+  '02': [['社区工作流与同批对照','../master-image/benchmark/community-test/'],['本轮匿名评审','../master-image/benchmark/community-test/review/'],['首轮匿名评审','../master-image/benchmark/pilot/review/'],['首轮提示词 A',github+'master-image/benchmark/prompts/apricot-A.txt'],['首轮提示词 B',github+'master-image/benchmark/prompts/apricot-B.txt'],['首轮票数','../master-image/benchmark/pilot/score.json']],
   '03': [['图层、权重与补底查看器','../layering/'],['工艺与复现',github+'layering/README.md']],
   '04A': [['打开触摸角色','../demo.html?manifest=./examples/apricot/character.json'],['逐姿势实帧','../master-image/benchmark/diagnostics/apricot-poses-current.png']],
   '04B': [['查看交接及预检','../live2d/'],['下载杏栗 PSD','../live2d/apricot.psd'],['参数表','../live2d/apricot.binding.json']],

@@ -1,0 +1,12 @@
+{
+  "stage": "exploratory follow-up after seeing B1/B2",
+  "case": "apricot",
+  "plannedNewOutputs": [
+    "c1",
+    "c2"
+  ],
+  "comparison": "Reuse B1/B2 from the first community experiment, no duplicate generation or overall counting",
+  "promptSHA256": "80cd1bfc8aed7e9881182da0dd79d584846bc44e656e40056475ef6d65f52ebd",
+  "changed": "append resting chin/shoulder/sill correction to the frozen B prompt; original two reference files, order, and editing interface unchanged",
+  "readout": "apply the same design bands; additionally report actual jaw-to-sill distance next to the guide and working master; static evidence only"
+}

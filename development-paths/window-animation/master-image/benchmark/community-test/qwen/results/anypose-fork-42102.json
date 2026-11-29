@@ -1,0 +1,35 @@
+{
+  "startedUTC": "2026-11-29T15:05:12+00:00",
+  "recipe": "anypose-fork",
+  "seed": 42102,
+  "inputs": [
+    {
+      "file": "examples/apricot/reference.png",
+      "sha256": "b1046e87de43667f1fefa2b0b9b33c1d795d527084949f97f03b82fc2461ceb0"
+    },
+    {
+      "file": "master-image/pose-guide.png",
+      "sha256": "2b05a14c18312cb4098b1c066fd77730244360caf9cf509a554a9bc2c9635b71"
+    }
+  ],
+  "space": "abidlabs/Qwen-Image-Edit-2511-AnyPose",
+  "spaceRevision": "563ac898069a0c0ad19badc140b5420392ab27ef",
+  "host": "https://abidlabs-qwen-image-edit-2511-anypose.hf.space",
+  "promptSHA256": "e3017713b835e782df0d6f1cbc901a658a69605cf65e52f79d29c1e852f45e95",
+  "rewritePrompt": false,
+  "randomizeSeed": false,
+  "cfg": 1.0,
+  "steps": 4,
+  "width": 1152,
+  "height": 960,
+  "eventId": "2ea3803f717845019f84ae9d4275c120",
+  "gradioVersion": "6.2.0",
+  "providerError": {
+    "error": "RuntimeError",
+    "duration": 10,
+    "visible": true,
+    "title": "ZeroGPU worker error"
+  },
+  "generated": false,
+  "finishedUTC": "2026-11-29T15:06:06+00:00"
+}

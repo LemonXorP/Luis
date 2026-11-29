@@ -9,7 +9,7 @@
       "requiredInputs": ["referenceImage", "compositionBrief", "identityNotes", "canvasSpec"],
       "optionalInputs": ["windowPoseGuide"],
       "outputs": ["neutralMaster", "referenceToMasterTransform"],
-      "candidates": ["qwen-image-edit-2511", "flux-kontext-dev"],
+      "candidates": ["qwen-image-edit-2511", "flux-kontext-dev", "flux2-klein-4b"],
       "acceptance": "接受审核选定的正视无损母版与取景信息。检查两只手都搭在同一窗沿、饰品方向、黑背景以及戒面大小下的可读性。",
       "manualFallback": "原画按参考图重绘，或导入已经确认的趴窗母版，记录构图和镜像情况。"
     },
@@ -75,6 +75,17 @@
       "modelCard": "https://huggingface.co/Qwen/Qwen-Image-Edit-2511",
       "codeLicense": {"name": "Apache-2.0（Diffusers 推理代码）", "source": "https://github.com/huggingface/diffusers/blob/main/LICENSE"},
       "weightsLicense": {"name": "Apache-2.0", "source": "https://huggingface.co/Qwen/Qwen-Image-Edit-2511"}
+    },
+    "flux2-klein-4b": {
+      "name": "FLUX.2 [klein] 4B",
+      "kind": "model",
+      "nativeInputs": ["人物参考图", "姿势或构图参考图", "编辑指令"],
+      "nativeOutputs": ["静态候选图"],
+      "limits": "每张输入应写明参考用途。杏栗的社区复测使用 MLX 4-bit 量化版本；先审人物和两手接触，再复核发顶、下巴及窗沿位置。",
+      "source": "https://github.com/black-forest-labs/flux2",
+      "modelCard": "https://huggingface.co/black-forest-labs/FLUX.2-klein-4B",
+      "codeLicense": {"name":"Apache-2.0", "source":"https://github.com/black-forest-labs/flux2/blob/main/LICENSE"},
+      "weightsLicense": {"name":"Apache-2.0", "source":"https://huggingface.co/black-forest-labs/FLUX.2-klein-4B"}
     },
     "flux-kontext-dev": {
       "name": "FLUX.1 Kontext [dev]",

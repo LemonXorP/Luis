@@ -1,0 +1,45 @@
+{
+  "canvas": [
+    570,
+    475
+  ],
+  "samples": [
+    {
+      "seed": 42101,
+      "sourceSHA256": "1fb063bb913afc3464c68cc156d964df7231c9eeb53737a7f76cb4a35dd2a430",
+      "registeredSHA256": "577d5a0348bed6e4ef06dce20b26f5ed1983f3c63bb9e9b4a449743af2fa1988",
+      "registeredTopCornerRGB": [
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          2,
+          2,
+          2
+        ]
+      ],
+      "crownTopY": 29,
+      "crownHeadroomPercent": 6.11,
+      "railYLeftRight": [
+        384,
+        383
+      ],
+      "railPercentLeftRight": [
+        80.84,
+        80.63
+      ],
+      "crownInGuideBand": true,
+      "bothRailEdgesInGuideBand": false,
+      "operatorChinXY": [
+        292,
+        321
+      ],
+      "gapToSillLeftRightPx": [
+        63,
+        62
+      ]
+    }
+  ]
+}
