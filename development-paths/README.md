@@ -12,6 +12,10 @@ Luis 首版在固定窗口里展示上半身角色。用户应能看到它待机
 
 本次节点细化补入了[从用户参考图生成趴窗母版的工艺](window-animation/master-image/README.md)。可以直接使用无身份构图稿和身份特征表对照出图，再按手指遮挡、脸颊受力面与小尺寸辨识度验收。输入样例和图像已校验，模型效果待试产。
 
+第二个原创样角杏栗从肖像生成趴窗母版，经过身份、扣窗及实际按拖回位检验，再拆出 18 层。现在可以逐个开关前发、双眼、两颊、指组和窗沿，查看补底及三张位移权重。制作代码、工程验收方法、实帧和模型工位与图层一起维护。角色封包会带上分层清单、贴图、权重和补绘遮罩。复现可从动画目录运行 `node layering/check-browser.mjs` 与 `node --test ./*.test.mjs`。[节点二工艺与结果](window-animation/layering/README.md) · [在线拆层检验](https://doyoulikelin-wq.github.io/Luis/development-paths/window-animation/layering/) · [第二个角色的原始工单](window-animation/examples/apricot/README.md)
+
+杏栗通过了 116 项分层浏览器检查，包含 27 个按压/极限姿势、关补底的故障对照和右颊雀斑保形。常规 Node 回归目前为 24 项。戒指真机与真人观感仍待测试。[逐项验收证据](window-animation/layering/tests/evidence.json)
+
 本目录每次更新都要在同一提交同步本 README，记录改动、验证结果和复现入口。窗口动画的详细契约随对应实现一起修订。[目录维护约定](AGENTS.md)
 
 ## 路线对照

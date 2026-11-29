@@ -1,4 +1,4 @@
-import { WindowTouchModel, bindWindowTouch, createTouchRenderer } from './touch.mjs';
+import { WindowTouchModel, bindWindowTouch, createCharacterTouchRenderer } from './touch.mjs';
 
 const surface = document.querySelector('#surface');
 const canvas = document.querySelector('#actor');
@@ -24,6 +24,7 @@ function graphic(tag, attrs) {
 async function main() {
   const param = new URLSearchParams(location.search).get('manifest');
   const manifestUrl = new URL(param || './example/character.json',location.href);
+  if (param) document.querySelector('#continuation-link').href='./continuation.html?'+new URLSearchParams({manifest:param});
   const response = await fetch(manifestUrl);
   if (!response.ok) throw new Error('无法载入角色清单');
   const config = await response.json();
@@ -41,7 +42,7 @@ async function main() {
   // SVG labels stay legible when an equivalent role ships at a higher resolution.
   const vh=570*h/w;
   guides.setAttribute('viewBox','0 0 570 '+vh);
-  const draw = createTouchRenderer(canvas,image,model.zones);
+  const draw=await createCharacterTouchRenderer(canvas,image,config,response.url);
   const ordered=['head','left','right'].map(id=>model.zones.find(zone=>zone.id===id));
   let selected=ordered[0], frame=0, sequence=0, traceOwner=null, trail=[];
   const keyOwner='keyboard';

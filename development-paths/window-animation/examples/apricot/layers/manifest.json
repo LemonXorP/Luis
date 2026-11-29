@@ -1,0 +1,292 @@
+{
+  "schema": "luis.window-layers.v1",
+  "characterId": "apricot",
+  "canvas": {
+    "width": 570,
+    "height": 475
+  },
+  "source": "../idle.png",
+  "sourceSHA256": "da59bad79bb5da577f63646fa8a1376e965c246493d26a619d361c4ff7ec8422",
+  "anchors": {
+    "head": [
+      274,
+      147
+    ],
+    "left": [
+      222,
+      330
+    ],
+    "right": [
+      356,
+      330
+    ]
+  },
+  "layers": [
+    {
+      "id": "background",
+      "file": "background.png",
+      "role": "fixed",
+      "visiblePixels": 102649
+    },
+    {
+      "id": "backHair",
+      "file": "backHair.png",
+      "role": "fixed",
+      "visiblePixels": 31774
+    },
+    {
+      "id": "body",
+      "file": "body.png",
+      "role": "fixed",
+      "visiblePixels": 3737
+    },
+    {
+      "id": "face",
+      "file": "face.png",
+      "role": "fixed",
+      "visiblePixels": 18160
+    },
+    {
+      "id": "cheekLeft",
+      "file": "cheekLeft.png",
+      "role": "movable",
+      "visiblePixels": 2844,
+      "driver": "left"
+    },
+    {
+      "id": "cheekRight",
+      "file": "cheekRight.png",
+      "role": "movable",
+      "visiblePixels": 2664,
+      "driver": "right"
+    },
+    {
+      "id": "eyeWhiteLeft",
+      "file": "eyeWhiteLeft.png",
+      "role": "fixed",
+      "visiblePixels": 879
+    },
+    {
+      "id": "irisLeft",
+      "file": "irisLeft.png",
+      "role": "fixed",
+      "visiblePixels": 2018
+    },
+    {
+      "id": "lashLeft",
+      "file": "lashLeft.png",
+      "role": "fixed",
+      "visiblePixels": 1109
+    },
+    {
+      "id": "eyeWhiteRight",
+      "file": "eyeWhiteRight.png",
+      "role": "fixed",
+      "visiblePixels": 808
+    },
+    {
+      "id": "irisRight",
+      "file": "irisRight.png",
+      "role": "fixed",
+      "visiblePixels": 2011
+    },
+    {
+      "id": "lashRight",
+      "file": "lashRight.png",
+      "role": "fixed",
+      "visiblePixels": 1098
+    },
+    {
+      "id": "frontHair",
+      "file": "frontHair.png",
+      "role": "movable",
+      "visiblePixels": 57578,
+      "driver": "head"
+    },
+    {
+      "id": "copperFringe",
+      "file": "copperFringe.png",
+      "role": "movable",
+      "visiblePixels": 6205,
+      "driver": "head"
+    },
+    {
+      "id": "starClip",
+      "file": "starClip.png",
+      "role": "fixed",
+      "visiblePixels": 2203
+    },
+    {
+      "id": "sill",
+      "file": "sill.png",
+      "role": "fixed",
+      "visiblePixels": 29162
+    },
+    {
+      "id": "fingersLeft",
+      "file": "fingersLeft.png",
+      "role": "fixed",
+      "visiblePixels": 2916
+    },
+    {
+      "id": "fingersRight",
+      "file": "fingersRight.png",
+      "role": "fixed",
+      "visiblePixels": 2935
+    }
+  ],
+  "weights": {
+    "head": "weight-head.png",
+    "left": "weight-left.png",
+    "right": "weight-right.png"
+  },
+  "fills": [
+    {
+      "layer": "backHair",
+      "occluder": "frontHair",
+      "mask": "fill-backHair-under-frontHair.png",
+      "method": "smooth brown underpainting inside the front locks",
+      "pixels": 49595
+    },
+    {
+      "layer": "backHair",
+      "occluder": "copperFringe",
+      "mask": "fill-backHair-under-copperFringe.png",
+      "method": "stationary rear cap beneath both moving hair plates",
+      "pixels": 5781
+    },
+    {
+      "layer": "backHair",
+      "occluder": "starClip",
+      "mask": "fill-backHair-under-starClip.png",
+      "method": "stationary bob behind the clasp and overlying front lock",
+      "pixels": 2203
+    },
+    {
+      "layer": "face",
+      "occluder": "frontHair",
+      "mask": "fill-face-under-frontHair.png",
+      "method": "extend nearby face skin behind fringe",
+      "pixels": 12541
+    },
+    {
+      "layer": "face",
+      "occluder": "copperFringe",
+      "mask": "fill-face-under-copperFringe.png",
+      "method": "extend nearby face skin behind fringe",
+      "pixels": 1419
+    },
+    {
+      "layer": "face",
+      "occluder": "cheekLeft",
+      "mask": "fill-face-under-cheekLeft.png",
+      "method": "smooth skin below the movable marking, matched perimeter",
+      "pixels": 2844
+    },
+    {
+      "layer": "face",
+      "occluder": "eyeWhiteLeft",
+      "mask": "fill-face-under-eyeWhiteLeft.png",
+      "method": "rebuild skin below removable eye plates",
+      "pixels": 879
+    },
+    {
+      "layer": "face",
+      "occluder": "irisLeft",
+      "mask": "fill-face-under-irisLeft.png",
+      "method": "rebuild skin below removable eye plates",
+      "pixels": 2018
+    },
+    {
+      "layer": "face",
+      "occluder": "lashLeft",
+      "mask": "fill-face-under-lashLeft.png",
+      "method": "rebuild skin below removable eye plates",
+      "pixels": 1109
+    },
+    {
+      "layer": "eyeWhiteLeft",
+      "occluder": "irisLeft",
+      "mask": "fill-eyeWhiteLeft-under-irisLeft.png",
+      "method": "nearest visible sclera beneath iris",
+      "pixels": 2018
+    },
+    {
+      "layer": "eyeWhiteLeft",
+      "occluder": "lashLeft",
+      "mask": "fill-eyeWhiteLeft-under-lashLeft.png",
+      "method": "extend sclera under the inner lid edge",
+      "pixels": 540
+    },
+    {
+      "layer": "face",
+      "occluder": "cheekRight",
+      "mask": "fill-face-under-cheekRight.png",
+      "method": "smooth skin below the movable marking, matched perimeter",
+      "pixels": 2664
+    },
+    {
+      "layer": "face",
+      "occluder": "eyeWhiteRight",
+      "mask": "fill-face-under-eyeWhiteRight.png",
+      "method": "rebuild skin below removable eye plates",
+      "pixels": 808
+    },
+    {
+      "layer": "face",
+      "occluder": "irisRight",
+      "mask": "fill-face-under-irisRight.png",
+      "method": "rebuild skin below removable eye plates",
+      "pixels": 2011
+    },
+    {
+      "layer": "face",
+      "occluder": "lashRight",
+      "mask": "fill-face-under-lashRight.png",
+      "method": "rebuild skin below removable eye plates",
+      "pixels": 1098
+    },
+    {
+      "layer": "eyeWhiteRight",
+      "occluder": "irisRight",
+      "mask": "fill-eyeWhiteRight-under-irisRight.png",
+      "method": "nearest visible sclera beneath iris",
+      "pixels": 2011
+    },
+    {
+      "layer": "eyeWhiteRight",
+      "occluder": "lashRight",
+      "mask": "fill-eyeWhiteRight-under-lashRight.png",
+      "method": "extend sclera under the inner lid edge",
+      "pixels": 532
+    },
+    {
+      "layer": "frontHair",
+      "occluder": "copperFringe",
+      "mask": "fill-frontHair-under-copperFringe.png",
+      "method": "interior brown cap beneath copper strand",
+      "pixels": 5760
+    },
+    {
+      "layer": "frontHair",
+      "occluder": "starClip",
+      "mask": "fill-frontHair-under-starClip.png",
+      "method": "brown hair beneath opaque metal accessory",
+      "pixels": 2203
+    },
+    {
+      "layer": "sill",
+      "occluder": "fingersLeft",
+      "mask": "fill-sill-under-fingersLeft.png",
+      "method": "same-scanline interpolation across hidden sill",
+      "pixels": 1366
+    },
+    {
+      "layer": "sill",
+      "occluder": "fingersRight",
+      "mask": "fill-sill-under-fingersRight.png",
+      "method": "same-scanline interpolation across hidden sill",
+      "pixels": 1392
+    }
+  ]
+}

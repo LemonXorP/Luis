@@ -198,6 +198,26 @@ export function bindWindowTouch(surface, model, notify) {
   return () => { events.abort(); forgetOwner(); model.reset(); };
 }
 
+// Both the local touch view and the continuation recorder must present the same
+// layer composite. A legacy character provides only its neutral portrait.
+export async function createCharacterTouchRenderer(canvas,image,character,manifestURL) {
+  if (!character.layerBundle) return createTouchRenderer(canvas,image,character.touchZones);
+  const {loadLayerRig,createLayerRenderer}=await import('./layering/layer-renderer.mjs');
+  const rig=await loadLayerRig(new URL(character.layerBundle,manifestURL));
+  const {width,height}=canvas;
+  if(rig.width!==width || rig.height!==height) throw new Error('图层与角色画布尺寸不符');
+  const composite=createLayerRenderer(canvas,rig);
+  composite();
+  let previous=null;
+  return offsets=>{
+    const pixels=Object.fromEntries(zoneIds.map(id=>[id,[offsets[id].x*width,offsets[id].y*height]]));
+    if (previous && zoneIds.every(id=>previous[id][0]===pixels[id][0] && previous[id][1]===pixels[id][1])) return false;
+    composite({offsets:pixels});
+    previous=pixels;
+    return true;
+  };
+}
+
 // Displace a small patch around each anchor using inverse bilinear sampling.
 // Weight tapers to zero at the boundary and at the hand/sill protection line.
 // The original full-size image is kept as the base for every draw.

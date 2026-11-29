@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>趴窗角色 · 分层检验</title><link rel="icon" href="data:,">
+  <link rel="stylesheet" href="../demo.css"><link rel="stylesheet" href="./viewer.css">
+  <script type="module" src="./viewer.mjs"></script>
+</head>
+<body><main>
+  <nav><a href="../">Luis / 窗口动画</a><a href="../demo.html" id="touch-link">触摸校准 →</a></nav>
+  <header><h1>趴窗角色的分层检验</h1>
+    <p>按住窗顶或两侧，再滑动手指。也可以固定一个方向，剥开前发，查看形变时露出的底色。</p>
+  </header>
+  <div class="layout">
+    <figure>
+      <div id="window-wrap">
+        <canvas id="actor" width="570" height="475" aria-label="逐层合成的角色画面"></canvas>
+        <svg id="zone-overlay" viewBox="0 0 570 475" aria-hidden="true" hidden></svg>
+      </div>
+      <figcaption id="caption" aria-live="polite">读取分层资产……</figcaption>
+    </figure>
+    <aside aria-label="互动与分层控制">
+      <fieldset id="actions" disabled>
+        <legend>固定姿势</legend>
+        <div class="button-row" id="zones" aria-label="选择部位"></div>
+        <div class="direction-pad" id="pose-buttons" aria-label="选择方向"></div>
+        <label class="checkbox"><input type="checkbox" id="zones-visible">显示起手区与受力点</label>
+      </fieldset>
+      <fieldset id="inspection" disabled>
+        <legend>检查素材</legend>
+        <div class="select-line"><label for="view">画面</label><select id="view">
+          <option value="composite">整角色合成</option><option value="layer">单独一层</option>
+          <option value="alpha">该层透明遮罩</option><option value="fill">单层补绘颜色</option>
+          <option value="fill-mask">补绘区域遮罩</option><option value="weight">形变权重</option>
+        </select></div>
+        <div class="select-line" id="selection-row" hidden><label for="selected">部件</label><select id="selected"></select></div>
+        <div class="select-line" id="fill-row" hidden><label for="fill-mask">遮挡层</label><select id="fill-mask"></select></div>
+        <div class="button-row"><button id="peel" type="button" aria-pressed="false">剥开前发与发夹</button><button id="restore" type="button">恢复完整画面</button></div>
+      </fieldset>
+    </aside>
+  </div>
+  <details id="visibility"><summary>逐层显示与补底对照</summary>
+    <p>勾选要显示的层，靠前列出最上方的部件。关闭补底可以检查同一姿势下会露出哪里。</p>
+    <h2>显示图层</h2><div id="layer-list" class="check-grid"></div>
+    <h2>显示补底</h2><div id="fill-list" class="check-grid"></div>
+  </details>
+  <p class="note">眼白、虹膜与睫毛可逐层检查。此样角只演示头发和脸颊的触摸形变，眨眼时需要的闭眼图尚未制作。</p>
+</main></body></html>

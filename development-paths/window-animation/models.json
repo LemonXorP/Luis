@@ -29,7 +29,7 @@
       "requiredInputs": ["neutralMaster", "targetLayer", "revealMask", "fillBrief"],
       "optionalInputs": ["protectedMask", "colorSwatches"],
       "outputs": ["completedLayerImage"],
-      "candidates": ["sdxl-inpaint-01"],
+      "candidates": ["big-lama", "sdxl-inpaint-01"],
       "acceptance": "只取允许补画区域，把生成区域合成回原坐标，保留已批准像素。在四向极限位移及半眨眼时检查接缝、透黑、重影。",
       "manualFallback": "手绘虹膜后方眼白、刘海下的肤色、指缝及袖口；以同画布 RGBA 交件。"
     },
@@ -108,6 +108,17 @@
       "modelCard": "https://huggingface.co/facebook/sam2.1-hiera-large",
       "codeLicense": {"name": "Apache-2.0（SAM 2 主代码）", "source": "https://github.com/facebookresearch/sam2#license"},
       "weightsLicense": {"name": "Apache-2.0", "source": "https://huggingface.co/facebook/sam2.1-hiera-large"}
+    },
+    "big-lama": {
+      "name": "LaMa / big-lama",
+      "kind": "model",
+      "nativeInputs": ["图像", "待补区域的二值遮罩"],
+      "nativeOutputs": ["遮挡区补绘候选图像"],
+      "limits": "适合先比较窗材、后发大色块的结构延续。接口以图和遮罩驱动。生成颜色只回贴指定材质内，角色身份细节另由美术复核。",
+      "source": "https://github.com/advimman/lama",
+      "modelCard": "https://github.com/advimman/lama#inference-",
+      "codeLicense": {"name": "Apache-2.0", "source": "https://github.com/advimman/lama/blob/main/LICENSE"},
+      "weightsLicense": {"name": "采用前核对所选预训练权重的独立授权", "source": "https://github.com/advimman/lama#inference-"}
     },
     "sdxl-inpaint-01": {
       "name": "SDXL 1.0 Inpainting 0.1",

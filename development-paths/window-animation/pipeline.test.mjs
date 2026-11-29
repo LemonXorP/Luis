@@ -77,6 +77,34 @@ test('a PNG header without image data fails even when its registered dimensions 
   await assert.rejects(stat(target),{code:'ENOENT'});
 });
 
+test('a layered package includes paint, weights and fills, verifies their hashes and rejects traversal', async t => {
+  const {source,manifest,target}=await fixture(t);
+  const config=await readJSON(manifest);
+  config.layerBundle='layers.json';
+  await writeFile(manifest,JSON.stringify(config));
+  const layerFile=join(source,'layers.json');
+  const bundle={schema:'luis.window-layers.v1',source:'idle.png',canvas:config.canvas,
+    layers:[{id:'fringe',file:'fringe.png',driver:'head'}],
+    weights:{head:'weight.png',left:'weight.png',right:'weight.png'},fills:[{layer:'fringe',mask:'fill.png'}]};
+  for (const file of ['fringe.png','weight.png','fill.png']) await cp(join(source,'idle.png'),join(source,file));
+  await writeFile(layerFile,JSON.stringify(bundle));
+  const result=run('pack',manifest,target);
+  assert.equal(result.status,0,result.stderr);
+  const packed=join(target,'manifest.json');
+  assert.equal(run('verify',packed).status,0);
+  assert.deepEqual(Object.keys((await readJSON(packed)).checksums).sort(),
+    ['fill.png','fringe.png','idle.png','layers.json','listen.mp4','shake.mp4','weight.png']);
+  await writeFile(join(target,'layers.json'),JSON.stringify(bundle,null,2));
+  assert.match(run('verify',packed).stderr,/SHA-256/);
+  bundle.fills[0].mask='../outside.png';
+  await writeFile(layerFile,JSON.stringify(bundle));
+  assert.match(run('pack',manifest,join(source,'bad-output')).stderr,/非法资产路径/);
+  bundle.fills[0].mask='fill.png';
+  bundle.sourceSHA256='0'.repeat(64);
+  await writeFile(layerFile,JSON.stringify(bundle));
+  assert.match(run('pack',manifest,join(source,'bad-output')).stderr,/母版 SHA-256 不匹配/);
+});
+
 test('a valid MP4 with its frame index after the video data can be packaged', async t => {
   const ffmpeg=process.env.FFMPEG || 'ffmpeg';
   if (spawnSync(ffmpeg,['-version']).error?.code==='ENOENT') return t.skip('ffmpeg needed to remux this fixture');

@@ -45,12 +45,49 @@ function validateCharacter(m) {
   }
 }
 
-async function getAsset(root, name, extension) {
+function checkAssetName(name, extension) {
   if(typeof name!=='string' || !name.endsWith(extension) ||
     !name.split('/').every(part=>/^[a-z\d_-][a-z\d_.-]*$/i.test(part))) fail('非法资产路径 '+name);
+}
+async function getAsset(root, name, extension) {
+  checkAssetName(name,extension);
   const file=await realpath(path.join(root,name));
   if(!file.startsWith(root+path.sep)) fail('资产越出角色目录 '+name);
   return readFile(file);
+}
+
+async function readLayerBundle(root, character, assets) {
+  const name=character.layerBundle;
+  if (name==='manifest.json') fail('分层清单与角色交付清单重名');
+  const bytes=await getAsset(root,name,'.json');
+  const bundle=JSON.parse(bytes);
+  const directory=path.posix.dirname(name);
+  const {width,height}=character.canvas;
+  if (bundle.schema!=='luis.window-layers.v1' || bundle.canvas?.width!==width || bundle.canvas?.height!==height ||
+      (bundle.characterId!==undefined && bundle.characterId!==character.characterId) ||
+      typeof bundle.source!=='string' || path.posix.isAbsolute(bundle.source) ||
+      path.posix.join(directory,bundle.source)!==character.portrait ||
+      !Array.isArray(bundle.layers) || !bundle.layers.length || !Array.isArray(bundle.fills)) fail('分层来源、尺寸或清单结构无效');
+  const zones=['head','left','right'];
+  if (!bundle.weights || Object.keys(bundle.weights).length!==zones.length) fail('分层权重清单无效');
+  const ids=new Set();
+  const files=new Set();
+  function png(relative) {
+    checkAssetName(relative,'.png');
+    files.add(path.posix.join(directory,relative));
+  }
+  for (const layer of bundle.layers) {
+    if (!nonempty(layer?.id) || ids.has(layer.id) || (layer.driver!==undefined && !zones.includes(layer.driver))) fail('图层 ID 或驱动无效');
+    ids.add(layer.id);
+    png(layer.file);
+  }
+  for (const zone of zones) png(bundle.weights?.[zone]);
+  for (const fill of bundle.fills) {
+    if (!ids.has(fill?.layer)) fail('补底指向不存在的图层');
+    png(fill.mask);
+  }
+  assets.set(name,bytes);
+  return {files,sourceSHA256:bundle.sourceSHA256};
 }
 // ffprobe needs random access for standard MP4 files with their index at the end.
 // Probe a seekable copy of the exact bytes that will be hashed and packaged.
@@ -85,13 +122,21 @@ async function collect(input){
   const probes=new Map();
   const scratch=await mkdtemp(path.join(tmpdir(),'luis-media-probe-'));
   try {
-    for(const name of new Set([m.portrait,...m.motions.flatMap(e=>[e.entry,e.exit])])){
+    const pngs=new Set([m.portrait,...m.motions.flatMap(e=>[e.entry,e.exit])]);
+    let sourceSHA256;
+    if (m.layerBundle!==undefined) {
+      const bundle=await readLayerBundle(root,m,assets);
+      sourceSHA256=bundle.sourceSHA256;
+      for (const name of bundle.files) pngs.add(name);
+    }
+    for(const name of pngs){
       const bytes=await getAsset(root,name,'.png');
       const {stream}=await probeMedia(bytes,path.join(scratch,'frame.png'),name);
       if(stream.codec_name!=='png' || Number(stream.nb_read_frames)!==1 ||
          stream.width!==m.canvas.width || stream.height!==m.canvas.height) fail('PNG 或登记尺寸无效 '+name);
       assets.set(name,bytes);
     }
+    if (sourceSHA256!==undefined && sha(assets.get(m.portrait))!==sourceSHA256) fail('分层对应的母版 SHA-256 不匹配');
     for(const edge of m.motions){
       if (!probes.has(edge.clip)) {
         const bytes=await getAsset(root,edge.clip,'.mp4');

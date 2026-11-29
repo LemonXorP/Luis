@@ -1,0 +1,59 @@
+{
+  "schema": "luis.window-animation.v1",
+  "characterId": "apricot",
+  "version": "0.1.0",
+  "canvas": {
+    "width": 570,
+    "height": 475
+  },
+  "portrait": "idle.png",
+  "layerBundle": "layers/manifest.json",
+  "touchZones": [
+    {
+      "id": "head",
+      "rect": [
+        0.16,
+        0,
+        0.84,
+        0.3
+      ],
+      "anchor": [
+        0.48,
+        0.31
+      ]
+    },
+    {
+      "id": "left",
+      "rect": [
+        0,
+        0.47,
+        0.27,
+        0.84
+      ],
+      "anchor": [
+        0.39,
+        0.695
+      ]
+    },
+    {
+      "id": "right",
+      "rect": [
+        0.73,
+        0.47,
+        1,
+        0.84
+      ],
+      "anchor": [
+        0.625,
+        0.695
+      ]
+    }
+  ],
+  "motions": [],
+  "interruptRules": {
+    "touchOwnsIdle": true,
+    "eventTtlMs": 1500,
+    "touchReturnMs": 180,
+    "videoTouch": "at-idle-exit"
+  }
+}

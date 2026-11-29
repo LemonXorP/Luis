@@ -1,5 +1,5 @@
 import { ContinuationPlayer } from './continuation.mjs';
-import { WindowTouchModel, bindWindowTouch, createTouchRenderer } from './touch.mjs';
+import { WindowTouchModel, bindWindowTouch, createCharacterTouchRenderer } from './touch.mjs';
 
 const el = id => document.getElementById(id);
 const canvas = el('actor-window');
@@ -150,7 +150,7 @@ async function start() {
     reducedMotion:matchMedia('(prefers-reduced-motion: reduce)').matches,
     touchReturnMs:pack.interruptRules?.touchReturnMs??180,
   });
-  const renderTouch=createTouchRenderer(touchSurface,portrait,pack.touchZones);
+  const renderTouch=await createCharacterTouchRenderer(touchSurface,portrait,pack,response.url);
   const touchCtx=touchSurface.getContext('2d',{willReadFrequently:true});
   const neutral=touchCtx.getImageData(0,0,w,h);
   const anchor={image:neutral,hash:await sha256(neutral),motion:'still'};
