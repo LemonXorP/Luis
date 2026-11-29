@@ -1,0 +1,104 @@
+{
+  "method": "max(floor, maximum on all valid negative calibration frames × margin)",
+  "margin": 1.25,
+  "floors": {
+    "raw_full_mae_per_s": 0.045,
+    "comp_face_mae_per_s": 0.12,
+    "comp_left_cheek_mae_per_s": 0.12,
+    "comp_right_cheek_mae_per_s": 0.12,
+    "comp_jaw_mae_per_s": 0.12,
+    "silhouette_speed_iod_s": 0.08,
+    "silhouette_accel_iod_s2": 2.0,
+    "face_contour_speed_iod_s": 0.08,
+    "face_contour_accel_iod_s2": 2.0,
+    "jaw_width_error_iod": 0.012,
+    "jaw_asymmetry_iod": 0.012,
+    "jaw_shape_nme": 0.01,
+    "chin_error_iod": 0.012,
+    "jaw_shape_mean_200ms": 0.01,
+    "pose_error_iod": 0.012,
+    "eye_spacing_error_iod": 0.012
+  },
+  "groups": {
+    "raw": [
+      "raw_full_mae_per_s"
+    ],
+    "aligned_rgb": [
+      "comp_face_mae_per_s",
+      "comp_left_cheek_mae_per_s",
+      "comp_right_cheek_mae_per_s",
+      "comp_jaw_mae_per_s"
+    ],
+    "adjacent_geometry": [
+      "silhouette_speed_iod_s",
+      "silhouette_accel_iod_s2",
+      "face_contour_speed_iod_s",
+      "face_contour_accel_iod_s2"
+    ],
+    "reference_shape": [
+      "jaw_width_error_iod",
+      "jaw_asymmetry_iod",
+      "jaw_shape_nme",
+      "chin_error_iod",
+      "eye_spacing_error_iod",
+      "jaw_shape_mean_200ms",
+      "pose_error_iod"
+    ],
+    "combined": [
+      "silhouette_speed_iod_s",
+      "silhouette_accel_iod_s2",
+      "face_contour_speed_iod_s",
+      "face_contour_accel_iod_s2",
+      "jaw_width_error_iod",
+      "jaw_asymmetry_iod",
+      "jaw_shape_nme",
+      "chin_error_iod",
+      "eye_spacing_error_iod",
+      "jaw_shape_mean_200ms",
+      "pose_error_iod"
+    ]
+  },
+  "clips": [
+    "cal-head-arc",
+    "cal-left-press",
+    "cal-right-handoff"
+  ],
+  "byHz": {
+    "30": {
+      "raw_full_mae_per_s": 1.27947956,
+      "comp_face_mae_per_s": 0.64148977,
+      "comp_left_cheek_mae_per_s": 0.73762357,
+      "comp_right_cheek_mae_per_s": 1.06421605,
+      "comp_jaw_mae_per_s": 0.45378082,
+      "silhouette_speed_iod_s": 1.66742308,
+      "silhouette_accel_iod_s2": 35.23799073,
+      "face_contour_speed_iod_s": 0.55474286,
+      "face_contour_accel_iod_s2": 11.97253083,
+      "jaw_width_error_iod": 0.09025251,
+      "jaw_asymmetry_iod": 0.04456572,
+      "jaw_shape_nme": 0.01651063,
+      "chin_error_iod": 0.02818764,
+      "jaw_shape_mean_200ms": 0.01581933,
+      "pose_error_iod": 0.012,
+      "eye_spacing_error_iod": 0.012
+    },
+    "60": {
+      "raw_full_mae_per_s": 1.66751757,
+      "comp_face_mae_per_s": 0.99434681,
+      "comp_left_cheek_mae_per_s": 0.81024185,
+      "comp_right_cheek_mae_per_s": 1.61430672,
+      "comp_jaw_mae_per_s": 0.74680895,
+      "silhouette_speed_iod_s": 1.80847895,
+      "silhouette_accel_iod_s2": 55.45765134,
+      "face_contour_speed_iod_s": 0.71495574,
+      "face_contour_accel_iod_s2": 24.43960385,
+      "jaw_width_error_iod": 0.0902872,
+      "jaw_asymmetry_iod": 0.04461729,
+      "jaw_shape_nme": 0.01651063,
+      "chin_error_iod": 0.0282133,
+      "jaw_shape_mean_200ms": 0.01589077,
+      "pose_error_iod": 0.012,
+      "eye_spacing_error_iod": 0.012
+    }
+  }
+}

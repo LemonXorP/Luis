@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f5f0">
+  <title>外形与脸型稳定性 · Luis 动作基准</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./review.css">
+  <script type="module" src="./review.mjs"></script>
+</head>
+<body>
+  <header><div class="wrap nav"><a href="../../../route/">Luis <span>/</span> 动画技术路线</a><a href="../../">试摸杏栗 ↗</a></div></header>
+  <main class="wrap">
+    <h1>外形与脸型稳定性</h1>
+    <p class="intro">对照相邻画面，沿时间查看轮廓、下颌与五官何时偏离正常手势。</p>
+    <p id="status" role="status">正在载入逐帧实测数据…</p>
+    <div id="evidence" hidden>
+      <section class="workbench" aria-labelledby="sample-label">
+        <div class="sample-controls">
+          <div><label id="sample-label" for="cases">测试样本</label><select id="cases"></select></div>
+          <div class="sample-info"><span id="take"></span><strong id="verdict"></strong></div>
+        </div>
+        <figure>
+          <a id="image-link" target="_blank" rel="noopener"><img id="example" alt=""></a>
+          <figcaption><span id="image-note"></span><button id="focus" type="button">定位到图中帧</button></figcaption>
+        </figure>
+      </section>
+      <section class="matrix" aria-labelledby="matrix-title">
+        <div class="section-head"><h2 id="matrix-title">逐帧时序矩阵</h2>
+          <div class="legend" aria-label="颜色说明"><span><i class="low"></i>限内</span><span><i class="near"></i>接近阈值</span><span><i class="high"></i>超阈值</span><span><i class="na"></i>不可测</span></div>
+        </div>
+        <p class="hint">每行一个指标，每列一帧。点击或拖动选择时间，颜色表示实测值与该项阈值的比。</p>
+        <div id="heatmap" class="heatmap"></div>
+        <div class="transport">
+          <button id="prev" type="button" aria-label="上一帧">‹</button>
+          <input id="frame" type="range" min="0" step="1" aria-label="选择查看的帧">
+          <button id="next" type="button" aria-label="下一帧">›</button>
+          <output id="readout" for="frame"></output>
+        </div>
+      </section>
+      <section class="readings" aria-labelledby="detail-title">
+        <div class="section-head"><h2 id="detail-title">选中帧的读数</h2><output id="count" for="frame"></output></div>
+        <p class="hint">片段判定采用相邻帧轮廓运动和相对母版的几何偏差。RGB 帧差用于排查亮度与纹理变化。</p>
+        <div class="table-wrap"><table>
+          <thead><tr><th scope="col">指标</th><th scope="col">实测值</th><th scope="col">阈值</th><th scope="col">实测 / 阈值</th></tr></thead>
+          <tbody id="values"></tbody>
+        </table></div>
+      </section>
+    </div>
+    <footer>
+      <a href="https://github.com/doyoulikelin-wq/Luis/blob/main/development-paths/window-animation/skeletal-player/benchmark/temporal/README.md">测量方法与复跑</a>
+      <a href="./results/report.json">完整评测报告</a>
+      <a href="./results/frames.csv.gz" download>下载逐帧矩阵 CSV</a>
+      <a href="https://github.com/doyoulikelin-wq/Luis/blob/main/development-paths/window-animation/skeletal-player/rigging-workflow.md">分层与面部绑定流程</a>
+    </footer>
+  </main>
+</body>
+</html>
