@@ -14,11 +14,16 @@ const nonempty = value => typeof value === 'string' && value.trim().length > 0;
 
 async function plan(reference) {
   const models = await loadJSON(new URL('./models.json', import.meta.url));
+  const routeURL='https://doyoulikelin-wq.github.io/Luis/development-paths/window-animation/route/';
+  const routeFile=new URL('../../lamd/roadmap/nodes/tech-back-visual.json',import.meta.url);
+  // The workbench also ships independently of the repository's roadmap directory.
+  const route=await loadJSON(routeFile).catch(error=>{if (error.code==='ENOENT') return null;throw error;});
   const bytes = await readFile(reference);
   if (!bytes.length) fail('参考图为空');
   return {
     schema:'luis.window-animation.work-plan.v1',
     reference:{name:path.basename(reference),sha256:sha(bytes)},
+    workflow:{url:routeURL,nodes:route?.production.steps ?? []},
     steps:order.map(id=>{
       const slot=models.slots[id];
       return {id,selectedModel:slot.model,state:slot.model?'adapter-required':'awaiting-manual-input-or-model',
@@ -31,6 +36,12 @@ async function plan(reference) {
 function validateCharacter(m) {
   if (m?.schema !== 'luis.window-animation.v1' || !nonempty(m.characterId) || !nonempty(m.version)) fail('角色格式、ID 或版本无效');
   if (![m.canvas?.width,m.canvas?.height].every(n=>Number.isSafeInteger(n)&&n>0)) fail('画布尺寸无效');
+  if (m.identity !== undefined || m.identitySources !== undefined) {
+    const id=m.identity;
+    if (!id || ![id.referenceSHA256,id.masterSHA256,id.neutralSHA256].every(v=>typeof v==='string' && /^[a-f0-9]{64}$/.test(v)) ||
+        !Array.isArray(id.traits) || id.traits.length<3 || id.traits.length>5 ||
+        !id.traits.every(nonempty) || new Set(id.traits).size!==id.traits.length) fail('身份记录需含三份摘要及 3–5 个可观察特征');
+  }
   validateTouchZones(m.touchZones);
   const ttl = m.interruptRules?.eventTtlMs;
   if (!Array.isArray(m.motions) || !Number.isFinite(ttl) || ttl<=0 || ttl>2147483647) fail('动作或打断配置无效');
@@ -54,6 +65,44 @@ async function getAsset(root, name, extension) {
   const file=await realpath(path.join(root,name));
   if(!file.startsWith(root+path.sep)) fail('资产越出角色目录 '+name);
   return readFile(file);
+}
+
+async function auditSourceFiles(root,m) {
+  const sources=m.identitySources;
+  if (!nonempty(sources?.reference) || !nonempty(sources?.master)) fail('身份溯源需要参考图与工作母版的文件路径');
+  const extension=path.extname(sources.reference);
+  if (!['.png','.jpg','.jpeg','.webp'].includes(extension.toLowerCase())) fail('参考图应为 PNG、JPEG 或 WebP');
+  const reference=await getAsset(root,sources.reference,extension);
+  const master=await getAsset(root,sources.master,'.png');
+  if (sha(reference)!==m.identity.referenceSHA256) fail('参考图 SHA-256 不匹配');
+  if (sha(master)!==m.identity.masterSHA256) fail('工作母版 SHA-256 不匹配');
+}
+
+async function identity(input) {
+  const m=await loadJSON(input);
+  validateCharacter(m);
+  const root=await realpath(path.dirname(input));
+  await auditSourceFiles(root,m);
+  if (sha(await getAsset(root,m.portrait,'.png'))!==m.identity.neutralSHA256) fail('中性帧 SHA-256 不匹配');
+  return {characterId:m.characterId,sourceFilesVerified:true,...m.identity};
+}
+
+async function review(input,runFile,...reviewFiles) {
+  const {loadRun,collectVotes,summarize}=await import('./master-image/benchmark/benchmark.mjs');
+  const record=await identity(input);
+  const data=await loadRun(path.resolve(runFile));
+  const [key,...forms]=await Promise.all(reviewFiles.map(loadJSON));
+  const report=summarize(data,key ? collectVotes(data,key,forms) : new Map());
+  const traits=data.cases.get(record.characterId)?.identity || [];
+  const sameTraits=traits.length===record.traits.length && record.traits.every(t=>traits.includes(t));
+  const matches=report.samples.filter(sample=>sample.caseId===record.characterId &&
+    sample.referenceSHA256===record.referenceSHA256 && sample.image?.sha256===record.neutralSHA256);
+  // Independent attempts can return identical rasters. Require consistent verdicts for that exact image.
+  const passed=sameTraits && matches.length>0 && matches.every(sample=>sample.nextStage==='prepareMotionProof');
+  return {characterId:record.characterId,referenceSHA256:record.referenceSHA256,neutralSHA256:record.neutralSHA256,
+    runSHA256:report.runSHA256,readyForLayering:passed,
+    reason:!matches.length?'noMatchingReviewedImage':!sameTraits?'identityTraitsChanged':passed?'staticReviewPassed':'staticReviewIncompleteOrFailed',
+    matches:matches.map(({arm,repeat,humanRaters,byGate,nextStage})=>({arm,repeat,humanRaters,identity:byGate.identity,nextStage}))};
 }
 
 async function readLayerBundle(root, character, assets) {
@@ -118,6 +167,7 @@ async function collect(input){
   const root=await realpath(path.dirname(input));
   const m=await loadJSON(input);
   validateCharacter(m);
+  if (m.identitySources!==undefined) await auditSourceFiles(root,m);
   const assets=new Map();
   const probes=new Map();
   const scratch=await mkdtemp(path.join(tmpdir(),'luis-media-probe-'));
@@ -137,6 +187,7 @@ async function collect(input){
       assets.set(name,bytes);
     }
     if (sourceSHA256!==undefined && sha(assets.get(m.portrait))!==sourceSHA256) fail('分层对应的母版 SHA-256 不匹配');
+    if (m.identity && sha(assets.get(m.portrait))!==m.identity.neutralSHA256) fail('中性帧 SHA-256 不匹配');
     for(const edge of m.motions){
       if (!probes.has(edge.clip)) {
         const bytes=await getAsset(root,edge.clip,'.mp4');
@@ -161,7 +212,8 @@ async function pack(input,output){
     for(const [name,bytes] of assets){
       const dst=path.join(stage,name);await mkdir(path.dirname(dst),{recursive:true});await writeFile(dst,bytes);
     }
-    await writeFile(path.join(stage,'manifest.json'),JSON.stringify({...manifest,checksums},null,2)+'\n');
+    const {identitySources,...runtime}=manifest;
+    await writeFile(path.join(stage,'manifest.json'),JSON.stringify({...runtime,checksums},null,2)+'\n');
     await rename(stage,target);
     return {directory:target,assets:assets.size};
   }finally{await rm(stage,{recursive:true,force:true});}
@@ -176,8 +228,13 @@ const [command,...args]=process.argv.slice(2);
 try {
   let result;
   if(command==='plan' && args.length===1) result=await plan(args[0]);
+  else if(command==='identity' && args.length===1) result=await identity(args[0]);
+  else if(command==='review' && (args.length===2 || args.length>=4)) {
+    result=await review(...args);
+    if (!result.readyForLayering) process.exitCode=2;
+  }
   else if(command==='pack' && args.length===2) result=await pack(...args);
   else if(command==='verify' && args.length===1) result=await verify(args[0]);
-  else fail('Usage: node pipeline.mjs plan REFERENCE_IMAGE | pack CHARACTER_JSON NEW_DIR | verify MANIFEST_JSON');
+  else fail('Usage: node pipeline.mjs plan REFERENCE_IMAGE | identity CHARACTER_JSON | review CHARACTER_JSON RUN_JSON [KEY_JSON REVIEW_JSON ...] | pack CHARACTER_JSON NEW_DIR | verify MANIFEST_JSON');
   console.log(JSON.stringify(result,null,2));
 }catch(error){console.error(error.message);process.exitCode=1;}

@@ -1,0 +1,62 @@
+{
+  "characterId": "apricot",
+  "sourceSHA256": "da59bad79bb5da577f63646fa8a1376e965c246493d26a619d361c4ff7ec8422",
+  "channels": {
+    "head.x": {
+      "id": "ParamWindowHairX",
+      "min": -1,
+      "neutral": 0,
+      "max": 1
+    },
+    "head.y": {
+      "id": "ParamWindowHairY",
+      "min": -1,
+      "neutral": 0,
+      "max": 1
+    },
+    "left.x": {
+      "id": "ParamWindowLeftCheekX",
+      "min": -1,
+      "neutral": 0,
+      "max": 1
+    },
+    "left.y": {
+      "id": "ParamWindowLeftCheekY",
+      "min": -1,
+      "neutral": 0,
+      "max": 1
+    },
+    "right.x": {
+      "id": "ParamWindowRightCheekX",
+      "min": -1,
+      "neutral": 0,
+      "max": 1
+    },
+    "right.y": {
+      "id": "ParamWindowRightCheekY",
+      "min": -1,
+      "neutral": 0,
+      "max": 1
+    }
+  },
+  "drawableOwners": {
+    "background": "fixed",
+    "backHair": "fixed",
+    "body": "fixed",
+    "face": "fixed",
+    "cheekLeft": "left",
+    "cheekRight": "right",
+    "eyeWhiteLeft": "fixed",
+    "irisLeft": "fixed",
+    "lashLeft": "fixed",
+    "eyeWhiteRight": "fixed",
+    "irisRight": "fixed",
+    "lashRight": "fixed",
+    "frontHair": "head",
+    "copperFringe": "head",
+    "starClip": "fixed",
+    "sill": "fixed",
+    "fingersLeft": "fixed",
+    "fingersRight": "fixed"
+  }
+}

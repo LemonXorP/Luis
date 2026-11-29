@@ -171,7 +171,13 @@ function grade(ballots=[]) {
   }
   const decisions = Object.values(byGate).map(x=>x.decision);
   const verdict = decisions.includes('fail') ? 'staticFail' : decisions.every(x=>x==='pass') ? 'staticPass' : 'awaitingReview';
-  return {verdict,humanRaters:participating.length,byGate,ballots};
+  let nextStage='reviewIdentity';
+  if (byGate.identity.decision==='fail') nextStage='correctIdentity';
+  if (byGate.identity.decision==='pass') {
+    if (verdict==='staticPass') nextStage='prepareMotionProof';
+    else nextStage=verdict==='staticFail'?'correctComposition':'reviewComposition';
+  }
+  return {verdict,nextStage,humanRaters:participating.length,byGate,ballots};
 }
 
 export function summarize(data, votes=new Map()) {

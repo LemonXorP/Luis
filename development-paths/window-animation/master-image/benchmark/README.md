@@ -1,8 +1,10 @@
 # 节点一基准 v1 · 从用户角色图到可制作的趴窗母版
 
-要比较的是**同一张参考图进入工序后，有多少次能直接交出可拆层的中性母版，有多少次需要重新取景、返修或重出**。这次用杏栗建基线。现行互动版本的左颊在普通拖动下会局部折叠，已单列为动作缺陷；对新母版的静态评审则从零票开始。
+要比较的是**同一张参考图进入工序后，有多少次能直接交出可拆层的中性母版，有多少次需要重新取景、返修或重出**。这次用杏栗建基线。杏栗 0.1.0 的左颊在普通拖动下曾出现局部折叠，0.1.1 的修正与动作对照另有记录。四张新母版的静态评审从零票开始。
 
-[打开匿名审稿页](https://doyoulikelin-wq.github.io/Luis/development-paths/window-animation/master-image/benchmark/pilot/review/) · [评审规则与中文提示词](protocol.md) · [目前动作扭曲的复现](diagnostics/README.md)
+[打开匿名审稿页](https://doyoulikelin-wq.github.io/Luis/development-paths/window-animation/master-image/benchmark/pilot/review/) · [评审规则与中文提示词](protocol.md) · [新旧绑定动作对照](diagnostics/README.md)
+
+评票结果新增 `nextStage` 指示实际下一步。身份待评或失败时优先补评或修正身份；七项都通过才进入动作打样。制作端 `pipeline.mjs review` 按角色、参考摘要、最终中性帧摘要及特征清单匹配这次盲审。[交接与退出码](../../route/README.md)
 
 ## 怎样跑一次比较
 

@@ -23,3 +23,7 @@ node examples/apricot/check-master.mjs
 ```
 
 同一测试先只加载母版，再加载实际分层。点击、拖动和释放都走普通触摸页；还会持续戳住右颊并在续片页模拟开口，检查工单父帧与触摸页同一按姿的 SHA-256 相等。杏栗当前没有预生成非触屏动作。静态参考与工作母版只用于生产和审稿，运行包从 `character.json` 开始收集依赖。此次角色用于工程打样，真人用户辨认及戒指实机触摸尚待测试。[拆层工艺与验收](../../layering/README.md) · [在线试摸](https://doyoulikelin-wq.github.io/Luis/development-paths/window-animation/demo.html?manifest=./examples/apricot/character.json)
+
+## 当前触摸绑定 0.1.1
+
+锁定三张参考/母版图、18 张颜色层和 21 张补绘遮罩后，只更新头顶、左颊和右颊三张位移权重。旧版普通左颊向内拖 30 CSS px 时，局部出现 24 个翻转或退化三角形。新版同一手势这项计数为 0，双颊仍各产生峰值 12.75 设计 px 的采样位移。全部 36 个姿势都通过局部几何筛查，116 项成帧回归也已通过。真人辨认与观感可按同一组实帧复核。[绑定方法与旧版对照](../../master-image/benchmark/diagnostics/README.md) · [36 姿态图](../../master-image/benchmark/diagnostics/apricot-poses-current.png)

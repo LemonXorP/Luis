@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>杏栗 · Live2D 绑定工作台</title>
+<style>
+*{box-sizing:border-box}body{font:16px/1.6 system-ui,sans-serif;max-width:860px;margin:0 auto;padding:clamp(20px,5vw,55px);background:#fffaf1;color:#272519}h1,h2{line-height:1.25}h2{margin:2rem 0 .6rem}a{color:#794522}label{display:block;margin:1rem 0 .35rem;font-weight:650}input,select{max-width:100%;font:inherit}output{display:block;margin:1em 0}details{margin:1rem 0}pre{padding:1rem;overflow:auto;background:#f0e8da;max-height:55vh}img{display:block;width:min(100%,280px);height:auto}small{color:#585245}
+</style>
+<main>
+<h1>杏栗的 Live2D 绑定工作台</h1>
+<h2>导入同源图层</h2>
+<img src="../examples/apricot/idle.png" alt="杏栗静息母版，铜色刘海、星形发夹与双手趴窗">
+<p>570 × 475，18 个透明图层。用 Cubism Editor 从 PSD 建模，在刘海、左右脸各建独立变形器，固定眼睛、手指与窗沿。</p>
+<a href="./apricot.psd" download>下载杏栗分层 PSD</a> · <a href="./apricot.binding.json">六参数绑定表</a> · <a href="https://github.com/doyoulikelin-wq/Luis/tree/main/development-paths/window-animation/live2d">制作说明与驱动代码</a>
+<h2>检查 Cubism 导出包</h2>
+<p>选取包含 .model3.json、.moc3 和 PNG 图集的本地目录。浏览器在本机核对引用、文件头和 SHA-256。角色身份、网格运动与 WebGL 画面需要在 SDK 宿主另行验收。</p>
+<label for="folder">Cubism 导出目录</label><input id="folder" type="file" webkitdirectory multiple>
+<div id="choice" hidden><label for="entry">模型清单</label><select id="entry"></select></div>
+<output id="status" role="status">等待选择模型目录。</output>
+<details hidden id="details"><summary>查看文件清单与哈希</summary><pre id="report"></pre></details>
+</main>
+<script type="module">
+import {inspectPackage} from './preflight.mjs';
+const el = id => document.getElementById(id);
+let files = new Map(), run = 0;
+async function check() {
+  const seq = ++run, currentFiles = files;
+  el('details').hidden = true; el('report').textContent = '';
+  el('status').textContent = '正在核对导出包…';
+  try {
+    if (!el('entry').value) throw Error('所选目录中没有 .model3.json');
+    const report = await inspectPackage(el('entry').value, async path => {
+      const file = currentFiles.get(path);
+      if (!file) throw Error('缺少引用文件 · ' + path);
+      return new Uint8Array(await file.arrayBuffer());
+    });
+    if (seq !== run) return;
+    el('report').textContent = JSON.stringify(report,null,2); el('details').hidden = false;
+    el('status').textContent = '文件预检通过，共 ' + report.files.length + ' 个文件。待验收 SDK 加载、人物身份及极限姿势。';
+  } catch (e) { if (seq === run) el('status').textContent = '预检未通过。' + e.message; }
+}
+el('folder').addEventListener('change', () => {
+  files = new Map(Array.from(el('folder').files, file => [file.webkitRelativePath.split('/').slice(1).join('/'),file]));
+  const models = [...files.keys()].filter(path => path.endsWith('.model3.json')).sort();
+  el('entry').replaceChildren(...models.map(path => new Option(path,path)));
+  el('choice').hidden = models.length < 2; check();
+});
+el('entry').addEventListener('change',check);
+</script></html>

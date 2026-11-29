@@ -1,0 +1,79 @@
+{
+  "schema": "luis.cubism-preflight.v1",
+  "stage": "file-references-checked",
+  "entry": "Mark.model3.json",
+  "files": [
+    {
+      "path": "Mark.model3.json",
+      "kind": "model",
+      "bytes": 1119,
+      "sha256": "143b23ff339c01fd963d82c5bcc102aa0b4b11bd6baf4adeba4e84fde04ff6b6"
+    },
+    {
+      "path": "Mark.moc3",
+      "kind": "moc",
+      "bytes": 124736,
+      "sha256": "f6351429bd3dd655ac95d1027e463ae415e99e2b1b43431a9662fcd316373e9e"
+    },
+    {
+      "path": "Mark.2048/texture_00.png",
+      "kind": "texture",
+      "bytes": 465924,
+      "sha256": "2d1190a596f202423b005075e15816013544b456f78e029e18b5fde45329785c"
+    },
+    {
+      "path": "Mark.cdi3.json",
+      "kind": "json",
+      "bytes": 2590,
+      "sha256": "f66a52b92b7e9aceca0a81e2ba21babce95a56adb7d86642bb256f56b71e0899"
+    },
+    {
+      "path": "Mark.physics3.json",
+      "kind": "json",
+      "bytes": 2198,
+      "sha256": "6324414044835687b8bcc358a1add196e622b007115087b8ce512de28e7050df"
+    },
+    {
+      "path": "Mark.userdata3.json",
+      "kind": "json",
+      "bytes": 448,
+      "sha256": "0999d1b734818f9990a7d435c0dcf1ec76353db4864fb0071b8fdaae478fb4b9"
+    },
+    {
+      "path": "motions/mark_m01.motion3.json",
+      "kind": "json",
+      "bytes": 28711,
+      "sha256": "0a8e5ecea2d7de5ccedd968ad8ebc7011a9ef39de8b3cac68a6f3e0131458748"
+    },
+    {
+      "path": "motions/mark_m02.motion3.json",
+      "kind": "json",
+      "bytes": 18717,
+      "sha256": "c292927418fb3f1af2ed7bfc8a5cf93d21e73ca425550c44ae3818bc1c095c19"
+    },
+    {
+      "path": "motions/mark_m03.motion3.json",
+      "kind": "json",
+      "bytes": 9201,
+      "sha256": "df2d18c1d0c0ec35068c2ec662665048ec0d9ba879ac42207e8b991af3c88c2b"
+    },
+    {
+      "path": "motions/mark_m04.motion3.json",
+      "kind": "json",
+      "bytes": 15897,
+      "sha256": "e191085176c05074f8762ce4a46c35a21d5a7fe8176af2a4dcf2e028fb37c018"
+    },
+    {
+      "path": "motions/mark_m05.motion3.json",
+      "kind": "json",
+      "bytes": 13054,
+      "sha256": "a681213b1c6f72eb97cd019d9571caec0d8520f32f7a8e45902c2ff6438e5d1e"
+    },
+    {
+      "path": "motions/mark_m06.motion3.json",
+      "kind": "json",
+      "bytes": 8451,
+      "sha256": "11189f96fd1505199a8442675f4538c401d73ac0c63679dfed6e744e6278c17d"
+    }
+  ]
+}

@@ -1,0 +1,655 @@
+{
+  "schema": "luis.window.rig-distortion.v2",
+  "character": "apricot",
+  "rigVersion": "0.1.1",
+  "canvas": {
+    "width": 570,
+    "height": 475
+  },
+  "sameArt": {
+    "baselineCommit": "c91327a",
+    "files": 42,
+    "sha256": "a4420ec6eb9bbba48736fe4e3d9642d8cd5f4d44127fb7f1c942d2900bddc8bb",
+    "expectedSHA256": "a4420ec6eb9bbba48736fe4e3d9642d8cd5f4d44127fb7f1c942d2900bddc8bb"
+  },
+  "pass": true,
+  "violations": [],
+  "role": "downstream-only",
+  "browserVersion": "158.0.8127.37",
+  "inputSHA256": "5bd890f077a600639b010fe343ecce9e1a5800830de9a920981832a602eaa9d4",
+  "cssBox": [
+    240,
+    200
+  ],
+  "demoGestureMatchesRGBA256": {
+    "head": {
+      "neutral": "fbd0b884ed4d8a5bc86b268042d64473e485a89cca4ef9a2b14ec5a7d5d0882e",
+      "press": "603e2c2447503777a0e8d4d5ea712b6f0f1066b89681721d77000f9d2f54009d",
+      "drag-15": "89e7bb50fc183313f484c0744e64e453151e7c939b1d77bbf0352c46e6ade245",
+      "drag-30": "96bff25402beb3fbe6671c56b6329249d3ba7cec710da51bbc7088c97f81dd6d"
+    },
+    "left": {
+      "neutral": "fbd0b884ed4d8a5bc86b268042d64473e485a89cca4ef9a2b14ec5a7d5d0882e",
+      "press": "b2e0ff6f70e07bb454535a9c0a87633cb5886a998dd331bd650fb23ed16aa31a",
+      "drag-15": "a5f820d62c074719622a3ba61d28c1c8bf0e815efc97ac194e4a548a8602ae0a",
+      "drag-30": "3b8bc0e0d9bf8dc58c96164be69cc7f1746a7c27b36d5339fd5b8886dbd20c4d"
+    },
+    "right": {
+      "neutral": "fbd0b884ed4d8a5bc86b268042d64473e485a89cca4ef9a2b14ec5a7d5d0882e",
+      "press": "3fa9f365a7b868bcf339a7e9f134030eeb7f469c227b278d7dc076ac50ae2e01",
+      "drag-15": "f2856ad3d2ccba1534d87083a70bd2c5fde3e1217855f7f298599e7bafbdcc2b",
+      "drag-30": "ebef554a7977b332be360328f8c47d01b465e337ae987984fb5315e717973492"
+    }
+  },
+  "ordinaryPath": "One horizontal pointer sweep, 0→15→30 CSS px from rest; head and left sweep right, right sweeps left.",
+  "grid": "Two unit triangles per 1x1 design-pixel square. Measure only when each posed vertex has driver opacity contribution >=0.10 and at least one vertex has nonzero weight.",
+  "gate": "det(J) <= 0 shows nonpositive sampled area. Positive singular value ratio >=3 flags local stretch or shear for review. Visibility floor and stretch threshold are provisional.",
+  "ordinaryResponse": {
+    "minPeakSampleTravelDesignPx": {
+      "press": 2,
+      "drag-15": 3,
+      "drag-30": 4
+    },
+    "minLocalChangedFromPreviousExclusive": 8,
+    "minChannelDeltaExclusive": 2,
+    "localEllipsesCXCYRXRY": {
+      "head": [
+        257,
+        115,
+        59,
+        52
+      ],
+      "left": [
+        221,
+        331,
+        30,
+        19
+      ],
+      "right": [
+        356,
+        331,
+        30,
+        19
+      ]
+    },
+    "previous": "Neutral → press → drag-15 → drag-30 per zone. Coordinates in design pixels."
+  },
+  "rows": [
+    {
+      "zone": "head",
+      "pose": "neutral",
+      "offset": [
+        0,
+        0
+      ],
+      "triangles": 64670,
+      "reversedOrCollapsed": 0,
+      "positiveAnisotropyAtLeast3": 0,
+      "minDeterminant": 1,
+      "maxPositiveAnisotropy": 1,
+      "peakSampleTravelPx": 0,
+      "localChangedFromNeutral": 0,
+      "ordinaryLocalChangedFromPrevious": null
+    },
+    {
+      "zone": "head",
+      "pose": "press",
+      "offset": [
+        0,
+        9
+      ],
+      "triangles": 64776,
+      "reversedOrCollapsed": 0,
+      "positiveAnisotropyAtLeast3": 0,
+      "minDeterminant": 0.8588,
+      "maxPositiveAnisotropy": 1.1854,
+      "peakSampleTravelPx": 6.49,
+      "localChangedFromNeutral": 4749,
+      "ordinaryLocalChangedFromPrevious": 4749
+    },
+    {
+      "zone": "head",
+      "pose": "drag-15",
+      "offset": [
+        7.395,
+        9
+      ],
+      "triangles": 64898,
+      "reversedOrCollapsed": 0,
+      "positiveAnisotropyAtLeast3": 0,
+      "minDeterminant": 0.8008,
+      "maxPositiveAnisotropy": 1.2558,
+      "peakSampleTravelPx": 8.41,
+      "localChangedFromNeutral": 5635,
+      "ordinaryLocalChangedFromPrevious": 4796
+    },
+    {
+      "zone": "head",
+      "pose": "drag-30",
+      "offset": [
+        17.101,
+        9
+      ],
+      "triangles": 64905,
+      "reversedOrCollapsed": 0,
+      "positiveAnisotropyAtLeast3": 0,
+      "minDeterminant": 0.6929,
+      "maxPositiveAnisotropy": 1.4852,
+      "peakSampleTravelPx": 13.94,
+      "localChangedFromNeutral": 6872,
+      "ordinaryLocalChangedFromPrevious": 5237
+    },
+    {
+      "zone": "head",
+      "pose": "limit-left",
+      "offset": [
+        -23,
+        9
+      ],
+      "triangles": 64845,
+      "reversedOrCollapsed": 0,
+      "positiveAnisotropyAtLeast3": 0,
+      "minDeterminant": 0.6588,
+      "maxPositiveAnisotropy": 1.5709,
+      "peakSampleTravelPx": 17.82,
+      "localChangedFromNeutral": 6907,
+      "ordinaryLocalChangedFromPrevious": null
+    },
+    {
+      "zone": "head",
+      "pose": "limit-right",
+      "offset": [
+        23,
+        9
+      ],
+      "triangles": 64908,
+      "reversedOrCollapsed": 0,
+      "positiveAnisotropyAtLeast3": 0,
+      "minDeterminant": 0.6235,
+      "maxPositiveAnisotropy": 1.682,
+      "peakSampleTravelPx": 17.82,
+      "localChangedFromNeutral": 7356,
+      "ordinaryLocalChangedFromPrevious": null
+    },
+    {
+      "zone": "head",
+      "pose": "limit-up",
+      "offset": [
+        0,
+        -6
+      ],
+      "triangles": 64645,
+      "reversedOrCollapsed": 0,
+      "positiveAnisotropyAtLeast3": 0,
+      "minDeterminant": 0.9059,
+      "maxPositiveAnisotropy": 1.1168,
+      "peakSampleTravelPx": 4.33,
+      "localChangedFromNeutral": 4082,
+      "ordinaryLocalChangedFromPrevious": null
+    },
+    {
+      "zone": "head",
+      "pose": "limit-down",
+      "offset": [
+        0,
+        24
+      ],
+      "triangles": 64874,
+      "reversedOrCollapsed": 0,
+      "positiveAnisotropyAtLeast3": 0,
+      "minDeterminant": 0.6235,
+      "maxPositiveAnisotropy": 1.6937,
+      "peakSampleTravelPx": 17.32,
+      "localChangedFromNeutral": 6876,
+      "ordinaryLocalChangedFromPrevious": null
+    },
+    {
+      "zone": "head",
+      "pose": "limit-left-up",
+      "offset": [
+        -23,
+        -6
+      ],
+      "triangles": 64730,
+      "reversedOrCollapsed": 0,
+      "positiveAnisotropyAtLeast3": 0,
+      "minDeterminant": 0.6588,
+      "maxPositiveAnisotropy": 1.6236,
+      "peakSampleTravelPx": 17.15,
+      "localChangedFromNeutral": 7351,
+      "ordinaryLocalChangedFromPrevious": null
+    },
+    {
+      "zone": "head",
+      "pose": "limit-left-down",
+      "offset": [
+        -23,
+        24
+      ],
+      "triangles": 64952,
+      "reversedOrCollapsed": 0,
+      "positiveAnisotropyAtLeast3": 0,
+      "minDeterminant": 0.5333,
+      "maxPositiveAnisotropy": 2.0551,
+      "peakSampleTravelPx": 23.99,
+      "localChangedFromNeutral": 7078,
+      "ordinaryLocalChangedFromPrevious": null
+    },
+    {
+      "zone": "head",
+      "pose": "limit-right-up",
+      "offset": [
+        23,
+        -6
+      ],
+      "triangles": 64795,
+      "reversedOrCollapsed": 0,
+      "positiveAnisotropyAtLeast3": 0,
+      "minDeterminant": 0.6824,
+      "maxPositiveAnisotropy": 1.5506,
+      "peakSampleTravelPx": 17.15,
+      "localChangedFromNeutral": 6953,
+      "ordinaryLocalChangedFromPrevious": null
+    },
+    {
+      "zone": "head",
+      "pose": "limit-right-down",
+      "offset": [
+        23,
+        24
+      ],
+      "triangles": 65010,
+      "reversedOrCollapsed": 0,
+      "positiveAnisotropyAtLeast3": 0,
+      "minDeterminant": 0.4431,
+      "maxPositiveAnisotropy": 2.3395,
+      "peakSampleTravelPx": 23.99,
+      "localChangedFromNeutral": 8023,
+      "ordinaryLocalChangedFromPrevious": null
+    },
+    {
+      "zone": "left",
+      "pose": "neutral",
+      "offset": [
+        0,
+        0
+      ],
+      "triangles": 4337,
+      "reversedOrCollapsed": 0,
+      "positiveAnisotropyAtLeast3": 0,
+      "minDeterminant": 1,
+      "maxPositiveAnisotropy": 1,
+      "peakSampleTravelPx": 0,
+      "localChangedFromNeutral": 0,
+      "ordinaryLocalChangedFromPrevious": null
+    },
+    {
+      "zone": "left",
+      "pose": "press",
+      "offset": [
+        10,
+        1.8
+      ],
+      "triangles": 4243,
+      "reversedOrCollapsed": 0,
+      "positiveAnisotropyAtLeast3": 0,
+      "minDeterminant": 0.8612,
+      "maxPositiveAnisotropy": 1.1995,
+      "peakSampleTravelPx": 5.9,
+      "localChangedFromNeutral": 1102,
+      "ordinaryLocalChangedFromPrevious": 1102
+    },
+    {
+      "zone": "left",
+      "pose": "drag-15",
+      "offset": [
+        15.144,
+        1.8
+      ],
+      "triangles": 4145,
+      "reversedOrCollapsed": 0,
+      "positiveAnisotropyAtLeast3": 0,
+      "minDeterminant": 0.8007,
+      "maxPositiveAnisotropy": 1.3266,
+      "peakSampleTravelPx": 8.85,
+      "localChangedFromNeutral": 1263,
+      "ordinaryLocalChangedFromPrevious": 628
+    },
+    {
+      "zone": "left",
+      "pose": "drag-30",
+      "offset": [
+        21.897,
+        1.8
+      ],
+      "triangles": 3967,
+      "reversedOrCollapsed": 0,
+      "positiveAnisotropyAtLeast3": 0,
+      "minDeterminant": 0.8071,
+      "maxPositiveAnisotropy": 1.419,
+      "peakSampleTravelPx": 12.75,
+      "localChangedFromNeutral": 1365,
+      "ordinaryLocalChangedFromPrevious": 709
+    },
+    {
+      "zone": "left",
+      "pose": "limit-left",
+      "offset": [
+        -6,
+        1.8
+      ],
+      "triangles": 4363,
+      "reversedOrCollapsed": 0,
+      "positiveAnisotropyAtLeast3": 0,
+      "minDeterminant": 0.8988,
+      "maxPositiveAnisotropy": 1.1128,
+      "peakSampleTravelPx": 3.64,
+      "localChangedFromNeutral": 682,
+      "ordinaryLocalChangedFromPrevious": null
+    },
+    {
+      "zone": "left",
+      "pose": "limit-right",
+      "offset": [
+        26,
+        1.8
+      ],
+      "triangles": 3852,
+      "reversedOrCollapsed": 0,
+      "positiveAnisotropyAtLeast3": 0,
+      "minDeterminant": 0.7749,
+      "maxPositiveAnisotropy": 1.5153,
+      "peakSampleTravelPx": 15.13,
+      "localChangedFromNeutral": 1427,
+      "ordinaryLocalChangedFromPrevious": null
+    },
+    {
+      "zone": "left",
+      "pose": "limit-up",
+      "offset": [
+        10,
+        -8.2
+      ],
+      "triangles": 4152,
+      "reversedOrCollapsed": 0,
+      "positiveAnisotropyAtLeast3": 0,
+      "minDeterminant": 0.8502,
+      "maxPositiveAnisotropy": 1.2472,
+      "peakSampleTravelPx": 7.51,
+      "localChangedFromNeutral": 1119,
+      "ordinaryLocalChangedFromPrevious": null
+    },
+    {
+      "zone": "left",
+      "pose": "limit-down",
+      "offset": [
+        10,
+        11.8
+      ],
+      "triangles": 4137,
+      "reversedOrCollapsed": 0,
+      "positiveAnisotropyAtLeast3": 0,
+      "minDeterminant": 0.7898,
+      "maxPositiveAnisotropy": 1.2782,
+      "peakSampleTravelPx": 8.98,
+      "localChangedFromNeutral": 1453,
+      "ordinaryLocalChangedFromPrevious": null
+    },
+    {
+      "zone": "left",
+      "pose": "limit-left-up",
+      "offset": [
+        -6,
+        -8.2
+      ],
+      "triangles": 4239,
+      "reversedOrCollapsed": 0,
+      "positiveAnisotropyAtLeast3": 0,
+      "minDeterminant": 0.8565,
+      "maxPositiveAnisotropy": 1.1919,
+      "peakSampleTravelPx": 5.9,
+      "localChangedFromNeutral": 1407,
+      "ordinaryLocalChangedFromPrevious": null
+    },
+    {
+      "zone": "left",
+      "pose": "limit-left-down",
+      "offset": [
+        -6,
+        11.8
+      ],
+      "triangles": 4191,
+      "reversedOrCollapsed": 0,
+      "positiveAnisotropyAtLeast3": 0,
+      "minDeterminant": 0.8604,
+      "maxPositiveAnisotropy": 1.2609,
+      "peakSampleTravelPx": 7.68,
+      "localChangedFromNeutral": 1232,
+      "ordinaryLocalChangedFromPrevious": null
+    },
+    {
+      "zone": "left",
+      "pose": "limit-right-up",
+      "offset": [
+        26,
+        -8.2
+      ],
+      "triangles": 3781,
+      "reversedOrCollapsed": 0,
+      "positiveAnisotropyAtLeast3": 0,
+      "minDeterminant": 0.7961,
+      "maxPositiveAnisotropy": 1.6359,
+      "peakSampleTravelPx": 15.82,
+      "localChangedFromNeutral": 1395,
+      "ordinaryLocalChangedFromPrevious": null
+    },
+    {
+      "zone": "left",
+      "pose": "limit-right-down",
+      "offset": [
+        26,
+        11.8
+      ],
+      "triangles": 3743,
+      "reversedOrCollapsed": 0,
+      "positiveAnisotropyAtLeast3": 0,
+      "minDeterminant": 0.7035,
+      "maxPositiveAnisotropy": 1.5755,
+      "peakSampleTravelPx": 16.57,
+      "localChangedFromNeutral": 1542,
+      "ordinaryLocalChangedFromPrevious": null
+    },
+    {
+      "zone": "right",
+      "pose": "neutral",
+      "offset": [
+        0,
+        0
+      ],
+      "triangles": 4168,
+      "reversedOrCollapsed": 0,
+      "positiveAnisotropyAtLeast3": 0,
+      "minDeterminant": 1,
+      "maxPositiveAnisotropy": 1,
+      "peakSampleTravelPx": 0,
+      "localChangedFromNeutral": 0,
+      "ordinaryLocalChangedFromPrevious": null
+    },
+    {
+      "zone": "right",
+      "pose": "press",
+      "offset": [
+        -10,
+        1.8
+      ],
+      "triangles": 4115,
+      "reversedOrCollapsed": 0,
+      "positiveAnisotropyAtLeast3": 0,
+      "minDeterminant": 1,
+      "maxPositiveAnisotropy": 1.17,
+      "peakSampleTravelPx": 5.9,
+      "localChangedFromNeutral": 1132,
+      "ordinaryLocalChangedFromPrevious": 1132
+    },
+    {
+      "zone": "right",
+      "pose": "drag-15",
+      "offset": [
+        -15.144,
+        1.8
+      ],
+      "triangles": 4046,
+      "reversedOrCollapsed": 0,
+      "positiveAnisotropyAtLeast3": 0,
+      "minDeterminant": 1,
+      "maxPositiveAnisotropy": 1.266,
+      "peakSampleTravelPx": 8.85,
+      "localChangedFromNeutral": 1237,
+      "ordinaryLocalChangedFromPrevious": 609
+    },
+    {
+      "zone": "right",
+      "pose": "drag-30",
+      "offset": [
+        -21.897,
+        1.8
+      ],
+      "triangles": 3916,
+      "reversedOrCollapsed": 0,
+      "positiveAnisotropyAtLeast3": 0,
+      "minDeterminant": 1,
+      "maxPositiveAnisotropy": 1.4025,
+      "peakSampleTravelPx": 12.75,
+      "localChangedFromNeutral": 1345,
+      "ordinaryLocalChangedFromPrevious": 690
+    },
+    {
+      "zone": "right",
+      "pose": "limit-left",
+      "offset": [
+        -26,
+        1.8
+      ],
+      "triangles": 3816,
+      "reversedOrCollapsed": 0,
+      "positiveAnisotropyAtLeast3": 0,
+      "minDeterminant": 1,
+      "maxPositiveAnisotropy": 1.4925,
+      "peakSampleTravelPx": 15.13,
+      "localChangedFromNeutral": 1382,
+      "ordinaryLocalChangedFromPrevious": null
+    },
+    {
+      "zone": "right",
+      "pose": "limit-right",
+      "offset": [
+        6,
+        1.8
+      ],
+      "triangles": 4213,
+      "reversedOrCollapsed": 0,
+      "positiveAnisotropyAtLeast3": 0,
+      "minDeterminant": 0.9294,
+      "maxPositiveAnisotropy": 1.1017,
+      "peakSampleTravelPx": 3.64,
+      "localChangedFromNeutral": 712,
+      "ordinaryLocalChangedFromPrevious": null
+    },
+    {
+      "zone": "right",
+      "pose": "limit-up",
+      "offset": [
+        -10,
+        -8.2
+      ],
+      "triangles": 4167,
+      "reversedOrCollapsed": 0,
+      "positiveAnisotropyAtLeast3": 0,
+      "minDeterminant": 0.9035,
+      "maxPositiveAnisotropy": 1.2072,
+      "peakSampleTravelPx": 7.51,
+      "localChangedFromNeutral": 1232,
+      "ordinaryLocalChangedFromPrevious": null
+    },
+    {
+      "zone": "right",
+      "pose": "limit-down",
+      "offset": [
+        -10,
+        11.8
+      ],
+      "triangles": 3892,
+      "reversedOrCollapsed": 0,
+      "positiveAnisotropyAtLeast3": 0,
+      "minDeterminant": 1,
+      "maxPositiveAnisotropy": 1.2574,
+      "peakSampleTravelPx": 8.98,
+      "localChangedFromNeutral": 1439,
+      "ordinaryLocalChangedFromPrevious": null
+    },
+    {
+      "zone": "right",
+      "pose": "limit-left-up",
+      "offset": [
+        -26,
+        -8.2
+      ],
+      "triangles": 3857,
+      "reversedOrCollapsed": 0,
+      "positiveAnisotropyAtLeast3": 0,
+      "minDeterminant": 0.8714,
+      "maxPositiveAnisotropy": 1.5749,
+      "peakSampleTravelPx": 15.82,
+      "localChangedFromNeutral": 1321,
+      "ordinaryLocalChangedFromPrevious": null
+    },
+    {
+      "zone": "right",
+      "pose": "limit-left-down",
+      "offset": [
+        -26,
+        11.8
+      ],
+      "triangles": 3637,
+      "reversedOrCollapsed": 0,
+      "positiveAnisotropyAtLeast3": 0,
+      "minDeterminant": 1,
+      "maxPositiveAnisotropy": 1.5246,
+      "peakSampleTravelPx": 16.57,
+      "localChangedFromNeutral": 1494,
+      "ordinaryLocalChangedFromPrevious": null
+    },
+    {
+      "zone": "right",
+      "pose": "limit-right-up",
+      "offset": [
+        6,
+        -8.2
+      ],
+      "triangles": 4267,
+      "reversedOrCollapsed": 0,
+      "positiveAnisotropyAtLeast3": 0,
+      "minDeterminant": 0.9035,
+      "maxPositiveAnisotropy": 1.1339,
+      "peakSampleTravelPx": 5.9,
+      "localChangedFromNeutral": 1520,
+      "ordinaryLocalChangedFromPrevious": null
+    },
+    {
+      "zone": "right",
+      "pose": "limit-right-down",
+      "offset": [
+        6,
+        11.8
+      ],
+      "triangles": 3934,
+      "reversedOrCollapsed": 0,
+      "positiveAnisotropyAtLeast3": 0,
+      "minDeterminant": 0.9294,
+      "maxPositiveAnisotropy": 1.2193,
+      "peakSampleTravelPx": 7.68,
+      "localChangedFromNeutral": 1485,
+      "ordinaryLocalChangedFromPrevious": null
+    }
+  ]
+}

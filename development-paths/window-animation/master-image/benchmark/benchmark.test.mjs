@@ -1,5 +1,7 @@
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
+import {spawnSync} from 'node:child_process';
+import {fileURLToPath} from 'node:url';
 import {copyFile, mkdtemp, readFile, readdir, rm, writeFile} from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
@@ -84,15 +86,25 @@ test('at least three distinct active raters; ties and blank votes stay unresolve
   const [one,two,three]=['ONE','two','three'].map(s=>rating(key,s));
   const tally=r=>summarize(data,collectVotes(data,key,r)).samples[0];
   assert.equal(tally([one,two]).verdict,'awaitingReview');
+  assert.equal(tally([one,two]).nextStage,'reviewIdentity');
   assert.equal(tally([one,two,rating(key,'blank','unrated')]).humanRaters,2);
   assert.throws(()=>tally([one,rating(key,' one ')]),/重复/);
   three.entries[0].ratings.identity='fail';
   assert.equal(tally([one,two,three]).verdict,'staticPass');
+  assert.equal(tally([one,two,three]).nextStage,'prepareMotionProof');
   two.entries[0].ratings.identity='unrated';
   assert.equal(tally([one,two,three]).verdict,'awaitingReview');
   assert.deepEqual(tally([one,two,three]).byGate.identity,{pass:1,fail:1,unrated:1,decision:'unrated'});
   two.entries[0].ratings.identity='fail';
   assert.equal(tally([one,two,three]).verdict,'staticFail');
+  assert.equal(tally([one,two,three]).nextStage,'correctIdentity');
+  for (const form of [one,two,three]) {
+    form.entries[0].ratings.identity='pass';
+    form.entries[0].ratings.handContact='unrated';
+  }
+  assert.equal(tally([one,two,three]).nextStage,'reviewComposition');
+  one.entries[0].ratings.handContact=two.entries[0].ratings.handContact='fail';
+  assert.equal(tally([one,two,three]).nextStage,'correctComposition');
 });
 
 test('reject a form for a different pack, replayed candidate, unknown gate and stale key',async t=>{
@@ -103,4 +115,31 @@ test('reject a form for a different pack, replayed candidate, unknown gate and s
   assert.throws(()=>collectVotes(data,key,[{...form,entries:[...form.entries,...form.entries]}]),/重复/);
   form.entries[0].ratings.unknown='pass';
   assert.throws(()=>collectVotes(data,key,[form]),/门槛/);
+});
+
+test('only the exact registered character, traits and delivered neutral can inherit a passing blind review',async t=>{
+  const f=await fixture(t), data=await f.load(), key=mockKey(data);
+  const config=JSON.parse(await readFile(new URL('../../example/character.json',import.meta.url),'utf8'));
+  const digest=data.guide.sha256;
+  Object.assign(config,{characterId:'fictional',portrait:'guide.png',identitySources:{reference:'guide.png',master:'guide.png'},
+    identity:{referenceSHA256:digest,masterSHA256:digest,neutralSHA256:digest,traits:['eyes','clip','marks']}});
+  const file=path.join(f.dir,'character.json');
+  await writeFile(file,JSON.stringify(config));
+  const audit=(...files)=>spawnSync(process.execPath,[fileURLToPath(new URL('../../pipeline.mjs',import.meta.url)),
+    'review',file,path.join(f.dir,'run.json'),...files],{encoding:'utf8'});
+  assert.equal(audit().status,2);
+  const receipts=[key,...['a','b','c'].map(r=>rating(key,r))];
+  const files=[];
+  for (const [index,receipt] of receipts.entries()) {
+    const dest=path.join(f.dir,index+'.json');files.push(dest);await writeFile(dest,JSON.stringify(receipt));
+  }
+  const passed=audit(...files);
+  assert.equal(passed.status,0,passed.stderr);
+  assert.equal(JSON.parse(passed.stdout).readyForLayering,true);
+  config.identity.traits[0]='different eyes';
+  await writeFile(file,JSON.stringify(config));
+  assert.equal(JSON.parse(audit(...files).stdout).reason,'identityTraitsChanged');
+  config.characterId='other-character';
+  await writeFile(file,JSON.stringify(config));
+  assert.equal(JSON.parse(audit(...files).stdout).reason,'noMatchingReviewedImage');
 });

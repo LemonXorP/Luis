@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>趴窗角色制作管线 · Luis</title>
+<link rel="stylesheet" href="route.css">
+<header><div class="wrap header-inner"><span>Luis <b>/</b> 角色动画</span><a href="https://8.160.185.134/lamd/tech/backend#tech-back-visual">后端技术路线 ↗</a></div></header>
+<main class="wrap">
+  <h1>趴窗角色制作管线</h1>
+  <p class="intro">从一张参考图到可摸头、可揉脸的角色。先对照人物特征，再用同一张中性母版比较本地分层与 Live2D 两条绑定路线。</p>
+  <section aria-labelledby="identity-title">
+    <div class="section-heading"><h2 id="identity-title">杏栗的身份与触区</h2><label><input id="show-zones" type="checkbox" checked>显示触区与受力点</label></div>
+    <div class="portraits">
+      <figure><div class="plate"><img src="../examples/apricot/reference.png" alt="杏栗的原始角色参考图"></div><figcaption><b>用户参考图</b><span>核对刘海、眼睛、发夹与雀斑</span></figcaption></figure>
+      <figure><div class="plate"><img src="../examples/apricot/master.png" alt="两手扣住窗沿的杏栗工作母版"></div><figcaption><b>趴窗工作母版</b><span>双手扣窗，画布 1140 × 950</span></figcaption></figure>
+      <figure><div class="plate"><div class="registered"><img src="../examples/apricot/idle.png" alt="杏栗运行时静息帧"><svg id="zones" viewBox="0 0 570 475" role="img" aria-label="头顶、观看者左颊与右颊的起触范围和受力点"></svg></div></div><figcaption><b>运行时中性帧</b><span>色块可起触，圆点是局部受力中心</span></figcaption></figure>
+    </div>
+    <p><a href="../master-image/benchmark/pilot/review/">匿名对照四张新候选 →</a>　<a href="../demo.html?manifest=./examples/apricot/character.json">在窗口中试摸杏栗 →</a></p>
+  </section>
+  <section aria-labelledby="flow-title"><h2 id="flow-title">从参考图到交付</h2>
+    <nav class="flow" aria-label="按制作顺序查看节点"><a href="#step-01">登记身份</a><i>→</i><a href="#step-02">生成与盲审</a><i>→</i><a href="#step-03">拆层与补底</a><i>→</i><span class="branches"><a href="#step-04A">A · 本地分层</a><a href="#step-04B">B · Live2D</a></span><i>→</i><a href="#step-05">触摸回放</a><i>→</i><a href="#step-06">事件续片</a><i>→</i><a href="#step-07">验包交付</a></nav>
+    <p>新母版通过身份与构图评审后进入绑定。触屏持续驱动本地姿势；声音、晃动等事件从发生前最后一张已呈现画面续片。</p>
+    <div id="steps" aria-live="polite"><p>正在读取后端技术路线的制作步骤……</p></div>
+  </section>
+</main>
+<footer class="wrap"><a href="../layering/">查看分层与补底</a> · <a href="../live2d/">Live2D 预检</a> · <a href="../continuation.html">试播非触屏续片</a></footer>
+<script src="route.js" defer></script>
+</html>

@@ -191,48 +191,42 @@ def build_fills(rgb,vis,ann):
 
 
 def weights(vis,ann):
+    """Build a displacement field for each moving plate in design pixels.
+
+    A soft plate's alpha already decides which paint it owns. Multiplying the
+    motion by that jagged silhouette a second time creates steep gradients.
+    Instead, measure distance to a small rigid region, then fade once across a
+    broad band. Fixed eyes, hands, sill and accessory have their own RGBA plates.
+    """
     h,w=vis['face'].shape
     y,x=np.mgrid[:h,:w]
-    eye=vis['eyeWhiteLeft']|vis['eyeWhiteRight']|vis['irisLeft']|vis['irisRight']|vis['lashLeft']|vis['lashRight']
     anchors=ann['anchors']
     for name in ('head','left','right'):
         cx,cy=anchors[name]
-        rx,ry=(139,103) if name=='head' else (57,43)
-        t=np.clip(1-((x-cx)/rx)**2-((y-cy)/ry)**2,0,1)
-        field=t*t*(3-2*t)
-        protect=eye | vis['starClip'] | vis['sill'] | vis['fingersLeft'] | vis['fingersRight']
         if name=='head':
-            # The lower fringe has a narrow contact with the eyebrows. Keep this
-            # part quiet while the broad crown and upper copper strand move.
-            q=np.clip((218-y)/44,0,1)
-            field*=q*q*(3-2*q)
+            # Compensate for the crown's width while keeping the lower fringe
+            # stationary before the eyes. Distances are in vertical pixels.
+            outside=np.maximum(0,np.hypot((x-cx)*.72,y-(cy-18))-9)
+            radius,amplitude=80,.72
+        elif name=='left':
+            outside=np.maximum(0,np.hypot((x-cx)*.85,y-cy)-6)
+            radius,amplitude=55,.58
         else:
-            cheek=vis['cheek'+('Left' if name=='left' else 'Right')]
-            inside=cv2.distanceTransform(cheek.astype(np.uint8),cv2.DIST_L2,5)
-            q=np.clip((inside-1)/13,0,1)
-            field*=.18+.82*q*q*(3-2*q)
-            if name=='right':
-                # Transport the identifying freckle constellation together.
-                # Cover both its rest position and its possible destination
-                # under inverse sampling so all three dots share a displacement.
-                dots=np.zeros((h,w),np.uint8)
-                cluster=np.asarray(ann['frecklesRight'])
-                xlo,ylo=(cluster[:,:2]-cluster[:,2:]).min(axis=0)
-                xhi,yhi=(cluster[:,:2]+cluster[:,2:]).max(axis=0)
-                cv2.rectangle(dots,(xlo-27,ylo-9),(xhi+7,yhi+13),1,-1)
-                dist=cv2.distanceTransform(1-dots,cv2.DIST_L2,5)
-                mix=np.clip(1-dist/10,0,1);mix=mix*mix*(3-2*mix)
-                field=field*(1-mix)+.68*mix
-            protect|=((x-288)/21)**2+((y-343)/8)**2 < 1
-        distance=cv2.distanceTransform((~protect).astype(np.uint8),cv2.DIST_L2,5)
-        u=np.clip((distance-2)/8,0,1)
-        if name=='right':
-            # The upper freckle travels below the lid. In its full swept domain
-            # the general 10-px eye cushion would shear it. Keep the actual eye
-            # pixels fixed and let the adjacent cheek share the rigid field.
-            # The rest of the cheek retains the soft eye falloff.
-            u=np.maximum(u,mix*(~protect))
-        yield name,np.rint(255*field*u*u*(3-2*u)).astype(np.uint8)
+            # Reserve a constant field over all possible output positions of
+            # the entire freckle group, including the full supported drag.
+            # The plateau also includes the independently marked cheek anchor.
+            marks=ann['frecklesRight']
+            amplitude=.58
+            x0=min(px-r for px,_,r in marks)-16
+            x1=max(px+r for px,_,r in marks)+4
+            y0=min(py-r for _,py,r in marks)-5
+            y1=max(cy,max(py+r for _,py,r in marks)+7)
+            outside=np.hypot(np.maximum(np.maximum(x0-x,x-x1),0),
+                             np.maximum(np.maximum(y0-y,y-y1),0))
+            radius=55
+        t=np.clip(outside/radius,0,1)
+        field=amplitude*(1-t*t*(3-2*t))
+        yield name,np.rint(255*field).astype(np.uint8)
 
 
 def matte(rgb,vis,fills,layer,composite,foreground_alpha,ann):

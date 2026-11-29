@@ -1,0 +1,75 @@
+{
+  "id": "tech-back-visual",
+  "title": "制作趴窗角色母版与互动动画",
+  "summary": "从用户原图到可摸头、揉脸的角色包。先审角色身份，再让同一张母版经过分层、绑定和动作回放。声音、晃动等事件从当时的画面续片。",
+  "status": "杏栗本地分层已测 · 真人身份与动作待审",
+  "detail": "沿 01 → 02 → 03 准备资产，在 04A 本地分层与 04B Live2D Cubism 中选择角色的绑定方式，再进 05 验收触摸。06 从已上屏画面引出视频，07 统一编码、验包和回归。各工位记录输入、方法、产物和已有证据。杏栗的 A/B 新母版目前待审，动作数据来自此前选定的同一张工作母版。",
+  "input": "用户角色原图、身份特征与左右约定、双手趴窗姿势稿、目标窗口规格。复测时还需提供已批准的母版版本、部件及其绑定版本。",
+  "output": "带版本和校验和的中性图、分层或 Cubism 模型、触区和固定接触点、可选动作片、接缝记录、角色包及分项验收证据。",
+  "production": {
+    "steps": [
+      {
+        "title": "01 登记角色参考与身份特征",
+        "status": "杏栗已有来源与身份工单",
+        "method": "输入一张有权使用的角色图，保存原图和 SHA-256，标明观看者左右。把识别依据写成独立条目，注明“必须保留”及“原图看不到”。杏栗要认出栗色卷发、铜色发束、橄榄色双眼、观看者右侧一枚四角星夹和右颊三颗雀斑。另交无角色特征的姿势图，指定两手与窗沿的位置。",
+        "delivery": "交参考图、身份清单、姿势稿和输入顺序。运行 pipeline.mjs identity 重读实际参考图、工作母版与中性图，核对文件摘要。后续每张候选都与同一原图并排盲审。文件摘要用于发现资产被替换，真人辨认用于判断两张不同画面是否画的是同一角色。"
+      },
+      {
+        "title": "02 生成并审核趴窗母版",
+        "status": "A/B 各 2 张 · 4 张待真人审核",
+        "method": "输入角色图、姿势稿和身份工单。指令锁定正面平视、黑底、双手搭同一水平窗沿、头顶完整、两侧软颊可见。B 在 A 末尾追加颊面连续、眼线与侧发分界、掌指扣窗等要求。保留每次原图、实际提示词和配准变换。图像编辑模型位留空，可评 Qwen-Image-Edit-2511 或 FLUX.1 Kontext [dev]。本轮使用 ImageGen。",
+        "delivery": "交原始候选、570 × 475 统一取景图和 114 × 95 小窗。4/4 张的窗沿位于图高 88.00%–89.05%，发顶留白 1.05%–2.74%，均低于约定的 4%–8%。先登记重新取景，再由至少 3 名独立真人分项评身份、双手、取景、发顶、左颊、右颊及小窗可读性。运行 pipeline.mjs review，将候选与角色、原图、身份特征清单、最终中性图匹配。七项均通过且匹配成功，才返回 readyForLayering=true。当前没有胜出提示词。"
+      },
+      {
+        "title": "03 拆分部件与补绘遮挡",
+        "status": "杏栗有 18 张可见层、21 张补绘与 3 张权重图",
+        "method": "以选定母版的同一坐标和层序，拆出前后发、发束与夹子、左右眼白/虹膜/睫线、脸底与左右软颊、双手指组和窗沿。按移动会露出的区域补底，例如补全眼下皮肤、眼白、刘海下额头及指后窗材。模型可选 SAM 2.1 起遮罩、LaMa 或 SDXL Inpainting 补底。杏栗使用角色专用标注和本地程序。",
+        "delivery": "交全画布 RGBA、补绘所有者、遮挡顺序、固定区与受力权重。逐层剥开查缺色，开关补底查实际暴露，故意错移手、污染窗沿作反例。杏栗中性合成与 570 × 475 基准图的 270,750 个像素一致，27 个姿势中双眼、双手和窗沿固定标注区的变化像素为 0。"
+      },
+      {
+        "title": "04A 绑定本地分层渲染器",
+        "status": "杏栗 v0.1.1 在 Chromium 可互动",
+        "method": "输入杏栗分层、头顶和两颊的角色专属锚点、权重和固定区。分别驱动头发、观看者左颊及右颊，使权重朝外围平缓回落。手指、窗沿和双眼保持固定。将受力位移限制在分层资产已补齐的范围，普通预览与验收页共用分层渲染器。",
+        "delivery": "交角色清单、三张权重图、可互动预览和可重放姿势。杏栗 v0.1.1 保持参考图、两个尺寸的母版、18 张色层与 21 张补绘共 42 项资产的已记录哈希。非中性姿势还须通过步骤 05 的逐像素和几何检查。"
+      },
+      {
+        "title": "04B 绑定 Live2D Cubism",
+        "status": "已有 PSD、六参数驱动和预检 · 杏栗模型待交",
+        "method": "输入同一张经审母版及分层稿，在 Cubism Editor 内单独为前发、两颊建立 ArtMesh 与变形器，设置中性和正负限位关键形态。眼睛、双手指组和窗沿使用固定或独立的网格，避免共用会移动它们的父变形器。导出角色自己的模型与纹理，由 Web 端把同一触摸姿态映射到该模型实际定义的参数。",
+        "delivery": "工作台提供杏栗同源分层 PSD、六参数绑定表和本地导出目录预检。Cubism 的 Mark 示例已核对 12 份文件的引用和摘要。杏栗建模后须交 .model3.json、.moc3、纹理和参数映射，在带 Cubism Core 的 SDK 宿主内加载。审核中性与母版的差异，用同一触摸轨迹检查网格翻折、遮挡、手窗稳定及回中。杏栗的真实 Cubism 模型与 SDK 画面尚待验收。"
+      },
+      {
+        "title": "05 回放触摸并测量变形",
+        "status": "杏栗本地分层 36/36 个姿势通过几何筛查",
+        "method": "输入已绑定角色、触区和轨迹。按观看者方向，以画布左上为原点标出三个起手区。头顶 u=0.16–0.84、v=0–0.30，左颊 u=0–0.27、右颊 u=0.73–1，两侧 v=0.47–0.84。点按或长按保持压姿，滑动到门槛再沿同一区摸或揉。240 × 200 CSS 像素窗口的门槛为 7 像素。普通与极限姿势分别测可见受力区三角形的有向面积和拉伸比，并逐像素比较固定区与回中帧。",
+        "delivery": "交触区示意、真实拖动实帧、极限姿势和逐项报告。旧版左颊向内拖 30 CSS 像素时出现 24 个折叠或退化三角形、1,440 个正向三角形拉伸比 ≥3。杏栗 v0.1.1 在 36 个姿势中两项均为 0，最小面积比 0.4431，最大拉伸比 2.3395。三颗雀斑位移的最大差为 0.33 设计像素。真人原速盲审与戒指实机复核待做。"
+      },
+      {
+        "title": "06 从非触屏事件前的帧续片",
+        "status": "蓝发有两条预烘样片 · 杏栗待制片",
+        "method": "输入晃动或声音等事件的发生时间，从干净角色画布的呈现记录选择该时刻之前最后已提交的帧，记录角色包版本、媒体时间戳、画面哈希和运动状态。以该图为图生视频首图。有明确出口时再附归位图。可评 Wan2.2 I2V、CogVideoX I2V，首尾约束另评 Wan FLF2V。模型和服务接入位独立留空。",
+        "delivery": "交父帧 PNG、工单、子片和出口证据。看接缝前两帧与后三帧，核对身份、手窗和速度，播前复查入口，过期结果作废。蓝发晃动、听声样片可在浏览器复现。杏栗能导出真实触摸父帧，未登记视频的事件保留工单。"
+      },
+      {
+        "title": "07 编码、验包与回归",
+        "status": "杏栗本地分层已验包 · 戒指实测待做",
+        "method": "输入已验收的中性、角色资产、触区、可选短片与出口信息。保留无损源，按目标能力导出 PNG、H.264 MP4 或比较同源帧序列，记录帧率、颜色、像素格式和分辨率。用 pack 产生清单，verify 重读资源，核对 SHA-256 和实际媒体规格。重新打开包回放触摸与续片，再检查中性还原和跨事件交接。",
+        "delivery": "交可独立加载的包、媒体与校验清单、同一绑定版本的检查报告。杏栗分层包已有 44 个资源引用的验包记录，116 项分层浏览器检查通过。真机仍需测端侧解码、帧率、触控边缘、遮指体验和原速动作观感。新母版、权重、Cubism 模型或编码有改动时，替换相应版本后重跑依赖它的步骤。"
+      }
+    ],
+    "sources": [
+      {"label": "打开完整动画路线图", "url": "https://doyoulikelin-wq.github.io/Luis/development-paths/window-animation/route/"},
+      {"label": "工序、模型位与复现命令", "url": "https://github.com/doyoulikelin-wq/Luis/blob/main/development-paths/window-animation/route/README.md"},
+      {"label": "母版 A/B 工单、尺寸与原始结果", "url": "https://github.com/doyoulikelin-wq/Luis/tree/main/development-paths/window-animation/master-image/benchmark"},
+      {"label": "真人匿名审稿页", "url": "https://doyoulikelin-wq.github.io/Luis/development-paths/window-animation/master-image/benchmark/pilot/review/"},
+      {"label": "拆层、补绘方法与故障反例", "url": "https://github.com/doyoulikelin-wq/Luis/tree/main/development-paths/window-animation/layering"},
+      {"label": "杏栗真实触摸、按住与释放", "url": "https://doyoulikelin-wq.github.io/Luis/development-paths/window-animation/demo.html?manifest=./examples/apricot/character.json"},
+      {"label": "Live2D 同源 PSD、六参数与本地预检", "url": "https://doyoulikelin-wq.github.io/Luis/development-paths/window-animation/live2d/"},
+      {"label": "杏栗动作几何测量与前后对照", "url": "https://github.com/doyoulikelin-wq/Luis/tree/main/development-paths/window-animation/master-image/benchmark/diagnostics"},
+      {"label": "非触屏尾帧工单与样片", "url": "https://doyoulikelin-wq.github.io/Luis/development-paths/window-animation/continuation.html"},
+      {"label": "可选模型、原生输入与许可", "url": "https://github.com/doyoulikelin-wq/Luis/blob/main/development-paths/window-animation/models.json"},
+      {"label": "同源画面编码与播放实验", "url": "https://github.com/doyoulikelin-wq/Luis/blob/main/development-paths/README.md"},
+      {"label": "角色封包与校验代码", "url": "https://github.com/doyoulikelin-wq/Luis/blob/main/development-paths/window-animation/pipeline.mjs"}
+    ]
+  }
+}

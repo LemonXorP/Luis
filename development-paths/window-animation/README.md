@@ -4,6 +4,12 @@
 
 [试摸角色并看触区](https://doyoulikelin-wq.github.io/Luis/development-paths/window-animation/demo.html) · [在同一画布试晃动与语音续片](https://doyoulikelin-wq.github.io/Luis/development-paths/window-animation/continuation.html) · [示例角色清单](example/character.json) · [模型工位定义与原始出处](models.json)
 
+## 完整技术路线与验收顺序
+
+[打开后端对应技术路线](https://8.160.185.134/lamd/tech/backend#tech-back-visual) · [交互流程图、三处触区与逐步证据](https://doyoulikelin-wq.github.io/Luis/development-paths/window-animation/route/) · [复现身份交接与动作 benchmark](route/README.md)
+
+先用 `node pipeline.mjs identity examples/apricot/character.json` 核对三份原图，再用 `review` 将最终中性图同匿名评票关联。四张新候选尚无真人票。此前选定的杏栗用同一套 18 层原画走两条绑定路线。本地分层 v0.1.1 的 36 个受测姿势中，网格翻折和强拉伸均为 0，116 项分层检查通过。Live2D 有可编辑的同源 PSD、六参数触摸驱动和导出预检，杏栗原生模型及实屏观感待验。[本地实帧对照](master-image/benchmark/diagnostics/README.md) · [Cubism 交接](live2d/README.md)
+
 ## 节点一 · 从一张角色图到趴窗母版
 
 节点一的 benchmark 记录每个生成名额、原生图、统一配准图、实际提示词和独立评票。杏栗 A/B 各 2 次，四张窗沿均在目标带，四张原生取景的头顶余量均偏小。零份真人票，提示词尚待定。旧角色沿常规拖动轨迹时出现可测局部折叠，因此把自然度与此前 116 项像素/交互检查分开记账。[基准与实测](master-image/benchmark/README.md) · [在线匿名审稿](https://doyoulikelin-wq.github.io/Luis/development-paths/window-animation/master-image/benchmark/pilot/review/) · [动作诊断](master-image/benchmark/diagnostics/README.md)
@@ -122,7 +128,7 @@ node bake-example.mjs ./rebaked-example
 
 ## 本次验证 · 2026-11-29
 
-- 杏栗的 116 项分层浏览器检查通过。三处受力点各试 9 个姿势；两手、窗沿与双眼在标注区内变化像素为 0，释放后全帧回到母版。向左上摸头时关掉补绘会新露出 1,562 个半透明像素。实际角色包的 44 个资源通过验包。[可复查的记录](layering/tests/evidence.json) · [动作对照图](layering/tests/comparison.png)
+- 杏栗的 116 项分层浏览器检查通过。三处受力点各试 9 个姿势；两手、窗沿与双眼在标注区内变化像素为 0，释放后全帧回到母版。v0.1.1 的故障对照中，关掉补绘最多会新露出 1,007 个半透明像素。实际角色包的 44 个资源通过验包。[可复查的记录](layering/tests/evidence.json) · [动作对照图](layering/tests/comparison.png)
 
 - 24 项 Node 回归通过，含 5 项触摸、13 项续片与 6 项制作/封包。覆盖首次接触与阈值两侧、回弹中换侧、延迟声音回溯、过期回包、损坏媒体、分层引用与清单篡改。杏栗图像和极限姿势的逐项结果见[节点二验收](layering/README.md)。
 - Chromium 的 390 和 1152 CSS px 视口走通三处触摸、晃动和听声短片、视频中途再次触发并导出父帧。将工单里的 PNG 解码成 RGBA8 后，SHA-256 与屏幕提交记录一致。听声样片入口与出口的全图 RGB 平均绝对差约为 1.20 和 1.64（0–255），此数值仅对应仓库样片与本次浏览器解码。

@@ -27,6 +27,8 @@ test('plan produces six ordered work items with manual fallbacks and no complete
   const result = run('plan', reference);
   assert.equal(result.status,0,result.stderr);
   const plan=JSON.parse(result.stdout);
+  assert.ok(plan.workflow.nodes.some(node=>node.title.includes('Live2D')));
+  assert.ok(plan.workflow.nodes.every(node=>node.method && node.delivery));
   assert.equal(plan.reference.sha256,createHash('sha256').update(await readFile(reference)).digest('hex'));
   assert.deepEqual(plan.steps.map(step=>step.id),['masterImage','visibleMask','hiddenFill','rigAnchors','eventVideo','endpointVideo']);
   for (const step of plan.steps) {
@@ -67,6 +69,34 @@ test('invalid touch ranges, runtime TTL, event type and asset references leave n
     assert.notEqual(run('pack',manifest,target).status,0);
     await assert.rejects(stat(target),{code:'ENOENT'});
   }
+});
+
+test('audit all authoring sources, retain identity hashes in an independent runtime package', async t => {
+  const {source,manifest,target}=await fixture(t);
+  const config=await readJSON(manifest);
+  const bytes=await readFile(join(source,config.portrait));
+  const digest=createHash('sha256').update(bytes).digest('hex');
+  config.identity={referenceSHA256:digest,masterSHA256:digest,neutralSHA256:digest,traits:['curl','star','green eyes']};
+  config.identitySources={reference:'reference.png',master:'master.png'};
+  for (const name of Object.values(config.identitySources)) await writeFile(join(source,name),bytes);
+  await writeFile(manifest,JSON.stringify(config));
+  assert.equal(run('identity',manifest).status,0);
+  for (const [name,err] of [['reference.png',/参考图/],['master.png',/工作母版/]]) {
+    await writeFile(join(source,name),'changed source');
+    assert.match(run('pack',manifest,target).stderr,err);
+    await writeFile(join(source,name),bytes);
+  }
+  const packed=run('pack',manifest,target);
+  assert.equal(packed.status,0,packed.stderr);
+  await rm(source,{recursive:true});
+  const file=join(target,'manifest.json');
+  const delivery=await readJSON(file);
+  assert.equal(delivery.identitySources,undefined);
+  assert.deepEqual(delivery.identity,config.identity);
+  assert.equal(run('verify',file).status,0);
+  delivery.identity.neutralSHA256='1'.repeat(64);
+  await writeFile(file,JSON.stringify(delivery));
+  assert.match(run('verify',file).stderr,/中性帧 SHA-256/);
 });
 
 test('a PNG header without image data fails even when its registered dimensions match', async t => {

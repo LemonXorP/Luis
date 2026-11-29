@@ -1,12 +1,27 @@
 {
   "schema": "luis.window-animation.v1",
   "characterId": "apricot",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "canvas": {
     "width": 570,
     "height": 475
   },
   "portrait": "idle.png",
+  "identity": {
+    "referenceSHA256": "b1046e87de43667f1fefa2b0b9b33c1d795d527084949f97f03b82fc2461ceb0",
+    "masterSHA256": "7fd927b044e6489113d12d08e43d4653e5bdf46b4e6912759515da1f1e178199",
+    "neutralSHA256": "da59bad79bb5da577f63646fa8a1376e965c246493d26a619d361c4ff7ec8422",
+    "traits": [
+      "栗色圆短发，中央一束铜色 S 弯刘海",
+      "橄榄绿虹膜，上深下浅",
+      "观看者右鬓一枚金色四角星发夹",
+      "观看者右颊三颗雀斑，两低一高"
+    ]
+  },
+  "identitySources": {
+    "reference": "reference.png",
+    "master": "master.png"
+  },
   "layerBundle": "layers/manifest.json",
   "touchZones": [
     {

@@ -1,0 +1,102 @@
+const stepsView = document.querySelector('#steps');
+const zoneOverlay = document.querySelector('#zones');
+const github = 'https://github.com/doyoulikelin-wq/Luis/blob/main/development-paths/window-animation/';
+const materials = {
+  '01': [['身份特征与三份原图摘要','../examples/apricot/character.json']],
+  '02': [['匿名评审','../master-image/benchmark/pilot/review/'],['提示词 A',github+'master-image/benchmark/prompts/apricot-A.txt'],['提示词 B',github+'master-image/benchmark/prompts/apricot-B.txt'],['逐候选票数','../master-image/benchmark/pilot/score.json']],
+  '03': [['图层、权重与补底查看器','../layering/'],['工艺与复现',github+'layering/README.md']],
+  '04A': [['打开触摸角色','../demo.html?manifest=./examples/apricot/character.json'],['逐姿势实帧','../master-image/benchmark/diagnostics/apricot-poses-current.png']],
+  '04B': [['查看交接及预检','../live2d/'],['下载杏栗 PSD','../live2d/apricot.psd'],['参数表','../live2d/apricot.binding.json']],
+  '05': [['修正前的网格','../master-image/benchmark/diagnostics/apricot-warp.png'],['修正后的网格','../master-image/benchmark/diagnostics/apricot-warp-current.png'],['逐项测量','../master-image/benchmark/diagnostics/apricot-warp-current.json']],
+  '06': [['试晃动与语音续片','../continuation.html'],['尾帧调度代码',github+'continuation.mjs']],
+  '07': [['封包与校验代码',github+'pipeline.mjs'],['复现命令',github+'README.md']]
+};
+
+function element(tag, text) {
+  const node = document.createElement(tag);
+  node.textContent = text;
+  return node;
+}
+
+async function json(path) {
+  const response = await fetch(path);
+  if (!response.ok) throw new Error(response.status+' '+path);
+  return response.json();
+}
+
+function showStep() {
+  const node = document.getElementById(location.hash.slice(1));
+  if (node?.tagName === 'DETAILS') {
+    node.open = true;
+    node.scrollIntoView({block:'start'});
+  }
+}
+
+function renderSteps(steps) {
+  const rows = steps.map(step => {
+    const key = step.title.match(/^\s*(\d{2}[AB]?)/)?.[1];
+    const details = document.createElement('details');
+    if (key) details.id = 'step-'+key;
+    details.open = key === '01';
+    const summary = document.createElement('summary');
+    const title = element('span',step.title);
+    title.className = 'step-title';
+    const status = element('span',step.status);
+    status.className = 'status';
+    summary.append(title,status);
+    const list = document.createElement('dl');
+    list.append(element('dt','制作方法'),element('dd',step.method),element('dt','交付与验收'),element('dd',step.delivery));
+    if (materials[key]) {
+      const links = document.createElement('dd');
+      for (const [label,url] of materials[key]) {
+        const link = element('a',label);
+        link.href = url;
+        links.append(link);
+      }
+      list.append(element('dt','样件与代码'),links);
+    }
+    details.append(summary,list);
+    return details;
+  });
+  stepsView.replaceChildren(...rows);
+  showStep();
+}
+
+function drawZones(character) {
+  const {width,height} = character.canvas;
+  zoneOverlay.setAttribute('viewBox',[0,0,width,height].join(' '));
+  const colors = {head:'#68e4da',left:'#ffa896',right:'#ffe485'};
+  for (const {id,rect,anchor} of character.touchZones) {
+    const [left,top,right,bottom] = rect;
+    const paint = (tag,attributes) => {
+      const node = document.createElementNS('http://www.w3.org/2000/svg',tag);
+      for (const [key,value] of Object.entries(attributes)) node.setAttribute(key,value);
+      zoneOverlay.append(node);
+    };
+    paint('rect',{x:left*width,y:top*height,width:(right-left)*width,height:(bottom-top)*height,fill:colors[id],'fill-opacity':0.20,stroke:colors[id],'stroke-width':4,'stroke-dasharray':'8 5'});
+    paint('circle',{cx:anchor[0]*width,cy:anchor[1]*height,r:8,fill:colors[id],stroke:'#161916','stroke-width':3});
+  }
+}
+
+if (location.protocol === 'file:') {
+  location.replace('https://doyoulikelin-wq.github.io/Luis/development-paths/window-animation/route/'+location.hash);
+} else {
+  document.querySelector('#show-zones').addEventListener('change',event => {
+    zoneOverlay.toggleAttribute('hidden',!event.target.checked);
+  });
+  addEventListener('hashchange',showStep);
+  // Expand before the browser jumps, including when the target already matches the URL.
+  document.querySelector('.flow').addEventListener('click',event => {
+    const link = event.target.closest('a');
+    if (!link) return;
+    const target=document.getElementById(link.hash.slice(1));
+    if (target) target.open=true;
+  });
+  json('../../../lamd/roadmap/nodes/tech-back-visual.json').then(node => renderSteps(node.production.steps)).catch(error => {
+    stepsView.textContent = '制作步骤载入失败。请刷新页面，或使用页首的后端技术路线入口。 '+error.message;
+  });
+  json('../examples/apricot/character.json').then(drawZones).catch(() => {
+    const label = document.querySelector('.section-heading label');
+    label.textContent = '触区清单载入失败，请刷新页面。';
+  });
+}

@@ -70,6 +70,7 @@
       "promptSHA256": "8a0042fa0a23a898379b562a3ae3528346d63487f2630cfdf2cf84303c26727e",
       "referenceSHA256": "b1046e87de43667f1fefa2b0b9b33c1d795d527084949f97f03b82fc2461ceb0",
       "verdict": "awaitingReview",
+      "nextStage": "reviewIdentity",
       "humanRaters": 0,
       "byGate": {
         "identity": {
@@ -134,6 +135,7 @@
       "promptSHA256": "b21fad648e8ed2b0ec0b94d4e3017aaead21f38ca6c55a0cef2b44e69f99c6c7",
       "referenceSHA256": "b1046e87de43667f1fefa2b0b9b33c1d795d527084949f97f03b82fc2461ceb0",
       "verdict": "awaitingReview",
+      "nextStage": "reviewIdentity",
       "humanRaters": 0,
       "byGate": {
         "identity": {
@@ -198,6 +200,7 @@
       "promptSHA256": "8a0042fa0a23a898379b562a3ae3528346d63487f2630cfdf2cf84303c26727e",
       "referenceSHA256": "b1046e87de43667f1fefa2b0b9b33c1d795d527084949f97f03b82fc2461ceb0",
       "verdict": "awaitingReview",
+      "nextStage": "reviewIdentity",
       "humanRaters": 0,
       "byGate": {
         "identity": {
@@ -262,6 +265,7 @@
       "promptSHA256": "b21fad648e8ed2b0ec0b94d4e3017aaead21f38ca6c55a0cef2b44e69f99c6c7",
       "referenceSHA256": "b1046e87de43667f1fefa2b0b9b33c1d795d527084949f97f03b82fc2461ceb0",
       "verdict": "awaitingReview",
+      "nextStage": "reviewIdentity",
       "humanRaters": 0,
       "byGate": {
         "identity": {

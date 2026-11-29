@@ -6,7 +6,11 @@ Luis 首版在固定窗口里展示上半身角色。用户应能看到它待机
 
 ## 窗口角色动画管线 · 2026-11-29
 
-新增[节点一母版生成 benchmark](window-animation/master-image/benchmark/README.md)与[四张新母版的在线匿名审稿页](https://doyoulikelin-wq.github.io/Luis/development-paths/window-animation/master-image/benchmark/pilot/review/)。同一杏栗参考与姿势下，每版提示词各试两次。原始图四次均返回，四次头顶余量都低于工单建议值。当前无真人票，静态合格率与提示词升级待评。已复现现行杏栗左颊常规拖动的局部折叠。复跑入口为基准目录下的 `node benchmark.mjs check pilot/run.json`。
+[打开后端的完整技术路线](https://8.160.185.134/lamd/tech/backend#tech-back-visual) · [看分支管线、杏栗原图与触区](https://doyoulikelin-wq.github.io/Luis/development-paths/window-animation/route/) · [验收规则、模型工位与复现](window-animation/route/README.md)
+
+杏栗采用同一工作母版比较本地分层与 Live2D。制作端核验参考图、母版和中性帧，再将最终画面精确匹配真人盲审。四张新候选的身份仍待审。已修正此前选定的杏栗触摸权重：新版 36 个姿势均无采样网格翻折或拉伸比 ≥3，普通拖动仍有连续响应。Cubism 分支提供杏栗同源 PSD、六参数映射和导出预检，真实杏栗 Cubism 模型和设备观感仍待验证。[变形前后证据](window-animation/master-image/benchmark/diagnostics/README.md) · [Live2D 制作交接](window-animation/live2d/README.md)
+
+新增[节点一母版生成 benchmark](window-animation/master-image/benchmark/README.md)与[四张新母版的在线匿名审稿页](https://doyoulikelin-wq.github.io/Luis/development-paths/window-animation/master-image/benchmark/pilot/review/)。同一杏栗参考与姿势下，每版提示词各试两次。原始图四次均返回，四次头顶余量都低于工单建议值。当前无真人票，静态合格率与提示词升级待评。旧版杏栗左颊的局部折叠可用同一轨迹复现。复跑入口为基准目录下的 `node benchmark.mjs check pilot/run.json`。
 
 趴窗角色目前有一条可执行的 2.5D 打样路线。母版按头顶和左右脸注册三块输入区，按下就有局部形变，移动后可连续摸头或揉脸。晃动和语音从触达前的已呈现帧查找后续视频。附带的两个 24 帧视频用现有角色渲染器烘焙，六个模型工位保持空置。23 项 Node 回归通过；Chromium 的 390 与 1152 像素视口验证了从真实小样中途取帧并导出。制作 CLI 可以从参考图出工单、把准备好的素材组包、核对媒体规格和 SHA-256。
 
@@ -16,7 +20,7 @@ Luis 首版在固定窗口里展示上半身角色。用户应能看到它待机
 
 第二个原创样角杏栗从肖像生成趴窗母版，经过身份、扣窗及实际按拖回位检验，再拆出 18 层。现在可以逐个开关前发、双眼、两颊、指组和窗沿，查看补底及三张位移权重。制作代码、工程验收方法、实帧和模型工位与图层一起维护。角色封包会带上分层清单、贴图、权重和补绘遮罩。复现可从动画目录运行 `node layering/check-browser.mjs` 与 `node --test ./*.test.mjs`。[节点二工艺与结果](window-animation/layering/README.md) · [在线拆层检验](https://doyoulikelin-wq.github.io/Luis/development-paths/window-animation/layering/) · [第二个角色的原始工单](window-animation/examples/apricot/README.md)
 
-杏栗通过了 116 项分层浏览器检查，包含 27 个按压/极限姿势、关补底的故障对照和右颊雀斑保形。常规 Node 回归目前为 24 项。戒指真机与真人观感仍待测试。[逐项验收证据](window-animation/layering/tests/evidence.json)
+杏栗通过了 116 项分层浏览器检查，包含 27 个按压/极限姿势、关补底的故障对照和右颊雀斑保形。戒指真机与真人观感仍待测试。[逐项验收证据](window-animation/layering/tests/evidence.json)
 
 修复了双击本地 HTML 后一直显示「载入角色中」的问题。内置角色会在对应的线上演示中打开，自定义角色包使用本机服务。7 条浏览器回归覆盖双击入口、角色选择及自定义路径。[直接试摸杏栗](https://doyoulikelin-wq.github.io/Luis/development-paths/window-animation/demo.html?manifest=./examples/apricot/character.json) · [本地打开方式与复现](window-animation/README.md#复现方法)
 
