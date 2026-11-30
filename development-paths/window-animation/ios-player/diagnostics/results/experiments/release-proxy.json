@@ -1,0 +1,1993 @@
+{
+  "schema": "luis.release-clock-design-proxy.v1",
+  "durationMs": 180.0,
+  "bias": {
+    "local": 0.42,
+    "body": 0.0,
+    "fringe": -0.32
+  },
+  "units": "one full initial-to-neutral channel travel; speed travel/s; acceleration travel/s\u00b2",
+  "scope": "Offline prospective channel surrogate on the real camera selections. Each gesture was held before release; no launch-velocity carry is modeled. Same start, endpoint, duration, and per-channel bias. No image generation, skeleton change, geometry threshold, naturalness score, or deployment.",
+  "all": {
+    "local": {
+      "ramp20": {
+        "peakSpeed": {
+          "n": 24,
+          "decreased": 21,
+          "increased": 3,
+          "medianRatio": 0.7912,
+          "p95Ratio": 1.0983,
+          "worstRatio": 1.13339,
+          "worst": [
+            "before-long-light",
+            "head"
+          ]
+        },
+        "peakAcceleration": {
+          "n": 24,
+          "decreased": 17,
+          "increased": 7,
+          "medianRatio": 0.78918,
+          "p95Ratio": 1.18833,
+          "worstRatio": 1.20209,
+          "worst": [
+            "before-light-1",
+            "right"
+          ]
+        }
+      },
+      "ramp25": {
+        "peakSpeed": {
+          "n": 24,
+          "decreased": 21,
+          "increased": 3,
+          "medianRatio": 0.84052,
+          "p95Ratio": 1.07457,
+          "worstRatio": 1.11467,
+          "worst": [
+            "before-long-light",
+            "head"
+          ]
+        },
+        "peakAcceleration": {
+          "n": 24,
+          "decreased": 17,
+          "increased": 7,
+          "medianRatio": 0.82825,
+          "p95Ratio": 1.15175,
+          "worstRatio": 1.16533,
+          "worst": [
+            "before-light-3",
+            "left"
+          ]
+        }
+      }
+    },
+    "body": {
+      "ramp20": {
+        "peakSpeed": {
+          "n": 24,
+          "decreased": 21,
+          "increased": 3,
+          "medianRatio": 0.75614,
+          "p95Ratio": 1.03262,
+          "worstRatio": 1.04945,
+          "worst": [
+            "before-light-2",
+            "left"
+          ]
+        },
+        "peakAcceleration": {
+          "n": 24,
+          "decreased": 17,
+          "increased": 7,
+          "medianRatio": 0.87004,
+          "p95Ratio": 1.26052,
+          "worstRatio": 1.30919,
+          "worst": [
+            "after-long-light",
+            "right"
+          ]
+        }
+      },
+      "ramp25": {
+        "peakSpeed": {
+          "n": 24,
+          "decreased": 21,
+          "increased": 3,
+          "medianRatio": 0.80655,
+          "p95Ratio": 1.02149,
+          "worstRatio": 1.03961,
+          "worst": [
+            "before-light-2",
+            "left"
+          ]
+        },
+        "peakAcceleration": {
+          "n": 24,
+          "decreased": 18,
+          "increased": 6,
+          "medianRatio": 0.87733,
+          "p95Ratio": 1.18891,
+          "worstRatio": 1.25994,
+          "worst": [
+            "after-long-light",
+            "right"
+          ]
+        }
+      }
+    },
+    "fringe": {
+      "ramp20": {
+        "peakSpeed": {
+          "n": 8,
+          "decreased": 6,
+          "increased": 2,
+          "medianRatio": 0.79241,
+          "p95Ratio": 1.05435,
+          "worstRatio": 1.07365,
+          "worst": [
+            "before-light-3",
+            "head"
+          ]
+        },
+        "peakAcceleration": {
+          "n": 8,
+          "decreased": 6,
+          "increased": 2,
+          "medianRatio": 0.84752,
+          "p95Ratio": 1.14115,
+          "worstRatio": 1.17041,
+          "worst": [
+            "before-light-3",
+            "head"
+          ]
+        }
+      },
+      "ramp25": {
+        "peakSpeed": {
+          "n": 8,
+          "decreased": 6,
+          "increased": 2,
+          "medianRatio": 0.83742,
+          "p95Ratio": 1.04076,
+          "worstRatio": 1.05119,
+          "worst": [
+            "before-light-3",
+            "head"
+          ]
+        },
+        "peakAcceleration": {
+          "n": 8,
+          "decreased": 6,
+          "increased": 2,
+          "medianRatio": 0.85639,
+          "p95Ratio": 1.12602,
+          "worstRatio": 1.14592,
+          "worst": [
+            "before-light-3",
+            "head"
+          ]
+        }
+      }
+    }
+  },
+  "after": {
+    "local": {
+      "ramp20": {
+        "peakSpeed": {
+          "n": 12,
+          "decreased": 11,
+          "increased": 1,
+          "medianRatio": 0.82905,
+          "p95Ratio": 1.02831,
+          "worstRatio": 1.07163,
+          "worst": [
+            "after-long-light",
+            "right"
+          ]
+        },
+        "peakAcceleration": {
+          "n": 12,
+          "decreased": 9,
+          "increased": 3,
+          "medianRatio": 0.7756,
+          "p95Ratio": 1.12454,
+          "worstRatio": 1.15841,
+          "worst": [
+            "after-light-2",
+            "head"
+          ]
+        }
+      },
+      "ramp25": {
+        "peakSpeed": {
+          "n": 12,
+          "decreased": 11,
+          "increased": 1,
+          "medianRatio": 0.86864,
+          "p95Ratio": 1.02744,
+          "worstRatio": 1.06191,
+          "worst": [
+            "after-long-light",
+            "right"
+          ]
+        },
+        "peakAcceleration": {
+          "n": 12,
+          "decreased": 9,
+          "increased": 3,
+          "medianRatio": 0.82825,
+          "p95Ratio": 1.10782,
+          "worstRatio": 1.12353,
+          "worst": [
+            "after-light-2",
+            "head"
+          ]
+        }
+      }
+    },
+    "body": {
+      "ramp20": {
+        "peakSpeed": {
+          "n": 12,
+          "decreased": 10,
+          "increased": 2,
+          "medianRatio": 0.86593,
+          "p95Ratio": 1.01859,
+          "worstRatio": 1.03789,
+          "worst": [
+            "after-light-2",
+            "left"
+          ]
+        },
+        "peakAcceleration": {
+          "n": 12,
+          "decreased": 9,
+          "increased": 3,
+          "medianRatio": 0.89196,
+          "p95Ratio": 1.23098,
+          "worstRatio": 1.30919,
+          "worst": [
+            "after-long-light",
+            "right"
+          ]
+        }
+      },
+      "ramp25": {
+        "peakSpeed": {
+          "n": 12,
+          "decreased": 10,
+          "increased": 2,
+          "medianRatio": 0.89068,
+          "p95Ratio": 1.01342,
+          "worstRatio": 1.02452,
+          "worst": [
+            "after-light-2",
+            "left"
+          ]
+        },
+        "peakAcceleration": {
+          "n": 12,
+          "decreased": 8,
+          "increased": 4,
+          "medianRatio": 0.91024,
+          "p95Ratio": 1.197,
+          "worstRatio": 1.25994,
+          "worst": [
+            "after-long-light",
+            "right"
+          ]
+        }
+      }
+    },
+    "fringe": {
+      "ramp20": {
+        "peakSpeed": {
+          "n": 4,
+          "decreased": 3,
+          "increased": 1,
+          "medianRatio": 0.80431,
+          "p95Ratio": 0.99123,
+          "worstRatio": 1.01849,
+          "worst": [
+            "after-long-light",
+            "head"
+          ]
+        },
+        "peakAcceleration": {
+          "n": 4,
+          "decreased": 3,
+          "increased": 1,
+          "medianRatio": 0.85326,
+          "p95Ratio": 1.06525,
+          "worstRatio": 1.08681,
+          "worst": [
+            "after-light-3",
+            "head"
+          ]
+        }
+      },
+      "ramp25": {
+        "peakSpeed": {
+          "n": 4,
+          "decreased": 3,
+          "increased": 1,
+          "medianRatio": 0.84946,
+          "p95Ratio": 1.00127,
+          "worstRatio": 1.02139,
+          "worst": [
+            "after-long-light",
+            "head"
+          ]
+        },
+        "peakAcceleration": {
+          "n": 4,
+          "decreased": 3,
+          "increased": 1,
+          "medianRatio": 0.85639,
+          "p95Ratio": 1.07001,
+          "worstRatio": 1.08906,
+          "worst": [
+            "after-light-3",
+            "head"
+          ]
+        }
+      }
+    }
+  },
+  "runs": [
+    {
+      "run": "after-light-1",
+      "zone": "head",
+      "cfrPaintIds": [
+        32,
+        32,
+        32,
+        34,
+        36,
+        38,
+        40,
+        42,
+        44,
+        44,
+        44,
+        44
+      ],
+      "retainedRenderMsAfterUp": [
+        -402,
+        -402,
+        -402,
+        15,
+        48,
+        82,
+        115,
+        148,
+        182,
+        182,
+        182,
+        182
+      ],
+      "productionVsObservedMaxFraction": {
+        "local": 0.0,
+        "body": 0.0,
+        "fringe": 0.0
+      },
+      "groups": {
+        "local": {
+          "production": {
+            "peakSpeed": 11.328489,
+            "peakAcceleration": 186.873741
+          },
+          "ramp20": {
+            "peakSpeed": 8.081156,
+            "peakAcceleration": 204.969336
+          },
+          "ramp25": {
+            "peakSpeed": 8.437037,
+            "peakAcceleration": 204.619167
+          }
+        },
+        "body": {
+          "production": {
+            "peakSpeed": 9.906788,
+            "peakAcceleration": 160.609563
+          },
+          "ramp20": {
+            "peakSpeed": 7.083333,
+            "peakAcceleration": 148.4375
+          },
+          "ramp25": {
+            "peakSpeed": 7.555556,
+            "peakAcceleration": 136.666667
+          }
+        },
+        "fringe": {
+          "production": {
+            "peakSpeed": 10.303605,
+            "peakAcceleration": 200.113126
+          },
+          "ramp20": {
+            "peakSpeed": 7.889444,
+            "peakAcceleration": 140.122222
+          },
+          "ramp25": {
+            "peakSpeed": 8.363604,
+            "peakAcceleration": 129.890301
+          }
+        }
+      }
+    },
+    {
+      "run": "after-light-1",
+      "zone": "left",
+      "cfrPaintIds": [
+        69,
+        69,
+        69,
+        70,
+        71,
+        74,
+        76,
+        78,
+        80,
+        81,
+        81,
+        81,
+        81
+      ],
+      "retainedRenderMsAfterUp": [
+        -452,
+        -452,
+        -452,
+        0,
+        15,
+        65,
+        98,
+        132,
+        165,
+        182,
+        182,
+        182,
+        182
+      ],
+      "productionVsObservedMaxFraction": {
+        "local": 0.0,
+        "body": 0.0
+      },
+      "groups": {
+        "local": {
+          "production": {
+            "peakSpeed": 12.264029,
+            "peakAcceleration": 356.368642
+          },
+          "ramp20": {
+            "peakSpeed": 12.176503,
+            "peakAcceleration": 327.829753
+          },
+          "ramp25": {
+            "peakSpeed": 12.25469,
+            "peakAcceleration": 335.670278
+          }
+        },
+        "body": {
+          "production": {
+            "peakSpeed": 9.906788,
+            "peakAcceleration": 218.244259
+          },
+          "ramp20": {
+            "peakSpeed": 9.140625,
+            "peakAcceleration": 254.6875
+          },
+          "ramp25": {
+            "peakSpeed": 8.888889,
+            "peakAcceleration": 250.0
+          }
+        }
+      }
+    },
+    {
+      "run": "after-light-1",
+      "zone": "right",
+      "cfrPaintIds": [
+        107,
+        107,
+        107,
+        108,
+        109,
+        111,
+        114,
+        116,
+        118
+      ],
+      "retainedRenderMsAfterUp": [
+        -435,
+        -435,
+        -435,
+        1,
+        27,
+        75,
+        115,
+        148,
+        182
+      ],
+      "productionVsObservedMaxFraction": {
+        "local": 0.0,
+        "body": 0.0
+      },
+      "groups": {
+        "local": {
+          "production": {
+            "peakSpeed": 14.233218,
+            "peakAcceleration": 372.386439
+          },
+          "ramp20": {
+            "peakSpeed": 11.82,
+            "peakAcceleration": 238.28071
+          },
+          "ramp25": {
+            "peakSpeed": 12.435392,
+            "peakAcceleration": 273.772381
+          }
+        },
+        "body": {
+          "production": {
+            "peakSpeed": 12.021343,
+            "peakAcceleration": 264.057621
+          },
+          "ramp20": {
+            "peakSpeed": 9.765625,
+            "peakAcceleration": 229.774306
+          },
+          "ramp25": {
+            "peakSpeed": 9.866667,
+            "peakAcceleration": 242.074074
+          }
+        }
+      }
+    },
+    {
+      "run": "after-light-2",
+      "zone": "head",
+      "cfrPaintIds": [
+        31,
+        31,
+        31,
+        32,
+        34,
+        37,
+        39,
+        41,
+        42,
+        42,
+        42,
+        42
+      ],
+      "retainedRenderMsAfterUp": [
+        -401,
+        -401,
+        -401,
+        1,
+        52,
+        98,
+        132,
+        165,
+        182,
+        182,
+        182,
+        182
+      ],
+      "productionVsObservedMaxFraction": {
+        "local": 0.0,
+        "body": 0.0,
+        "fringe": 0.0
+      },
+      "groups": {
+        "local": {
+          "production": {
+            "peakSpeed": 14.615628,
+            "peakAcceleration": 266.932897
+          },
+          "ramp20": {
+            "peakSpeed": 10.313074,
+            "peakAcceleration": 309.217747
+          },
+          "ramp25": {
+            "peakSpeed": 10.937778,
+            "peakAcceleration": 299.906699
+          }
+        },
+        "body": {
+          "production": {
+            "peakSpeed": 13.026025,
+            "peakAcceleration": 256.957152
+          },
+          "ramp20": {
+            "peakSpeed": 9.583333,
+            "peakAcceleration": 212.326389
+          },
+          "ramp25": {
+            "peakSpeed": 10.222222,
+            "peakAcceleration": 196.518519
+          }
+        },
+        "fringe": {
+          "production": {
+            "peakSpeed": 10.842375,
+            "peakAcceleration": 252.216411
+          },
+          "ramp20": {
+            "peakSpeed": 9.072222,
+            "peakAcceleration": 192.559722
+          },
+          "ramp25": {
+            "peakSpeed": 9.619366,
+            "peakAcceleration": 189.336296
+          }
+        }
+      }
+    },
+    {
+      "run": "after-light-2",
+      "zone": "left",
+      "cfrPaintIds": [
+        66,
+        66,
+        66,
+        68,
+        71,
+        73,
+        75,
+        77,
+        78,
+        78,
+        78,
+        78
+      ],
+      "retainedRenderMsAfterUp": [
+        -451,
+        -451,
+        -451,
+        20,
+        69,
+        99,
+        132,
+        166,
+        183,
+        183,
+        183,
+        183
+      ],
+      "productionVsObservedMaxFraction": {
+        "local": 0.0,
+        "body": 0.0
+      },
+      "groups": {
+        "local": {
+          "production": {
+            "peakSpeed": 13.186147,
+            "peakAcceleration": 370.479537
+          },
+          "ramp20": {
+            "peakSpeed": 12.165203,
+            "peakAcceleration": 299.468441
+          },
+          "ramp25": {
+            "peakSpeed": 12.441907,
+            "peakAcceleration": 317.374403
+          }
+        },
+        "body": {
+          "production": {
+            "peakSpeed": 9.122002,
+            "peakAcceleration": 239.395087
+          },
+          "ramp20": {
+            "peakSpeed": 9.467593,
+            "peakAcceleration": 249.305556
+          },
+          "ramp25": {
+            "peakSpeed": 9.345679,
+            "peakAcceleration": 250.740741
+          }
+        }
+      }
+    },
+    {
+      "run": "after-light-2",
+      "zone": "right",
+      "cfrPaintIds": [
+        104,
+        104,
+        104,
+        105,
+        107,
+        110,
+        112,
+        114,
+        115
+      ],
+      "retainedRenderMsAfterUp": [
+        -435,
+        -435,
+        -435,
+        1,
+        49,
+        98,
+        131,
+        165,
+        181
+      ],
+      "productionVsObservedMaxFraction": {
+        "local": 0.0,
+        "body": 0.0
+      },
+      "groups": {
+        "local": {
+          "production": {
+            "peakSpeed": 15.570401,
+            "peakAcceleration": 298.366436
+          },
+          "ramp20": {
+            "peakSpeed": 10.994375,
+            "peakAcceleration": 287.011497
+          },
+          "ramp25": {
+            "peakSpeed": 11.727333,
+            "peakAcceleration": 276.220033
+          }
+        },
+        "body": {
+          "production": {
+            "peakSpeed": 13.637067,
+            "peakAcceleration": 293.619705
+          },
+          "ramp20": {
+            "peakSpeed": 10.208333,
+            "peakAcceleration": 193.576389
+          },
+          "ramp25": {
+            "peakSpeed": 10.888889,
+            "peakAcceleration": 176.518519
+          }
+        }
+      }
+    },
+    {
+      "run": "after-light-3",
+      "zone": "head",
+      "cfrPaintIds": [
+        31,
+        31,
+        31,
+        33,
+        35,
+        38,
+        40,
+        42,
+        43,
+        43,
+        43,
+        43
+      ],
+      "retainedRenderMsAfterUp": [
+        -420,
+        -420,
+        -420,
+        25,
+        63,
+        99,
+        130,
+        163,
+        180,
+        180,
+        180,
+        180
+      ],
+      "productionVsObservedMaxFraction": {
+        "local": 0.0,
+        "body": 0.0,
+        "fringe": 0.0
+      },
+      "groups": {
+        "local": {
+          "production": {
+            "peakSpeed": 11.166631,
+            "peakAcceleration": 269.011036
+          },
+          "ramp20": {
+            "peakSpeed": 9.605014,
+            "peakAcceleration": 187.557106
+          },
+          "ramp25": {
+            "peakSpeed": 9.960679,
+            "peakAcceleration": 212.98073
+          }
+        },
+        "body": {
+          "production": {
+            "peakSpeed": 10.738725,
+            "peakAcceleration": 172.915905
+          },
+          "ramp20": {
+            "peakSpeed": 7.566551,
+            "peakAcceleration": 172.743056
+          },
+          "ramp25": {
+            "peakSpeed": 8.0,
+            "peakAcceleration": 177.407407
+          }
+        },
+        "fringe": {
+          "production": {
+            "peakSpeed": 9.953472,
+            "peakAcceleration": 173.67929
+          },
+          "ramp20": {
+            "peakSpeed": 7.682988,
+            "peakAcceleration": 188.75708
+          },
+          "ramp25": {
+            "peakSpeed": 7.744,
+            "peakAcceleration": 189.146782
+          }
+        }
+      }
+    },
+    {
+      "run": "after-light-3",
+      "zone": "left",
+      "cfrPaintIds": [
+        69,
+        69,
+        69,
+        70,
+        71,
+        74,
+        76,
+        78,
+        80,
+        80,
+        80,
+        80
+      ],
+      "retainedRenderMsAfterUp": [
+        -435,
+        -435,
+        -435,
+        1,
+        22,
+        81,
+        114,
+        148,
+        181,
+        181,
+        181,
+        181
+      ],
+      "productionVsObservedMaxFraction": {
+        "local": 0.0,
+        "body": 0.0
+      },
+      "groups": {
+        "local": {
+          "production": {
+            "peakSpeed": 16.935696,
+            "peakAcceleration": 475.809605
+          },
+          "ramp20": {
+            "peakSpeed": 14.39971,
+            "peakAcceleration": 353.463306
+          },
+          "ramp25": {
+            "peakSpeed": 14.919352,
+            "peakAcceleration": 380.570021
+          }
+        },
+        "body": {
+          "production": {
+            "peakSpeed": 11.753966,
+            "peakAcceleration": 339.053688
+          },
+          "ramp20": {
+            "peakSpeed": 11.724537,
+            "peakAcceleration": 309.809028
+          },
+          "ramp25": {
+            "peakSpeed": 11.804938,
+            "peakAcceleration": 318.37037
+          }
+        }
+      }
+    },
+    {
+      "run": "after-light-3",
+      "zone": "right",
+      "cfrPaintIds": [
+        105,
+        105,
+        105,
+        106,
+        107,
+        110,
+        112,
+        114,
+        116
+      ],
+      "retainedRenderMsAfterUp": [
+        -434.0,
+        -434.0,
+        -434.0,
+        1.0,
+        24.0,
+        84.0,
+        116.0,
+        149.0,
+        182.0
+      ],
+      "productionVsObservedMaxFraction": {
+        "local": 0.0,
+        "body": 0.0
+      },
+      "groups": {
+        "local": {
+          "production": {
+            "peakSpeed": 17.603071,
+            "peakAcceleration": 487.652972
+          },
+          "ramp20": {
+            "peakSpeed": 14.569173,
+            "peakAcceleration": 344.22486
+          },
+          "ramp25": {
+            "peakSpeed": 15.201961,
+            "peakAcceleration": 376.826547
+          }
+        },
+        "body": {
+          "production": {
+            "peakSpeed": 12.554074,
+            "peakAcceleration": 359.32953
+          },
+          "ramp20": {
+            "peakSpeed": 12.083333,
+            "peakAcceleration": 312.586806
+          },
+          "ramp25": {
+            "peakSpeed": 12.244444,
+            "peakAcceleration": 324.740741
+          }
+        }
+      }
+    },
+    {
+      "run": "after-long-light",
+      "zone": "head",
+      "cfrPaintIds": [
+        148,
+        148,
+        148,
+        150,
+        153,
+        155,
+        157,
+        159,
+        159,
+        159,
+        159
+      ],
+      "retainedRenderMsAfterUp": [
+        -442,
+        -442,
+        -442,
+        28,
+        94,
+        124,
+        157,
+        191,
+        191,
+        191,
+        191
+      ],
+      "productionVsObservedMaxFraction": {
+        "local": 0.0,
+        "body": 0.0,
+        "fringe": 0.0
+      },
+      "groups": {
+        "local": {
+          "production": {
+            "peakSpeed": 19.848492,
+            "peakAcceleration": 535.61447
+          },
+          "ramp20": {
+            "peakSpeed": 15.610833,
+            "peakAcceleration": 343.758333
+          },
+          "ramp25": {
+            "peakSpeed": 16.528159,
+            "peakAcceleration": 389.271782
+          }
+        },
+        "body": {
+          "production": {
+            "peakSpeed": 15.366226,
+            "peakAcceleration": 434.522939
+          },
+          "ramp20": {
+            "peakSpeed": 13.564815,
+            "peakAcceleration": 338.888889
+          },
+          "ramp25": {
+            "peakSpeed": 13.953086,
+            "peakAcceleration": 360.518519
+          }
+        },
+        "fringe": {
+          "production": {
+            "peakSpeed": 11.419926,
+            "peakAcceleration": 331.571462
+          },
+          "ramp20": {
+            "peakSpeed": 11.631102,
+            "peakAcceleration": 312.68832
+          },
+          "ramp25": {
+            "peakSpeed": 11.664249,
+            "peakAcceleration": 318.998626
+          }
+        }
+      }
+    },
+    {
+      "run": "after-long-light",
+      "zone": "left",
+      "cfrPaintIds": [
+        284,
+        284,
+        284,
+        286,
+        287,
+        291,
+        293,
+        294,
+        297,
+        297,
+        297,
+        297
+      ],
+      "retainedRenderMsAfterUp": [
+        -455,
+        -455,
+        -455,
+        14,
+        33,
+        95,
+        128,
+        145,
+        195,
+        195,
+        195,
+        195
+      ],
+      "productionVsObservedMaxFraction": {
+        "local": 0.0,
+        "body": 0.0
+      },
+      "groups": {
+        "local": {
+          "production": {
+            "peakSpeed": 19.122323,
+            "peakAcceleration": 493.616524
+          },
+          "ramp20": {
+            "peakSpeed": 14.483889,
+            "peakAcceleration": 302.769443
+          },
+          "ramp25": {
+            "peakSpeed": 15.448336,
+            "peakAcceleration": 345.899441
+          }
+        },
+        "body": {
+          "production": {
+            "peakSpeed": 15.181765,
+            "peakAcceleration": 417.883141
+          },
+          "ramp20": {
+            "peakSpeed": 12.890625,
+            "peakAcceleration": 309.201389
+          },
+          "ramp25": {
+            "peakSpeed": 13.422222,
+            "peakAcceleration": 336.518519
+          }
+        }
+      }
+    },
+    {
+      "run": "after-long-light",
+      "zone": "right",
+      "cfrPaintIds": [
+        423,
+        423,
+        423,
+        424,
+        427,
+        429,
+        431,
+        433,
+        434
+      ],
+      "retainedRenderMsAfterUp": [
+        -453,
+        -453,
+        -453,
+        1,
+        64,
+        96,
+        130,
+        163,
+        180
+      ],
+      "productionVsObservedMaxFraction": {
+        "local": 0.0,
+        "body": 0.0
+      },
+      "groups": {
+        "local": {
+          "production": {
+            "peakSpeed": 12.304946,
+            "peakAcceleration": 369.144047
+          },
+          "ramp20": {
+            "peakSpeed": 13.186407,
+            "peakAcceleration": 395.417747
+          },
+          "ramp25": {
+            "peakSpeed": 13.066741,
+            "peakAcceleration": 391.853366
+          }
+        },
+        "body": {
+          "production": {
+            "peakSpeed": 9.553712,
+            "peakAcceleration": 219.469122
+          },
+          "ramp20": {
+            "peakSpeed": 9.58044,
+            "peakAcceleration": 287.326389
+          },
+          "ramp25": {
+            "peakSpeed": 9.219753,
+            "peakAcceleration": 276.518519
+          }
+        }
+      }
+    },
+    {
+      "run": "before-light-1",
+      "zone": "head",
+      "cfrPaintIds": [
+        23,
+        23,
+        23,
+        25,
+        26,
+        28,
+        30,
+        32,
+        34,
+        34,
+        34,
+        34
+      ],
+      "retainedRenderMsAfterUp": [
+        -425,
+        -425,
+        -425,
+        21,
+        44,
+        84,
+        123,
+        160,
+        195,
+        195,
+        195,
+        195
+      ],
+      "productionVsObservedMaxFraction": {
+        "local": 0.0,
+        "body": 0.0,
+        "fringe": 0.0
+      },
+      "groups": {
+        "local": {
+          "production": {
+            "peakSpeed": 13.149254,
+            "peakAcceleration": 248.978076
+          },
+          "ramp20": {
+            "peakSpeed": 9.344444,
+            "peakAcceleration": 114.234645
+          },
+          "ramp25": {
+            "peakSpeed": 9.967407,
+            "peakAcceleration": 131.500939
+          }
+        },
+        "body": {
+          "production": {
+            "peakSpeed": 11.294927,
+            "peakAcceleration": 229.885912
+          },
+          "ramp20": {
+            "peakSpeed": 8.333333,
+            "peakAcceleration": 174.305556
+          },
+          "ramp25": {
+            "peakSpeed": 8.88642,
+            "peakAcceleration": 170.740741
+          }
+        },
+        "fringe": {
+          "production": {
+            "peakSpeed": 12.340234,
+            "peakAcceleration": 222.291912
+          },
+          "ramp20": {
+            "peakSpeed": 8.812179,
+            "peakAcceleration": 207.080727
+          },
+          "ramp25": {
+            "peakSpeed": 9.082667,
+            "peakAcceleration": 215.327554
+          }
+        }
+      }
+    },
+    {
+      "run": "before-light-1",
+      "zone": "left",
+      "cfrPaintIds": [
+        59,
+        59,
+        59,
+        60,
+        61,
+        63,
+        65,
+        66,
+        69,
+        69,
+        69,
+        69
+      ],
+      "retainedRenderMsAfterUp": [
+        -429,
+        -429,
+        -429,
+        0,
+        18,
+        67,
+        111,
+        131,
+        188,
+        188,
+        188,
+        188
+      ],
+      "productionVsObservedMaxFraction": {
+        "local": 0.0,
+        "body": 0.0
+      },
+      "groups": {
+        "local": {
+          "production": {
+            "peakSpeed": 12.705238,
+            "peakAcceleration": 362.206634
+          },
+          "ramp20": {
+            "peakSpeed": 12.108477,
+            "peakAcceleration": 309.848192
+          },
+          "ramp25": {
+            "peakSpeed": 12.295485,
+            "peakAcceleration": 323.291346
+          }
+        },
+        "body": {
+          "production": {
+            "peakSpeed": 13.20889,
+            "peakAcceleration": 251.606434
+          },
+          "ramp20": {
+            "peakSpeed": 9.270833,
+            "peakAcceleration": 250.0
+          },
+          "ramp25": {
+            "peakSpeed": 9.777778,
+            "peakAcceleration": 248.666667
+          }
+        }
+      }
+    },
+    {
+      "run": "before-light-1",
+      "zone": "right",
+      "cfrPaintIds": [
+        91,
+        91,
+        91,
+        92,
+        94,
+        96,
+        98,
+        100,
+        102
+      ],
+      "retainedRenderMsAfterUp": [
+        -435.0,
+        -435.0,
+        -435.0,
+        -0.0,
+        49.0,
+        94.0,
+        130.0,
+        163.0,
+        190.0
+      ],
+      "productionVsObservedMaxFraction": {
+        "local": 0.0,
+        "body": 0.0
+      },
+      "groups": {
+        "local": {
+          "production": {
+            "peakSpeed": 14.533291,
+            "peakAcceleration": 239.050575
+          },
+          "ramp20": {
+            "peakSpeed": 10.184375,
+            "peakAcceleration": 287.360417
+          },
+          "ramp25": {
+            "peakSpeed": 10.863333,
+            "peakAcceleration": 276.517778
+          }
+        },
+        "body": {
+          "production": {
+            "peakSpeed": 12.39856,
+            "peakAcceleration": 256.462947
+          },
+          "ramp20": {
+            "peakSpeed": 9.375,
+            "peakAcceleration": 193.75
+          },
+          "ramp25": {
+            "peakSpeed": 10.0,
+            "peakAcceleration": 176.666667
+          }
+        }
+      }
+    },
+    {
+      "run": "before-light-2",
+      "zone": "head",
+      "cfrPaintIds": [
+        26,
+        26,
+        26,
+        27,
+        28,
+        29,
+        31,
+        33,
+        35,
+        35,
+        35,
+        35
+      ],
+      "retainedRenderMsAfterUp": [
+        -389,
+        -389,
+        -389,
+        1,
+        41,
+        71,
+        120,
+        159,
+        194,
+        194,
+        194,
+        194
+      ],
+      "productionVsObservedMaxFraction": {
+        "local": 0.0,
+        "body": 0.0,
+        "fringe": 0.0
+      },
+      "groups": {
+        "local": {
+          "production": {
+            "peakSpeed": 12.496922,
+            "peakAcceleration": 294.158213
+          },
+          "ramp20": {
+            "peakSpeed": 9.946319,
+            "peakAcceleration": 226.511497
+          },
+          "ramp25": {
+            "peakSpeed": 10.601407,
+            "peakAcceleration": 211.686699
+          }
+        },
+        "body": {
+          "production": {
+            "peakSpeed": 14.467148,
+            "peakAcceleration": 257.032886
+          },
+          "ramp20": {
+            "peakSpeed": 10.208333,
+            "peakAcceleration": 185.9375
+          },
+          "ramp25": {
+            "peakSpeed": 10.888889,
+            "peakAcceleration": 184.666667
+          }
+        },
+        "fringe": {
+          "production": {
+            "peakSpeed": 14.614299,
+            "peakAcceleration": 304.006868
+          },
+          "ramp20": {
+            "peakSpeed": 10.407963,
+            "peakAcceleration": 216.536789
+          },
+          "ramp25": {
+            "peakSpeed": 11.101827,
+            "peakAcceleration": 227.844727
+          }
+        }
+      }
+    },
+    {
+      "run": "before-light-2",
+      "zone": "left",
+      "cfrPaintIds": [
+        58,
+        58,
+        58,
+        59,
+        60,
+        62,
+        63,
+        65,
+        68,
+        68,
+        68,
+        68
+      ],
+      "retainedRenderMsAfterUp": [
+        -435,
+        -435,
+        -435,
+        0,
+        18,
+        73,
+        96,
+        135,
+        182,
+        182,
+        182,
+        182
+      ],
+      "productionVsObservedMaxFraction": {
+        "local": 0.0,
+        "body": 0.0
+      },
+      "groups": {
+        "local": {
+          "production": {
+            "peakSpeed": 14.75129,
+            "peakAcceleration": 423.588215
+          },
+          "ramp20": {
+            "peakSpeed": 13.475143,
+            "peakAcceleration": 350.848192
+          },
+          "ramp25": {
+            "peakSpeed": 13.753263,
+            "peakAcceleration": 367.024679
+          }
+        },
+        "body": {
+          "production": {
+            "peakSpeed": 10.025079,
+            "peakAcceleration": 278.967318
+          },
+          "ramp20": {
+            "peakSpeed": 10.520833,
+            "peakAcceleration": 287.5
+          },
+          "ramp25": {
+            "peakSpeed": 10.422222,
+            "peakAcceleration": 288.666667
+          }
+        }
+      }
+    },
+    {
+      "run": "before-light-2",
+      "zone": "right",
+      "cfrPaintIds": [
+        93,
+        93,
+        93,
+        94,
+        96,
+        98,
+        100,
+        102,
+        104
+      ],
+      "retainedRenderMsAfterUp": [
+        -429,
+        -429,
+        -429,
+        0,
+        49,
+        94,
+        125,
+        155,
+        184
+      ],
+      "productionVsObservedMaxFraction": {
+        "local": 0.0,
+        "body": 0.0
+      },
+      "groups": {
+        "local": {
+          "production": {
+            "peakSpeed": 14.533291,
+            "peakAcceleration": 255.482951
+          },
+          "ramp20": {
+            "peakSpeed": 10.184375,
+            "peakAcceleration": 287.360417
+          },
+          "ramp25": {
+            "peakSpeed": 10.863333,
+            "peakAcceleration": 276.517778
+          }
+        },
+        "body": {
+          "production": {
+            "peakSpeed": 12.39856,
+            "peakAcceleration": 256.462947
+          },
+          "ramp20": {
+            "peakSpeed": 9.375,
+            "peakAcceleration": 193.75
+          },
+          "ramp25": {
+            "peakSpeed": 10.0,
+            "peakAcceleration": 176.666667
+          }
+        }
+      }
+    },
+    {
+      "run": "before-light-3",
+      "zone": "head",
+      "cfrPaintIds": [
+        25,
+        25,
+        25,
+        27,
+        28,
+        30,
+        31,
+        34,
+        34,
+        34,
+        34
+      ],
+      "retainedRenderMsAfterUp": [
+        -414,
+        -414,
+        -414,
+        31,
+        55,
+        99,
+        120,
+        181,
+        181,
+        181,
+        181
+      ],
+      "productionVsObservedMaxFraction": {
+        "local": 0.0,
+        "body": 0.0,
+        "fringe": 0.0
+      },
+      "groups": {
+        "local": {
+          "production": {
+            "peakSpeed": 13.879503,
+            "peakAcceleration": 294.149553
+          },
+          "ramp20": {
+            "peakSpeed": 9.722778,
+            "peakAcceleration": 172.377083
+          },
+          "ramp25": {
+            "peakSpeed": 10.370963,
+            "peakAcceleration": 184.108889
+          }
+        },
+        "body": {
+          "production": {
+            "peakSpeed": 12.678586,
+            "peakAcceleration": 261.816372
+          },
+          "ramp20": {
+            "peakSpeed": 9.166667,
+            "peakAcceleration": 262.5
+          },
+          "ramp25": {
+            "peakSpeed": 9.777778,
+            "peakAcceleration": 250.0
+          }
+        },
+        "fringe": {
+          "production": {
+            "peakSpeed": 10.633462,
+            "peakAcceleration": 292.633251
+          },
+          "ramp20": {
+            "peakSpeed": 11.416667,
+            "peakAcceleration": 342.5
+          },
+          "ramp25": {
+            "peakSpeed": 11.177778,
+            "peakAcceleration": 335.333333
+          }
+        }
+      }
+    },
+    {
+      "run": "before-light-3",
+      "zone": "left",
+      "cfrPaintIds": [
+        58,
+        58,
+        58,
+        59,
+        61,
+        62,
+        64,
+        66,
+        67,
+        67,
+        67,
+        67
+      ],
+      "retainedRenderMsAfterUp": [
+        -419,
+        -419,
+        -419,
+        1,
+        55,
+        78,
+        119,
+        162,
+        180,
+        180,
+        180,
+        180
+      ],
+      "productionVsObservedMaxFraction": {
+        "local": 0.0,
+        "body": 0.0
+      },
+      "groups": {
+        "local": {
+          "production": {
+            "peakSpeed": 10.013073,
+            "peakAcceleration": 277.444641
+          },
+          "ramp20": {
+            "peakSpeed": 11.044532,
+            "peakAcceleration": 331.161497
+          },
+          "ramp25": {
+            "peakSpeed": 10.782075,
+            "peakAcceleration": 323.313366
+          }
+        },
+        "body": {
+          "production": {
+            "peakSpeed": 12.160542,
+            "peakAcceleration": 180.949506
+          },
+          "ramp20": {
+            "peakSpeed": 8.541667,
+            "peakAcceleration": 231.076389
+          },
+          "ramp25": {
+            "peakSpeed": 9.111111,
+            "peakAcceleration": 216.518519
+          }
+        }
+      }
+    },
+    {
+      "run": "before-light-3",
+      "zone": "right",
+      "cfrPaintIds": [
+        91,
+        91,
+        91,
+        93,
+        94,
+        96,
+        98,
+        101,
+        102
+      ],
+      "retainedRenderMsAfterUp": [
+        -440.0,
+        -440.0,
+        -440.0,
+        28.0,
+        52.0,
+        95.0,
+        129.0,
+        180.0,
+        193.0
+      ],
+      "productionVsObservedMaxFraction": {
+        "local": 0.0,
+        "body": 0.0
+      },
+      "groups": {
+        "local": {
+          "production": {
+            "peakSpeed": 13.844644,
+            "peakAcceleration": 229.408169
+          },
+          "ramp20": {
+            "peakSpeed": 9.648125,
+            "peakAcceleration": 124.566667
+          },
+          "ramp25": {
+            "peakSpeed": 10.291333,
+            "peakAcceleration": 115.108554
+          }
+        },
+        "body": {
+          "production": {
+            "peakSpeed": 12.09845,
+            "peakAcceleration": 255.592239
+          },
+          "ramp20": {
+            "peakSpeed": 8.958333,
+            "peakAcceleration": 206.25
+          },
+          "ramp25": {
+            "peakSpeed": 9.555556,
+            "peakAcceleration": 190.0
+          }
+        }
+      }
+    },
+    {
+      "run": "before-long-light",
+      "zone": "head",
+      "cfrPaintIds": [
+        135,
+        135,
+        135,
+        136,
+        138,
+        139,
+        140,
+        142,
+        144,
+        144,
+        144,
+        144
+      ],
+      "retainedRenderMsAfterUp": [
+        -427,
+        -427,
+        -427,
+        1,
+        59,
+        81,
+        103,
+        148,
+        190,
+        190,
+        190,
+        190
+      ],
+      "productionVsObservedMaxFraction": {
+        "local": 0.0,
+        "body": 0.0,
+        "fringe": 0.0
+      },
+      "groups": {
+        "local": {
+          "production": {
+            "peakSpeed": 10.593179,
+            "peakAcceleration": 317.791022
+          },
+          "ramp20": {
+            "peakSpeed": 12.006199,
+            "peakAcceleration": 360.011497
+          },
+          "ramp25": {
+            "peakSpeed": 11.807852,
+            "peakAcceleration": 354.086699
+          }
+        },
+        "body": {
+          "production": {
+            "peakSpeed": 9.725585,
+            "peakAcceleration": 253.725516
+          },
+          "ramp20": {
+            "peakSpeed": 9.328704,
+            "peakAcceleration": 256.076389
+          },
+          "ramp25": {
+            "peakSpeed": 9.582716,
+            "peakAcceleration": 243.185185
+          }
+        },
+        "fringe": {
+          "production": {
+            "peakSpeed": 12.988106,
+            "peakAcceleration": 318.979059
+          },
+          "ramp20": {
+            "peakSpeed": 10.558333,
+            "peakAcceleration": 178.272222
+          },
+          "ramp25": {
+            "peakSpeed": 11.210419,
+            "peakAcceleration": 215.294745
+          }
+        }
+      }
+    },
+    {
+      "run": "before-long-light",
+      "zone": "left",
+      "cfrPaintIds": [
+        263,
+        263,
+        263,
+        265,
+        267,
+        269,
+        271,
+        274,
+        274,
+        274,
+        274
+      ],
+      "retainedRenderMsAfterUp": [
+        -450.0,
+        -450.0,
+        -450.0,
+        33.0,
+        78.0,
+        112.0,
+        142.0,
+        184.0,
+        184.0,
+        184.0,
+        184.0
+      ],
+      "productionVsObservedMaxFraction": {
+        "local": 0.0,
+        "body": 0.0
+      },
+      "groups": {
+        "local": {
+          "production": {
+            "peakSpeed": 14.057016,
+            "peakAcceleration": 332.10134
+          },
+          "ramp20": {
+            "peakSpeed": 10.884375,
+            "peakAcceleration": 164.49375
+          },
+          "ramp25": {
+            "peakSpeed": 11.608855,
+            "peakAcceleration": 202.771295
+          }
+        },
+        "body": {
+          "production": {
+            "peakSpeed": 10.311834,
+            "peakAcceleration": 256.174819
+          },
+          "ramp20": {
+            "peakSpeed": 9.348958,
+            "peakAcceleration": 185.9375
+          },
+          "ramp25": {
+            "peakSpeed": 9.644444,
+            "peakAcceleration": 208.666667
+          }
+        }
+      }
+    },
+    {
+      "run": "before-long-light",
+      "zone": "right",
+      "cfrPaintIds": [
+        400,
+        400,
+        400,
+        402,
+        403,
+        405,
+        407,
+        409,
+        411
+      ],
+      "retainedRenderMsAfterUp": [
+        -451,
+        -451,
+        -451,
+        18,
+        45,
+        84,
+        123,
+        155,
+        185
+      ],
+      "productionVsObservedMaxFraction": {
+        "local": 0.0,
+        "body": 0.0
+      },
+      "groups": {
+        "local": {
+          "production": {
+            "peakSpeed": 12.857185,
+            "peakAcceleration": 221.84597
+          },
+          "ramp20": {
+            "peakSpeed": 9.091875,
+            "peakAcceleration": 150.531525
+          },
+          "ramp25": {
+            "peakSpeed": 9.698,
+            "peakAcceleration": 153.353568
+          }
+        },
+        "body": {
+          "production": {
+            "peakSpeed": 11.294927,
+            "peakAcceleration": 215.292319
+          },
+          "ramp20": {
+            "peakSpeed": 8.125,
+            "peakAcceleration": 135.243056
+          },
+          "ramp25": {
+            "peakSpeed": 8.666667,
+            "peakAcceleration": 137.407407
+          }
+        }
+      }
+    }
+  ]
+}

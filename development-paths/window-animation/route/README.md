@@ -23,7 +23,7 @@ flowchart TD
     V --> P
 ```
 
-第 04C、05 步可从系统触摸一直追到可见画面。播放器实测保留原始画布、系统录屏 PTS、来源帧号和故障出现的环节；慢拖整窗合计 41.4 → 56.1 次更新/秒，包括起动等待；三轮正常短手势仍有 6/9 段在松手告警。[原生实录前后对照](https://doyoulikelin-wq.github.io/Luis/development-paths/window-animation/ios-player/diagnostics/) · [归因与逐帧数据](../ios-player/diagnostics/README.md)
+第 04C、05 步可从系统触摸一直追到可见画面。播放器实测保留原始画布、系统录屏 PTS、来源帧号和故障出现的环节；慢拖整窗合计 41.4 → 56.1 次更新/秒，包括起动等待；三轮正常短手势仍有 6/9 段在松手告警。长右揉的一次回位有四张源画布，30 Hz 取样只剩头尾两张。[原生实录前后对照](https://doyoulikelin-wq.github.io/Luis/development-paths/window-animation/ios-player/diagnostics/) · [归因与逐帧数据](../ios-player/diagnostics/README.md)
 
 ## 第 05 步的连续动作回放
 

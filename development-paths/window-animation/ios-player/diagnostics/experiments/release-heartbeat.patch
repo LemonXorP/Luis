@@ -1,0 +1,36 @@
+--- a/skeletal-player/player.mjs
++++ b/skeletal-player/player.mjs
+@@ -139,7 +139,24 @@
+     return clip === 'full' ? durationMs * zones.length : durationMs;
+   }
+   let lastPoseKey, lastBonePoseKey, releaseZone;
++  // Keep a WebKit refresh callback pending while the finger is resting on a
++  // settled pose. A callback without new input does no drawing or DOM work.
++  let heldClock = 0;
++  let wakeHeldClock = false;
++  function heldTick(now) {
++    heldClock = 0;
++    if (wakeHeldClock) {
++      wakeHeldClock = false;
++      paint(now);
++    } else if (mode === 'manual' && touch.contact && !document.hidden) {
++      heldClock = requestAnimationFrame(heldTick);
++    }
++  }
+   function schedule() {
++    if (heldClock) {
++      wakeHeldClock = true;
++      return;
++    }
+     if (!queued) queued = requestAnimationFrame(paint);
+   }
+
+@@ -202,6 +219,8 @@
+     timeline.setAttribute('aria-valuetext', (position / 1000).toFixed(2) + ' 秒');
+     time.value = (position / 1000).toFixed(2);
+     if (mode === 'playing' || (mode === 'manual' && frame.transitioning)) schedule();
++    else if (mode === 'manual' && touch.contact && !document.hidden && !heldClock)
++      heldClock = requestAnimationFrame(heldTick);
+   }
+   // Mouse/touch input always owns the stage immediately. Transition from the
+   // currently displayed skeleton if a pointer interrupts a playing/frozen clip.

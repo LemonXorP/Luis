@@ -1,0 +1,400 @@
+{
+  "schema": "luis.held-raf-experiment.v1",
+  "simulator": "iPhone 17 Pro / iOS 26.3",
+  "baseCommit": "fadbebb2f12bc6c2f402c75d9cd86be47d09da85",
+  "basePlayerSha256": "070edad9c4caff001a4ec452a27e7f21d9fd008a7f2295c1f4654b0b92d2d388",
+  "candidatePlayerSha256": "d584550e84bffd6c8639534adbfc22e4342aec601513bc8a43d5a36366760a24",
+  "patchSha256": "a81ec1e9f748d9900b91249bb122b67f411747921f03d226bd11aa1318444652",
+  "frozenThresholdsSha256": "a05e556f94a0a5a00b821a1c5122a1a192a1a9e529ee5dd33c6f2a69fc1e2ade",
+  "decision": "Keep production scheduler. The candidate failed to reproduce a consistent improvement across two short native trials, and both cheeks still alarmed on the long recording.",
+  "method": {
+    "schedules": "Unmodified XCUITest testTrace for each of the 2 candidate and 3 production short light recordings. The candidate long run uses testLongTrace, plus PNG capture of every distinct original canvas.",
+    "clocks": "upMs is dispatch to CharacterTouchModel. RAF is the model sample time, drawEndMs is JS renderer return, paintEndMs includes capture overhead. IDs are read optically from the VFR recording. Native PTS versus app time uses median offset and reports p95 absolute residual. The exported 30 Hz audit keeps the last observation on the nearest tick, or holds the previous image.",
+    "score": "Maximum over the combined frozen shape score for the whole zone window including onset, drag and release. Values above 1 cross a threshold. A cell containing an alarm is not necessarily a release alarm unless checked by its source IDs.",
+    "units": "0.1 local design pixels is a trace displacement diagnostic. It does not quantify human perception.",
+    "adverse": "Short1 left contour acceleration reached 1.65064 on the 30 Hz grid. Short2 passed the grid and failed the native-PTS check on the right. The additional callbacks run while a finger rests on a stable pose; their energy cost was not measured."
+  },
+  "runs": {
+    "after-light-1": {
+      "sourceSha256": "070edad9c4caff001a4ec452a27e7f21d9fd008a7f2295c1f4654b0b92d2d388",
+      "backend": "webgl2",
+      "mode": "light",
+      "traceSha256": "e175aff671d7d7e15c5c912cdbbcfd81307aed067c203c8746cdebad2ef39c7e",
+      "nativeMovieSha256": "16c8e2ef16207138383c07a7644636aed15c3476ebf82a1c2e371c070ab523d9",
+      "scoreSha256": "bf2769e92b141e790d740a9479ced0f3e1d35e323ed34188fe19e4cbbb6b298c",
+      "displayIndexSha256": "06863680e0a55a4458a5c4c214b3de0a9efd8dd9dd1fd583586802ccc14ef86e",
+      "alignmentOffsetP95AbsResidualMs": 12.017,
+      "paints": 118,
+      "canvasPngs": 0,
+      "zone": {
+        "head": {
+          "drawEndAgeFirstPressureBelow099Ms": 18,
+          "firstNativeLocal01pxPresentAgeEstimateMs": 17.0,
+          "scores": {
+            "videoAtNativePtsVs60": 0.768,
+            "videoOn30HzGrid": 0.5702
+          },
+          "grid30AlarmFrames": 0
+        },
+        "left": {
+          "drawEndAgeFirstPressureBelow099Ms": 18,
+          "firstNativeLocal01pxPresentAgeEstimateMs": 33.666,
+          "scores": {
+            "videoAtNativePtsVs60": 0.9567,
+            "videoOn30HzGrid": 1.0578
+          },
+          "grid30AlarmFrames": 1
+        },
+        "right": {
+          "drawEndAgeFirstPressureBelow099Ms": 31,
+          "firstNativeLocal01pxPresentAgeEstimateMs": 52.0,
+          "scores": {
+            "videoAtNativePtsVs60": 0.8879,
+            "videoOn30HzGrid": 1.1708
+          },
+          "grid30AlarmFrames": 1
+        }
+      }
+    },
+    "after-light-2": {
+      "sourceSha256": "070edad9c4caff001a4ec452a27e7f21d9fd008a7f2295c1f4654b0b92d2d388",
+      "backend": "webgl2",
+      "mode": "light",
+      "traceSha256": "45825aad7fc2abd62751a37e926ae93c6527afffe2029bd521caac2736db3cbb",
+      "nativeMovieSha256": "92f93e345c3c7f7badecbc78e55bfe64dbb77174e8f27148db7562c2535b1147",
+      "scoreSha256": "f158aefcf4eb2ae9f81c49c832d77e0d0198f9f616b8fa40181e5f15f42e813c",
+      "displayIndexSha256": "64159df32babd288f31f3e33a9e45d1b20556b72e18bb009b351061905b016a9",
+      "alignmentOffsetP95AbsResidualMs": 17.8,
+      "paints": 115,
+      "canvasPngs": 0,
+      "zone": {
+        "head": {
+          "drawEndAgeFirstPressureBelow099Ms": 33,
+          "firstNativeLocal01pxPresentAgeEstimateMs": 52.667,
+          "scores": {
+            "videoAtNativePtsVs60": 0.6432,
+            "videoOn30HzGrid": 0.5538
+          },
+          "grid30AlarmFrames": 0
+        },
+        "left": {
+          "drawEndAgeFirstPressureBelow099Ms": 23.0,
+          "firstNativeLocal01pxPresentAgeEstimateMs": 38.334,
+          "scores": {
+            "videoAtNativePtsVs60": 0.8997,
+            "videoOn30HzGrid": 1.1108
+          },
+          "grid30AlarmFrames": 1
+        },
+        "right": {
+          "drawEndAgeFirstPressureBelow099Ms": 30.0,
+          "firstNativeLocal01pxPresentAgeEstimateMs": 50.334,
+          "scores": {
+            "videoAtNativePtsVs60": 1.0966,
+            "videoOn30HzGrid": 1.0252
+          },
+          "grid30AlarmFrames": 1
+        }
+      }
+    },
+    "after-light-3": {
+      "sourceSha256": "070edad9c4caff001a4ec452a27e7f21d9fd008a7f2295c1f4654b0b92d2d388",
+      "backend": "webgl2",
+      "mode": "light",
+      "traceSha256": "d09d265118d5b3e62784ee94fe2880d56697c8448dcdae27531fb48395ec5ac1",
+      "nativeMovieSha256": "c8bfb00ad0d71a2906a0f7718a280e9a20652e414af9660def62aa0e0dcbca3d",
+      "scoreSha256": "b9f70d1d3b24451c0890a3d3f94cb6987df7af537c291426f1a5e7814e51bdbd",
+      "displayIndexSha256": "0598a06d2371016e01a216dbcd2faff908e7376bb6de2183aca5f20a6caa1ff3",
+      "alignmentOffsetP95AbsResidualMs": 12.667,
+      "paints": 116,
+      "canvasPngs": 0,
+      "zone": {
+        "head": {
+          "drawEndAgeFirstPressureBelow099Ms": 29,
+          "firstNativeLocal01pxPresentAgeEstimateMs": 35.667,
+          "scores": {
+            "videoAtNativePtsVs60": 0.549,
+            "videoOn30HzGrid": 0.5494
+          },
+          "grid30AlarmFrames": 0
+        },
+        "left": {
+          "drawEndAgeFirstPressureBelow099Ms": 26,
+          "firstNativeLocal01pxPresentAgeEstimateMs": 35.0,
+          "scores": {
+            "videoAtNativePtsVs60": 0.8895,
+            "videoOn30HzGrid": 1.4648
+          },
+          "grid30AlarmFrames": 1
+        },
+        "right": {
+          "drawEndAgeFirstPressureBelow099Ms": 29.0,
+          "firstNativeLocal01pxPresentAgeEstimateMs": 39.667,
+          "scores": {
+            "videoAtNativePtsVs60": 1.7102,
+            "videoOn30HzGrid": 1.557
+          },
+          "grid30AlarmFrames": 2
+        }
+      }
+    },
+    "long": {
+      "sourceSha256": "d584550e84bffd6c8639534adbfc22e4342aec601513bc8a43d5a36366760a24",
+      "backend": "webgl2",
+      "mode": "pixels",
+      "traceSha256": "00cfb276bfbbf1d01305bc250de7a8071bb912ef1ac550a9ad6a3143f8066acc",
+      "nativeMovieSha256": "515545b42af90194247f33a4341bed07f48571d76a3ba8223f9b97a1b01a0e02",
+      "scoreSha256": "09396b9af830954ea467793e7abee6f5fa6d88b4eeb5822c4d5a89baa7048ff1",
+      "displayIndexSha256": "35fb1996140df98bd3ca2d1d1101af3a872c4d377b5a92a7e09777666a74dd9e",
+      "alignmentOffsetP95AbsResidualMs": 6.65,
+      "paints": 432,
+      "canvasPngs": 409,
+      "zone": {
+        "head": {
+          "drawEndAgeFirstPressureBelow099Ms": 36.0,
+          "firstNativeLocal01pxPresentAgeEstimateMs": 55.667,
+          "scores": {
+            "appAtRafClockVs60": 1.2415,
+            "appAtDrawReturnClockVs60": 1.7042,
+            "pairedAppAtNativePtsVs60": 1.2278,
+            "videoAtNativePtsVs60": 0.5599,
+            "pairedAppOn30HzGrid": 0.4483,
+            "videoOn30HzGrid": 0.5637
+          },
+          "grid30AlarmFrames": 0
+        },
+        "left": {
+          "drawEndAgeFirstPressureBelow099Ms": 33,
+          "firstNativeLocal01pxPresentAgeEstimateMs": 55.0,
+          "scores": {
+            "appAtRafClockVs60": 0.8733,
+            "appAtDrawReturnClockVs60": 0.7623,
+            "pairedAppAtNativePtsVs60": 1.2047,
+            "videoAtNativePtsVs60": 1.1376,
+            "pairedAppOn30HzGrid": 1.4065,
+            "videoOn30HzGrid": 1.2638
+          },
+          "grid30AlarmFrames": 1
+        },
+        "right": {
+          "drawEndAgeFirstPressureBelow099Ms": 19,
+          "firstNativeLocal01pxPresentAgeEstimateMs": 38.667,
+          "scores": {
+            "appAtRafClockVs60": 0.786,
+            "appAtDrawReturnClockVs60": 0.8644,
+            "pairedAppAtNativePtsVs60": 1.1935,
+            "videoAtNativePtsVs60": 1.2487,
+            "pairedAppOn30HzGrid": 1.2979,
+            "videoOn30HzGrid": 1.2493
+          },
+          "grid30AlarmFrames": 2
+        }
+      }
+    },
+    "short1": {
+      "sourceSha256": "d584550e84bffd6c8639534adbfc22e4342aec601513bc8a43d5a36366760a24",
+      "backend": "webgl2",
+      "mode": "light",
+      "traceSha256": "585eca9b7485a3c5c1c324ef9bae892a8efe584a6ae31aaaad6dd556a47beb61",
+      "nativeMovieSha256": "b600cef164fdae6d26cada4cc7d8ca0b2684d901e95f8a1a43b941a781484c8b",
+      "scoreSha256": "07dd7e7d3f777d0f28d99941b5084b4a5c780f44a669b4ae873d71a390a61c1e",
+      "displayIndexSha256": "d3bebf65ff4a0a8f1475eb08f92cbafeedae4b82e0948193aab427be69b6af18",
+      "alignmentOffsetP95AbsResidualMs": 18.3,
+      "paints": 118,
+      "canvasPngs": 0,
+      "zone": {
+        "head": {
+          "drawEndAgeFirstPressureBelow099Ms": 34,
+          "firstNativeLocal01pxPresentAgeEstimateMs": 33.667,
+          "scores": {
+            "videoAtNativePtsVs60": 0.5723,
+            "videoOn30HzGrid": 0.5512
+          },
+          "grid30AlarmFrames": 0
+        },
+        "left": {
+          "drawEndAgeFirstPressureBelow099Ms": 32,
+          "firstNativeLocal01pxPresentAgeEstimateMs": 53.667,
+          "scores": {
+            "videoAtNativePtsVs60": 0.969,
+            "videoOn30HzGrid": 1.6506
+          },
+          "grid30AlarmFrames": 2
+        },
+        "right": {
+          "drawEndAgeFirstPressureBelow099Ms": 30.0,
+          "firstNativeLocal01pxPresentAgeEstimateMs": 54.334,
+          "scores": {
+            "videoAtNativePtsVs60": 0.9964,
+            "videoOn30HzGrid": 1.4281
+          },
+          "grid30AlarmFrames": 1
+        }
+      }
+    },
+    "short2": {
+      "sourceSha256": "d584550e84bffd6c8639534adbfc22e4342aec601513bc8a43d5a36366760a24",
+      "backend": "webgl2",
+      "mode": "light",
+      "traceSha256": "af14bf4cd2f4d62341c0344c71354e4e9ac5654db1871c720bccfed5e1198bcc",
+      "nativeMovieSha256": "8a5d9f1cae517dec53ac8230b0254349a7bb29f6decde3334eb64dfd4acbf2b6",
+      "scoreSha256": "aa793e32865e14673ecfeb87271cf265062688d07867555fc13dfa12a24c8550",
+      "displayIndexSha256": "10328a993c048a061dc52a5906b14b8f632a085bf5941184c977dc9016bb8e3d",
+      "alignmentOffsetP95AbsResidualMs": 17.267,
+      "paints": 119,
+      "canvasPngs": 0,
+      "zone": {
+        "head": {
+          "drawEndAgeFirstPressureBelow099Ms": 26,
+          "firstNativeLocal01pxPresentAgeEstimateMs": 34.0,
+          "scores": {
+            "videoAtNativePtsVs60": 0.7074,
+            "videoOn30HzGrid": 0.5888
+          },
+          "grid30AlarmFrames": 0
+        },
+        "left": {
+          "drawEndAgeFirstPressureBelow099Ms": 25,
+          "firstNativeLocal01pxPresentAgeEstimateMs": 33.0,
+          "scores": {
+            "videoAtNativePtsVs60": 0.886,
+            "videoOn30HzGrid": 0.977
+          },
+          "grid30AlarmFrames": 0
+        },
+        "right": {
+          "drawEndAgeFirstPressureBelow099Ms": 24,
+          "firstNativeLocal01pxPresentAgeEstimateMs": 34.0,
+          "scores": {
+            "videoAtNativePtsVs60": 1.2838,
+            "videoOn30HzGrid": 0.8208
+          },
+          "grid30AlarmFrames": 0
+        }
+      }
+    }
+  },
+  "longRightReleaseExcerpt": {
+    "upAppMs": 13142,
+    "lastHeldPaintId": 420,
+    "earlySourceRows": [
+      {
+        "paintId": 421,
+        "canvasSourceId": 420,
+        "sourcePngSha256": "6fb4a253ef21e259ade1c943a27c5e5efcd0cb28fa299b150ca6d0e780f104a3",
+        "pressure": 1,
+        "rafAgeMs": 0,
+        "drawEndAgeMs": 0,
+        "paintEndAgeMs": 1,
+        "nativeFrame": 605,
+        "nativePtsMs": 20086.667,
+        "grid30SelectedTickMs": 20100.0
+      },
+      {
+        "paintId": 422,
+        "canvasSourceId": 422,
+        "sourcePngSha256": "94b50c2e70385da4f8890646a34013fe7ef65f48257aefb76f3db35a00025e86",
+        "pressure": 0.98716,
+        "rafAgeMs": 15,
+        "drawEndAgeMs": 19,
+        "paintEndAgeMs": 22,
+        "nativeFrame": 606,
+        "nativePtsMs": 20120.0,
+        "grid30SelectedTickMs": null
+      },
+      {
+        "paintId": 423,
+        "canvasSourceId": 423,
+        "sourcePngSha256": "5f922b2d3ff8e810e7f1e639d029e968b7fcb3d2741f6d3a7b56617afdc546de",
+        "pressure": 0.87752,
+        "rafAgeMs": 36,
+        "drawEndAgeMs": 39.0,
+        "paintEndAgeMs": 44,
+        "nativeFrame": 607,
+        "nativePtsMs": 20136.667,
+        "grid30SelectedTickMs": 20133.333
+      },
+      {
+        "paintId": 424,
+        "canvasSourceId": 424,
+        "sourcePngSha256": "936848885d67590154e03c4f55d4a927037c40db99574747b157a6d4369a2448",
+        "pressure": 0.62415,
+        "rafAgeMs": 61,
+        "drawEndAgeMs": 64,
+        "paintEndAgeMs": 66,
+        "nativeFrame": 608,
+        "nativePtsMs": 20151.667,
+        "grid30SelectedTickMs": null
+      },
+      {
+        "paintId": 425,
+        "canvasSourceId": 425,
+        "sourcePngSha256": "405d55725774b2e1c3325641e42d41bf5517bcdc7e5e48c2fa1ec570f9a49ad2",
+        "pressure": 0.4538,
+        "rafAgeMs": 76,
+        "drawEndAgeMs": 77,
+        "paintEndAgeMs": 79,
+        "nativeFrame": null,
+        "nativePtsMs": null,
+        "grid30SelectedTickMs": null
+      },
+      {
+        "paintId": 426,
+        "canvasSourceId": 426,
+        "sourcePngSha256": "a0f118dbd664dcfee1d86f206825301df547d1b2099012f5ef1311d1ecf77878",
+        "pressure": 0.33799,
+        "rafAgeMs": 87,
+        "drawEndAgeMs": 88,
+        "paintEndAgeMs": 90.0,
+        "nativeFrame": 609,
+        "nativePtsMs": 20168.333,
+        "grid30SelectedTickMs": 20166.667
+      },
+      {
+        "paintId": 427,
+        "canvasSourceId": 427,
+        "sourcePngSha256": "027377b2601512c6e5f7adf22c00ba83cfb860e4b4c61955d3077eef4dd9a7ee",
+        "pressure": 0.22907,
+        "rafAgeMs": 99,
+        "drawEndAgeMs": 100,
+        "paintEndAgeMs": 103.0,
+        "nativeFrame": 610,
+        "nativePtsMs": 20186.667,
+        "grid30SelectedTickMs": null
+      }
+    ],
+    "alarms": [
+      {
+        "features": {
+          "face_contour_speed_iod_s": 1.08575,
+          "face_contour_accel_iod_s2": 1.16395
+        },
+        "threeSourceIds": [
+          420,
+          423,
+          426
+        ],
+        "threePressures": [
+          1,
+          0.87752,
+          0.33799
+        ]
+      },
+      {
+        "features": {
+          "face_contour_accel_iod_s2": 1.24925
+        },
+        "threeSourceIds": [
+          423,
+          426,
+          428
+        ],
+        "threePressures": [
+          0.87752,
+          0.33799,
+          0.11907
+        ]
+      }
+    ]
+  }
+}
