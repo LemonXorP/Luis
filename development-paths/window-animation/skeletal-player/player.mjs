@@ -135,12 +135,16 @@ async function boot() {
   vtuber.addEventListener('change', () => {
     vtuberRequested = vtuber.checked;
     applyMotionSetting();
+    if (mode !== 'paused') blendFromDisplay();
+    else blend = undefined;
     schedule();
   });
   applyMotionSetting();
   motionSettings.addEventListener('change', (event) => {
     touch.reducedMotion = event.matches;
     applyMotionSetting();
+    if (vtuber.checked && mode !== 'paused') blendFromDisplay();
+    else blend = undefined;
     schedule();
   });
   let mode = 'manual',
@@ -155,7 +159,15 @@ async function boot() {
   }
   let lastPoseKey, lastBonePoseKey, releaseZone;
   let manualOrigin = performance.now();
-  let hiddenSince;
+  let hiddenSince = document.hidden ? manualOrigin : undefined;
+  let lastActorTime = 0, lastPaintAt = manualOrigin, blend;
+  // Only UI transitions cross-fade. Paused timeline samples stay exactly reproducible.
+  const blendMs = 84;
+  function blendFromDisplay() {
+    const from = lastFrame?.dynamics.performance;
+    blend = !touch.reducedMotion && (vtuber.checked || from)
+      ? {from, start:performance.now()} : undefined;
+  }
   function schedule() {
     if (!document.hidden && !queued) queued = requestAnimationFrame(paint);
   }
@@ -179,9 +191,25 @@ async function boot() {
       }
       frame = sampleClip(clip, position, touchZones, {reducedMotion:touch.reducedMotion});
     }
-    frame = composeVtuberFrame(frame, mode === 'manual' ? now-manualOrigin : position, {
+    lastActorTime = mode === 'manual' ? now-manualOrigin : position;
+    frame = composeVtuberFrame(frame, lastActorTime, {
       enabled:vtuber.checked, reducedMotion:touch.reducedMotion,
     });
+    if (mode !== 'paused') lastPaintAt = now;
+    if (blend) {
+      const t = Math.max(0, (lastPaintAt-blend.start)/blendMs);
+      if (t >= 1) blend = undefined;
+      else {
+        const weight = t*t*(3-2*t);
+        const mixed = {};
+        for (const key of ['breath','hair','blink','gazeX','gazeY']) {
+          const from = blend.from?.[key] ?? 0;
+          const to = frame.dynamics.performance?.[key] ?? 0;
+          mixed[key] = from+(to-from)*weight;
+        }
+        frame = {...frame, dynamics:{...frame.dynamics,performance:mixed}};
+      }
+    }
     const key = JSON.stringify([frame.offsets,frame.dynamics,view]);
     if (key !== lastPoseKey) {
       lastBonePose = renderer.draw(frame.offsets,frame.dynamics,view);
@@ -222,7 +250,7 @@ async function boot() {
     timeline.setAttribute('aria-valuetext', (position / 1000).toFixed(2) + ' 秒');
     time.value = (position / 1000).toFixed(2);
     if (mode === 'playing' || (mode === 'manual' && frame.transitioning)) schedule();
-    else if (mode === 'manual' && vtuber.checked) schedule();
+    else if (mode === 'manual' && (vtuber.checked || blend)) schedule();
   }
   // Mouse/touch input always owns the stage immediately. Transition from the
   // currently displayed skeleton if a pointer interrupts a playing/frozen clip.
@@ -231,7 +259,8 @@ async function boot() {
       if (mode !== 'manual' && lastFrame) touch.adopt(lastFrame);
       const accepted = touch.down(id, x, y, art.getBoundingClientRect(), now);
       if (accepted && mode !== 'manual') {
-        manualOrigin = now-position;
+        if (blend && mode === 'paused') blendFromDisplay();
+        manualOrigin = now-lastActorTime;
         mode = 'manual';
         position = 0;
       }
@@ -252,6 +281,7 @@ async function boot() {
     touch.reset();
   }
   function setClip(id) {
+    blendFromDisplay();
     clip = id;
     position = 0;
     clearManualInput();
@@ -266,9 +296,9 @@ async function boot() {
   for (const b of buttons) b.addEventListener('click', () => setClip(b.dataset.clip));
   play.addEventListener('click', () => {
     if (mode === 'playing') {
-      position = Math.min(length(), performance.now() - origin);
       mode = 'paused';
     } else {
+      if (mode === 'manual' || position >= length() || blend) blendFromDisplay();
       if (position >= length() || mode === 'manual') position = 0;
       clearManualInput();
       mode = 'playing';
@@ -279,11 +309,13 @@ async function boot() {
   timeline.addEventListener('input', () => {
     clearManualInput();
     mode = 'paused';
+    blend = undefined;
     position = Number(timeline.value);
     schedule();
   });
   reset.addEventListener('click', () => {
     clearManualInput();
+    blendFromDisplay();
     manualOrigin=performance.now();
     mode = 'manual';
     position = 0;
@@ -296,15 +328,16 @@ async function boot() {
       cancelAnimationFrame(queued);
       queued=0;
     } else {
-      if (hiddenSince!=null) manualOrigin+=performance.now()-hiddenSince;
+      if (hiddenSince!=null && mode === 'manual') {
+        const now = performance.now();
+        manualOrigin = now-lastActorTime;
+        if (blend) blend.start += now-lastPaintAt;
+      }
       hiddenSince=null;
       schedule();
     }
-    if (document.hidden && mode === 'playing') {
-      position = Math.min(length(), performance.now() - origin);
-      mode = 'paused';
-      schedule();
-    }
+    // position is the last submitted preview frame. Time since that frame was never displayed.
+    if (document.hidden && mode === 'playing') mode = 'paused';
   });
   paint(performance.now());
   for (const control of [play, reset, timeline, boneSwitch, zoneSwitch, ...buttons, ...layerInputs])

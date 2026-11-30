@@ -1,0 +1,49 @@
+{
+  "activeScreenshots": {
+    "sha256": [
+      "5d244f13184810538f2b8f1967004715f432429950158f8faf30179f77f75bd9",
+      "10ce3aa63d002d14781904a85caa5054c1d46520fccab0fce206e433fc97ea02"
+    ],
+    "meanRgbDelta255": 3.1315,
+    "pearsonToNeutral": [
+      0.991653,
+      0.992475
+    ],
+    "sillRgbDelta255": 0.0
+  },
+  "bundleID": "lin.lamd.ApricotWindow",
+  "sdk": "iphonesimulator26.2",
+  "xcode": "17C529",
+  "sourceAssets": 58,
+  "fullBodyAssets": 10,
+  "playerSha256": "43a7ac8420965a497a35c3f6c1f485c8a6b91b7489e7e2dd5cea18be04eed113",
+  "passedCases": [
+    "PlayerUITests/testAutonomousMotionOnlyWhenEnabled()",
+    "PlayerUITests/testBundledComparisonPlays()",
+    "PlayerUITests/testRealTouchesAndLayerPlayback()",
+    "PlayerUITests/testSwitchBetweenWindowAndFullBody()"
+  ],
+  "sourceVerified": true,
+  "backendModuleSha256": "e8d3387deb6508c81f4124422f213258bf98812b41fc446685139a117c57ebd2",
+  "rendererSha256": "d0c1bbe2b8eedbad35366be58838b6b84d4e49070913f2f18677ffef056a7417",
+  "characterGestureSha256": "b0198dd10f38a24f608835dfa6af6d7c2ba9ed84877b6d58738be85fa78bf19e",
+  "sharedTouchSha256": "19864cdd7b04e535f756e867598223c418e63b3c9110d9395c61f1ab374f4fe5",
+  "vtuberModuleSha256": "5efef410e2cf8bf62aee656ae6e8e5b07566744bcbeaf1c66911515f94cf0a15",
+  "debugGestureProbePackaged": false,
+  "instrumentedPlayerModule": false,
+  "tests": {
+    "result": "Passed",
+    "passedTests": 4,
+    "failedTests": 0,
+    "skippedTests": 0
+  },
+  "simulatorScreenshotSha256": "e77815fa28d6c93a2403833b6554b14ab2efef6bd0df73d825f3a1fab8d3919a",
+  "visibleCropPhysicalXYXY": [
+    51,
+    759,
+    1155,
+    1611
+  ],
+  "neutralPearson": 0.995286,
+  "neutralRgbMae255": 2.2637
+}

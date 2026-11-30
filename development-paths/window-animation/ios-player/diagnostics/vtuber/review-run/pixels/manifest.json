@@ -1,0 +1,63 @@
+{
+  "device": "iPhone 17 Pro simulator, B13D9E81-BE9F-4779-A2B1-415DB38DD7DE",
+  "bundle": "lin.lamd.ApricotWindow.FrameTrace",
+  "rawAcquireDir": "/private/tmp/apricot-detailed-review.e9e1U4/after-pixels",
+  "localScoredArchiveDir": "/private/tmp/apricot-detailed-review.e9e1U4/pixel-analysis",
+  "method": "Native XCUITest short gestures, VTuber=on, WebGL2. simctl H.264 recording and synchronous canvas copy, delayed PNG encoding. The readback changes workload. Use the matched light runs for cadence.",
+  "sampleLimits": "One diagnostic run. Capture measured 2 ms median and 3 ms P95 at the paint callback, exclusive of later PNG compression. Compact bundle contains just the first two cheek alerts, six 30 Hz samples in each medium.",
+  "sync": "Decode the visible paint ID against the original native frame PTS. Repeat the most recent sample on a 30 Hz grid. Left 220,222,224 are drawn from native #666,667,669. Paint #221 is absent in the recording. Native #668 is present in the raw recording between grid-selected #667 and #669.",
+  "fullRun": {
+    "appPaints": 497,
+    "observedPaintIds": 486,
+    "matchedEncodedFrames": 1022,
+    "nativeScreenFrames": 1492,
+    "clockResidualMs": {
+      "count": 486,
+      "median": 0.667,
+      "p95": 6.667,
+      "max": 40.333,
+      "over25": 1,
+      "over33_4": 1,
+      "over50": 0
+    },
+    "rawVideoSha256": "37f5aa02086ef8c062d592b39a73a581cf00f3883a6976014e140801fb3eddb2",
+    "traceSha256": "f89a017bf4e311b32a776625ac1a8e667528c56cd4d2ed1071048915b7a53bff",
+    "thresholdsSha256": "a05e556f94a0a5a00b821a1c5122a1a192a1a9e529ee5dd33c6f2a69fc1e2ade"
+  },
+  "handedness": "left and right are screen sides",
+  "replay": "From ios-player, python3 diagnostics/vtuber/paired_triplet.py --bundle diagnostics/vtuber/review-run/pixels/first-cheek-alerts.zip. Only the compact bundle and repository source/thresholds are required; compare stdout with triplet-replay.json.",
+  "artifacts": {
+    "after-pixels-display.csv.gz": {
+      "bytes": 8664,
+      "sha256": "abe8131fb47e99d3a0762f70711b4830c0c9559a5ac990dd9eb599f2df28c24a"
+    },
+    "after-pixels-left-alignment.json": {
+      "bytes": 1796,
+      "sha256": "2d5635d7c43f0d7e6b57dd53952a98e94a9faac7857159dd57d8ffb2141129f3"
+    },
+    "after-pixels-left-alignment.png": {
+      "bytes": 1049545,
+      "sha256": "570865a549e936eb685ffbc36bdb2fbd4f2a2310709e07c268d7cb985aa3b15f"
+    },
+    "after-pixels.json": {
+      "bytes": 278151,
+      "sha256": "6ca641924a860e0dda92c3f155d27bdf9f0f7165a2683a2124106dd967c7a064"
+    },
+    "first-cheek-alerts.zip": {
+      "bytes": 3112797,
+      "sha256": "76935bd0e54d1ceff3e604d051976a1a326100853ebf446b864e262a787e94e7"
+    },
+    "raw-frames.csv.gz": {
+      "bytes": 22645,
+      "sha256": "985b54be5f5aa8c83c9b4daa85e803879a7f34b8e6a00fa54b3106d58efebe43"
+    },
+    "trace.json.gz": {
+      "bytes": 46557,
+      "sha256": "acba3f0b3b90481976f307819afb0476fdd08df8e1d936397b3980a1eae6f39b"
+    },
+    "triplet-replay.json": {
+      "bytes": 7498,
+      "sha256": "636ca61bfb0e3242d964fbc076d7bbfe00e9895f2030368c450c6875d728378c"
+    }
+  }
+}

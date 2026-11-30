@@ -1,0 +1,249 @@
+{
+  "bundleSha256": "76935bd0e54d1ceff3e604d051976a1a326100853ebf446b864e262a787e94e7",
+  "thresholdSha256": "a05e556f94a0a5a00b821a1c5122a1a192a1a9e529ee5dd33c6f2a69fc1e2ade",
+  "zones": {
+    "left": {
+      "paintIds": [
+        220,
+        222,
+        224
+      ],
+      "media": {
+        "canvas": {
+          "A": {
+            "alertsAtThirdSample": [
+              {
+                "index": 2,
+                "tMs": 12833.333,
+                "ratios": {
+                  "face_contour_speed_iod_s": 1.03037,
+                  "face_contour_accel_iod_s2": 1.32393
+                }
+              }
+            ],
+            "thirdSampleRatios": {
+              "face_contour_speed_iod_s": 1.03037,
+              "face_contour_accel_iod_s2": 1.32393,
+              "jaw_shape_nme": 0.52521,
+              "pose_error_iod": 0.72459
+            }
+          },
+          "B": {
+            "alertsAtThirdSample": [
+              {
+                "index": 2,
+                "tMs": 12833.333,
+                "ratios": {
+                  "pose_error_iod": 1.15871
+                }
+              }
+            ],
+            "thirdSampleRatios": {
+              "face_contour_speed_iod_s": 0.47706,
+              "face_contour_accel_iod_s2": 0.61218,
+              "jaw_shape_nme": 0.14852,
+              "pose_error_iod": 1.15871
+            }
+          },
+          "C": {
+            "alertsAtThirdSample": [],
+            "thirdSampleRatios": {
+              "face_contour_speed_iod_s": 0.47706,
+              "face_contour_accel_iod_s2": 0.61218,
+              "jaw_shape_nme": 0.14852,
+              "pose_error_iod": 0.15255
+            }
+          },
+          "D": {
+            "alertsAtThirdSample": [],
+            "thirdSampleRatios": {
+              "face_contour_speed_iod_s": 0.48919,
+              "face_contour_accel_iod_s2": 0.61379,
+              "jaw_shape_nme": 0.14211,
+              "pose_error_iod": 0.12417
+            }
+          }
+        },
+        "recording": {
+          "A": {
+            "alertsAtThirdSample": [
+              {
+                "index": 2,
+                "tMs": 12833.333,
+                "ratios": {
+                  "face_contour_accel_iod_s2": 1.25377
+                }
+              }
+            ],
+            "thirdSampleRatios": {
+              "face_contour_speed_iod_s": 0.98659,
+              "face_contour_accel_iod_s2": 1.25377,
+              "jaw_shape_nme": 0.55167,
+              "pose_error_iod": 0.56854
+            }
+          },
+          "B": {
+            "alertsAtThirdSample": [
+              {
+                "index": 2,
+                "tMs": 12833.333,
+                "ratios": {
+                  "pose_error_iod": 1.43545
+                }
+              }
+            ],
+            "thirdSampleRatios": {
+              "face_contour_speed_iod_s": 0.47378,
+              "face_contour_accel_iod_s2": 0.59053,
+              "jaw_shape_nme": 0.21533,
+              "pose_error_iod": 1.43545
+            }
+          },
+          "C": {
+            "alertsAtThirdSample": [],
+            "thirdSampleRatios": {
+              "face_contour_speed_iod_s": 0.47378,
+              "face_contour_accel_iod_s2": 0.59053,
+              "jaw_shape_nme": 0.21533,
+              "pose_error_iod": 0.47293
+            }
+          },
+          "D": {
+            "alertsAtThirdSample": [],
+            "thirdSampleRatios": {
+              "face_contour_speed_iod_s": 0.43936,
+              "face_contour_accel_iod_s2": 0.55729,
+              "jaw_shape_nme": 0.27749,
+              "pose_error_iod": 0.22452
+            }
+          }
+        }
+      }
+    },
+    "right": {
+      "paintIds": [
+        368,
+        370,
+        372
+      ],
+      "media": {
+        "canvas": {
+          "A": {
+            "alertsAtThirdSample": [
+              {
+                "index": 2,
+                "tMs": 15300.0,
+                "ratios": {
+                  "face_contour_speed_iod_s": 1.28817
+                }
+              }
+            ],
+            "thirdSampleRatios": {
+              "face_contour_speed_iod_s": 1.28817,
+              "face_contour_accel_iod_s2": 0.90398,
+              "jaw_shape_nme": 0.99074,
+              "pose_error_iod": 0.64877
+            }
+          },
+          "B": {
+            "alertsAtThirdSample": [
+              {
+                "index": 2,
+                "tMs": 15300.0,
+                "ratios": {
+                  "pose_error_iod": 1.60482
+                }
+              }
+            ],
+            "thirdSampleRatios": {
+              "face_contour_speed_iod_s": 0.53198,
+              "face_contour_accel_iod_s2": 0.28338,
+              "jaw_shape_nme": 0.33561,
+              "pose_error_iod": 1.60482
+            }
+          },
+          "C": {
+            "alertsAtThirdSample": [],
+            "thirdSampleRatios": {
+              "face_contour_speed_iod_s": 0.53198,
+              "face_contour_accel_iod_s2": 0.28338,
+              "jaw_shape_nme": 0.33561,
+              "pose_error_iod": 0.10993
+            }
+          },
+          "D": {
+            "alertsAtThirdSample": [],
+            "thirdSampleRatios": {
+              "face_contour_speed_iod_s": 0.52784,
+              "face_contour_accel_iod_s2": 0.47115,
+              "jaw_shape_nme": 0.27885,
+              "pose_error_iod": 0.0377
+            }
+          }
+        },
+        "recording": {
+          "A": {
+            "alertsAtThirdSample": [
+              {
+                "index": 2,
+                "tMs": 15300.0,
+                "ratios": {
+                  "face_contour_speed_iod_s": 1.26313,
+                  "jaw_shape_nme": 1.09065
+                }
+              }
+            ],
+            "thirdSampleRatios": {
+              "face_contour_speed_iod_s": 1.26313,
+              "face_contour_accel_iod_s2": 0.905,
+              "jaw_shape_nme": 1.09065,
+              "pose_error_iod": 0.73112
+            }
+          },
+          "B": {
+            "alertsAtThirdSample": [
+              {
+                "index": 2,
+                "tMs": 15300.0,
+                "ratios": {
+                  "pose_error_iod": 1.55869
+                }
+              }
+            ],
+            "thirdSampleRatios": {
+              "face_contour_speed_iod_s": 0.5658,
+              "face_contour_accel_iod_s2": 0.41687,
+              "jaw_shape_nme": 0.29302,
+              "pose_error_iod": 1.55869
+            }
+          },
+          "C": {
+            "alertsAtThirdSample": [],
+            "thirdSampleRatios": {
+              "face_contour_speed_iod_s": 0.5658,
+              "face_contour_accel_iod_s2": 0.41687,
+              "jaw_shape_nme": 0.29302,
+              "pose_error_iod": 0.56914
+            }
+          },
+          "D": {
+            "alertsAtThirdSample": [],
+            "thirdSampleRatios": {
+              "face_contour_speed_iod_s": 0.52803,
+              "face_contour_accel_iod_s2": 0.38633,
+              "jaw_shape_nme": 0.41957,
+              "pose_error_iod": 0.29421
+            }
+          }
+        }
+      }
+    }
+  },
+  "scope": "First three 30 Hz grid samples per cheek only. A exactly replays the original alert rows. B/C use logged skull coordinates. D fits outer lash tips and star from RGB. Results concern these selected alert examples, not recall or specificity.",
+  "conditions": {
+    "A": "RGB-fitted head, iris/star",
+    "B": "logged skull, iris/star",
+    "C": "logged skull, outer lash/star",
+    "D": "RGB-fitted outer lash/star"
+  }
+}

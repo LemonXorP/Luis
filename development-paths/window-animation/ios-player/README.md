@@ -1,5 +1,7 @@
 # 杏栗小窗 iOS App
 
+本轮修复了杏栗在闭眼时切换表现、暂停和回到前台时的跳变。双舞台 Release 已重新安装到 iPhone 17 Pro 模拟器，58 项资源对齐，正常测试构建四项 XCTest 通过。[本次模拟器 App 下载](https://github.com/doyoulikelin-wq/Luis/releases/download/apricot-vtuber-review-20261130/ApricotWindow-VTuber-Simulator.zip) · [四种配准与原生复测](diagnostics/vtuber/review-run/) · [切换前后逐帧图](../skeletal-player/benchmark/vtuber/switch-eyes.png)
+
 「杏栗小窗」在 iPhone 和 iPad 中运行同一套 2D 骨骼播放器。打开 App 即进入杏栗的静息画面。按住头顶或一侧脸颊，滑动、折返，再松手。可以在同一姿势间切换合成、头发、脸部，暂停示范或拖动时间线，并叠加骨骼和触区。[角色和动画实现](../skeletal-player/README.md) · [共享 Xcode 工程](ApricotWindow.xcodeproj/project.pbxproj)
 
 模拟器录屏中可以同时观察鬓发怎样滑过脸颊、手背怎样承力，以及贴在窗沿的指腹。画面来自原生 App 的触摸测试。[播放 App 实际操作](demo.mp4)

@@ -1,0 +1,141 @@
+{
+  "sampleMs": 420,
+  "actorCanvas": [
+    570,
+    475
+  ],
+  "runs": [
+    {
+      "name": "left cheek, drag right",
+      "from": [
+        210,
+        326
+      ],
+      "to": [
+        245,
+        326
+      ],
+      "zone": "left",
+      "pressure": 1,
+      "gazeDesignPx": [
+        -2.6,
+        0.65
+      ],
+      "dragDesignPx": [
+        16.127155107200174,
+        1.8
+      ],
+      "skullPointDelta": [
+        6.7355,
+        0.388
+      ],
+      "wristPointDelta": [
+        0.9158,
+        1.272
+      ],
+      "fingertipDelta": [
+        0,
+        0
+      ]
+    },
+    {
+      "name": "left cheek, drag left",
+      "from": [
+        229,
+        326
+      ],
+      "to": [
+        194,
+        326
+      ],
+      "zone": "left",
+      "pressure": 1,
+      "gazeDesignPx": [
+        -2.6,
+        0.65
+      ],
+      "dragDesignPx": [
+        3.872844892799825,
+        1.8
+      ],
+      "skullPointDelta": [
+        1.6197,
+        -0.3647
+      ],
+      "wristPointDelta": [
+        0.2198,
+        0.3373
+      ],
+      "fingertipDelta": [
+        0,
+        0
+      ]
+    },
+    {
+      "name": "right cheek, drag left",
+      "from": [
+        357,
+        326
+      ],
+      "to": [
+        322,
+        326
+      ],
+      "zone": "right",
+      "pressure": 1,
+      "gazeDesignPx": [
+        2.6,
+        0.65
+      ],
+      "dragDesignPx": [
+        -16.127155107200174,
+        1.8
+      ],
+      "skullPointDelta": [
+        -6.7349,
+        0.4389
+      ],
+      "wristPointDelta": [
+        -0.9142,
+        0.4038
+      ],
+      "fingertipDelta": [
+        0,
+        0
+      ]
+    },
+    {
+      "name": "crown, drag right",
+      "from": [
+        274,
+        145
+      ],
+      "to": [
+        309,
+        145
+      ],
+      "zone": "head",
+      "pressure": 1,
+      "gazeDesignPx": [
+        0,
+        -1.8
+      ],
+      "dragDesignPx": [
+        8.80778546660025,
+        9
+      ],
+      "skullPointDelta": [
+        2.8633,
+        1.4656
+      ],
+      "wristPointDelta": [
+        0.3899,
+        0.6824
+      ],
+      "fingertipDelta": [
+        0,
+        0
+      ]
+    }
+  ]
+}

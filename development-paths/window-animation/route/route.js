@@ -7,7 +7,7 @@ const materials = {
   '03': [['图层、权重与补底查看器','../layering/'],['工艺与复现',github+'layering/README.md'],['发、脸、手窗的遮罩和遮挡补绘',github+'skeletal-player/rigging-workflow.md']],
   '04A': [['打开触摸角色','../demo.html?manifest=./examples/apricot/character.json'],['逐姿势实帧','../master-image/benchmark/diagnostics/apricot-poses-current.png']],
   '04B': [['真实 Cubism 样模的逐顶点结果','../motion-benchmark/cubism/mark-results.json'],['查看交接及预检','../live2d/'],['下载杏栗 PSD','../live2d/apricot.psd'],['参数表','../live2d/apricot.binding.json']],
-  '04C': [['试摸 VTuber 版杏栗','../skeletal-player/?vtuber=on'],['打开可互动的 2D 骨骼播放器','../skeletal-player/'],['给面颊、发束与肩腕绑骨',github+'skeletal-player/rigging-workflow.md'],['单看头发','../skeletal-player/?layer=hair'],['单看脸部','../skeletal-player/?layer=face'],['看发脸分层前后的原速对照','../skeletal-player/#comparison'],['iOS 离线 App 与运行方法',github+'ios-player/README.md'],['iPhone 模拟器实录','../ios-player/demo.mp4'],['同帧骨架录像','../skeletal-player/interaction.mp4'],['骨骼、蒙皮与触区',github+'skeletal-player/README.md']],
+  '04C': [['杏栗的控制链、开关跳帧与原生复核',github+'skeletal-player/benchmark/vtuber/review.md'],['试摸 VTuber 版杏栗','../skeletal-player/?vtuber=on'],['打开可互动的 2D 骨骼播放器','../skeletal-player/'],['给面颊、发束与肩腕绑骨',github+'skeletal-player/rigging-workflow.md'],['单看头发','../skeletal-player/?layer=hair'],['单看脸部','../skeletal-player/?layer=face'],['看发脸分层前后的原速对照','../skeletal-player/#comparison'],['iOS 离线 App 与运行方法',github+'ios-player/README.md'],['iPhone 模拟器实录','../ios-player/demo.mp4'],['同帧骨架录像','../skeletal-player/interaction.mp4'],['骨骼、蒙皮与触区',github+'skeletal-player/README.md']],
   '05': [
     ['VTuber 开关与同手势原速对照','../skeletal-player/benchmark/vtuber/'],
     ['iOS 摸头、揉脸原速前后对照','../ios-player/diagnostics/'],

@@ -1,5 +1,7 @@
 # Luis
 
+[杏栗动作技术复审](development-paths/window-animation/skeletal-player/benchmark/vtuber/review.md)整理了五个 Zerolan 仓库的驱动链路、开关时单帧跳变的修复及模拟器原片重测，可直接查看[修前/修后眼部实帧](development-paths/window-animation/skeletal-player/benchmark/vtuber/switch-eyes.png)。
+
 [在手机上打开蓝发角色小窗](https://doyoulikelin-wq.github.io/Luis/platform/web/window/) · 支持点按、长按、长按拖拽和滑动。按住黑窗后左右拖动，中途折回可观察视线和头部的跟随差异。
 
 [在线试玩蓝鲸女仆全身 VTuber](https://doyoulikelin-wq.github.io/Luis/development-paths/fullbody-vtuber/player/) · [看有声演示](https://doyoulikelin-wq.github.io/Luis/development-paths/fullbody-vtuber/benchmark/demo.mp4)。同一款「杏栗小窗」App 顶部可切换到全身舞台。蓝鲸会鞠躬、眨眼，也能跟随本地音频开口。[制作方法、角色资产与验收](development-paths/fullbody-vtuber/README.md)

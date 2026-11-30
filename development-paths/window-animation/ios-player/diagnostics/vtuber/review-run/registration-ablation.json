@@ -1,0 +1,260 @@
+{
+  "conditions": {
+    "A": "RGB-fitted head, iris/star; +/-27px anchor search",
+    "B": "recorded skull, same iris/star; +/-8px anchor search",
+    "C": "recorded skull, outer lash/star and visible bilateral iris spacing",
+    "D": "outer lash/star located in RGB (+/-27px) to fit a rigid head; same width readout as C"
+  },
+  "thresholdSha256": "a05e556f94a0a5a00b821a1c5122a1a192a1a9e529ee5dd33c6f2a69fc1e2ade",
+  "scoreHz": 30,
+  "comparedIncumbentEveryScoreField": true,
+  "comparedCompanionEveryScoreField": false,
+  "runs": {
+    "before-light-1": {
+      "conditions": {
+        "A": {
+          "head": {
+            "frameCount": 121,
+            "validFrames": 121,
+            "peakFeature": "jaw_shape_mean_200ms",
+            "peakRatio": 0.5527,
+            "peakMs": 9233.33,
+            "state": "clear",
+            "durationAboveMs": 0.0
+          },
+          "left": {
+            "frameCount": 104,
+            "validFrames": 104,
+            "peakFeature": "face_contour_accel_iod_s2",
+            "peakRatio": 1.1668,
+            "peakMs": 10900.0,
+            "state": "alert",
+            "durationAboveMs": 100.0
+          },
+          "right": {
+            "frameCount": 79,
+            "validFrames": 79,
+            "peakFeature": "face_contour_accel_iod_s2",
+            "peakRatio": 1.1555,
+            "peakMs": 13433.33,
+            "state": "alert",
+            "durationAboveMs": 66.67
+          }
+        },
+        "B": {
+          "head": {
+            "frameCount": 121,
+            "validFrames": 121,
+            "peakFeature": "pose_error_iod",
+            "peakRatio": 0.5141,
+            "peakMs": 9133.33,
+            "state": "clear",
+            "durationAboveMs": 0.0
+          },
+          "left": {
+            "frameCount": 104,
+            "validFrames": 104,
+            "peakFeature": "face_contour_accel_iod_s2",
+            "peakRatio": 1.206,
+            "peakMs": 10933.33,
+            "state": "alert",
+            "durationAboveMs": 100.0
+          },
+          "right": {
+            "frameCount": 79,
+            "validFrames": 79,
+            "peakFeature": "face_contour_accel_iod_s2",
+            "peakRatio": 1.2341,
+            "peakMs": 13400.0,
+            "state": "alert",
+            "durationAboveMs": 66.67
+          }
+        },
+        "C": {
+          "head": {
+            "frameCount": 121,
+            "validFrames": 121,
+            "peakFeature": "eye_spacing_error_iod",
+            "peakRatio": 0.5586,
+            "peakMs": 9033.33,
+            "state": "clear",
+            "durationAboveMs": 0.0
+          },
+          "left": {
+            "frameCount": 104,
+            "validFrames": 104,
+            "peakFeature": "face_contour_accel_iod_s2",
+            "peakRatio": 1.206,
+            "peakMs": 10933.33,
+            "state": "alert",
+            "durationAboveMs": 100.0
+          },
+          "right": {
+            "frameCount": 79,
+            "validFrames": 79,
+            "peakFeature": "face_contour_accel_iod_s2",
+            "peakRatio": 1.2341,
+            "peakMs": 13400.0,
+            "state": "alert",
+            "durationAboveMs": 66.67
+          }
+        },
+        "D": {
+          "head": {
+            "frameCount": 121,
+            "validFrames": 121,
+            "peakFeature": "eye_spacing_error_iod",
+            "peakRatio": 0.5947,
+            "peakMs": 9033.33,
+            "state": "clear",
+            "durationAboveMs": 0.0
+          },
+          "left": {
+            "frameCount": 104,
+            "validFrames": 104,
+            "peakFeature": "face_contour_accel_iod_s2",
+            "peakRatio": 1.1634,
+            "peakMs": 10933.33,
+            "state": "alert",
+            "durationAboveMs": 66.67
+          },
+          "right": {
+            "frameCount": 79,
+            "validFrames": 79,
+            "peakFeature": "face_contour_accel_iod_s2",
+            "peakRatio": 1.163,
+            "peakMs": 13400.0,
+            "state": "alert",
+            "durationAboveMs": 66.67
+          }
+        }
+      },
+      "observedRgbSha256": "925afa7906113375f7b1c23dce931cb64cb8689a7c85625844f9b2adf54de458",
+      "traceSha256": "698843b06b3b92a562bcb07218b3955d862982a3d2c3be4c0f5c479f126673f8",
+      "rawMovieSha256": "8be11e76f3c94ab032a752305116b0d065d228dd9a8fb3b578aba3e6dc0e1873"
+    },
+    "after-light-1": {
+      "conditions": {
+        "A": {
+          "head": {
+            "frameCount": 45,
+            "validFrames": 41,
+            "peakFeature": "face_contour_accel_iod_s2",
+            "peakRatio": 1.406,
+            "peakMs": 15766.67,
+            "state": "alert",
+            "durationAboveMs": 66.67
+          },
+          "left": {
+            "frameCount": 44,
+            "validFrames": 44,
+            "peakFeature": "face_contour_accel_iod_s2",
+            "peakRatio": 1.3361,
+            "peakMs": 19500.0,
+            "state": "alert",
+            "durationAboveMs": 833.33
+          },
+          "right": {
+            "frameCount": 44,
+            "validFrames": 44,
+            "peakFeature": "jaw_shape_mean_200ms",
+            "peakRatio": 1.6019,
+            "peakMs": 21400.0,
+            "state": "alert",
+            "durationAboveMs": 1366.67
+          }
+        },
+        "B": {
+          "head": {
+            "frameCount": 45,
+            "validFrames": 41,
+            "peakFeature": "pose_error_iod",
+            "peakRatio": 1.4764,
+            "peakMs": 15966.67,
+            "state": "alert",
+            "durationAboveMs": 766.67
+          },
+          "left": {
+            "frameCount": 44,
+            "validFrames": 44,
+            "peakFeature": "pose_error_iod",
+            "peakRatio": 2.0545,
+            "peakMs": 18700.0,
+            "state": "alert",
+            "durationAboveMs": 1300.0
+          },
+          "right": {
+            "frameCount": 44,
+            "validFrames": 44,
+            "peakFeature": "pose_error_iod",
+            "peakRatio": 1.7214,
+            "peakMs": 20566.67,
+            "state": "alert",
+            "durationAboveMs": 1266.67
+          }
+        },
+        "C": {
+          "head": {
+            "frameCount": 45,
+            "validFrames": 45,
+            "peakFeature": "eye_spacing_error_iod",
+            "peakRatio": 0.8439,
+            "peakMs": 16400.0,
+            "state": "clear",
+            "durationAboveMs": 0.0
+          },
+          "left": {
+            "frameCount": 44,
+            "validFrames": 44,
+            "peakFeature": "face_contour_accel_iod_s2",
+            "peakRatio": 0.9384,
+            "peakMs": 19500.0,
+            "state": "clear",
+            "durationAboveMs": 0.0
+          },
+          "right": {
+            "frameCount": 44,
+            "validFrames": 44,
+            "peakFeature": "jaw_asymmetry_iod",
+            "peakRatio": 0.8541,
+            "peakMs": 21733.33,
+            "state": "clear",
+            "durationAboveMs": 0.0
+          }
+        },
+        "D": {
+          "head": {
+            "frameCount": 45,
+            "validFrames": 45,
+            "peakFeature": "eye_spacing_error_iod",
+            "peakRatio": 0.8593,
+            "peakMs": 16400.0,
+            "state": "clear",
+            "durationAboveMs": 0.0
+          },
+          "left": {
+            "frameCount": 44,
+            "validFrames": 44,
+            "peakFeature": "face_contour_accel_iod_s2",
+            "peakRatio": 0.9095,
+            "peakMs": 19500.0,
+            "state": "clear",
+            "durationAboveMs": 0.0
+          },
+          "right": {
+            "frameCount": 44,
+            "validFrames": 44,
+            "peakFeature": "jaw_shape_mean_200ms",
+            "peakRatio": 0.9008,
+            "peakMs": 21700.0,
+            "state": "clear",
+            "durationAboveMs": 0.0
+          }
+        }
+      },
+      "observedRgbSha256": "4ecad06b6f58193a82aa48b1d1156ae5947bc28ac96b458b7d6e57c77586f214",
+      "traceSha256": "15eeb8e21a24c2326a005fb78993658d65f1ce712b577691a5169e8174bc4a3d",
+      "rawMovieSha256": "3a5d57f4a59707bb0e2032af3d4ecd0199e4b6dc3fb0f102f5079e3255cde4b8"
+    }
+  }
+}

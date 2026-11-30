@@ -1,0 +1,1054 @@
+{
+  "replay": {
+    "serve": "From development-paths/window-animation run python3 -m http.server 8080 --bind 127.0.0.1",
+    "check": "From skeletal-player run node tests/player-transitions.mjs http://127.0.0.1:8080/skeletal-player/ benchmark/vtuber/switch-eyes.png > benchmark/vtuber/player-transitions.json",
+    "dependencies": "Playwright with Chromium, or set LUIS_PLAYWRIGHT_MODULE and LUIS_CHROME_PATH",
+    "pixelRule": "Any RGBA channel change at a canvas pixel, relative to the preceding submitted frame",
+    "greenEye": "Pixels in x=[164,262) or [316,414), y=[233,312) with G>R+4, G>B+25, G>50",
+    "scope": "Controlled RAF and visibility events on the real page. Render continuity only, no device display cadence or subjective score."
+  },
+  "referenceRevision": "fa8444f5983108bcd4e7d95806395179f77be7ae",
+  "browser": "158.0.8127.37",
+  "canvas": [
+    570,
+    475
+  ],
+  "relativeTimeMs": [
+    0,
+    14,
+    28,
+    42,
+    56,
+    70,
+    84,
+    100
+  ],
+  "revisions": {
+    "before": {
+      "playerSha256": "51bd62168078382640aee79b7dc0808087fefe078d28738573e384e89d3b1fa2",
+      "cases": {
+        "enable": {
+          "renderer": "webgl2",
+          "before": {
+            "changed": 0,
+            "greenEye": 2142,
+            "position": 0,
+            "mode": "manual"
+          },
+          "pending": 1,
+          "changedPixels": [
+            86772,
+            24731,
+            18694,
+            50453,
+            17106,
+            18347,
+            19168,
+            21405
+          ],
+          "greenEye": [
+            0,
+            0,
+            0,
+            274,
+            751,
+            1245,
+            1618,
+            1841
+          ],
+          "position": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "mode": [
+            "manual",
+            "manual",
+            "manual",
+            "manual",
+            "manual",
+            "manual",
+            "manual",
+            "manual"
+          ]
+        },
+        "disable": {
+          "renderer": "webgl2",
+          "before": {
+            "changed": 0,
+            "greenEye": 0,
+            "position": 0,
+            "mode": "manual"
+          },
+          "pending": 0,
+          "changedPixels": [
+            86772,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "greenEye": [
+            2142,
+            2142,
+            2142,
+            2142,
+            2142,
+            2142,
+            2142,
+            2142
+          ],
+          "position": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "mode": [
+            "manual",
+            "manual",
+            "manual",
+            "manual",
+            "manual",
+            "manual",
+            "manual",
+            "manual"
+          ]
+        },
+        "preview": {
+          "renderer": "webgl2",
+          "before": {
+            "changed": 0,
+            "greenEye": 0,
+            "position": 0,
+            "mode": "manual"
+          },
+          "pending": 1,
+          "changedPixels": [
+            86772,
+            0,
+            0,
+            0,
+            739,
+            2510,
+            3821,
+            9694
+          ],
+          "greenEye": [
+            2142,
+            2142,
+            2142,
+            2142,
+            2142,
+            2142,
+            2142,
+            2142
+          ],
+          "position": [
+            0,
+            14,
+            28,
+            42,
+            56,
+            70,
+            84,
+            100
+          ],
+          "mode": [
+            "playing",
+            "playing",
+            "playing",
+            "playing",
+            "playing",
+            "playing",
+            "playing",
+            "playing"
+          ]
+        },
+        "reset": {
+          "renderer": "webgl2",
+          "before": {
+            "changed": 0,
+            "greenEye": 0,
+            "position": 0,
+            "mode": "manual"
+          },
+          "pending": 1,
+          "changedPixels": [
+            86772,
+            0,
+            0,
+            0,
+            739,
+            2510,
+            3821,
+            9694
+          ],
+          "greenEye": [
+            2142,
+            2142,
+            2142,
+            2142,
+            2142,
+            2142,
+            2142,
+            2142
+          ],
+          "position": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "mode": [
+            "manual",
+            "manual",
+            "manual",
+            "manual",
+            "manual",
+            "manual",
+            "manual",
+            "manual"
+          ]
+        },
+        "hidePreview": {
+          "renderer": "webgl2",
+          "before": {
+            "changed": 0,
+            "greenEye": 2138,
+            "position": 1300,
+            "mode": "playing"
+          },
+          "pending": 0,
+          "changedPixels": [
+            120541,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "greenEye": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "position": [
+            1520,
+            1520,
+            1520,
+            1520,
+            1520,
+            1520,
+            1520,
+            1520
+          ],
+          "mode": [
+            "paused",
+            "paused",
+            "paused",
+            "paused",
+            "paused",
+            "paused",
+            "paused",
+            "paused"
+          ]
+        },
+        "pausePreview": {
+          "renderer": "webgl2",
+          "before": {
+            "changed": 0,
+            "greenEye": 2138,
+            "position": 1300,
+            "mode": "playing"
+          },
+          "pending": 0,
+          "changedPixels": [
+            120541,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "greenEye": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "position": [
+            1520,
+            1520,
+            1520,
+            1520,
+            1520,
+            1520,
+            1520,
+            1520
+          ],
+          "mode": [
+            "paused",
+            "paused",
+            "paused",
+            "paused",
+            "paused",
+            "paused",
+            "paused",
+            "paused"
+          ]
+        },
+        "hideManual": {
+          "renderer": "webgl2",
+          "before": {
+            "changed": 0,
+            "greenEye": 0,
+            "position": 0,
+            "mode": "manual"
+          },
+          "pending": 1,
+          "changedPixels": [
+            86753,
+            21334,
+            20577,
+            20658,
+            20474,
+            19943,
+            18370,
+            12460
+          ],
+          "greenEye": [
+            2154,
+            2147,
+            2146,
+            2147,
+            2143,
+            2145,
+            2138,
+            2142
+          ],
+          "position": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "mode": [
+            "manual",
+            "manual",
+            "manual",
+            "manual",
+            "manual",
+            "manual",
+            "manual",
+            "manual"
+          ]
+        },
+        "unpaintedSeekTouch": {
+          "renderer": "webgl2",
+          "before": {
+            "changed": 0,
+            "greenEye": 2138,
+            "position": 1300,
+            "mode": "playing"
+          },
+          "pending": 1,
+          "changedPixels": [
+            74047,
+            39001,
+            78765,
+            97567,
+            104988,
+            104170,
+            96920,
+            80456
+          ],
+          "greenEye": [
+            0,
+            0,
+            0,
+            258,
+            714,
+            1202,
+            1553,
+            1803
+          ],
+          "position": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "mode": [
+            "manual",
+            "manual",
+            "manual",
+            "manual",
+            "manual",
+            "manual",
+            "manual",
+            "manual"
+          ]
+        },
+        "pausedToggle": {
+          "paused": {
+            "changed": 0,
+            "greenEye": 0,
+            "position": 1520,
+            "mode": "paused"
+          },
+          "held": {
+            "changed": 0,
+            "greenEye": 0,
+            "position": 1520,
+            "mode": "paused"
+          },
+          "off": {
+            "changed": 90425,
+            "greenEye": 2136,
+            "position": 1520,
+            "mode": "paused"
+          },
+          "offJobs": 0,
+          "restored": {
+            "changed": 90425,
+            "greenEye": 0,
+            "position": 1520,
+            "mode": "paused"
+          },
+          "pending": 0
+        },
+        "pauseBlendResume": {
+          "paused": {
+            "changed": 0,
+            "greenEye": 2131,
+            "position": 1548,
+            "mode": "paused"
+          },
+          "held": {
+            "changed": 0,
+            "greenEye": 2131,
+            "position": 1548,
+            "mode": "paused"
+          },
+          "resumed": {
+            "changed": 0,
+            "greenEye": 2131,
+            "position": 1548,
+            "mode": "playing"
+          },
+          "next": {
+            "changed": 130527,
+            "greenEye": 2141,
+            "position": 1648,
+            "mode": "playing"
+          },
+          "pending": 1
+        },
+        "hiddenReplay": {
+          "paused": {
+            "changed": 0,
+            "greenEye": 0,
+            "position": 1520,
+            "mode": "paused"
+          },
+          "held": {
+            "changed": 0,
+            "greenEye": 0,
+            "position": 1520,
+            "mode": "paused"
+          },
+          "resumed": {
+            "changed": 0,
+            "greenEye": 0,
+            "position": 1520,
+            "mode": "playing"
+          },
+          "next": {
+            "changed": 130473,
+            "greenEye": 1875,
+            "position": 1620,
+            "mode": "playing"
+          },
+          "pending": 1
+        },
+        "accessibility": [
+          {
+            "checked": false,
+            "disabled": true,
+            "pending": 0,
+            "mode": "manual"
+          },
+          {
+            "checked": true,
+            "disabled": false,
+            "pending": 1,
+            "mode": "manual"
+          },
+          {
+            "checked": false,
+            "disabled": true,
+            "pending": 0,
+            "mode": "paused"
+          },
+          {
+            "checked": true,
+            "disabled": false,
+            "pending": 0,
+            "mode": "paused"
+          }
+        ]
+      }
+    },
+    "after": {
+      "playerSha256": "43a7ac8420965a497a35c3f6c1f485c8a6b91b7489e7e2dd5cea18be04eed113",
+      "cases": {
+        "enable": {
+          "renderer": "webgl2",
+          "before": {
+            "changed": 0,
+            "greenEye": 2142,
+            "position": 0,
+            "mode": "manual"
+          },
+          "pending": 1,
+          "changedPixels": [
+            0,
+            17069,
+            33625,
+            36097,
+            45395,
+            25991,
+            10780,
+            21405
+          ],
+          "greenEye": [
+            2142,
+            2044,
+            1876,
+            1651,
+            1385,
+            1375,
+            1618,
+            1841
+          ],
+          "position": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "mode": [
+            "manual",
+            "manual",
+            "manual",
+            "manual",
+            "manual",
+            "manual",
+            "manual",
+            "manual"
+          ]
+        },
+        "disable": {
+          "renderer": "webgl2",
+          "before": {
+            "changed": 0,
+            "greenEye": 0,
+            "position": 0,
+            "mode": "manual"
+          },
+          "pending": 0,
+          "changedPixels": [
+            0,
+            31719,
+            64183,
+            40555,
+            43317,
+            34405,
+            18280,
+            0
+          ],
+          "greenEye": [
+            0,
+            2,
+            753,
+            1512,
+            1866,
+            2046,
+            2142,
+            2142
+          ],
+          "position": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "mode": [
+            "manual",
+            "manual",
+            "manual",
+            "manual",
+            "manual",
+            "manual",
+            "manual",
+            "manual"
+          ]
+        },
+        "preview": {
+          "renderer": "webgl2",
+          "before": {
+            "changed": 0,
+            "greenEye": 0,
+            "position": 0,
+            "mode": "manual"
+          },
+          "pending": 1,
+          "changedPixels": [
+            0,
+            31719,
+            64176,
+            40513,
+            42881,
+            35085,
+            20199,
+            9694
+          ],
+          "greenEye": [
+            0,
+            2,
+            753,
+            1512,
+            1869,
+            2047,
+            2142,
+            2142
+          ],
+          "position": [
+            0,
+            14,
+            28,
+            42,
+            56,
+            70,
+            84,
+            100
+          ],
+          "mode": [
+            "playing",
+            "playing",
+            "playing",
+            "playing",
+            "playing",
+            "playing",
+            "playing",
+            "playing"
+          ]
+        },
+        "reset": {
+          "renderer": "webgl2",
+          "before": {
+            "changed": 0,
+            "greenEye": 0,
+            "position": 0,
+            "mode": "manual"
+          },
+          "pending": 1,
+          "changedPixels": [
+            0,
+            31719,
+            64176,
+            40513,
+            42881,
+            35085,
+            20199,
+            9694
+          ],
+          "greenEye": [
+            0,
+            2,
+            753,
+            1512,
+            1869,
+            2047,
+            2142,
+            2142
+          ],
+          "position": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "mode": [
+            "manual",
+            "manual",
+            "manual",
+            "manual",
+            "manual",
+            "manual",
+            "manual",
+            "manual"
+          ]
+        },
+        "hidePreview": {
+          "renderer": "webgl2",
+          "before": {
+            "changed": 0,
+            "greenEye": 2138,
+            "position": 1300,
+            "mode": "playing"
+          },
+          "pending": 0,
+          "changedPixels": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "greenEye": [
+            2138,
+            2138,
+            2138,
+            2138,
+            2138,
+            2138,
+            2138,
+            2138
+          ],
+          "position": [
+            1300,
+            1300,
+            1300,
+            1300,
+            1300,
+            1300,
+            1300,
+            1300
+          ],
+          "mode": [
+            "paused",
+            "paused",
+            "paused",
+            "paused",
+            "paused",
+            "paused",
+            "paused",
+            "paused"
+          ]
+        },
+        "pausePreview": {
+          "renderer": "webgl2",
+          "before": {
+            "changed": 0,
+            "greenEye": 2138,
+            "position": 1300,
+            "mode": "playing"
+          },
+          "pending": 0,
+          "changedPixels": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "greenEye": [
+            2138,
+            2138,
+            2138,
+            2138,
+            2138,
+            2138,
+            2138,
+            2138
+          ],
+          "position": [
+            1300,
+            1300,
+            1300,
+            1300,
+            1300,
+            1300,
+            1300,
+            1300
+          ],
+          "mode": [
+            "paused",
+            "paused",
+            "paused",
+            "paused",
+            "paused",
+            "paused",
+            "paused",
+            "paused"
+          ]
+        },
+        "hideManual": {
+          "renderer": "webgl2",
+          "before": {
+            "changed": 0,
+            "greenEye": 0,
+            "position": 0,
+            "mode": "manual"
+          },
+          "pending": 1,
+          "changedPixels": [
+            0,
+            24731,
+            18694,
+            50453,
+            17106,
+            18347,
+            19168,
+            21405
+          ],
+          "greenEye": [
+            0,
+            0,
+            0,
+            274,
+            751,
+            1245,
+            1618,
+            1841
+          ],
+          "position": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "mode": [
+            "manual",
+            "manual",
+            "manual",
+            "manual",
+            "manual",
+            "manual",
+            "manual",
+            "manual"
+          ]
+        },
+        "unpaintedSeekTouch": {
+          "renderer": "webgl2",
+          "before": {
+            "changed": 0,
+            "greenEye": 2138,
+            "position": 1300,
+            "mode": "playing"
+          },
+          "pending": 1,
+          "changedPixels": [
+            0,
+            43872,
+            83601,
+            101856,
+            108686,
+            107188,
+            99042,
+            81672
+          ],
+          "greenEye": [
+            2138,
+            2145,
+            2159,
+            2134,
+            2116,
+            2110,
+            2093,
+            2101
+          ],
+          "position": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "mode": [
+            "manual",
+            "manual",
+            "manual",
+            "manual",
+            "manual",
+            "manual",
+            "manual",
+            "manual"
+          ]
+        },
+        "pausedToggle": {
+          "paused": {
+            "changed": 0,
+            "greenEye": 0,
+            "position": 1520,
+            "mode": "paused"
+          },
+          "held": {
+            "changed": 0,
+            "greenEye": 0,
+            "position": 1520,
+            "mode": "paused"
+          },
+          "off": {
+            "changed": 90425,
+            "greenEye": 2136,
+            "position": 1520,
+            "mode": "paused"
+          },
+          "offJobs": 0,
+          "restored": {
+            "changed": 90425,
+            "greenEye": 0,
+            "position": 1520,
+            "mode": "paused"
+          },
+          "pending": 0
+        },
+        "pauseBlendResume": {
+          "paused": {
+            "changed": 0,
+            "greenEye": 719,
+            "position": 1548,
+            "mode": "paused"
+          },
+          "held": {
+            "changed": 0,
+            "greenEye": 719,
+            "position": 1548,
+            "mode": "paused"
+          },
+          "resumed": {
+            "changed": 0,
+            "greenEye": 719,
+            "position": 1548,
+            "mode": "playing"
+          },
+          "next": {
+            "changed": 130301,
+            "greenEye": 2141,
+            "position": 1648,
+            "mode": "playing"
+          },
+          "pending": 1
+        },
+        "hiddenReplay": {
+          "paused": {
+            "changed": 0,
+            "greenEye": 0,
+            "position": 1520,
+            "mode": "paused"
+          },
+          "held": {
+            "changed": 0,
+            "greenEye": 0,
+            "position": 1520,
+            "mode": "paused"
+          },
+          "resumed": {
+            "changed": 0,
+            "greenEye": 0,
+            "position": 1520,
+            "mode": "playing"
+          },
+          "next": {
+            "changed": 130473,
+            "greenEye": 1875,
+            "position": 1620,
+            "mode": "playing"
+          },
+          "pending": 1
+        },
+        "accessibility": [
+          {
+            "checked": false,
+            "disabled": true,
+            "pending": 0,
+            "mode": "manual"
+          },
+          {
+            "checked": true,
+            "disabled": false,
+            "pending": 1,
+            "mode": "manual"
+          },
+          {
+            "checked": false,
+            "disabled": true,
+            "pending": 0,
+            "mode": "paused"
+          },
+          {
+            "checked": true,
+            "disabled": false,
+            "pending": 0,
+            "mode": "paused"
+          }
+        ]
+      }
+    }
+  }
+}

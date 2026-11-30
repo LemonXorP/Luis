@@ -1,0 +1,114 @@
+{
+  "stimulus": "Open neutral. Authored 18-layer stack recomposited in Pillow; subpixel offsets apply only to premultiplied iris materials; every other layer stays in original draw order.",
+  "thresholdSha256": "a05e556f94a0a5a00b821a1c5122a1a192a1a9e529ee5dd33c6f2a69fc1e2ade",
+  "reference": "same stack at zero offset",
+  "denominatorDesignPx": 124,
+  "neutralVsProductionMeanRgb255": 0.0,
+  "maximumChangedPixelsOutsideOriginalAndShiftedIrisAlpha": 0,
+  "cases": [
+    {
+      "leftPx": 0,
+      "rightPx": 0,
+      "visible": true,
+      "changedPixels": 0,
+      "widthBudgetRatio": 0.0,
+      "alert": false
+    },
+    {
+      "leftPx": 1.5,
+      "rightPx": -1.5,
+      "visible": true,
+      "changedPixels": 3915,
+      "widthBudgetRatio": 2.0355,
+      "alert": true
+    },
+    {
+      "leftPx": -1.5,
+      "rightPx": 1.5,
+      "visible": true,
+      "changedPixels": 3893,
+      "widthBudgetRatio": 1.7129,
+      "alert": true
+    },
+    {
+      "leftPx": 1.5,
+      "rightPx": 1.5,
+      "visible": true,
+      "changedPixels": 3905,
+      "widthBudgetRatio": 0.056,
+      "alert": false
+    },
+    {
+      "leftPx": -1.5,
+      "rightPx": -1.5,
+      "visible": true,
+      "changedPixels": 3903,
+      "widthBudgetRatio": 0.2666,
+      "alert": false
+    },
+    {
+      "leftPx": 3,
+      "rightPx": -3,
+      "visible": true,
+      "changedPixels": 3994,
+      "widthBudgetRatio": 3.8688,
+      "alert": true
+    },
+    {
+      "leftPx": -3,
+      "rightPx": 3,
+      "visible": true,
+      "changedPixels": 3995,
+      "widthBudgetRatio": 3.6377,
+      "alert": true
+    },
+    {
+      "leftPx": 3,
+      "rightPx": 3,
+      "visible": true,
+      "changedPixels": 4016,
+      "widthBudgetRatio": 0.0011,
+      "alert": false
+    },
+    {
+      "leftPx": -3,
+      "rightPx": -3,
+      "visible": true,
+      "changedPixels": 3973,
+      "widthBudgetRatio": 0.2322,
+      "alert": false
+    },
+    {
+      "leftPx": 6,
+      "rightPx": -6,
+      "visible": true,
+      "changedPixels": 4238,
+      "widthBudgetRatio": 7.869,
+      "alert": true
+    },
+    {
+      "leftPx": -6,
+      "rightPx": 6,
+      "visible": true,
+      "changedPixels": 4277,
+      "widthBudgetRatio": 7.6011,
+      "alert": true
+    },
+    {
+      "leftPx": 6,
+      "rightPx": 6,
+      "visible": true,
+      "changedPixels": 4281,
+      "widthBudgetRatio": 0.0047,
+      "alert": false
+    },
+    {
+      "leftPx": -6,
+      "rightPx": -6,
+      "visible": true,
+      "changedPixels": 4234,
+      "widthBudgetRatio": 0.2631,
+      "alert": false
+    }
+  ]
+}

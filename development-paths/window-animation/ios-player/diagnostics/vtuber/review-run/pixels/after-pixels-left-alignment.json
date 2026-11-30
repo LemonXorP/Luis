@@ -1,0 +1,70 @@
+{
+  "run": "after-pixels",
+  "zone": "left",
+  "displaySeriesPeakMs": 12833.33,
+  "displaySeriesPeakFeature": "face_contour_accel_iod_s2",
+  "benchmarkGridHz": 30,
+  "selectedNativeFrameTriplet": [
+    666,
+    667,
+    669
+  ],
+  "designCropXYXY": [
+    152,
+    229,
+    422,
+    402
+  ],
+  "recordingSha256": "37f5aa02086ef8c062d592b39a73a581cf00f3883a6976014e140801fb3eddb2",
+  "traceSha256": "f89a017bf4e311b32a776625ac1a8e667528c56cd4d2ed1071048915b7a53bff",
+  "frames": [
+    {
+      "id": 220,
+      "rawPngSha256": "9ff0984ae5a28085656c3c595d6127db632348a77fab92abaf55cd6f5838461c",
+      "paintRafMs": 4686,
+      "sourceId": 220,
+      "nativeFrame": 666,
+      "ptsMs": 12773.333
+    },
+    {
+      "id": 221,
+      "rawPngSha256": "decf56328f979d0a5d013a04769accbcfaab8a6c266da324b5f5f4753c4d3b23",
+      "paintRafMs": 4706,
+      "sourceId": 221,
+      "nativeFrame": null,
+      "ptsMs": null
+    },
+    {
+      "id": 222,
+      "rawPngSha256": "4ae67569578195a233eaac2184c4d21c2147308b02eb628a5b14c371a27fd930",
+      "paintRafMs": 4720,
+      "sourceId": 222,
+      "nativeFrame": 667,
+      "ptsMs": 12801.667
+    },
+    {
+      "id": 223,
+      "rawPngSha256": "6d15ff5ad4c3eb62d06e22aa4e14345e9552a8649ac18d1d8fda38910962a77f",
+      "paintRafMs": 4736,
+      "sourceId": 223,
+      "nativeFrame": 668,
+      "ptsMs": 12820.0
+    },
+    {
+      "id": 224,
+      "rawPngSha256": "2e8c63c6aecd2af1d62ceaf4dc8d5993b66fa69a0f472a2fe160115217faa7ef",
+      "paintRafMs": 4752,
+      "sourceId": 224,
+      "nativeFrame": 669,
+      "ptsMs": 12835.0
+    },
+    {
+      "id": 225,
+      "rawPngSha256": "7d53bd7a7e345f409aebf40386bfe112ab873e385ae627605675a034d37c24c4",
+      "paintRafMs": 4769,
+      "sourceId": 225,
+      "nativeFrame": 670,
+      "ptsMs": 12851.667
+    }
+  ]
+}

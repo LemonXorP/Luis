@@ -48,6 +48,21 @@ def stage(work, ref, pixels):
             subprocess.run(["tar", "-xf", "-", "-C", str(work)], stdin=src.stdout, check=True)
             if src.wait():
                 raise RuntimeError("git archive failed")
+    # Keep both routes from one revision. Single-stage historical checkouts only
+    # need the window tree; newer embed-player.sh also packages the sibling.
+    if "fullbody-vtuber/player/" in (work / "ios-player/embed-player.sh").read_text():
+        sibling = work.parent / "fullbody-vtuber"
+        sibling.mkdir()
+        if ref == "working":
+            shutil.copytree(WINDOW.parent / "fullbody-vtuber/player", sibling / "player")
+        else:
+            with subprocess.Popen(
+                ["git", "archive", ref + ":development-paths/fullbody-vtuber", "player"],
+                cwd=WINDOW.parents[1], stdout=subprocess.PIPE,
+            ) as src:
+                subprocess.run(["tar", "-xf", "-", "-C", str(sibling)], stdin=src.stdout, check=True)
+                if src.wait():
+                    raise RuntimeError("git archive of fullbody-vtuber failed")
     js = work / "skeletal-player/player.mjs"
     sources = {
         p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in (work / "skeletal-player").glob("*.mjs")
@@ -105,6 +120,8 @@ def stage(work, ref, pixels):
 
 
 def prepare(source, ref, mode, device, build_log):
+    source = source / "window-animation"
+    source.mkdir()
     sources = stage(source, ref, mode == "pixels")
     build = [
         "xcodebuild",

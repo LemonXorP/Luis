@@ -1,5 +1,7 @@
 # 趴窗角色的 2.5D 动画管线
 
+杏栗的视线按头顶及左右脸三处压姿分配。同一侧换方向揉时，上身跟随幅度会变，视线目标保持相同。复审核对了这条控制链、换模式时的补间，以及单双眼可观测性。[技术细节与冻结门限复算](skeletal-player/benchmark/vtuber/review.md) · [眼部实帧](skeletal-player/benchmark/vtuber/switch-eyes.png) · [两舞台 iOS 复测](ios-player/diagnostics/vtuber/review-run/README.md)
+
 参考图进入制作工单，动画师或模型按工位交件。角色被按住时在本地连续变形，听到用户开口或设备晃动时从触达前的画面接一段短片。蓝发角色提供两个实际编码的短片，栗发角色杏栗提供可独立检查的 18 层触摸资产。六个模型位置均为 `null`。
 
 [试摸角色并看触区](https://doyoulikelin-wq.github.io/Luis/development-paths/window-animation/demo.html) · [在同一画布试晃动与语音续片](https://doyoulikelin-wq.github.io/Luis/development-paths/window-animation/continuation.html) · [示例角色清单](example/character.json) · [模型工位定义与原始出处](models.json)

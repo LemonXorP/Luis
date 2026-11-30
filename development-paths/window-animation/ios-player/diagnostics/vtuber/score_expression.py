@@ -19,7 +19,7 @@ from paired_analysis import rgb_movie, scoreboard
 from expression_gate import ExpressionMetrics, POLICY
 
 
-def score(folder, trace, name, neutral, limits):
+def score(folder, trace, name, neutral, limits, observer=ExpressionMetrics, use_skull=True):
     report = json.loads((folder / (name + '.json')).read_bytes())
     index = json.loads((folder / (name + '-observed.json')).read_bytes())
     movie = folder / index['file']
@@ -46,12 +46,13 @@ def score(folder, trace, name, neutral, limits):
         ticks = np.floor(pts[src] * 30 / 1000 + .5 + 1.e-9).astype(int)
         grid = np.arange(ticks[0], ticks[-1]+1)
         selected = src[np.searchsorted(ticks, grid, side='right') - 1]
-        meter = ExpressionMetrics(neutral)
+        meter = observer(neutral)
         rows = []
         for tick, i in zip(grid, selected):
             rgb = neutral.copy()
             rgb[15:430,24:561] = images[positions[i]]
-            rows.append(meter.push(1000*tick/30, rgb, paints[ids[i]]['skull']))
+            skull = paints[ids[i]]['skull'] if use_skull else None
+            rows.append(meter.push(1000*tick/30, rgb, skull))
         out[zone] = scoreboard(rows, limits, 30)
         if len(rows) != s['videoOn30HzGrid']['groups']['combined']['frameCount']:
             raise ValueError('Camera-grid windows differ')
