@@ -41,7 +41,7 @@ try {
   const sha256=bytes=>createHash('sha256').update(bytes).digest('hex');
   const sourceSha256=values['ui-only']?null:sha256(await readFile(source));
   const codeSha256={};
-  const production=['rig.mjs','body-rig.mjs','renderer.mjs','body-renderer.mjs','gesture.mjs','motion-response.mjs','expression.mjs','player.mjs','player.css','index.html'];
+  const production=['rig.mjs','body-rig.mjs','renderer.mjs','gpu-renderer.mjs','body-renderer.mjs','gesture.mjs','motion-response.mjs','expression.mjs','player.mjs','player.css','index.html'];
   production.push(...(await readdir(new URL('../',import.meta.url))).filter(name=>name.startsWith('hair-') && name.endsWith('.mjs')).sort());
   for (const file of [...production.map(name=>'../'+name),'./trace.mjs','../../motion-benchmark/trace.mjs','../../touch.mjs']) {
     codeSha256[file]=sha256(await readFile(new URL(file,import.meta.url)));

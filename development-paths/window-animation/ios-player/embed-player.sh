@@ -8,7 +8,7 @@ mkdir -p "$target_dir"
   --include='/skeletal-player/' --include='/skeletal-player/index.html' \
   --include='/skeletal-player/player.css' --include='/skeletal-player/player.mjs' \
   --include='/skeletal-player/gesture.mjs' --include='/skeletal-player/motion-response.mjs' \
-  --include='/skeletal-player/renderer.mjs' --include='/skeletal-player/rig.mjs' \
+  --include='/skeletal-player/gpu-renderer.mjs' --include='/skeletal-player/renderer.mjs' --include='/skeletal-player/rig.mjs' \
   --include='/skeletal-player/body-rig.mjs' --include='/skeletal-player/body-renderer.mjs' \
   --include='/skeletal-player/expression.mjs' --include='/skeletal-player/hair-motion.mjs' \
   --include='/skeletal-player/reaction-comparison.mp4' --include='/skeletal-player/reaction-poster.jpg' \

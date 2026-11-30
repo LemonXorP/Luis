@@ -1,0 +1,95 @@
+--- a/skeletal-player/player.mjs
++++ b/skeletal-player/player.mjs
+@@ -55,7 +55,7 @@
+       }
+     },{capture:true,passive:true});
+   }
+-  return function record({now, start, drawStart, drawEnd, changed, frame, view, pose, zone, character}) {
++  return function record({sampleSource,now, start, drawStart, drawEnd, changed, frame, view, pose, zone, character}) {
+     if(flushing)return;
+     const id=frames.length+1;
+     const beforeCapture = performance.now();
+@@ -69,7 +69,7 @@
+     }
+     const afterCapture = performance.now();
+     mark(id);
+-    frames.push({id,sourceId,rafMs:now,startMs:start,drawStartMs:drawStart,drawEndMs:drawEnd,
++    frames.push({id,sourceId,sampleSource,rafMs:now,startMs:start,drawStartMs:drawStart,drawEndMs:drawEnd,
+       phase:frame.phase,zone:zone||null,changed,view,offsets:frame.offsets,dynamics:frame.dynamics,
+       pointer:frame.pointer??null, skull:pose.byId.get('skull').skin,
+       captureMs:afterCapture-beforeCapture,endMs:performance.now(),
+@@ -219,14 +219,44 @@
+     return clip === 'full' ? durationMs * zones.length : durationMs;
+   }
+   let lastPoseKey, lastBonePoseKey, releaseZone;
++  let rescueTimer=0, firstContactAt=-Infinity, lastSubmittedAt=-Infinity, lastSample=-Infinity;
++  let sampleSource='raf';
++  function cancelRescue(){
++    if(rescueTimer) clearTimeout(rescueTimer);
++    rescueTimer=0; firstContactAt=-Infinity;
++  }
++  function armRescue(){
++    if(rescueTimer || !touch.contact || mode!=='manual' || document.hidden) return;
++    const expires=firstContactAt+90;
++    const due=Math.max(firstContactAt+17,lastSubmittedAt+17);
++    if(due>=expires) return;
++    rescueTimer=setTimeout(()=>{
++      rescueTimer=0;
++      const at=performance.now();
++      if(at>=expires || !touch.contact || mode!=='manual' || document.hidden) return;
++      if(at-lastSubmittedAt>=16 && at>lastSample){
++        if(queued) cancelAnimationFrame(queued);
++        queued=0; sampleSource='timer';
++        paint(at);
++        sampleSource='raf';
++      }
++      armRescue();
++    },Math.max(1,Math.ceil(due-performance.now())));
++  }
+   function schedule() {
+-    if (!queued) queued = requestAnimationFrame(paint);
++    if (!queued) queued=requestAnimationFrame(stamp=>{
++      queued=0;
++      if(stamp<=lastSample){schedule();return;}
++      sampleSource='raf';paint(stamp);
++    });
++    armRescue();
+   }
+
+   window.traceRendererInfo={backend:renderer.backend??"canvas2d",warmupMs:renderer.warmupMs??0,fallbackReason:renderer.fallbackReason??null};
+   const traceRecord=createFrameTrace(false);
+   function paint(now) {
+     const traceStart=performance.now();
++    lastSubmittedAt=traceStart; lastSample=now;
+     queued = 0;
+     let frame;
+     if (mode === 'manual') {
+@@ -286,7 +316,7 @@
+     timeline.style.setProperty('--played', (100 * position) / length() + '%');
+     timeline.setAttribute('aria-valuetext', (position / 1000).toFixed(2) + ' 秒');
+     time.value = (position / 1000).toFixed(2);
+-    traceRecord({now,start:traceStart,drawStart:traceDrawStart,drawEnd:traceDrawEnd,changed:traceChanged,frame,view,zone,character,pose:lastBonePose});
++    traceRecord({sampleSource,now,start:traceStart,drawStart:traceDrawStart,drawEnd:traceDrawEnd,changed:traceChanged,frame,view,zone,character,pose:lastBonePose});
+     if (mode === 'playing' || (mode === 'manual' && frame.transitioning)) schedule();
+   }
+   // Mouse/touch input always owns the stage immediately. Transition from the
+@@ -296,6 +326,7 @@
+       if (mode !== 'manual' && lastFrame) touch.adopt(lastFrame);
+       traceDispatch.push({type:"down",id,x,y,tMs:now});
+       const accepted = touch.down(id, x, y, art.getBoundingClientRect(), now);
++      if(accepted){cancelRescue();firstContactAt=now;}
+       if (accepted && mode !== 'manual') {
+         mode = 'manual';
+         position = 0;
+@@ -303,9 +334,9 @@
+       return accepted;
+     },
+     move: (id,x,y,at) => {traceDispatch.push({type:"move",id,x,y,tMs:at??performance.now()});return touch.move(id,x,y,at);},
+-    up: (id,at,...rest) => {traceDispatch.push({type:"up",id,tMs:at,rest});return touch.up(id,at,...rest);},
++    up: (id,at,...rest) => {traceDispatch.push({type:"up",id,tMs:at,rest});cancelRescue();return touch.up(id,at,...rest);},
+     reset: () => {
+-      touch.reset();
++      cancelRescue();touch.reset();
+     },
+   };
+   let unbind = bindWindowTouch(stage, stageModel, schedule);

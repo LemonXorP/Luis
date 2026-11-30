@@ -2,6 +2,8 @@
 
 [打开播放器](https://doyoulikelin-wq.github.io/Luis/development-paths/window-animation/skeletal-player/) · [当前测量结果](results.json)
 
+iOS 专项验收覆盖画布、带编号的模拟器实录和 30 Hz 成片三个阶段，同一数值门限用于复测。[前后视频](https://doyoulikelin-wq.github.io/Luis/development-paths/window-animation/ios-player/diagnostics/) · [完整数据和计算方法](../../ios-player/diagnostics/README.md)
+
 ## 怎样从最终画面发现外形跳变和脸型崩坏
 
 每次采样都保留原屏幕上的相邻帧差。跟踪屏幕中的角色外轮廓，并把随头移动的脸部裁剪框映射回母版坐标，测量两侧下颌、下巴和眼距。用相邻采样间的速度和加速度查突跳，用相对静息形状的偏差及短窗均值查持续压窄与渐进漂移。正常揉脸轨迹用来定阈值，再在留出轨迹上分别测试故障检出和误报。追踪失效的帧标为待复核。[逐帧矩阵与超限位置](https://doyoulikelin-wq.github.io/Luis/development-paths/window-animation/skeletal-player/benchmark/temporal/index.html) · [测量定义与复跑](temporal/README.md) · [校准与留出集报告](temporal/results/report.json) · [iOS 模拟器录屏的独立复测记录](temporal/results/ios-replay.json) · [对应的分层与面部骨骼工艺](../rigging-workflow.md)

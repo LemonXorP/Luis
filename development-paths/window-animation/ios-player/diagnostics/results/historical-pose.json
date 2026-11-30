@@ -1,0 +1,378 @@
+{
+  "sourceSha256": "59e7449645d60f872cccbadd1717064cdcc3ab4cb292dead222ce054bb9e72ef",
+  "restFrame": 166,
+  "renderer": "ed7ac8a55c2d3bd70812b41b58ebb44be66d012f",
+  "regionsXYXY": {
+    "rigid": [
+      [
+        208,
+        268,
+        246,
+        297
+      ],
+      [
+        332,
+        268,
+        370,
+        297
+      ],
+      [
+        394,
+        157,
+        434,
+        203
+      ]
+    ],
+    "jaw": [
+      [
+        183,
+        350,
+        391,
+        398
+      ]
+    ]
+  },
+  "fits": {
+    "left": [
+      {
+        "rawFrame": 204,
+        "pts": 34.028333,
+        "regions": {
+          "rigid": {
+            "closestMs": 0,
+            "within015RgbMs": [
+              0,
+              11
+            ],
+            "mae255": 0.485,
+            "neutralMae255": 0.485
+          },
+          "jaw": {
+            "closestMs": 0,
+            "within015RgbMs": [
+              0,
+              16
+            ],
+            "mae255": 0.31,
+            "neutralMae255": 0.31
+          }
+        }
+      },
+      {
+        "rawFrame": 205,
+        "pts": 34.753333,
+        "regions": {
+          "rigid": {
+            "closestMs": 0,
+            "within015RgbMs": [
+              0,
+              11
+            ],
+            "mae255": 0.483,
+            "neutralMae255": 0.483
+          },
+          "jaw": {
+            "closestMs": 0,
+            "within015RgbMs": [
+              0,
+              16
+            ],
+            "mae255": 0.314,
+            "neutralMae255": 0.314
+          }
+        }
+      },
+      {
+        "rawFrame": 206,
+        "pts": 34.821667,
+        "regions": {
+          "rigid": {
+            "closestMs": 0,
+            "within015RgbMs": [
+              0,
+              11
+            ],
+            "mae255": 0.481,
+            "neutralMae255": 0.481
+          },
+          "jaw": {
+            "closestMs": 4,
+            "within015RgbMs": [
+              0,
+              16
+            ],
+            "mae255": 0.313,
+            "neutralMae255": 0.313
+          }
+        }
+      },
+      {
+        "rawFrame": 207,
+        "pts": 34.836667,
+        "regions": {
+          "rigid": {
+            "closestMs": 0,
+            "within015RgbMs": [
+              0,
+              11
+            ],
+            "mae255": 0.48,
+            "neutralMae255": 0.48
+          },
+          "jaw": {
+            "closestMs": 4,
+            "within015RgbMs": [
+              0,
+              16
+            ],
+            "mae255": 0.313,
+            "neutralMae255": 0.313
+          }
+        }
+      },
+      {
+        "rawFrame": 208,
+        "pts": 34.863333,
+        "regions": {
+          "rigid": {
+            "closestMs": 80,
+            "within015RgbMs": [
+              78,
+              82
+            ],
+            "mae255": 2.969,
+            "neutralMae255": 24.452
+          },
+          "jaw": {
+            "closestMs": 75,
+            "within015RgbMs": [
+              71,
+              80
+            ],
+            "mae255": 1.083,
+            "neutralMae255": 6.944
+          }
+        }
+      },
+      {
+        "rawFrame": 209,
+        "pts": 34.88,
+        "regions": {
+          "rigid": {
+            "closestMs": 111,
+            "within015RgbMs": [
+              100,
+              150
+            ],
+            "mae255": 3.266,
+            "neutralMae255": 28.643
+          },
+          "jaw": {
+            "closestMs": 92,
+            "within015RgbMs": [
+              84,
+              150
+            ],
+            "mae255": 1.204,
+            "neutralMae255": 8.232
+          }
+        }
+      }
+    ],
+    "right": [
+      {
+        "rawFrame": 238,
+        "pts": 36.215,
+        "regions": {
+          "rigid": {
+            "closestMs": 0,
+            "within015RgbMs": [
+              0,
+              11
+            ],
+            "mae255": 0.481,
+            "neutralMae255": 0.481
+          },
+          "jaw": {
+            "closestMs": 0,
+            "within015RgbMs": [
+              0,
+              16
+            ],
+            "mae255": 0.314,
+            "neutralMae255": 0.314
+          }
+        }
+      },
+      {
+        "rawFrame": 239,
+        "pts": 39.873333,
+        "regions": {
+          "rigid": {
+            "closestMs": 0,
+            "within015RgbMs": [
+              0,
+              11
+            ],
+            "mae255": 0.482,
+            "neutralMae255": 0.482
+          },
+          "jaw": {
+            "closestMs": 0,
+            "within015RgbMs": [
+              0,
+              16
+            ],
+            "mae255": 0.312,
+            "neutralMae255": 0.312
+          }
+        }
+      },
+      {
+        "rawFrame": 240,
+        "pts": 39.88,
+        "regions": {
+          "rigid": {
+            "closestMs": 0,
+            "within015RgbMs": [
+              0,
+              11
+            ],
+            "mae255": 0.481,
+            "neutralMae255": 0.481
+          },
+          "jaw": {
+            "closestMs": 0,
+            "within015RgbMs": [
+              0,
+              16
+            ],
+            "mae255": 0.31,
+            "neutralMae255": 0.31
+          }
+        }
+      },
+      {
+        "rawFrame": 241,
+        "pts": 39.93,
+        "regions": {
+          "rigid": {
+            "closestMs": 47,
+            "within015RgbMs": [
+              46,
+              48
+            ],
+            "mae255": 1.695,
+            "neutralMae255": 11.348
+          },
+          "jaw": {
+            "closestMs": 47,
+            "within015RgbMs": [
+              45,
+              50
+            ],
+            "mae255": 0.664,
+            "neutralMae255": 3.405
+          }
+        }
+      },
+      {
+        "rawFrame": 242,
+        "pts": 39.946667,
+        "regions": {
+          "rigid": {
+            "closestMs": 63,
+            "within015RgbMs": [
+              62,
+              64
+            ],
+            "mae255": 2.394,
+            "neutralMae255": 18.9
+          },
+          "jaw": {
+            "closestMs": 62,
+            "within015RgbMs": [
+              60,
+              66
+            ],
+            "mae255": 0.92,
+            "neutralMae255": 5.606
+          }
+        }
+      },
+      {
+        "rawFrame": 243,
+        "pts": 39.963333,
+        "regions": {
+          "rigid": {
+            "closestMs": 78,
+            "within015RgbMs": [
+              76,
+              79
+            ],
+            "mae255": 2.619,
+            "neutralMae255": 24.047
+          },
+          "jaw": {
+            "closestMs": 76,
+            "within015RgbMs": [
+              73,
+              80
+            ],
+            "mae255": 1.039,
+            "neutralMae255": 7.242
+          }
+        }
+      },
+      {
+        "rawFrame": 244,
+        "pts": 39.98,
+        "regions": {
+          "rigid": {
+            "closestMs": 89,
+            "within015RgbMs": [
+              86,
+              93
+            ],
+            "mae255": 2.728,
+            "neutralMae255": 26.571
+          },
+          "jaw": {
+            "closestMs": 86,
+            "within015RgbMs": [
+              81,
+              94
+            ],
+            "mae255": 1.121,
+            "neutralMae255": 8.101
+          }
+        }
+      },
+      {
+        "rawFrame": 245,
+        "pts": 39.996667,
+        "regions": {
+          "rigid": {
+            "closestMs": 90,
+            "within015RgbMs": [
+              87,
+              96
+            ],
+            "mae255": 2.761,
+            "neutralMae255": 26.821
+          },
+          "jaw": {
+            "closestMs": 87,
+            "within015RgbMs": [
+              82,
+              97
+            ],
+            "mae255": 1.125,
+            "neutralMae255": 8.18
+          }
+        }
+      }
+    ]
+  },
+  "method": "Each raw image is compared with a static-press template every 1 ms (0\u2013150 ms) from the archived CPU renderer. Subtract the neutral image in each domain; blur sigma=1 design pixel and sample every other pixel before L1 fitting. Separate eye/clip and lower jaw fits. Times are inferred response phases, not measured application clocks. The near-optimum interval is a sensitivity band, not a confidence interval."
+}

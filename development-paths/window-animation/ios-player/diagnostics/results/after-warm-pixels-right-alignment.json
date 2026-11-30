@@ -1,0 +1,86 @@
+{
+  "run": "after-warm-pixels",
+  "zone": "right",
+  "displaySeriesPeakMs": 19900.0,
+  "displaySeriesPeakFeature": "face_contour_accel_iod_s2",
+  "benchmarkGridHz": 30,
+  "selectedNativeFrameTriplet": [
+    299,
+    302,
+    303
+  ],
+  "designCropXYXY": [
+    152,
+    229,
+    422,
+    402
+  ],
+  "recordingSha256": "74784f673951eda1172cf83ee091601aa0fb4695795cc3260a8d27ba1b193b8e",
+  "traceSha256": "eab8163ad36ad6564f29828701b1590ec9df6ffe42a9708cc9bd0a4b715e5d44",
+  "frames": [
+    {
+      "id": 110,
+      "rawPngSha256": "c0229fa9b94ba23e8e24c53fc182cb92ceda3fb8e9edead3b51f74f0b8f7d07f",
+      "paintRafMs": 8121,
+      "sourceId": 110,
+      "nativeFrame": 298,
+      "ptsMs": 19825.0
+    },
+    {
+      "id": 111,
+      "rawPngSha256": "3a66efe1fc2ab78ad1cf0f0d34ca1158772d9946a71f235d7cb82ad279e78dfd",
+      "paintRafMs": 8142,
+      "sourceId": 111,
+      "nativeFrame": 299,
+      "ptsMs": 19836.667
+    },
+    {
+      "id": 112,
+      "rawPngSha256": "24bfaf71c1fcf996ec0993cb2bcf7f7f09ba3190a838492b7a75013455473157",
+      "paintRafMs": 8159,
+      "sourceId": 112,
+      "nativeFrame": 300,
+      "ptsMs": 19853.333
+    },
+    {
+      "id": 113,
+      "rawPngSha256": "d442765f23f6a232de899ffa008b0932f673f9aacf63b6a79d4861c8637e237c",
+      "paintRafMs": 8174,
+      "sourceId": 113,
+      "nativeFrame": null,
+      "ptsMs": null
+    },
+    {
+      "id": 114,
+      "rawPngSha256": "3e4d94a75061c248ee28ded13ab255eee6d3d7dd535756ad383963a7bc58ed17",
+      "paintRafMs": 8186,
+      "sourceId": 114,
+      "nativeFrame": 301,
+      "ptsMs": 19871.667
+    },
+    {
+      "id": 115,
+      "rawPngSha256": "5064ab8fdf95b3721ed6e2c3493b88eb4054a8fd7823507876a16658deef5020",
+      "paintRafMs": 8199,
+      "sourceId": 115,
+      "nativeFrame": 302,
+      "ptsMs": 19881.667
+    },
+    {
+      "id": 116,
+      "rawPngSha256": "7b62d1e938f8b84493a161d504f0581f44d36eee96d6661a5161759e221877e1",
+      "paintRafMs": 8215,
+      "sourceId": 116,
+      "nativeFrame": 303,
+      "ptsMs": 19903.333
+    },
+    {
+      "id": 117,
+      "rawPngSha256": "cb82d4718a622f80aaa6a972127abeccc7080102385e272b828b52c713e35247",
+      "paintRafMs": 8232,
+      "sourceId": 117,
+      "nativeFrame": 304,
+      "ptsMs": 19923.333
+    }
+  ]
+}

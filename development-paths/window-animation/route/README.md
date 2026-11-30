@@ -23,6 +23,8 @@ flowchart TD
     V --> P
 ```
 
+第 04C、05 步可从系统触摸一直追到可见画面。播放器实测保留原始画布、系统录屏 PTS、来源帧号和故障出现的环节；动作速率统计包括开始滑动后的等待。[原生实录前后对照](https://doyoulikelin-wq.github.io/Luis/development-paths/window-animation/ios-player/diagnostics/) · [归因与逐帧数据](../ios-player/diagnostics/README.md)
+
 ## 第 05 步的连续动作回放
 
 沿 03 → 04C → 05 复做时，先为脸和头发各自补完移动后会露出的区域，复合静息图，再绑定面颊、发束与头颈。测外形时保留屏幕坐标，测脸型时扣除头部运动，按母版眼距归一化。这样能沿同一条时间轴追查发顶突然错位、下颌持续变窄或下巴缓慢走样的起点。浏览器报告使用预留的手势轨迹；iOS 的录屏复测单独记录。[分图层和面部绑定](../skeletal-player/rigging-workflow.md) · [交互式时序矩阵](https://doyoulikelin-wq.github.io/Luis/development-paths/window-animation/skeletal-player/benchmark/temporal/index.html) · [定义与复现](../skeletal-player/benchmark/temporal/README.md) · [浏览器报告](../skeletal-player/benchmark/temporal/results/report.json) · [iOS 回放](../skeletal-player/benchmark/temporal/results/ios-replay.json)

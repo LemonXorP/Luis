@@ -4,6 +4,8 @@
 
 模拟器录屏中可以同时观察鬓发怎样滑过脸颊、手背怎样承力，以及贴在窗沿的指腹。画面来自原生 App 的触摸测试。[播放 App 实际操作](demo.mp4)
 
+当前生产后端优先使用 WebGL 2 做逐像素蒙皮与重采样，就绪前预热真实绘制链，再显示静息图，保留 Canvas 2D 回退。旧版实录的三帧告警已对回原始时间戳。新实验提供同次原生触摸的无损画布、系统录屏和独立帧率测量。[短拖与慢拖的原速前后对照](https://doyoulikelin-wq.github.io/Luis/development-paths/window-animation/ios-player/diagnostics/) · [逐帧归因与复现](diagnostics/README.md)
+
 ## Xcode 入口
 
 打开 `ApricotWindow.xcodeproj`，选择共享 scheme `ApricotWindow`。部署目标为 iOS 16.4 及以上，App Bundle ID 是 `lin.lamd.ApricotWindow`。仓库中自带 Xcode 工程，构建时只用 Xcode、系统 rsync 和仓库中的静态资源。

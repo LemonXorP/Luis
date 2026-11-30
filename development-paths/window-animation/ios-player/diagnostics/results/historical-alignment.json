@@ -1,0 +1,7012 @@
+{
+  "schema": "luis.ios-historical-frame-alignment.v1",
+  "nativeSha256": "59e7449645d60f872cccbadd1717064cdcc3ab4cb292dead222ce054bb9e72ef",
+  "demoSha256": "7daa5b699ca3ef55167eb2c8fe69d54cd5aa68f19013b99324f6b8c427a08cf1",
+  "reconstructedDemoSha256": "7daa5b699ca3ef55167eb2c8fe69d54cd5aa68f19013b99324f6b8c427a08cf1",
+  "byteExactReconstruction": true,
+  "ffmpeg": "ffmpeg version 7.1.1 Copyright (c) 2000-2025 the FFmpeg developers",
+  "framesAreZeroBased": true,
+  "accelField": "face_contour_accel_iod_s2",
+  "frozen30HzLimit": 11.97253083,
+  "scope": "Native means decoded simctl VFR source, before 30 Hz sampling and a second H.264 encode. The same 720-wide spatial downsampling and design crop are used at all three stages. No original application-draw trace exists for this historical run. Native-PTS ratios against the 30 Hz limit are transfer diagnostics.",
+  "zones": {
+    "head": {
+      "demoFrames": 69,
+      "nativeFramesInSpannedRange": 38,
+      "distinctNativeFramesUsed": 24,
+      "duplicatedSourceSelections": 45,
+      "nativeFramesOmitted": 14
+    },
+    "left": {
+      "demoFrames": 71,
+      "nativeFramesInSpannedRange": 35,
+      "distinctNativeFramesUsed": 20,
+      "duplicatedSourceSelections": 51,
+      "nativeFramesOmitted": 15
+    },
+    "right": {
+      "demoFrames": 71,
+      "nativeFramesInSpannedRange": 37,
+      "distinctNativeFramesUsed": 22,
+      "duplicatedSourceSelections": 49,
+      "nativeFramesOmitted": 15
+    }
+  },
+  "alarms": [
+    {
+      "demoFrame": 83,
+      "precedingThree": [
+        {
+          "demoFrame": 81,
+          "zone": "left",
+          "demoPtsMs": 2700.0,
+          "rawFrame": 205,
+          "rawPtsMs": 34753.333,
+          "nextRawPtsMs": 34821.667,
+          "sourceRepeat": true,
+          "native": {
+            "accelIodPerS2": 0.0,
+            "ratioTo30HzLimit": 0.0,
+            "chinErrorIod": 0.001186,
+            "faceValid": true,
+            "silhouetteValid": true
+          },
+          "on30HzGridBeforeEncode": {
+            "accelIodPerS2": 0.04453,
+            "ratioTo30HzLimit": 0.00372,
+            "chinErrorIod": 0.001186,
+            "faceValid": true,
+            "silhouetteValid": true
+          },
+          "compressedDemo": {
+            "accelIodPerS2": 0.023055,
+            "ratioTo30HzLimit": 0.00193,
+            "chinErrorIod": 0.001194,
+            "faceValid": true,
+            "silhouetteValid": true
+          },
+          "prePostCropRgbMeanAbs": 0.624
+        },
+        {
+          "demoFrame": 82,
+          "zone": "left",
+          "demoPtsMs": 2733.333,
+          "rawFrame": 207,
+          "rawPtsMs": 34836.667,
+          "nextRawPtsMs": 34863.333,
+          "sourceRepeat": false,
+          "native": {
+            "accelIodPerS2": 0.045308,
+            "ratioTo30HzLimit": 0.00378,
+            "chinErrorIod": 0.001184,
+            "faceValid": true,
+            "silhouetteValid": true
+          },
+          "on30HzGridBeforeEncode": {
+            "accelIodPerS2": 0.046997,
+            "ratioTo30HzLimit": 0.00393,
+            "chinErrorIod": 0.001184,
+            "faceValid": true,
+            "silhouetteValid": true
+          },
+          "compressedDemo": {
+            "accelIodPerS2": 1e-05,
+            "ratioTo30HzLimit": 0.0,
+            "chinErrorIod": 0.001194,
+            "faceValid": true,
+            "silhouetteValid": true
+          },
+          "prePostCropRgbMeanAbs": 0.63
+        },
+        {
+          "demoFrame": 83,
+          "zone": "left",
+          "demoPtsMs": 2766.667,
+          "rawFrame": 209,
+          "rawPtsMs": 34880.0,
+          "nextRawPtsMs": 35315.0,
+          "sourceRepeat": false,
+          "native": {
+            "accelIodPerS2": 26.638703,
+            "ratioTo30HzLimit": 2.22499,
+            "chinErrorIod": 0.005588,
+            "faceValid": true,
+            "silhouetteValid": true
+          },
+          "on30HzGridBeforeEncode": {
+            "accelIodPerS2": 13.668751,
+            "ratioTo30HzLimit": 1.14168,
+            "chinErrorIod": 0.005588,
+            "faceValid": true,
+            "silhouetteValid": true
+          },
+          "compressedDemo": {
+            "accelIodPerS2": 13.516866,
+            "ratioTo30HzLimit": 1.12899,
+            "chinErrorIod": 0.005208,
+            "faceValid": true,
+            "silhouetteValid": true
+          },
+          "prePostCropRgbMeanAbs": 0.6337
+        }
+      ],
+      "nativeSequence": [
+        {
+          "id": 205,
+          "ptsMs": 34753.333,
+          "deltaMs": 725.0,
+          "feature": {
+            "accelIodPerS2": 0.0,
+            "ratioTo30HzLimit": 0.0,
+            "chinErrorIod": 0.001186,
+            "faceValid": true,
+            "silhouetteValid": true
+          }
+        },
+        {
+          "id": 206,
+          "ptsMs": 34821.667,
+          "deltaMs": 68.333,
+          "feature": {
+            "accelIodPerS2": 0.001955,
+            "ratioTo30HzLimit": 0.00016,
+            "chinErrorIod": 0.001192,
+            "faceValid": true,
+            "silhouetteValid": true
+          }
+        },
+        {
+          "id": 207,
+          "ptsMs": 34836.667,
+          "deltaMs": 15.0,
+          "feature": {
+            "accelIodPerS2": 0.045308,
+            "ratioTo30HzLimit": 0.00378,
+            "chinErrorIod": 0.001184,
+            "faceValid": true,
+            "silhouetteValid": true
+          }
+        },
+        {
+          "id": 208,
+          "ptsMs": 34863.333,
+          "deltaMs": 26.667,
+          "feature": {
+            "accelIodPerS2": 27.48934,
+            "ratioTo30HzLimit": 2.29603,
+            "chinErrorIod": 0.005301,
+            "faceValid": true,
+            "silhouetteValid": true
+          }
+        },
+        {
+          "id": 209,
+          "ptsMs": 34880.0,
+          "deltaMs": 16.667,
+          "feature": {
+            "accelIodPerS2": 26.638703,
+            "ratioTo30HzLimit": 2.22499,
+            "chinErrorIod": 0.005588,
+            "faceValid": true,
+            "silhouetteValid": true
+          }
+        }
+      ]
+    },
+    {
+      "demoFrame": 84,
+      "precedingThree": [
+        {
+          "demoFrame": 82,
+          "zone": "left",
+          "demoPtsMs": 2733.333,
+          "rawFrame": 207,
+          "rawPtsMs": 34836.667,
+          "nextRawPtsMs": 34863.333,
+          "sourceRepeat": false,
+          "native": {
+            "accelIodPerS2": 0.045308,
+            "ratioTo30HzLimit": 0.00378,
+            "chinErrorIod": 0.001184,
+            "faceValid": true,
+            "silhouetteValid": true
+          },
+          "on30HzGridBeforeEncode": {
+            "accelIodPerS2": 0.046997,
+            "ratioTo30HzLimit": 0.00393,
+            "chinErrorIod": 0.001184,
+            "faceValid": true,
+            "silhouetteValid": true
+          },
+          "compressedDemo": {
+            "accelIodPerS2": 1e-05,
+            "ratioTo30HzLimit": 0.0,
+            "chinErrorIod": 0.001194,
+            "faceValid": true,
+            "silhouetteValid": true
+          },
+          "prePostCropRgbMeanAbs": 0.63
+        },
+        {
+          "demoFrame": 83,
+          "zone": "left",
+          "demoPtsMs": 2766.667,
+          "rawFrame": 209,
+          "rawPtsMs": 34880.0,
+          "nextRawPtsMs": 35315.0,
+          "sourceRepeat": false,
+          "native": {
+            "accelIodPerS2": 26.638703,
+            "ratioTo30HzLimit": 2.22499,
+            "chinErrorIod": 0.005588,
+            "faceValid": true,
+            "silhouetteValid": true
+          },
+          "on30HzGridBeforeEncode": {
+            "accelIodPerS2": 13.668751,
+            "ratioTo30HzLimit": 1.14168,
+            "chinErrorIod": 0.005588,
+            "faceValid": true,
+            "silhouetteValid": true
+          },
+          "compressedDemo": {
+            "accelIodPerS2": 13.516866,
+            "ratioTo30HzLimit": 1.12899,
+            "chinErrorIod": 0.005208,
+            "faceValid": true,
+            "silhouetteValid": true
+          },
+          "prePostCropRgbMeanAbs": 0.6337
+        },
+        {
+          "demoFrame": 84,
+          "zone": "left",
+          "demoPtsMs": 2800.0,
+          "rawFrame": 209,
+          "rawPtsMs": 34880.0,
+          "nextRawPtsMs": 35315.0,
+          "sourceRepeat": true,
+          "native": {
+            "accelIodPerS2": 26.638703,
+            "ratioTo30HzLimit": 2.22499,
+            "chinErrorIod": 0.005588,
+            "faceValid": true,
+            "silhouetteValid": true
+          },
+          "on30HzGridBeforeEncode": {
+            "accelIodPerS2": 13.661244,
+            "ratioTo30HzLimit": 1.14105,
+            "chinErrorIod": 0.005588,
+            "faceValid": true,
+            "silhouetteValid": true
+          },
+          "compressedDemo": {
+            "accelIodPerS2": 13.516869,
+            "ratioTo30HzLimit": 1.12899,
+            "chinErrorIod": 0.005208,
+            "faceValid": true,
+            "silhouetteValid": true
+          },
+          "prePostCropRgbMeanAbs": 0.6327
+        }
+      ],
+      "nativeSequence": [
+        {
+          "id": 207,
+          "ptsMs": 34836.667,
+          "deltaMs": 15.0,
+          "feature": {
+            "accelIodPerS2": 0.045308,
+            "ratioTo30HzLimit": 0.00378,
+            "chinErrorIod": 0.001184,
+            "faceValid": true,
+            "silhouetteValid": true
+          }
+        },
+        {
+          "id": 208,
+          "ptsMs": 34863.333,
+          "deltaMs": 26.667,
+          "feature": {
+            "accelIodPerS2": 27.48934,
+            "ratioTo30HzLimit": 2.29603,
+            "chinErrorIod": 0.005301,
+            "faceValid": true,
+            "silhouetteValid": true
+          }
+        },
+        {
+          "id": 209,
+          "ptsMs": 34880.0,
+          "deltaMs": 16.667,
+          "feature": {
+            "accelIodPerS2": 26.638703,
+            "ratioTo30HzLimit": 2.22499,
+            "chinErrorIod": 0.005588,
+            "faceValid": true,
+            "silhouetteValid": true
+          }
+        }
+      ]
+    },
+    {
+      "demoFrame": 153,
+      "precedingThree": [
+        {
+          "demoFrame": 151,
+          "zone": "right",
+          "demoPtsMs": 5033.333,
+          "rawFrame": 240,
+          "rawPtsMs": 39880.0,
+          "nextRawPtsMs": 39930.0,
+          "sourceRepeat": false,
+          "native": {
+            "accelIodPerS2": 0.001723,
+            "ratioTo30HzLimit": 0.00014,
+            "chinErrorIod": 0.001196,
+            "faceValid": true,
+            "silhouetteValid": true
+          },
+          "on30HzGridBeforeEncode": {
+            "accelIodPerS2": 0.000637,
+            "ratioTo30HzLimit": 5e-05,
+            "chinErrorIod": 0.001196,
+            "faceValid": true,
+            "silhouetteValid": true
+          },
+          "compressedDemo": {
+            "accelIodPerS2": 7e-06,
+            "ratioTo30HzLimit": 0.0,
+            "chinErrorIod": 0.001325,
+            "faceValid": true,
+            "silhouetteValid": true
+          },
+          "prePostCropRgbMeanAbs": 0.6222
+        },
+        {
+          "demoFrame": 152,
+          "zone": "right",
+          "demoPtsMs": 5066.667,
+          "rawFrame": 240,
+          "rawPtsMs": 39880.0,
+          "nextRawPtsMs": 39930.0,
+          "sourceRepeat": true,
+          "native": {
+            "accelIodPerS2": 0.001723,
+            "ratioTo30HzLimit": 0.00014,
+            "chinErrorIod": 0.001196,
+            "faceValid": true,
+            "silhouetteValid": true
+          },
+          "on30HzGridBeforeEncode": {
+            "accelIodPerS2": 0.000637,
+            "ratioTo30HzLimit": 5e-05,
+            "chinErrorIod": 0.001196,
+            "faceValid": true,
+            "silhouetteValid": true
+          },
+          "compressedDemo": {
+            "accelIodPerS2": 7e-06,
+            "ratioTo30HzLimit": 0.0,
+            "chinErrorIod": 0.001326,
+            "faceValid": true,
+            "silhouetteValid": true
+          },
+          "prePostCropRgbMeanAbs": 0.6232
+        },
+        {
+          "demoFrame": 153,
+          "zone": "right",
+          "demoPtsMs": 5100.0,
+          "rawFrame": 242,
+          "rawPtsMs": 39946.667,
+          "nextRawPtsMs": 39963.333,
+          "sourceRepeat": false,
+          "native": {
+            "accelIodPerS2": 2.075778,
+            "ratioTo30HzLimit": 0.17338,
+            "chinErrorIod": 0.003873,
+            "faceValid": true,
+            "silhouetteValid": true
+          },
+          "on30HzGridBeforeEncode": {
+            "accelIodPerS2": 13.222961,
+            "ratioTo30HzLimit": 1.10444,
+            "chinErrorIod": 0.003873,
+            "faceValid": true,
+            "silhouetteValid": true
+          },
+          "compressedDemo": {
+            "accelIodPerS2": 13.009803,
+            "ratioTo30HzLimit": 1.08664,
+            "chinErrorIod": 0.003921,
+            "faceValid": true,
+            "silhouetteValid": true
+          },
+          "prePostCropRgbMeanAbs": 0.7692
+        }
+      ],
+      "nativeSequence": [
+        {
+          "id": 240,
+          "ptsMs": 39880.0,
+          "deltaMs": 6.667,
+          "feature": {
+            "accelIodPerS2": 0.001723,
+            "ratioTo30HzLimit": 0.00014,
+            "chinErrorIod": 0.001196,
+            "faceValid": true,
+            "silhouetteValid": true
+          }
+        },
+        {
+          "id": 241,
+          "ptsMs": 39930.0,
+          "deltaMs": 50.0,
+          "feature": {
+            "accelIodPerS2": 7.423802,
+            "ratioTo30HzLimit": 0.62007,
+            "chinErrorIod": 0.003847,
+            "faceValid": true,
+            "silhouetteValid": true
+          }
+        },
+        {
+          "id": 242,
+          "ptsMs": 39946.667,
+          "deltaMs": 16.667,
+          "feature": {
+            "accelIodPerS2": 2.075778,
+            "ratioTo30HzLimit": 0.17338,
+            "chinErrorIod": 0.003873,
+            "faceValid": true,
+            "silhouetteValid": true
+          }
+        }
+      ]
+    }
+  ],
+  "frames": [
+    {
+      "demoFrame": 0,
+      "zone": "head",
+      "demoPtsMs": 0.0,
+      "rawFrame": 166,
+      "rawPtsMs": 27451.667,
+      "nextRawPtsMs": 29603.333,
+      "sourceRepeat": false,
+      "native": {
+        "accelIodPerS2": 0.0,
+        "ratioTo30HzLimit": 0.0,
+        "chinErrorIod": 0.001214,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "on30HzGridBeforeEncode": {
+        "accelIodPerS2": 0.0,
+        "ratioTo30HzLimit": 0.0,
+        "chinErrorIod": 0.001214,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "compressedDemo": {
+        "accelIodPerS2": 0.0,
+        "ratioTo30HzLimit": 0.0,
+        "chinErrorIod": 0.001224,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "prePostCropRgbMeanAbs": 0.5344
+    },
+    {
+      "demoFrame": 1,
+      "zone": "head",
+      "demoPtsMs": 33.333,
+      "rawFrame": 166,
+      "rawPtsMs": 27451.667,
+      "nextRawPtsMs": 29603.333,
+      "sourceRepeat": true,
+      "native": {
+        "accelIodPerS2": 0.0,
+        "ratioTo30HzLimit": 0.0,
+        "chinErrorIod": 0.001214,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "on30HzGridBeforeEncode": {
+        "accelIodPerS2": 0.0,
+        "ratioTo30HzLimit": 0.0,
+        "chinErrorIod": 0.001214,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "compressedDemo": {
+        "accelIodPerS2": 0.0,
+        "ratioTo30HzLimit": 0.0,
+        "chinErrorIod": 0.001224,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "prePostCropRgbMeanAbs": 0.5342
+    },
+    {
+      "demoFrame": 2,
+      "zone": "head",
+      "demoPtsMs": 66.667,
+      "rawFrame": 166,
+      "rawPtsMs": 27451.667,
+      "nextRawPtsMs": 29603.333,
+      "sourceRepeat": true,
+      "native": {
+        "accelIodPerS2": 0.0,
+        "ratioTo30HzLimit": 0.0,
+        "chinErrorIod": 0.001214,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "on30HzGridBeforeEncode": {
+        "accelIodPerS2": 0.0,
+        "ratioTo30HzLimit": 0.0,
+        "chinErrorIod": 0.001214,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "compressedDemo": {
+        "accelIodPerS2": 1.1e-05,
+        "ratioTo30HzLimit": 0.0,
+        "chinErrorIod": 0.001224,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "prePostCropRgbMeanAbs": 0.5341
+    },
+    {
+      "demoFrame": 3,
+      "zone": "head",
+      "demoPtsMs": 100.0,
+      "rawFrame": 166,
+      "rawPtsMs": 27451.667,
+      "nextRawPtsMs": 29603.333,
+      "sourceRepeat": true,
+      "native": {
+        "accelIodPerS2": 0.0,
+        "ratioTo30HzLimit": 0.0,
+        "chinErrorIod": 0.001214,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "on30HzGridBeforeEncode": {
+        "accelIodPerS2": 0.0,
+        "ratioTo30HzLimit": 0.0,
+        "chinErrorIod": 0.001214,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "compressedDemo": {
+        "accelIodPerS2": 0.0,
+        "ratioTo30HzLimit": 0.0,
+        "chinErrorIod": 0.001224,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "prePostCropRgbMeanAbs": 0.5341
+    },
+    {
+      "demoFrame": 4,
+      "zone": "head",
+      "demoPtsMs": 133.333,
+      "rawFrame": 166,
+      "rawPtsMs": 27451.667,
+      "nextRawPtsMs": 29603.333,
+      "sourceRepeat": true,
+      "native": {
+        "accelIodPerS2": 0.0,
+        "ratioTo30HzLimit": 0.0,
+        "chinErrorIod": 0.001214,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "on30HzGridBeforeEncode": {
+        "accelIodPerS2": 0.0,
+        "ratioTo30HzLimit": 0.0,
+        "chinErrorIod": 0.001214,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "compressedDemo": {
+        "accelIodPerS2": 9e-06,
+        "ratioTo30HzLimit": 0.0,
+        "chinErrorIod": 0.001224,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "prePostCropRgbMeanAbs": 0.5323
+    },
+    {
+      "demoFrame": 5,
+      "zone": "head",
+      "demoPtsMs": 166.667,
+      "rawFrame": 166,
+      "rawPtsMs": 27451.667,
+      "nextRawPtsMs": 29603.333,
+      "sourceRepeat": true,
+      "native": {
+        "accelIodPerS2": 0.0,
+        "ratioTo30HzLimit": 0.0,
+        "chinErrorIod": 0.001214,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "on30HzGridBeforeEncode": {
+        "accelIodPerS2": 0.0,
+        "ratioTo30HzLimit": 0.0,
+        "chinErrorIod": 0.001214,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "compressedDemo": {
+        "accelIodPerS2": 2.6e-05,
+        "ratioTo30HzLimit": 0.0,
+        "chinErrorIod": 0.001224,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "prePostCropRgbMeanAbs": 0.5323
+    },
+    {
+      "demoFrame": 6,
+      "zone": "head",
+      "demoPtsMs": 200.0,
+      "rawFrame": 166,
+      "rawPtsMs": 27451.667,
+      "nextRawPtsMs": 29603.333,
+      "sourceRepeat": true,
+      "native": {
+        "accelIodPerS2": 0.0,
+        "ratioTo30HzLimit": 0.0,
+        "chinErrorIod": 0.001214,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "on30HzGridBeforeEncode": {
+        "accelIodPerS2": 0.0,
+        "ratioTo30HzLimit": 0.0,
+        "chinErrorIod": 0.001214,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "compressedDemo": {
+        "accelIodPerS2": 1.5e-05,
+        "ratioTo30HzLimit": 0.0,
+        "chinErrorIod": 0.001224,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "prePostCropRgbMeanAbs": 0.5322
+    },
+    {
+      "demoFrame": 7,
+      "zone": "head",
+      "demoPtsMs": 233.333,
+      "rawFrame": 166,
+      "rawPtsMs": 27451.667,
+      "nextRawPtsMs": 29603.333,
+      "sourceRepeat": true,
+      "native": {
+        "accelIodPerS2": 0.0,
+        "ratioTo30HzLimit": 0.0,
+        "chinErrorIod": 0.001214,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "on30HzGridBeforeEncode": {
+        "accelIodPerS2": 0.0,
+        "ratioTo30HzLimit": 0.0,
+        "chinErrorIod": 0.001214,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "compressedDemo": {
+        "accelIodPerS2": 0.0,
+        "ratioTo30HzLimit": 0.0,
+        "chinErrorIod": 0.001224,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "prePostCropRgbMeanAbs": 0.5322
+    },
+    {
+      "demoFrame": 8,
+      "zone": "head",
+      "demoPtsMs": 266.667,
+      "rawFrame": 166,
+      "rawPtsMs": 27451.667,
+      "nextRawPtsMs": 29603.333,
+      "sourceRepeat": true,
+      "native": {
+        "accelIodPerS2": 0.0,
+        "ratioTo30HzLimit": 0.0,
+        "chinErrorIod": 0.001214,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "on30HzGridBeforeEncode": {
+        "accelIodPerS2": 0.0,
+        "ratioTo30HzLimit": 0.0,
+        "chinErrorIod": 0.001214,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "compressedDemo": {
+        "accelIodPerS2": 0.0,
+        "ratioTo30HzLimit": 0.0,
+        "chinErrorIod": 0.001224,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "prePostCropRgbMeanAbs": 0.5319
+    },
+    {
+      "demoFrame": 9,
+      "zone": "head",
+      "demoPtsMs": 300.0,
+      "rawFrame": 167,
+      "rawPtsMs": 29603.333,
+      "nextRawPtsMs": 29646.667,
+      "sourceRepeat": false,
+      "native": {
+        "accelIodPerS2": 0.0,
+        "ratioTo30HzLimit": 0.0,
+        "chinErrorIod": 0.001173,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "on30HzGridBeforeEncode": {
+        "accelIodPerS2": 0.258306,
+        "ratioTo30HzLimit": 0.02157,
+        "chinErrorIod": 0.001173,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "compressedDemo": {
+        "accelIodPerS2": 0.039124,
+        "ratioTo30HzLimit": 0.00327,
+        "chinErrorIod": 0.001223,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "prePostCropRgbMeanAbs": 0.6129
+    },
+    {
+      "demoFrame": 10,
+      "zone": "head",
+      "demoPtsMs": 333.333,
+      "rawFrame": 168,
+      "rawPtsMs": 29646.667,
+      "nextRawPtsMs": 29698.333,
+      "sourceRepeat": false,
+      "native": {
+        "accelIodPerS2": 0.000206,
+        "ratioTo30HzLimit": 2e-05,
+        "chinErrorIod": 0.001174,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "on30HzGridBeforeEncode": {
+        "accelIodPerS2": 0.259173,
+        "ratioTo30HzLimit": 0.02165,
+        "chinErrorIod": 0.001174,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "compressedDemo": {
+        "accelIodPerS2": 0.031308,
+        "ratioTo30HzLimit": 0.00261,
+        "chinErrorIod": 0.001217,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "prePostCropRgbMeanAbs": 0.6174
+    },
+    {
+      "demoFrame": 11,
+      "zone": "head",
+      "demoPtsMs": 366.667,
+      "rawFrame": 168,
+      "rawPtsMs": 29646.667,
+      "nextRawPtsMs": 29698.333,
+      "sourceRepeat": true,
+      "native": {
+        "accelIodPerS2": 0.000206,
+        "ratioTo30HzLimit": 2e-05,
+        "chinErrorIod": 0.001174,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "on30HzGridBeforeEncode": {
+        "accelIodPerS2": 0.003429,
+        "ratioTo30HzLimit": 0.00029,
+        "chinErrorIod": 0.001174,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "compressedDemo": {
+        "accelIodPerS2": 0.25129,
+        "ratioTo30HzLimit": 0.02099,
+        "chinErrorIod": 0.001225,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "prePostCropRgbMeanAbs": 0.6109
+    },
+    {
+      "demoFrame": 12,
+      "zone": "head",
+      "demoPtsMs": 400.0,
+      "rawFrame": 169,
+      "rawPtsMs": 29698.333,
+      "nextRawPtsMs": 29730.0,
+      "sourceRepeat": false,
+      "native": {
+        "accelIodPerS2": 2.637224,
+        "ratioTo30HzLimit": 0.22027,
+        "chinErrorIod": 0.006603,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "on30HzGridBeforeEncode": {
+        "accelIodPerS2": 5.827527,
+        "ratioTo30HzLimit": 0.48674,
+        "chinErrorIod": 0.006603,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "compressedDemo": {
+        "accelIodPerS2": 5.874684,
+        "ratioTo30HzLimit": 0.49068,
+        "chinErrorIod": 0.006988,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "prePostCropRgbMeanAbs": 0.643
+    },
+    {
+      "demoFrame": 13,
+      "zone": "head",
+      "demoPtsMs": 433.333,
+      "rawFrame": 170,
+      "rawPtsMs": 29730.0,
+      "nextRawPtsMs": 29750.0,
+      "sourceRepeat": false,
+      "native": {
+        "accelIodPerS2": 2.090382,
+        "ratioTo30HzLimit": 0.1746,
+        "chinErrorIod": 0.009573,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "on30HzGridBeforeEncode": {
+        "accelIodPerS2": 4.620231,
+        "ratioTo30HzLimit": 0.3859,
+        "chinErrorIod": 0.009573,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "compressedDemo": {
+        "accelIodPerS2": 4.168351,
+        "ratioTo30HzLimit": 0.34816,
+        "chinErrorIod": 0.009712,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "prePostCropRgbMeanAbs": 0.7193
+    },
+    {
+      "demoFrame": 14,
+      "zone": "head",
+      "demoPtsMs": 466.667,
+      "rawFrame": 173,
+      "rawPtsMs": 29780.0,
+      "nextRawPtsMs": 30148.333,
+      "sourceRepeat": false,
+      "native": {
+        "accelIodPerS2": 0.54186,
+        "ratioTo30HzLimit": 0.04526,
+        "chinErrorIod": 0.010519,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "on30HzGridBeforeEncode": {
+        "accelIodPerS2": 2.06751,
+        "ratioTo30HzLimit": 0.17269,
+        "chinErrorIod": 0.010519,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "compressedDemo": {
+        "accelIodPerS2": 2.684541,
+        "ratioTo30HzLimit": 0.22423,
+        "chinErrorIod": 0.010565,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "prePostCropRgbMeanAbs": 0.6634
+    },
+    {
+      "demoFrame": 15,
+      "zone": "head",
+      "demoPtsMs": 500.0,
+      "rawFrame": 173,
+      "rawPtsMs": 29780.0,
+      "nextRawPtsMs": 30148.333,
+      "sourceRepeat": true,
+      "native": {
+        "accelIodPerS2": 0.54186,
+        "ratioTo30HzLimit": 0.04526,
+        "chinErrorIod": 0.010519,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "on30HzGridBeforeEncode": {
+        "accelIodPerS2": 0.899313,
+        "ratioTo30HzLimit": 0.07511,
+        "chinErrorIod": 0.010519,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "compressedDemo": {
+        "accelIodPerS2": 0.928543,
+        "ratioTo30HzLimit": 0.07756,
+        "chinErrorIod": 0.010407,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "prePostCropRgbMeanAbs": 0.6571
+    },
+    {
+      "demoFrame": 16,
+      "zone": "head",
+      "demoPtsMs": 533.333,
+      "rawFrame": 173,
+      "rawPtsMs": 29780.0,
+      "nextRawPtsMs": 30148.333,
+      "sourceRepeat": true,
+      "native": {
+        "accelIodPerS2": 0.54186,
+        "ratioTo30HzLimit": 0.04526,
+        "chinErrorIod": 0.010519,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "on30HzGridBeforeEncode": {
+        "accelIodPerS2": 0.0,
+        "ratioTo30HzLimit": 0.0,
+        "chinErrorIod": 0.010519,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "compressedDemo": {
+        "accelIodPerS2": 0.286549,
+        "ratioTo30HzLimit": 0.02393,
+        "chinErrorIod": 0.010357,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "prePostCropRgbMeanAbs": 0.6408
+    },
+    {
+      "demoFrame": 17,
+      "zone": "head",
+      "demoPtsMs": 566.667,
+      "rawFrame": 173,
+      "rawPtsMs": 29780.0,
+      "nextRawPtsMs": 30148.333,
+      "sourceRepeat": true,
+      "native": {
+        "accelIodPerS2": 0.54186,
+        "ratioTo30HzLimit": 0.04526,
+        "chinErrorIod": 0.010519,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "on30HzGridBeforeEncode": {
+        "accelIodPerS2": 0.0,
+        "ratioTo30HzLimit": 0.0,
+        "chinErrorIod": 0.010519,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "compressedDemo": {
+        "accelIodPerS2": 0.179026,
+        "ratioTo30HzLimit": 0.01495,
+        "chinErrorIod": 0.010357,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "prePostCropRgbMeanAbs": 0.6401
+    },
+    {
+      "demoFrame": 18,
+      "zone": "head",
+      "demoPtsMs": 600.0,
+      "rawFrame": 173,
+      "rawPtsMs": 29780.0,
+      "nextRawPtsMs": 30148.333,
+      "sourceRepeat": true,
+      "native": {
+        "accelIodPerS2": 0.54186,
+        "ratioTo30HzLimit": 0.04526,
+        "chinErrorIod": 0.010519,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "on30HzGridBeforeEncode": {
+        "accelIodPerS2": 0.0,
+        "ratioTo30HzLimit": 0.0,
+        "chinErrorIod": 0.010519,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "compressedDemo": {
+        "accelIodPerS2": 0.001868,
+        "ratioTo30HzLimit": 0.00016,
+        "chinErrorIod": 0.010357,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "prePostCropRgbMeanAbs": 0.6387
+    },
+    {
+      "demoFrame": 19,
+      "zone": "head",
+      "demoPtsMs": 633.333,
+      "rawFrame": 173,
+      "rawPtsMs": 29780.0,
+      "nextRawPtsMs": 30148.333,
+      "sourceRepeat": true,
+      "native": {
+        "accelIodPerS2": 0.54186,
+        "ratioTo30HzLimit": 0.04526,
+        "chinErrorIod": 0.010519,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "on30HzGridBeforeEncode": {
+        "accelIodPerS2": 0.0,
+        "ratioTo30HzLimit": 0.0,
+        "chinErrorIod": 0.010519,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "compressedDemo": {
+        "accelIodPerS2": 0.000495,
+        "ratioTo30HzLimit": 4e-05,
+        "chinErrorIod": 0.010357,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "prePostCropRgbMeanAbs": 0.6387
+    },
+    {
+      "demoFrame": 20,
+      "zone": "head",
+      "demoPtsMs": 666.667,
+      "rawFrame": 173,
+      "rawPtsMs": 29780.0,
+      "nextRawPtsMs": 30148.333,
+      "sourceRepeat": true,
+      "native": {
+        "accelIodPerS2": 0.54186,
+        "ratioTo30HzLimit": 0.04526,
+        "chinErrorIod": 0.010519,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "on30HzGridBeforeEncode": {
+        "accelIodPerS2": 0.0,
+        "ratioTo30HzLimit": 0.0,
+        "chinErrorIod": 0.010519,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "compressedDemo": {
+        "accelIodPerS2": 0.049185,
+        "ratioTo30HzLimit": 0.00411,
+        "chinErrorIod": 0.010335,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "prePostCropRgbMeanAbs": 0.6353
+    },
+    {
+      "demoFrame": 21,
+      "zone": "head",
+      "demoPtsMs": 700.0,
+      "rawFrame": 173,
+      "rawPtsMs": 29780.0,
+      "nextRawPtsMs": 30148.333,
+      "sourceRepeat": true,
+      "native": {
+        "accelIodPerS2": 0.54186,
+        "ratioTo30HzLimit": 0.04526,
+        "chinErrorIod": 0.010519,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "on30HzGridBeforeEncode": {
+        "accelIodPerS2": 0.0,
+        "ratioTo30HzLimit": 0.0,
+        "chinErrorIod": 0.010519,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "compressedDemo": {
+        "accelIodPerS2": 0.103325,
+        "ratioTo30HzLimit": 0.00863,
+        "chinErrorIod": 0.010358,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "prePostCropRgbMeanAbs": 0.6352
+    },
+    {
+      "demoFrame": 22,
+      "zone": "head",
+      "demoPtsMs": 733.333,
+      "rawFrame": 173,
+      "rawPtsMs": 29780.0,
+      "nextRawPtsMs": 30148.333,
+      "sourceRepeat": true,
+      "native": {
+        "accelIodPerS2": 0.54186,
+        "ratioTo30HzLimit": 0.04526,
+        "chinErrorIod": 0.010519,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "on30HzGridBeforeEncode": {
+        "accelIodPerS2": 0.0,
+        "ratioTo30HzLimit": 0.0,
+        "chinErrorIod": 0.010519,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "compressedDemo": {
+        "accelIodPerS2": 0.05409,
+        "ratioTo30HzLimit": 0.00452,
+        "chinErrorIod": 0.010358,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "prePostCropRgbMeanAbs": 0.6352
+    },
+    {
+      "demoFrame": 23,
+      "zone": "head",
+      "demoPtsMs": 766.667,
+      "rawFrame": 173,
+      "rawPtsMs": 29780.0,
+      "nextRawPtsMs": 30148.333,
+      "sourceRepeat": true,
+      "native": {
+        "accelIodPerS2": 0.54186,
+        "ratioTo30HzLimit": 0.04526,
+        "chinErrorIod": 0.010519,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "on30HzGridBeforeEncode": {
+        "accelIodPerS2": 0.0,
+        "ratioTo30HzLimit": 0.0,
+        "chinErrorIod": 0.010519,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "compressedDemo": {
+        "accelIodPerS2": 9e-06,
+        "ratioTo30HzLimit": 0.0,
+        "chinErrorIod": 0.010358,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "prePostCropRgbMeanAbs": 0.635
+    },
+    {
+      "demoFrame": 24,
+      "zone": "head",
+      "demoPtsMs": 800.0,
+      "rawFrame": 173,
+      "rawPtsMs": 29780.0,
+      "nextRawPtsMs": 30148.333,
+      "sourceRepeat": true,
+      "native": {
+        "accelIodPerS2": 0.54186,
+        "ratioTo30HzLimit": 0.04526,
+        "chinErrorIod": 0.010519,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "on30HzGridBeforeEncode": {
+        "accelIodPerS2": 0.0,
+        "ratioTo30HzLimit": 0.0,
+        "chinErrorIod": 0.010519,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "compressedDemo": {
+        "accelIodPerS2": 0.006434,
+        "ratioTo30HzLimit": 0.00054,
+        "chinErrorIod": 0.010357,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "prePostCropRgbMeanAbs": 0.6347
+    },
+    {
+      "demoFrame": 25,
+      "zone": "head",
+      "demoPtsMs": 833.333,
+      "rawFrame": 174,
+      "rawPtsMs": 30148.333,
+      "nextRawPtsMs": 30163.333,
+      "sourceRepeat": false,
+      "native": {
+        "accelIodPerS2": 0.025465,
+        "ratioTo30HzLimit": 0.00213,
+        "chinErrorIod": 0.010522,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "on30HzGridBeforeEncode": {
+        "accelIodPerS2": 0.103664,
+        "ratioTo30HzLimit": 0.00866,
+        "chinErrorIod": 0.010522,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "compressedDemo": {
+        "accelIodPerS2": 0.137554,
+        "ratioTo30HzLimit": 0.01149,
+        "chinErrorIod": 0.010215,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "prePostCropRgbMeanAbs": 0.6532
+    },
+    {
+      "demoFrame": 26,
+      "zone": "head",
+      "demoPtsMs": 866.667,
+      "rawFrame": 176,
+      "rawPtsMs": 30180.0,
+      "nextRawPtsMs": 30196.667,
+      "sourceRepeat": false,
+      "native": {
+        "accelIodPerS2": 0.179412,
+        "ratioTo30HzLimit": 0.01499,
+        "chinErrorIod": 0.010517,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "on30HzGridBeforeEncode": {
+        "accelIodPerS2": 0.137206,
+        "ratioTo30HzLimit": 0.01146,
+        "chinErrorIod": 0.010517,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "compressedDemo": {
+        "accelIodPerS2": 0.136686,
+        "ratioTo30HzLimit": 0.01142,
+        "chinErrorIod": 0.010228,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "prePostCropRgbMeanAbs": 0.6576
+    },
+    {
+      "demoFrame": 27,
+      "zone": "head",
+      "demoPtsMs": 900.0,
+      "rawFrame": 177,
+      "rawPtsMs": 30196.667,
+      "nextRawPtsMs": 30230.0,
+      "sourceRepeat": false,
+      "native": {
+        "accelIodPerS2": 0.29805,
+        "ratioTo30HzLimit": 0.02489,
+        "chinErrorIod": 0.010512,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "on30HzGridBeforeEncode": {
+        "accelIodPerS2": 0.079673,
+        "ratioTo30HzLimit": 0.00665,
+        "chinErrorIod": 0.010512,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "compressedDemo": {
+        "accelIodPerS2": 0.12454,
+        "ratioTo30HzLimit": 0.0104,
+        "chinErrorIod": 0.010241,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "prePostCropRgbMeanAbs": 0.6603
+    },
+    {
+      "demoFrame": 28,
+      "zone": "head",
+      "demoPtsMs": 933.333,
+      "rawFrame": 179,
+      "rawPtsMs": 30246.667,
+      "nextRawPtsMs": 30263.333,
+      "sourceRepeat": false,
+      "native": {
+        "accelIodPerS2": 4.939412,
+        "ratioTo30HzLimit": 0.41256,
+        "chinErrorIod": 0.01101,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "on30HzGridBeforeEncode": {
+        "accelIodPerS2": 1.484812,
+        "ratioTo30HzLimit": 0.12402,
+        "chinErrorIod": 0.01101,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "compressedDemo": {
+        "accelIodPerS2": 1.940193,
+        "ratioTo30HzLimit": 0.16205,
+        "chinErrorIod": 0.011025,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "prePostCropRgbMeanAbs": 0.6522
+    },
+    {
+      "demoFrame": 29,
+      "zone": "head",
+      "demoPtsMs": 966.667,
+      "rawFrame": 181,
+      "rawPtsMs": 30280.0,
+      "nextRawPtsMs": 30296.667,
+      "sourceRepeat": false,
+      "native": {
+        "accelIodPerS2": 5.78902,
+        "ratioTo30HzLimit": 0.48353,
+        "chinErrorIod": 0.01151,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "on30HzGridBeforeEncode": {
+        "accelIodPerS2": 1.322771,
+        "ratioTo30HzLimit": 0.11048,
+        "chinErrorIod": 0.01151,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "compressedDemo": {
+        "accelIodPerS2": 1.330719,
+        "ratioTo30HzLimit": 0.11115,
+        "chinErrorIod": 0.01153,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "prePostCropRgbMeanAbs": 0.813
+    },
+    {
+      "demoFrame": 30,
+      "zone": "head",
+      "demoPtsMs": 1000.0,
+      "rawFrame": 182,
+      "rawPtsMs": 30296.667,
+      "nextRawPtsMs": 30330.0,
+      "sourceRepeat": false,
+      "native": {
+        "accelIodPerS2": 9.677386,
+        "ratioTo30HzLimit": 0.8083,
+        "chinErrorIod": 0.011065,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "on30HzGridBeforeEncode": {
+        "accelIodPerS2": 2.383652,
+        "ratioTo30HzLimit": 0.19909,
+        "chinErrorIod": 0.011065,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "compressedDemo": {
+        "accelIodPerS2": 3.291943,
+        "ratioTo30HzLimit": 0.27496,
+        "chinErrorIod": 0.01099,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "prePostCropRgbMeanAbs": 0.7454
+    },
+    {
+      "demoFrame": 31,
+      "zone": "head",
+      "demoPtsMs": 1033.333,
+      "rawFrame": 184,
+      "rawPtsMs": 30346.667,
+      "nextRawPtsMs": 30363.333,
+      "sourceRepeat": false,
+      "native": {
+        "accelIodPerS2": 3.454192,
+        "ratioTo30HzLimit": 0.28851,
+        "chinErrorIod": 0.011717,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "on30HzGridBeforeEncode": {
+        "accelIodPerS2": 1.656541,
+        "ratioTo30HzLimit": 0.13836,
+        "chinErrorIod": 0.011717,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "compressedDemo": {
+        "accelIodPerS2": 2.524968,
+        "ratioTo30HzLimit": 0.2109,
+        "chinErrorIod": 0.012332,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "prePostCropRgbMeanAbs": 0.7976
+    },
+    {
+      "demoFrame": 32,
+      "zone": "head",
+      "demoPtsMs": 1066.667,
+      "rawFrame": 186,
+      "rawPtsMs": 30380.0,
+      "nextRawPtsMs": 30396.667,
+      "sourceRepeat": false,
+      "native": {
+        "accelIodPerS2": 6.04725,
+        "ratioTo30HzLimit": 0.50509,
+        "chinErrorIod": 0.01248,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "on30HzGridBeforeEncode": {
+        "accelIodPerS2": 1.44489,
+        "ratioTo30HzLimit": 0.12068,
+        "chinErrorIod": 0.01248,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "compressedDemo": {
+        "accelIodPerS2": 2.422432,
+        "ratioTo30HzLimit": 0.20233,
+        "chinErrorIod": 0.012643,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "prePostCropRgbMeanAbs": 0.6335
+    },
+    {
+      "demoFrame": 33,
+      "zone": "head",
+      "demoPtsMs": 1100.0,
+      "rawFrame": 188,
+      "rawPtsMs": 30413.333,
+      "nextRawPtsMs": 30430.0,
+      "sourceRepeat": false,
+      "native": {
+        "accelIodPerS2": 1.242632,
+        "ratioTo30HzLimit": 0.10379,
+        "chinErrorIod": 0.012667,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "on30HzGridBeforeEncode": {
+        "accelIodPerS2": 1.171764,
+        "ratioTo30HzLimit": 0.09787,
+        "chinErrorIod": 0.012667,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "compressedDemo": {
+        "accelIodPerS2": 0.715243,
+        "ratioTo30HzLimit": 0.05974,
+        "chinErrorIod": 0.013163,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "prePostCropRgbMeanAbs": 0.7093
+    },
+    {
+      "demoFrame": 34,
+      "zone": "head",
+      "demoPtsMs": 1133.333,
+      "rawFrame": 190,
+      "rawPtsMs": 30446.667,
+      "nextRawPtsMs": 30463.333,
+      "sourceRepeat": false,
+      "native": {
+        "accelIodPerS2": 1.267323,
+        "ratioTo30HzLimit": 0.10585,
+        "chinErrorIod": 0.012697,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "on30HzGridBeforeEncode": {
+        "accelIodPerS2": 0.38154,
+        "ratioTo30HzLimit": 0.03187,
+        "chinErrorIod": 0.012697,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "compressedDemo": {
+        "accelIodPerS2": 1.238891,
+        "ratioTo30HzLimit": 0.10348,
+        "chinErrorIod": 0.013286,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "prePostCropRgbMeanAbs": 0.6546
+    },
+    {
+      "demoFrame": 35,
+      "zone": "head",
+      "demoPtsMs": 1166.667,
+      "rawFrame": 192,
+      "rawPtsMs": 30480.0,
+      "nextRawPtsMs": 30496.667,
+      "sourceRepeat": false,
+      "native": {
+        "accelIodPerS2": 0.558999,
+        "ratioTo30HzLimit": 0.04669,
+        "chinErrorIod": 0.012694,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "on30HzGridBeforeEncode": {
+        "accelIodPerS2": 0.253592,
+        "ratioTo30HzLimit": 0.02118,
+        "chinErrorIod": 0.012694,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "compressedDemo": {
+        "accelIodPerS2": 0.822196,
+        "ratioTo30HzLimit": 0.06867,
+        "chinErrorIod": 0.013287,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "prePostCropRgbMeanAbs": 0.6521
+    },
+    {
+      "demoFrame": 36,
+      "zone": "head",
+      "demoPtsMs": 1200.0,
+      "rawFrame": 193,
+      "rawPtsMs": 30496.667,
+      "nextRawPtsMs": 30896.667,
+      "sourceRepeat": false,
+      "native": {
+        "accelIodPerS2": 0.353292,
+        "ratioTo30HzLimit": 0.02951,
+        "chinErrorIod": 0.012705,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "on30HzGridBeforeEncode": {
+        "accelIodPerS2": 0.055024,
+        "ratioTo30HzLimit": 0.0046,
+        "chinErrorIod": 0.012705,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "compressedDemo": {
+        "accelIodPerS2": 0.00131,
+        "ratioTo30HzLimit": 0.00011,
+        "chinErrorIod": 0.013287,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "prePostCropRgbMeanAbs": 0.6441
+    },
+    {
+      "demoFrame": 37,
+      "zone": "head",
+      "demoPtsMs": 1233.333,
+      "rawFrame": 193,
+      "rawPtsMs": 30496.667,
+      "nextRawPtsMs": 30896.667,
+      "sourceRepeat": true,
+      "native": {
+        "accelIodPerS2": 0.353292,
+        "ratioTo30HzLimit": 0.02951,
+        "chinErrorIod": 0.012705,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "on30HzGridBeforeEncode": {
+        "accelIodPerS2": 0.026885,
+        "ratioTo30HzLimit": 0.00225,
+        "chinErrorIod": 0.012705,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "compressedDemo": {
+        "accelIodPerS2": 0.01027,
+        "ratioTo30HzLimit": 0.00086,
+        "chinErrorIod": 0.013287,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "prePostCropRgbMeanAbs": 0.6437
+    },
+    {
+      "demoFrame": 38,
+      "zone": "head",
+      "demoPtsMs": 1266.667,
+      "rawFrame": 193,
+      "rawPtsMs": 30496.667,
+      "nextRawPtsMs": 30896.667,
+      "sourceRepeat": true,
+      "native": {
+        "accelIodPerS2": 0.353292,
+        "ratioTo30HzLimit": 0.02951,
+        "chinErrorIod": 0.012705,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "on30HzGridBeforeEncode": {
+        "accelIodPerS2": 0.0,
+        "ratioTo30HzLimit": 0.0,
+        "chinErrorIod": 0.012705,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "compressedDemo": {
+        "accelIodPerS2": 0.02433,
+        "ratioTo30HzLimit": 0.00203,
+        "chinErrorIod": 0.013287,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "prePostCropRgbMeanAbs": 0.6428
+    },
+    {
+      "demoFrame": 39,
+      "zone": "head",
+      "demoPtsMs": 1300.0,
+      "rawFrame": 193,
+      "rawPtsMs": 30496.667,
+      "nextRawPtsMs": 30896.667,
+      "sourceRepeat": true,
+      "native": {
+        "accelIodPerS2": 0.353292,
+        "ratioTo30HzLimit": 0.02951,
+        "chinErrorIod": 0.012705,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "on30HzGridBeforeEncode": {
+        "accelIodPerS2": 0.0,
+        "ratioTo30HzLimit": 0.0,
+        "chinErrorIod": 0.012705,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "compressedDemo": {
+        "accelIodPerS2": 7.3e-05,
+        "ratioTo30HzLimit": 1e-05,
+        "chinErrorIod": 0.013287,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "prePostCropRgbMeanAbs": 0.6426
+    },
+    {
+      "demoFrame": 40,
+      "zone": "head",
+      "demoPtsMs": 1333.333,
+      "rawFrame": 193,
+      "rawPtsMs": 30496.667,
+      "nextRawPtsMs": 30896.667,
+      "sourceRepeat": true,
+      "native": {
+        "accelIodPerS2": 0.353292,
+        "ratioTo30HzLimit": 0.02951,
+        "chinErrorIod": 0.012705,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "on30HzGridBeforeEncode": {
+        "accelIodPerS2": 0.0,
+        "ratioTo30HzLimit": 0.0,
+        "chinErrorIod": 0.012705,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "compressedDemo": {
+        "accelIodPerS2": 0.022589,
+        "ratioTo30HzLimit": 0.00189,
+        "chinErrorIod": 0.013286,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "prePostCropRgbMeanAbs": 0.6391
+    },
+    {
+      "demoFrame": 41,
+      "zone": "head",
+      "demoPtsMs": 1366.667,
+      "rawFrame": 193,
+      "rawPtsMs": 30496.667,
+      "nextRawPtsMs": 30896.667,
+      "sourceRepeat": true,
+      "native": {
+        "accelIodPerS2": 0.353292,
+        "ratioTo30HzLimit": 0.02951,
+        "chinErrorIod": 0.012705,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "on30HzGridBeforeEncode": {
+        "accelIodPerS2": 0.0,
+        "ratioTo30HzLimit": 0.0,
+        "chinErrorIod": 0.012705,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "compressedDemo": {
+        "accelIodPerS2": 0.032425,
+        "ratioTo30HzLimit": 0.00271,
+        "chinErrorIod": 0.013281,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "prePostCropRgbMeanAbs": 0.6394
+    },
+    {
+      "demoFrame": 42,
+      "zone": "head",
+      "demoPtsMs": 1400.0,
+      "rawFrame": 193,
+      "rawPtsMs": 30496.667,
+      "nextRawPtsMs": 30896.667,
+      "sourceRepeat": true,
+      "native": {
+        "accelIodPerS2": 0.353292,
+        "ratioTo30HzLimit": 0.02951,
+        "chinErrorIod": 0.012705,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "on30HzGridBeforeEncode": {
+        "accelIodPerS2": 0.0,
+        "ratioTo30HzLimit": 0.0,
+        "chinErrorIod": 0.012705,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "compressedDemo": {
+        "accelIodPerS2": 0.008422,
+        "ratioTo30HzLimit": 0.0007,
+        "chinErrorIod": 0.013281,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "prePostCropRgbMeanAbs": 0.6392
+    },
+    {
+      "demoFrame": 43,
+      "zone": "head",
+      "demoPtsMs": 1433.333,
+      "rawFrame": 193,
+      "rawPtsMs": 30496.667,
+      "nextRawPtsMs": 30896.667,
+      "sourceRepeat": true,
+      "native": {
+        "accelIodPerS2": 0.353292,
+        "ratioTo30HzLimit": 0.02951,
+        "chinErrorIod": 0.012705,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "on30HzGridBeforeEncode": {
+        "accelIodPerS2": 0.0,
+        "ratioTo30HzLimit": 0.0,
+        "chinErrorIod": 0.012705,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "compressedDemo": {
+        "accelIodPerS2": 0.000618,
+        "ratioTo30HzLimit": 5e-05,
+        "chinErrorIod": 0.013281,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "prePostCropRgbMeanAbs": 0.6391
+    },
+    {
+      "demoFrame": 44,
+      "zone": "head",
+      "demoPtsMs": 1466.667,
+      "rawFrame": 193,
+      "rawPtsMs": 30496.667,
+      "nextRawPtsMs": 30896.667,
+      "sourceRepeat": true,
+      "native": {
+        "accelIodPerS2": 0.353292,
+        "ratioTo30HzLimit": 0.02951,
+        "chinErrorIod": 0.012705,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "on30HzGridBeforeEncode": {
+        "accelIodPerS2": 0.0,
+        "ratioTo30HzLimit": 0.0,
+        "chinErrorIod": 0.012705,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "compressedDemo": {
+        "accelIodPerS2": 0.023843,
+        "ratioTo30HzLimit": 0.00199,
+        "chinErrorIod": 0.013283,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "prePostCropRgbMeanAbs": 0.6382
+    },
+    {
+      "demoFrame": 45,
+      "zone": "head",
+      "demoPtsMs": 1500.0,
+      "rawFrame": 193,
+      "rawPtsMs": 30496.667,
+      "nextRawPtsMs": 30896.667,
+      "sourceRepeat": true,
+      "native": {
+        "accelIodPerS2": 0.353292,
+        "ratioTo30HzLimit": 0.02951,
+        "chinErrorIod": 0.012705,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "on30HzGridBeforeEncode": {
+        "accelIodPerS2": 0.0,
+        "ratioTo30HzLimit": 0.0,
+        "chinErrorIod": 0.012705,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "compressedDemo": {
+        "accelIodPerS2": 0.052188,
+        "ratioTo30HzLimit": 0.00436,
+        "chinErrorIod": 0.013287,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "prePostCropRgbMeanAbs": 0.6382
+    },
+    {
+      "demoFrame": 46,
+      "zone": "head",
+      "demoPtsMs": 1533.333,
+      "rawFrame": 193,
+      "rawPtsMs": 30496.667,
+      "nextRawPtsMs": 30896.667,
+      "sourceRepeat": true,
+      "native": {
+        "accelIodPerS2": 0.353292,
+        "ratioTo30HzLimit": 0.02951,
+        "chinErrorIod": 0.012705,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "on30HzGridBeforeEncode": {
+        "accelIodPerS2": 0.0,
+        "ratioTo30HzLimit": 0.0,
+        "chinErrorIod": 0.012705,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "compressedDemo": {
+        "accelIodPerS2": 0.027616,
+        "ratioTo30HzLimit": 0.00231,
+        "chinErrorIod": 0.013287,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "prePostCropRgbMeanAbs": 0.6379
+    },
+    {
+      "demoFrame": 47,
+      "zone": "head",
+      "demoPtsMs": 1566.667,
+      "rawFrame": 193,
+      "rawPtsMs": 30496.667,
+      "nextRawPtsMs": 30896.667,
+      "sourceRepeat": true,
+      "native": {
+        "accelIodPerS2": 0.353292,
+        "ratioTo30HzLimit": 0.02951,
+        "chinErrorIod": 0.012705,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "on30HzGridBeforeEncode": {
+        "accelIodPerS2": 0.0,
+        "ratioTo30HzLimit": 0.0,
+        "chinErrorIod": 0.012705,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "compressedDemo": {
+        "accelIodPerS2": 0.000697,
+        "ratioTo30HzLimit": 6e-05,
+        "chinErrorIod": 0.013287,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "prePostCropRgbMeanAbs": 0.6378
+    },
+    {
+      "demoFrame": 48,
+      "zone": "head",
+      "demoPtsMs": 1600.0,
+      "rawFrame": 194,
+      "rawPtsMs": 30896.667,
+      "nextRawPtsMs": 30930.0,
+      "sourceRepeat": false,
+      "native": {
+        "accelIodPerS2": 0.008593,
+        "ratioTo30HzLimit": 0.00072,
+        "chinErrorIod": 0.012708,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "on30HzGridBeforeEncode": {
+        "accelIodPerS2": 0.026693,
+        "ratioTo30HzLimit": 0.00223,
+        "chinErrorIod": 0.012708,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "compressedDemo": {
+        "accelIodPerS2": 0.004211,
+        "ratioTo30HzLimit": 0.00035,
+        "chinErrorIod": 0.013285,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "prePostCropRgbMeanAbs": 0.637
+    },
+    {
+      "demoFrame": 49,
+      "zone": "head",
+      "demoPtsMs": 1633.333,
+      "rawFrame": 196,
+      "rawPtsMs": 30946.667,
+      "nextRawPtsMs": 30963.333,
+      "sourceRepeat": false,
+      "native": {
+        "accelIodPerS2": 1.223204,
+        "ratioTo30HzLimit": 0.10217,
+        "chinErrorIod": 0.012128,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "on30HzGridBeforeEncode": {
+        "accelIodPerS2": 0.486465,
+        "ratioTo30HzLimit": 0.04063,
+        "chinErrorIod": 0.012128,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "compressedDemo": {
+        "accelIodPerS2": 0.687363,
+        "ratioTo30HzLimit": 0.05741,
+        "chinErrorIod": 0.012437,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "prePostCropRgbMeanAbs": 0.7586
+    },
+    {
+      "demoFrame": 50,
+      "zone": "head",
+      "demoPtsMs": 1666.667,
+      "rawFrame": 198,
+      "rawPtsMs": 30980.0,
+      "nextRawPtsMs": 30996.667,
+      "sourceRepeat": false,
+      "native": {
+        "accelIodPerS2": 5.367114,
+        "ratioTo30HzLimit": 0.44829,
+        "chinErrorIod": 0.00828,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "on30HzGridBeforeEncode": {
+        "accelIodPerS2": 2.811407,
+        "ratioTo30HzLimit": 0.23482,
+        "chinErrorIod": 0.00828,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "compressedDemo": {
+        "accelIodPerS2": 3.095729,
+        "ratioTo30HzLimit": 0.25857,
+        "chinErrorIod": 0.008376,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "prePostCropRgbMeanAbs": 0.774
+    },
+    {
+      "demoFrame": 51,
+      "zone": "head",
+      "demoPtsMs": 1700.0,
+      "rawFrame": 200,
+      "rawPtsMs": 31013.333,
+      "nextRawPtsMs": 31030.0,
+      "sourceRepeat": false,
+      "native": {
+        "accelIodPerS2": 5.141989,
+        "ratioTo30HzLimit": 0.42948,
+        "chinErrorIod": 0.004612,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "on30HzGridBeforeEncode": {
+        "accelIodPerS2": 2.31366,
+        "ratioTo30HzLimit": 0.19325,
+        "chinErrorIod": 0.004612,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "compressedDemo": {
+        "accelIodPerS2": 3.269037,
+        "ratioTo30HzLimit": 0.27304,
+        "chinErrorIod": 0.004913,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "prePostCropRgbMeanAbs": 0.7917
+    },
+    {
+      "demoFrame": 52,
+      "zone": "head",
+      "demoPtsMs": 1733.333,
+      "rawFrame": 201,
+      "rawPtsMs": 31030.0,
+      "nextRawPtsMs": 31063.333,
+      "sourceRepeat": false,
+      "native": {
+        "accelIodPerS2": 5.493587,
+        "ratioTo30HzLimit": 0.45885,
+        "chinErrorIod": 0.003412,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "on30HzGridBeforeEncode": {
+        "accelIodPerS2": 3.508833,
+        "ratioTo30HzLimit": 0.29307,
+        "chinErrorIod": 0.003412,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "compressedDemo": {
+        "accelIodPerS2": 4.560791,
+        "ratioTo30HzLimit": 0.38094,
+        "chinErrorIod": 0.003354,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "prePostCropRgbMeanAbs": 0.633
+    },
+    {
+      "demoFrame": 53,
+      "zone": "head",
+      "demoPtsMs": 1766.667,
+      "rawFrame": 203,
+      "rawPtsMs": 31080.0,
+      "nextRawPtsMs": 34028.333,
+      "sourceRepeat": false,
+      "native": {
+        "accelIodPerS2": 1.904448,
+        "ratioTo30HzLimit": 0.15907,
+        "chinErrorIod": 0.001186,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "on30HzGridBeforeEncode": {
+        "accelIodPerS2": 2.795688,
+        "ratioTo30HzLimit": 0.23351,
+        "chinErrorIod": 0.001186,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "compressedDemo": {
+        "accelIodPerS2": 3.081882,
+        "ratioTo30HzLimit": 0.25741,
+        "chinErrorIod": 0.001181,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "prePostCropRgbMeanAbs": 0.648
+    },
+    {
+      "demoFrame": 54,
+      "zone": "head",
+      "demoPtsMs": 1800.0,
+      "rawFrame": 203,
+      "rawPtsMs": 31080.0,
+      "nextRawPtsMs": 34028.333,
+      "sourceRepeat": true,
+      "native": {
+        "accelIodPerS2": 1.904448,
+        "ratioTo30HzLimit": 0.15907,
+        "chinErrorIod": 0.001186,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "on30HzGridBeforeEncode": {
+        "accelIodPerS2": 2.689548,
+        "ratioTo30HzLimit": 0.22464,
+        "chinErrorIod": 0.001186,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "compressedDemo": {
+        "accelIodPerS2": 2.760195,
+        "ratioTo30HzLimit": 0.23054,
+        "chinErrorIod": 0.001181,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "prePostCropRgbMeanAbs": 0.6409
+    },
+    {
+      "demoFrame": 55,
+      "zone": "head",
+      "demoPtsMs": 1833.333,
+      "rawFrame": 203,
+      "rawPtsMs": 31080.0,
+      "nextRawPtsMs": 34028.333,
+      "sourceRepeat": true,
+      "native": {
+        "accelIodPerS2": 1.904448,
+        "ratioTo30HzLimit": 0.15907,
+        "chinErrorIod": 0.001186,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "on30HzGridBeforeEncode": {
+        "accelIodPerS2": 0.0,
+        "ratioTo30HzLimit": 0.0,
+        "chinErrorIod": 0.001186,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "compressedDemo": {
+        "accelIodPerS2": 2.5e-05,
+        "ratioTo30HzLimit": 0.0,
+        "chinErrorIod": 0.001181,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "prePostCropRgbMeanAbs": 0.6401
+    },
+    {
+      "demoFrame": 56,
+      "zone": "head",
+      "demoPtsMs": 1866.667,
+      "rawFrame": 203,
+      "rawPtsMs": 31080.0,
+      "nextRawPtsMs": 34028.333,
+      "sourceRepeat": true,
+      "native": {
+        "accelIodPerS2": 1.904448,
+        "ratioTo30HzLimit": 0.15907,
+        "chinErrorIod": 0.001186,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "on30HzGridBeforeEncode": {
+        "accelIodPerS2": 0.0,
+        "ratioTo30HzLimit": 0.0,
+        "chinErrorIod": 0.001186,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "compressedDemo": {
+        "accelIodPerS2": 1.2e-05,
+        "ratioTo30HzLimit": 0.0,
+        "chinErrorIod": 0.001181,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "prePostCropRgbMeanAbs": 0.6365
+    },
+    {
+      "demoFrame": 57,
+      "zone": "head",
+      "demoPtsMs": 1900.0,
+      "rawFrame": 203,
+      "rawPtsMs": 31080.0,
+      "nextRawPtsMs": 34028.333,
+      "sourceRepeat": true,
+      "native": {
+        "accelIodPerS2": 1.904448,
+        "ratioTo30HzLimit": 0.15907,
+        "chinErrorIod": 0.001186,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "on30HzGridBeforeEncode": {
+        "accelIodPerS2": 0.0,
+        "ratioTo30HzLimit": 0.0,
+        "chinErrorIod": 0.001186,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "compressedDemo": {
+        "accelIodPerS2": 0.007407,
+        "ratioTo30HzLimit": 0.00062,
+        "chinErrorIod": 0.001178,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "prePostCropRgbMeanAbs": 0.6349
+    },
+    {
+      "demoFrame": 58,
+      "zone": "head",
+      "demoPtsMs": 1933.333,
+      "rawFrame": 203,
+      "rawPtsMs": 31080.0,
+      "nextRawPtsMs": 34028.333,
+      "sourceRepeat": true,
+      "native": {
+        "accelIodPerS2": 1.904448,
+        "ratioTo30HzLimit": 0.15907,
+        "chinErrorIod": 0.001186,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "on30HzGridBeforeEncode": {
+        "accelIodPerS2": 0.0,
+        "ratioTo30HzLimit": 0.0,
+        "chinErrorIod": 0.001186,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "compressedDemo": {
+        "accelIodPerS2": 0.006626,
+        "ratioTo30HzLimit": 0.00055,
+        "chinErrorIod": 0.001178,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "prePostCropRgbMeanAbs": 0.6334
+    },
+    {
+      "demoFrame": 59,
+      "zone": "head",
+      "demoPtsMs": 1966.667,
+      "rawFrame": 203,
+      "rawPtsMs": 31080.0,
+      "nextRawPtsMs": 34028.333,
+      "sourceRepeat": true,
+      "native": {
+        "accelIodPerS2": 1.904448,
+        "ratioTo30HzLimit": 0.15907,
+        "chinErrorIod": 0.001186,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "on30HzGridBeforeEncode": {
+        "accelIodPerS2": 0.0,
+        "ratioTo30HzLimit": 0.0,
+        "chinErrorIod": 0.001186,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "compressedDemo": {
+        "accelIodPerS2": 0.001741,
+        "ratioTo30HzLimit": 0.00015,
+        "chinErrorIod": 0.001178,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "prePostCropRgbMeanAbs": 0.6332
+    },
+    {
+      "demoFrame": 60,
+      "zone": "head",
+      "demoPtsMs": 2000.0,
+      "rawFrame": 203,
+      "rawPtsMs": 31080.0,
+      "nextRawPtsMs": 34028.333,
+      "sourceRepeat": true,
+      "native": {
+        "accelIodPerS2": 1.904448,
+        "ratioTo30HzLimit": 0.15907,
+        "chinErrorIod": 0.001186,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "on30HzGridBeforeEncode": {
+        "accelIodPerS2": 0.0,
+        "ratioTo30HzLimit": 0.0,
+        "chinErrorIod": 0.001186,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "compressedDemo": {
+        "accelIodPerS2": 0.040868,
+        "ratioTo30HzLimit": 0.00341,
+        "chinErrorIod": 0.00119,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "prePostCropRgbMeanAbs": 0.6299
+    },
+    {
+      "demoFrame": 61,
+      "zone": "head",
+      "demoPtsMs": 2033.333,
+      "rawFrame": 203,
+      "rawPtsMs": 31080.0,
+      "nextRawPtsMs": 34028.333,
+      "sourceRepeat": true,
+      "native": {
+        "accelIodPerS2": 1.904448,
+        "ratioTo30HzLimit": 0.15907,
+        "chinErrorIod": 0.001186,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "on30HzGridBeforeEncode": {
+        "accelIodPerS2": 0.0,
+        "ratioTo30HzLimit": 0.0,
+        "chinErrorIod": 0.001186,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "compressedDemo": {
+        "accelIodPerS2": 0.045329,
+        "ratioTo30HzLimit": 0.00379,
+        "chinErrorIod": 0.00119,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "prePostCropRgbMeanAbs": 0.6293
+    },
+    {
+      "demoFrame": 62,
+      "zone": "head",
+      "demoPtsMs": 2066.667,
+      "rawFrame": 203,
+      "rawPtsMs": 31080.0,
+      "nextRawPtsMs": 34028.333,
+      "sourceRepeat": true,
+      "native": {
+        "accelIodPerS2": 1.904448,
+        "ratioTo30HzLimit": 0.15907,
+        "chinErrorIod": 0.001186,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "on30HzGridBeforeEncode": {
+        "accelIodPerS2": 0.0,
+        "ratioTo30HzLimit": 0.0,
+        "chinErrorIod": 0.001186,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "compressedDemo": {
+        "accelIodPerS2": 1e-05,
+        "ratioTo30HzLimit": 0.0,
+        "chinErrorIod": 0.00119,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "prePostCropRgbMeanAbs": 0.6288
+    },
+    {
+      "demoFrame": 63,
+      "zone": "head",
+      "demoPtsMs": 2100.0,
+      "rawFrame": 203,
+      "rawPtsMs": 31080.0,
+      "nextRawPtsMs": 34028.333,
+      "sourceRepeat": true,
+      "native": {
+        "accelIodPerS2": 1.904448,
+        "ratioTo30HzLimit": 0.15907,
+        "chinErrorIod": 0.001186,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "on30HzGridBeforeEncode": {
+        "accelIodPerS2": 0.0,
+        "ratioTo30HzLimit": 0.0,
+        "chinErrorIod": 0.001186,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "compressedDemo": {
+        "accelIodPerS2": 2.9e-05,
+        "ratioTo30HzLimit": 0.0,
+        "chinErrorIod": 0.00119,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "prePostCropRgbMeanAbs": 0.6287
+    },
+    {
+      "demoFrame": 64,
+      "zone": "head",
+      "demoPtsMs": 2133.333,
+      "rawFrame": 203,
+      "rawPtsMs": 31080.0,
+      "nextRawPtsMs": 34028.333,
+      "sourceRepeat": true,
+      "native": {
+        "accelIodPerS2": 1.904448,
+        "ratioTo30HzLimit": 0.15907,
+        "chinErrorIod": 0.001186,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "on30HzGridBeforeEncode": {
+        "accelIodPerS2": 0.0,
+        "ratioTo30HzLimit": 0.0,
+        "chinErrorIod": 0.001186,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "compressedDemo": {
+        "accelIodPerS2": 0.001643,
+        "ratioTo30HzLimit": 0.00014,
+        "chinErrorIod": 0.00119,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "prePostCropRgbMeanAbs": 0.6273
+    },
+    {
+      "demoFrame": 65,
+      "zone": "head",
+      "demoPtsMs": 2166.667,
+      "rawFrame": 203,
+      "rawPtsMs": 31080.0,
+      "nextRawPtsMs": 34028.333,
+      "sourceRepeat": true,
+      "native": {
+        "accelIodPerS2": 1.904448,
+        "ratioTo30HzLimit": 0.15907,
+        "chinErrorIod": 0.001186,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "on30HzGridBeforeEncode": {
+        "accelIodPerS2": 0.0,
+        "ratioTo30HzLimit": 0.0,
+        "chinErrorIod": 0.001186,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "compressedDemo": {
+        "accelIodPerS2": 0.001648,
+        "ratioTo30HzLimit": 0.00014,
+        "chinErrorIod": 0.00119,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "prePostCropRgbMeanAbs": 0.6272
+    },
+    {
+      "demoFrame": 66,
+      "zone": "head",
+      "demoPtsMs": 2200.0,
+      "rawFrame": 203,
+      "rawPtsMs": 31080.0,
+      "nextRawPtsMs": 34028.333,
+      "sourceRepeat": true,
+      "native": {
+        "accelIodPerS2": 1.904448,
+        "ratioTo30HzLimit": 0.15907,
+        "chinErrorIod": 0.001186,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "on30HzGridBeforeEncode": {
+        "accelIodPerS2": 0.0,
+        "ratioTo30HzLimit": 0.0,
+        "chinErrorIod": 0.001186,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "compressedDemo": {
+        "accelIodPerS2": 1.7e-05,
+        "ratioTo30HzLimit": 0.0,
+        "chinErrorIod": 0.00119,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "prePostCropRgbMeanAbs": 0.6271
+    },
+    {
+      "demoFrame": 67,
+      "zone": "head",
+      "demoPtsMs": 2233.333,
+      "rawFrame": 203,
+      "rawPtsMs": 31080.0,
+      "nextRawPtsMs": 34028.333,
+      "sourceRepeat": true,
+      "native": {
+        "accelIodPerS2": 1.904448,
+        "ratioTo30HzLimit": 0.15907,
+        "chinErrorIod": 0.001186,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "on30HzGridBeforeEncode": {
+        "accelIodPerS2": 0.0,
+        "ratioTo30HzLimit": 0.0,
+        "chinErrorIod": 0.001186,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "compressedDemo": {
+        "accelIodPerS2": 5e-06,
+        "ratioTo30HzLimit": 0.0,
+        "chinErrorIod": 0.00119,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "prePostCropRgbMeanAbs": 0.6271
+    },
+    {
+      "demoFrame": 68,
+      "zone": "head",
+      "demoPtsMs": 2266.667,
+      "rawFrame": 203,
+      "rawPtsMs": 31080.0,
+      "nextRawPtsMs": 34028.333,
+      "sourceRepeat": true,
+      "native": {
+        "accelIodPerS2": 1.904448,
+        "ratioTo30HzLimit": 0.15907,
+        "chinErrorIod": 0.001186,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "on30HzGridBeforeEncode": {
+        "accelIodPerS2": 0.0,
+        "ratioTo30HzLimit": 0.0,
+        "chinErrorIod": 0.001186,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "compressedDemo": {
+        "accelIodPerS2": 1.4e-05,
+        "ratioTo30HzLimit": 0.0,
+        "chinErrorIod": 0.00119,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "prePostCropRgbMeanAbs": 0.6261
+    },
+    {
+      "demoFrame": 69,
+      "zone": "left",
+      "demoPtsMs": 2300.0,
+      "rawFrame": 204,
+      "rawPtsMs": 34028.333,
+      "nextRawPtsMs": 34753.333,
+      "sourceRepeat": false,
+      "native": {
+        "accelIodPerS2": 0.0,
+        "ratioTo30HzLimit": 0.0,
+        "chinErrorIod": 0.001189,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "on30HzGridBeforeEncode": {
+        "accelIodPerS2": 0.0,
+        "ratioTo30HzLimit": 0.0,
+        "chinErrorIod": 0.001189,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "compressedDemo": {
+        "accelIodPerS2": 0.0,
+        "ratioTo30HzLimit": 0.0,
+        "chinErrorIod": 0.001187,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "prePostCropRgbMeanAbs": 0.6261
+    },
+    {
+      "demoFrame": 70,
+      "zone": "left",
+      "demoPtsMs": 2333.333,
+      "rawFrame": 204,
+      "rawPtsMs": 34028.333,
+      "nextRawPtsMs": 34753.333,
+      "sourceRepeat": true,
+      "native": {
+        "accelIodPerS2": 0.0,
+        "ratioTo30HzLimit": 0.0,
+        "chinErrorIod": 0.001189,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "on30HzGridBeforeEncode": {
+        "accelIodPerS2": 0.0,
+        "ratioTo30HzLimit": 0.0,
+        "chinErrorIod": 0.001189,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "compressedDemo": {
+        "accelIodPerS2": 0.0,
+        "ratioTo30HzLimit": 0.0,
+        "chinErrorIod": 0.001185,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "prePostCropRgbMeanAbs": 0.6259
+    },
+    {
+      "demoFrame": 71,
+      "zone": "left",
+      "demoPtsMs": 2366.667,
+      "rawFrame": 204,
+      "rawPtsMs": 34028.333,
+      "nextRawPtsMs": 34753.333,
+      "sourceRepeat": true,
+      "native": {
+        "accelIodPerS2": 0.0,
+        "ratioTo30HzLimit": 0.0,
+        "chinErrorIod": 0.001189,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "on30HzGridBeforeEncode": {
+        "accelIodPerS2": 0.0,
+        "ratioTo30HzLimit": 0.0,
+        "chinErrorIod": 0.001189,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "compressedDemo": {
+        "accelIodPerS2": 0.000484,
+        "ratioTo30HzLimit": 4e-05,
+        "chinErrorIod": 0.001184,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "prePostCropRgbMeanAbs": 0.6259
+    },
+    {
+      "demoFrame": 72,
+      "zone": "left",
+      "demoPtsMs": 2400.0,
+      "rawFrame": 204,
+      "rawPtsMs": 34028.333,
+      "nextRawPtsMs": 34753.333,
+      "sourceRepeat": true,
+      "native": {
+        "accelIodPerS2": 0.0,
+        "ratioTo30HzLimit": 0.0,
+        "chinErrorIod": 0.001189,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "on30HzGridBeforeEncode": {
+        "accelIodPerS2": 0.0,
+        "ratioTo30HzLimit": 0.0,
+        "chinErrorIod": 0.001189,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "compressedDemo": {
+        "accelIodPerS2": 0.00061,
+        "ratioTo30HzLimit": 5e-05,
+        "chinErrorIod": 0.001182,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "prePostCropRgbMeanAbs": 0.6249
+    },
+    {
+      "demoFrame": 73,
+      "zone": "left",
+      "demoPtsMs": 2433.333,
+      "rawFrame": 204,
+      "rawPtsMs": 34028.333,
+      "nextRawPtsMs": 34753.333,
+      "sourceRepeat": true,
+      "native": {
+        "accelIodPerS2": 0.0,
+        "ratioTo30HzLimit": 0.0,
+        "chinErrorIod": 0.001189,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "on30HzGridBeforeEncode": {
+        "accelIodPerS2": 0.0,
+        "ratioTo30HzLimit": 0.0,
+        "chinErrorIod": 0.001189,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "compressedDemo": {
+        "accelIodPerS2": 0.002853,
+        "ratioTo30HzLimit": 0.00024,
+        "chinErrorIod": 0.001182,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "prePostCropRgbMeanAbs": 0.6251
+    },
+    {
+      "demoFrame": 74,
+      "zone": "left",
+      "demoPtsMs": 2466.667,
+      "rawFrame": 204,
+      "rawPtsMs": 34028.333,
+      "nextRawPtsMs": 34753.333,
+      "sourceRepeat": true,
+      "native": {
+        "accelIodPerS2": 0.0,
+        "ratioTo30HzLimit": 0.0,
+        "chinErrorIod": 0.001189,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "on30HzGridBeforeEncode": {
+        "accelIodPerS2": 0.0,
+        "ratioTo30HzLimit": 0.0,
+        "chinErrorIod": 0.001189,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "compressedDemo": {
+        "accelIodPerS2": 6e-06,
+        "ratioTo30HzLimit": 0.0,
+        "chinErrorIod": 0.001182,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "prePostCropRgbMeanAbs": 0.6251
+    },
+    {
+      "demoFrame": 75,
+      "zone": "left",
+      "demoPtsMs": 2500.0,
+      "rawFrame": 204,
+      "rawPtsMs": 34028.333,
+      "nextRawPtsMs": 34753.333,
+      "sourceRepeat": true,
+      "native": {
+        "accelIodPerS2": 0.0,
+        "ratioTo30HzLimit": 0.0,
+        "chinErrorIod": 0.001189,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "on30HzGridBeforeEncode": {
+        "accelIodPerS2": 0.0,
+        "ratioTo30HzLimit": 0.0,
+        "chinErrorIod": 0.001189,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "compressedDemo": {
+        "accelIodPerS2": 9e-06,
+        "ratioTo30HzLimit": 0.0,
+        "chinErrorIod": 0.001182,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "prePostCropRgbMeanAbs": 0.6251
+    },
+    {
+      "demoFrame": 76,
+      "zone": "left",
+      "demoPtsMs": 2533.333,
+      "rawFrame": 204,
+      "rawPtsMs": 34028.333,
+      "nextRawPtsMs": 34753.333,
+      "sourceRepeat": true,
+      "native": {
+        "accelIodPerS2": 0.0,
+        "ratioTo30HzLimit": 0.0,
+        "chinErrorIod": 0.001189,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "on30HzGridBeforeEncode": {
+        "accelIodPerS2": 0.0,
+        "ratioTo30HzLimit": 0.0,
+        "chinErrorIod": 0.001189,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "compressedDemo": {
+        "accelIodPerS2": 9e-06,
+        "ratioTo30HzLimit": 0.0,
+        "chinErrorIod": 0.001182,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "prePostCropRgbMeanAbs": 0.6245
+    },
+    {
+      "demoFrame": 77,
+      "zone": "left",
+      "demoPtsMs": 2566.667,
+      "rawFrame": 204,
+      "rawPtsMs": 34028.333,
+      "nextRawPtsMs": 34753.333,
+      "sourceRepeat": true,
+      "native": {
+        "accelIodPerS2": 0.0,
+        "ratioTo30HzLimit": 0.0,
+        "chinErrorIod": 0.001189,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "on30HzGridBeforeEncode": {
+        "accelIodPerS2": 0.0,
+        "ratioTo30HzLimit": 0.0,
+        "chinErrorIod": 0.001189,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "compressedDemo": {
+        "accelIodPerS2": 5e-06,
+        "ratioTo30HzLimit": 0.0,
+        "chinErrorIod": 0.001182,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "prePostCropRgbMeanAbs": 0.6246
+    },
+    {
+      "demoFrame": 78,
+      "zone": "left",
+      "demoPtsMs": 2600.0,
+      "rawFrame": 204,
+      "rawPtsMs": 34028.333,
+      "nextRawPtsMs": 34753.333,
+      "sourceRepeat": true,
+      "native": {
+        "accelIodPerS2": 0.0,
+        "ratioTo30HzLimit": 0.0,
+        "chinErrorIod": 0.001189,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "on30HzGridBeforeEncode": {
+        "accelIodPerS2": 0.0,
+        "ratioTo30HzLimit": 0.0,
+        "chinErrorIod": 0.001189,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "compressedDemo": {
+        "accelIodPerS2": 1.2e-05,
+        "ratioTo30HzLimit": 0.0,
+        "chinErrorIod": 0.001182,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "prePostCropRgbMeanAbs": 0.6245
+    },
+    {
+      "demoFrame": 79,
+      "zone": "left",
+      "demoPtsMs": 2633.333,
+      "rawFrame": 204,
+      "rawPtsMs": 34028.333,
+      "nextRawPtsMs": 34753.333,
+      "sourceRepeat": true,
+      "native": {
+        "accelIodPerS2": 0.0,
+        "ratioTo30HzLimit": 0.0,
+        "chinErrorIod": 0.001189,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "on30HzGridBeforeEncode": {
+        "accelIodPerS2": 0.0,
+        "ratioTo30HzLimit": 0.0,
+        "chinErrorIod": 0.001189,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "compressedDemo": {
+        "accelIodPerS2": 2.6e-05,
+        "ratioTo30HzLimit": 0.0,
+        "chinErrorIod": 0.001182,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "prePostCropRgbMeanAbs": 0.6245
+    },
+    {
+      "demoFrame": 80,
+      "zone": "left",
+      "demoPtsMs": 2666.667,
+      "rawFrame": 205,
+      "rawPtsMs": 34753.333,
+      "nextRawPtsMs": 34821.667,
+      "sourceRepeat": false,
+      "native": {
+        "accelIodPerS2": 0.0,
+        "ratioTo30HzLimit": 0.0,
+        "chinErrorIod": 0.001186,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "on30HzGridBeforeEncode": {
+        "accelIodPerS2": 0.04453,
+        "ratioTo30HzLimit": 0.00372,
+        "chinErrorIod": 0.001186,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "compressedDemo": {
+        "accelIodPerS2": 0.023029,
+        "ratioTo30HzLimit": 0.00192,
+        "chinErrorIod": 0.001194,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "prePostCropRgbMeanAbs": 0.6237
+    },
+    {
+      "demoFrame": 81,
+      "zone": "left",
+      "demoPtsMs": 2700.0,
+      "rawFrame": 205,
+      "rawPtsMs": 34753.333,
+      "nextRawPtsMs": 34821.667,
+      "sourceRepeat": true,
+      "native": {
+        "accelIodPerS2": 0.0,
+        "ratioTo30HzLimit": 0.0,
+        "chinErrorIod": 0.001186,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "on30HzGridBeforeEncode": {
+        "accelIodPerS2": 0.04453,
+        "ratioTo30HzLimit": 0.00372,
+        "chinErrorIod": 0.001186,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "compressedDemo": {
+        "accelIodPerS2": 0.023055,
+        "ratioTo30HzLimit": 0.00193,
+        "chinErrorIod": 0.001194,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "prePostCropRgbMeanAbs": 0.624
+    },
+    {
+      "demoFrame": 82,
+      "zone": "left",
+      "demoPtsMs": 2733.333,
+      "rawFrame": 207,
+      "rawPtsMs": 34836.667,
+      "nextRawPtsMs": 34863.333,
+      "sourceRepeat": false,
+      "native": {
+        "accelIodPerS2": 0.045308,
+        "ratioTo30HzLimit": 0.00378,
+        "chinErrorIod": 0.001184,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "on30HzGridBeforeEncode": {
+        "accelIodPerS2": 0.046997,
+        "ratioTo30HzLimit": 0.00393,
+        "chinErrorIod": 0.001184,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "compressedDemo": {
+        "accelIodPerS2": 1e-05,
+        "ratioTo30HzLimit": 0.0,
+        "chinErrorIod": 0.001194,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "prePostCropRgbMeanAbs": 0.63
+    },
+    {
+      "demoFrame": 83,
+      "zone": "left",
+      "demoPtsMs": 2766.667,
+      "rawFrame": 209,
+      "rawPtsMs": 34880.0,
+      "nextRawPtsMs": 35315.0,
+      "sourceRepeat": false,
+      "native": {
+        "accelIodPerS2": 26.638703,
+        "ratioTo30HzLimit": 2.22499,
+        "chinErrorIod": 0.005588,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "on30HzGridBeforeEncode": {
+        "accelIodPerS2": 13.668751,
+        "ratioTo30HzLimit": 1.14168,
+        "chinErrorIod": 0.005588,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "compressedDemo": {
+        "accelIodPerS2": 13.516866,
+        "ratioTo30HzLimit": 1.12899,
+        "chinErrorIod": 0.005208,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "prePostCropRgbMeanAbs": 0.6337
+    },
+    {
+      "demoFrame": 84,
+      "zone": "left",
+      "demoPtsMs": 2800.0,
+      "rawFrame": 209,
+      "rawPtsMs": 34880.0,
+      "nextRawPtsMs": 35315.0,
+      "sourceRepeat": true,
+      "native": {
+        "accelIodPerS2": 26.638703,
+        "ratioTo30HzLimit": 2.22499,
+        "chinErrorIod": 0.005588,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "on30HzGridBeforeEncode": {
+        "accelIodPerS2": 13.661244,
+        "ratioTo30HzLimit": 1.14105,
+        "chinErrorIod": 0.005588,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "compressedDemo": {
+        "accelIodPerS2": 13.516869,
+        "ratioTo30HzLimit": 1.12899,
+        "chinErrorIod": 0.005208,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "prePostCropRgbMeanAbs": 0.6327
+    },
+    {
+      "demoFrame": 85,
+      "zone": "left",
+      "demoPtsMs": 2833.333,
+      "rawFrame": 209,
+      "rawPtsMs": 34880.0,
+      "nextRawPtsMs": 35315.0,
+      "sourceRepeat": true,
+      "native": {
+        "accelIodPerS2": 26.638703,
+        "ratioTo30HzLimit": 2.22499,
+        "chinErrorIod": 0.005588,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "on30HzGridBeforeEncode": {
+        "accelIodPerS2": 0.0,
+        "ratioTo30HzLimit": 0.0,
+        "chinErrorIod": 0.005588,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "compressedDemo": {
+        "accelIodPerS2": 0.002491,
+        "ratioTo30HzLimit": 0.00021,
+        "chinErrorIod": 0.005206,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "prePostCropRgbMeanAbs": 0.6327
+    },
+    {
+      "demoFrame": 86,
+      "zone": "left",
+      "demoPtsMs": 2866.667,
+      "rawFrame": 209,
+      "rawPtsMs": 34880.0,
+      "nextRawPtsMs": 35315.0,
+      "sourceRepeat": true,
+      "native": {
+        "accelIodPerS2": 26.638703,
+        "ratioTo30HzLimit": 2.22499,
+        "chinErrorIod": 0.005588,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "on30HzGridBeforeEncode": {
+        "accelIodPerS2": 0.0,
+        "ratioTo30HzLimit": 0.0,
+        "chinErrorIod": 0.005588,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "compressedDemo": {
+        "accelIodPerS2": 0.002495,
+        "ratioTo30HzLimit": 0.00021,
+        "chinErrorIod": 0.005206,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "prePostCropRgbMeanAbs": 0.6319
+    },
+    {
+      "demoFrame": 87,
+      "zone": "left",
+      "demoPtsMs": 2900.0,
+      "rawFrame": 209,
+      "rawPtsMs": 34880.0,
+      "nextRawPtsMs": 35315.0,
+      "sourceRepeat": true,
+      "native": {
+        "accelIodPerS2": 26.638703,
+        "ratioTo30HzLimit": 2.22499,
+        "chinErrorIod": 0.005588,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "on30HzGridBeforeEncode": {
+        "accelIodPerS2": 0.0,
+        "ratioTo30HzLimit": 0.0,
+        "chinErrorIod": 0.005588,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "compressedDemo": {
+        "accelIodPerS2": 2.1e-05,
+        "ratioTo30HzLimit": 0.0,
+        "chinErrorIod": 0.005206,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "prePostCropRgbMeanAbs": 0.6319
+    },
+    {
+      "demoFrame": 88,
+      "zone": "left",
+      "demoPtsMs": 2933.333,
+      "rawFrame": 209,
+      "rawPtsMs": 34880.0,
+      "nextRawPtsMs": 35315.0,
+      "sourceRepeat": true,
+      "native": {
+        "accelIodPerS2": 26.638703,
+        "ratioTo30HzLimit": 2.22499,
+        "chinErrorIod": 0.005588,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "on30HzGridBeforeEncode": {
+        "accelIodPerS2": 0.0,
+        "ratioTo30HzLimit": 0.0,
+        "chinErrorIod": 0.005588,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "compressedDemo": {
+        "accelIodPerS2": 0.008925,
+        "ratioTo30HzLimit": 0.00075,
+        "chinErrorIod": 0.005209,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "prePostCropRgbMeanAbs": 0.6297
+    },
+    {
+      "demoFrame": 89,
+      "zone": "left",
+      "demoPtsMs": 2966.667,
+      "rawFrame": 209,
+      "rawPtsMs": 34880.0,
+      "nextRawPtsMs": 35315.0,
+      "sourceRepeat": true,
+      "native": {
+        "accelIodPerS2": 26.638703,
+        "ratioTo30HzLimit": 2.22499,
+        "chinErrorIod": 0.005588,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "on30HzGridBeforeEncode": {
+        "accelIodPerS2": 0.0,
+        "ratioTo30HzLimit": 0.0,
+        "chinErrorIod": 0.005588,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "compressedDemo": {
+        "accelIodPerS2": 0.20962,
+        "ratioTo30HzLimit": 0.01751,
+        "chinErrorIod": 0.005178,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "prePostCropRgbMeanAbs": 0.6299
+    },
+    {
+      "demoFrame": 90,
+      "zone": "left",
+      "demoPtsMs": 3000.0,
+      "rawFrame": 209,
+      "rawPtsMs": 34880.0,
+      "nextRawPtsMs": 35315.0,
+      "sourceRepeat": true,
+      "native": {
+        "accelIodPerS2": 26.638703,
+        "ratioTo30HzLimit": 2.22499,
+        "chinErrorIod": 0.005588,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "on30HzGridBeforeEncode": {
+        "accelIodPerS2": 0.0,
+        "ratioTo30HzLimit": 0.0,
+        "chinErrorIod": 0.005588,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "compressedDemo": {
+        "accelIodPerS2": 0.148568,
+        "ratioTo30HzLimit": 0.01241,
+        "chinErrorIod": 0.005178,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "prePostCropRgbMeanAbs": 0.6296
+    },
+    {
+      "demoFrame": 91,
+      "zone": "left",
+      "demoPtsMs": 3033.333,
+      "rawFrame": 209,
+      "rawPtsMs": 34880.0,
+      "nextRawPtsMs": 35315.0,
+      "sourceRepeat": true,
+      "native": {
+        "accelIodPerS2": 26.638703,
+        "ratioTo30HzLimit": 2.22499,
+        "chinErrorIod": 0.005588,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "on30HzGridBeforeEncode": {
+        "accelIodPerS2": 0.0,
+        "ratioTo30HzLimit": 0.0,
+        "chinErrorIod": 0.005588,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "compressedDemo": {
+        "accelIodPerS2": 1.8e-05,
+        "ratioTo30HzLimit": 0.0,
+        "chinErrorIod": 0.005178,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "prePostCropRgbMeanAbs": 0.6297
+    },
+    {
+      "demoFrame": 92,
+      "zone": "left",
+      "demoPtsMs": 3066.667,
+      "rawFrame": 209,
+      "rawPtsMs": 34880.0,
+      "nextRawPtsMs": 35315.0,
+      "sourceRepeat": true,
+      "native": {
+        "accelIodPerS2": 26.638703,
+        "ratioTo30HzLimit": 2.22499,
+        "chinErrorIod": 0.005588,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "on30HzGridBeforeEncode": {
+        "accelIodPerS2": 0.0,
+        "ratioTo30HzLimit": 0.0,
+        "chinErrorIod": 0.005588,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "compressedDemo": {
+        "accelIodPerS2": 0.002703,
+        "ratioTo30HzLimit": 0.00023,
+        "chinErrorIod": 0.005179,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "prePostCropRgbMeanAbs": 0.6283
+    },
+    {
+      "demoFrame": 93,
+      "zone": "left",
+      "demoPtsMs": 3100.0,
+      "rawFrame": 209,
+      "rawPtsMs": 34880.0,
+      "nextRawPtsMs": 35315.0,
+      "sourceRepeat": true,
+      "native": {
+        "accelIodPerS2": 26.638703,
+        "ratioTo30HzLimit": 2.22499,
+        "chinErrorIod": 0.005588,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "on30HzGridBeforeEncode": {
+        "accelIodPerS2": 0.0,
+        "ratioTo30HzLimit": 0.0,
+        "chinErrorIod": 0.005588,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "compressedDemo": {
+        "accelIodPerS2": 0.028046,
+        "ratioTo30HzLimit": 0.00234,
+        "chinErrorIod": 0.005171,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "prePostCropRgbMeanAbs": 0.6288
+    },
+    {
+      "demoFrame": 94,
+      "zone": "left",
+      "demoPtsMs": 3133.333,
+      "rawFrame": 209,
+      "rawPtsMs": 34880.0,
+      "nextRawPtsMs": 35315.0,
+      "sourceRepeat": true,
+      "native": {
+        "accelIodPerS2": 26.638703,
+        "ratioTo30HzLimit": 2.22499,
+        "chinErrorIod": 0.005588,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "on30HzGridBeforeEncode": {
+        "accelIodPerS2": 0.0,
+        "ratioTo30HzLimit": 0.0,
+        "chinErrorIod": 0.005588,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "compressedDemo": {
+        "accelIodPerS2": 0.02627,
+        "ratioTo30HzLimit": 0.00219,
+        "chinErrorIod": 0.005166,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "prePostCropRgbMeanAbs": 0.6286
+    },
+    {
+      "demoFrame": 95,
+      "zone": "left",
+      "demoPtsMs": 3166.667,
+      "rawFrame": 209,
+      "rawPtsMs": 34880.0,
+      "nextRawPtsMs": 35315.0,
+      "sourceRepeat": true,
+      "native": {
+        "accelIodPerS2": 26.638703,
+        "ratioTo30HzLimit": 2.22499,
+        "chinErrorIod": 0.005588,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "on30HzGridBeforeEncode": {
+        "accelIodPerS2": 0.0,
+        "ratioTo30HzLimit": 0.0,
+        "chinErrorIod": 0.005588,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "compressedDemo": {
+        "accelIodPerS2": 0.023451,
+        "ratioTo30HzLimit": 0.00196,
+        "chinErrorIod": 0.005174,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "prePostCropRgbMeanAbs": 0.6286
+    },
+    {
+      "demoFrame": 96,
+      "zone": "left",
+      "demoPtsMs": 3200.0,
+      "rawFrame": 210,
+      "rawPtsMs": 35315.0,
+      "nextRawPtsMs": 35330.0,
+      "sourceRepeat": false,
+      "native": {
+        "accelIodPerS2": 0.195439,
+        "ratioTo30HzLimit": 0.01632,
+        "chinErrorIod": 0.005586,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "on30HzGridBeforeEncode": {
+        "accelIodPerS2": 0.001985,
+        "ratioTo30HzLimit": 0.00017,
+        "chinErrorIod": 0.005586,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "compressedDemo": {
+        "accelIodPerS2": 0.03468,
+        "ratioTo30HzLimit": 0.0029,
+        "chinErrorIod": 0.005164,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "prePostCropRgbMeanAbs": 0.631
+    },
+    {
+      "demoFrame": 97,
+      "zone": "left",
+      "demoPtsMs": 3233.333,
+      "rawFrame": 211,
+      "rawPtsMs": 35330.0,
+      "nextRawPtsMs": 35363.333,
+      "sourceRepeat": false,
+      "native": {
+        "accelIodPerS2": 0.050858,
+        "ratioTo30HzLimit": 0.00425,
+        "chinErrorIod": 0.005592,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "on30HzGridBeforeEncode": {
+        "accelIodPerS2": 0.156635,
+        "ratioTo30HzLimit": 0.01308,
+        "chinErrorIod": 0.005592,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "compressedDemo": {
+        "accelIodPerS2": 0.084902,
+        "ratioTo30HzLimit": 0.00709,
+        "chinErrorIod": 0.005106,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "prePostCropRgbMeanAbs": 0.6339
+    },
+    {
+      "demoFrame": 98,
+      "zone": "left",
+      "demoPtsMs": 3266.667,
+      "rawFrame": 213,
+      "rawPtsMs": 35380.0,
+      "nextRawPtsMs": 35396.667,
+      "sourceRepeat": false,
+      "native": {
+        "accelIodPerS2": 1.142562,
+        "ratioTo30HzLimit": 0.09543,
+        "chinErrorIod": 0.005568,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "on30HzGridBeforeEncode": {
+        "accelIodPerS2": 0.495526,
+        "ratioTo30HzLimit": 0.04139,
+        "chinErrorIod": 0.005568,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "compressedDemo": {
+        "accelIodPerS2": 0.414284,
+        "ratioTo30HzLimit": 0.0346,
+        "chinErrorIod": 0.005399,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "prePostCropRgbMeanAbs": 0.7379
+    },
+    {
+      "demoFrame": 99,
+      "zone": "left",
+      "demoPtsMs": 3300.0,
+      "rawFrame": 215,
+      "rawPtsMs": 35413.333,
+      "nextRawPtsMs": 35430.0,
+      "sourceRepeat": false,
+      "native": {
+        "accelIodPerS2": 3.740784,
+        "ratioTo30HzLimit": 0.31245,
+        "chinErrorIod": 0.006113,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "on30HzGridBeforeEncode": {
+        "accelIodPerS2": 2.53082,
+        "ratioTo30HzLimit": 0.21139,
+        "chinErrorIod": 0.006113,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "compressedDemo": {
+        "accelIodPerS2": 2.754122,
+        "ratioTo30HzLimit": 0.23004,
+        "chinErrorIod": 0.005956,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "prePostCropRgbMeanAbs": 0.7634
+    },
+    {
+      "demoFrame": 100,
+      "zone": "left",
+      "demoPtsMs": 3333.333,
+      "rawFrame": 217,
+      "rawPtsMs": 35446.667,
+      "nextRawPtsMs": 35463.333,
+      "sourceRepeat": false,
+      "native": {
+        "accelIodPerS2": 6.120825,
+        "ratioTo30HzLimit": 0.51124,
+        "chinErrorIod": 0.007265,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "on30HzGridBeforeEncode": {
+        "accelIodPerS2": 2.985681,
+        "ratioTo30HzLimit": 0.24938,
+        "chinErrorIod": 0.007265,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "compressedDemo": {
+        "accelIodPerS2": 2.81248,
+        "ratioTo30HzLimit": 0.23491,
+        "chinErrorIod": 0.007247,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "prePostCropRgbMeanAbs": 0.7964
+    },
+    {
+      "demoFrame": 101,
+      "zone": "left",
+      "demoPtsMs": 3366.667,
+      "rawFrame": 219,
+      "rawPtsMs": 35480.0,
+      "nextRawPtsMs": 35496.667,
+      "sourceRepeat": false,
+      "native": {
+        "accelIodPerS2": 4.618473,
+        "ratioTo30HzLimit": 0.38576,
+        "chinErrorIod": 0.007943,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "on30HzGridBeforeEncode": {
+        "accelIodPerS2": 2.040515,
+        "ratioTo30HzLimit": 0.17043,
+        "chinErrorIod": 0.007943,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "compressedDemo": {
+        "accelIodPerS2": 2.854015,
+        "ratioTo30HzLimit": 0.23838,
+        "chinErrorIod": 0.007699,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "prePostCropRgbMeanAbs": 0.6537
+    },
+    {
+      "demoFrame": 102,
+      "zone": "left",
+      "demoPtsMs": 3400.0,
+      "rawFrame": 221,
+      "rawPtsMs": 35513.333,
+      "nextRawPtsMs": 35530.0,
+      "sourceRepeat": false,
+      "native": {
+        "accelIodPerS2": 3.578652,
+        "ratioTo30HzLimit": 0.29891,
+        "chinErrorIod": 0.00822,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "on30HzGridBeforeEncode": {
+        "accelIodPerS2": 1.690735,
+        "ratioTo30HzLimit": 0.14122,
+        "chinErrorIod": 0.00822,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "compressedDemo": {
+        "accelIodPerS2": 1.688928,
+        "ratioTo30HzLimit": 0.14107,
+        "chinErrorIod": 0.008471,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "prePostCropRgbMeanAbs": 0.776
+    },
+    {
+      "demoFrame": 103,
+      "zone": "left",
+      "demoPtsMs": 3433.333,
+      "rawFrame": 223,
+      "rawPtsMs": 35546.667,
+      "nextRawPtsMs": 35563.333,
+      "sourceRepeat": false,
+      "native": {
+        "accelIodPerS2": 2.949605,
+        "ratioTo30HzLimit": 0.24636,
+        "chinErrorIod": 0.008711,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "on30HzGridBeforeEncode": {
+        "accelIodPerS2": 2.815316,
+        "ratioTo30HzLimit": 0.23515,
+        "chinErrorIod": 0.008711,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "compressedDemo": {
+        "accelIodPerS2": 3.5102,
+        "ratioTo30HzLimit": 0.29319,
+        "chinErrorIod": 0.008545,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "prePostCropRgbMeanAbs": 0.734
+    },
+    {
+      "demoFrame": 104,
+      "zone": "left",
+      "demoPtsMs": 3466.667,
+      "rawFrame": 225,
+      "rawPtsMs": 35580.0,
+      "nextRawPtsMs": 35596.667,
+      "sourceRepeat": false,
+      "native": {
+        "accelIodPerS2": 1.042167,
+        "ratioTo30HzLimit": 0.08705,
+        "chinErrorIod": 0.008612,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "on30HzGridBeforeEncode": {
+        "accelIodPerS2": 0.80895,
+        "ratioTo30HzLimit": 0.06757,
+        "chinErrorIod": 0.008612,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "compressedDemo": {
+        "accelIodPerS2": 1.222274,
+        "ratioTo30HzLimit": 0.10209,
+        "chinErrorIod": 0.008505,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "prePostCropRgbMeanAbs": 0.7187
+    },
+    {
+      "demoFrame": 105,
+      "zone": "left",
+      "demoPtsMs": 3500.0,
+      "rawFrame": 227,
+      "rawPtsMs": 35613.333,
+      "nextRawPtsMs": 36031.667,
+      "sourceRepeat": false,
+      "native": {
+        "accelIodPerS2": 1.029176,
+        "ratioTo30HzLimit": 0.08596,
+        "chinErrorIod": 0.008781,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "on30HzGridBeforeEncode": {
+        "accelIodPerS2": 0.357922,
+        "ratioTo30HzLimit": 0.0299,
+        "chinErrorIod": 0.008781,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "compressedDemo": {
+        "accelIodPerS2": 0.248547,
+        "ratioTo30HzLimit": 0.02076,
+        "chinErrorIod": 0.008652,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "prePostCropRgbMeanAbs": 0.6543
+    },
+    {
+      "demoFrame": 106,
+      "zone": "left",
+      "demoPtsMs": 3533.333,
+      "rawFrame": 227,
+      "rawPtsMs": 35613.333,
+      "nextRawPtsMs": 36031.667,
+      "sourceRepeat": true,
+      "native": {
+        "accelIodPerS2": 1.029176,
+        "ratioTo30HzLimit": 0.08596,
+        "chinErrorIod": 0.008781,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "on30HzGridBeforeEncode": {
+        "accelIodPerS2": 0.179949,
+        "ratioTo30HzLimit": 0.01503,
+        "chinErrorIod": 0.008781,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "compressedDemo": {
+        "accelIodPerS2": 0.508813,
+        "ratioTo30HzLimit": 0.0425,
+        "chinErrorIod": 0.008655,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "prePostCropRgbMeanAbs": 0.6542
+    },
+    {
+      "demoFrame": 107,
+      "zone": "left",
+      "demoPtsMs": 3566.667,
+      "rawFrame": 227,
+      "rawPtsMs": 35613.333,
+      "nextRawPtsMs": 36031.667,
+      "sourceRepeat": true,
+      "native": {
+        "accelIodPerS2": 1.029176,
+        "ratioTo30HzLimit": 0.08596,
+        "chinErrorIod": 0.008781,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "on30HzGridBeforeEncode": {
+        "accelIodPerS2": 0.0,
+        "ratioTo30HzLimit": 0.0,
+        "chinErrorIod": 0.008781,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "compressedDemo": {
+        "accelIodPerS2": 0.045962,
+        "ratioTo30HzLimit": 0.00384,
+        "chinErrorIod": 0.008654,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "prePostCropRgbMeanAbs": 0.6526
+    },
+    {
+      "demoFrame": 108,
+      "zone": "left",
+      "demoPtsMs": 3600.0,
+      "rawFrame": 227,
+      "rawPtsMs": 35613.333,
+      "nextRawPtsMs": 36031.667,
+      "sourceRepeat": true,
+      "native": {
+        "accelIodPerS2": 1.029176,
+        "ratioTo30HzLimit": 0.08596,
+        "chinErrorIod": 0.008781,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "on30HzGridBeforeEncode": {
+        "accelIodPerS2": 0.0,
+        "ratioTo30HzLimit": 0.0,
+        "chinErrorIod": 0.008781,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "compressedDemo": {
+        "accelIodPerS2": 0.009365,
+        "ratioTo30HzLimit": 0.00078,
+        "chinErrorIod": 0.008654,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "prePostCropRgbMeanAbs": 0.6525
+    },
+    {
+      "demoFrame": 109,
+      "zone": "left",
+      "demoPtsMs": 3633.333,
+      "rawFrame": 227,
+      "rawPtsMs": 35613.333,
+      "nextRawPtsMs": 36031.667,
+      "sourceRepeat": true,
+      "native": {
+        "accelIodPerS2": 1.029176,
+        "ratioTo30HzLimit": 0.08596,
+        "chinErrorIod": 0.008781,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "on30HzGridBeforeEncode": {
+        "accelIodPerS2": 0.0,
+        "ratioTo30HzLimit": 0.0,
+        "chinErrorIod": 0.008781,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "compressedDemo": {
+        "accelIodPerS2": 0.022167,
+        "ratioTo30HzLimit": 0.00185,
+        "chinErrorIod": 0.00865,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "prePostCropRgbMeanAbs": 0.6482
+    },
+    {
+      "demoFrame": 110,
+      "zone": "left",
+      "demoPtsMs": 3666.667,
+      "rawFrame": 227,
+      "rawPtsMs": 35613.333,
+      "nextRawPtsMs": 36031.667,
+      "sourceRepeat": true,
+      "native": {
+        "accelIodPerS2": 1.029176,
+        "ratioTo30HzLimit": 0.08596,
+        "chinErrorIod": 0.008781,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "on30HzGridBeforeEncode": {
+        "accelIodPerS2": 0.0,
+        "ratioTo30HzLimit": 0.0,
+        "chinErrorIod": 0.008781,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "compressedDemo": {
+        "accelIodPerS2": 0.022157,
+        "ratioTo30HzLimit": 0.00185,
+        "chinErrorIod": 0.00865,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "prePostCropRgbMeanAbs": 0.6483
+    },
+    {
+      "demoFrame": 111,
+      "zone": "left",
+      "demoPtsMs": 3700.0,
+      "rawFrame": 227,
+      "rawPtsMs": 35613.333,
+      "nextRawPtsMs": 36031.667,
+      "sourceRepeat": true,
+      "native": {
+        "accelIodPerS2": 1.029176,
+        "ratioTo30HzLimit": 0.08596,
+        "chinErrorIod": 0.008781,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "on30HzGridBeforeEncode": {
+        "accelIodPerS2": 0.0,
+        "ratioTo30HzLimit": 0.0,
+        "chinErrorIod": 0.008781,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "compressedDemo": {
+        "accelIodPerS2": 1.4e-05,
+        "ratioTo30HzLimit": 0.0,
+        "chinErrorIod": 0.00865,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "prePostCropRgbMeanAbs": 0.6481
+    },
+    {
+      "demoFrame": 112,
+      "zone": "left",
+      "demoPtsMs": 3733.333,
+      "rawFrame": 227,
+      "rawPtsMs": 35613.333,
+      "nextRawPtsMs": 36031.667,
+      "sourceRepeat": true,
+      "native": {
+        "accelIodPerS2": 1.029176,
+        "ratioTo30HzLimit": 0.08596,
+        "chinErrorIod": 0.008781,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "on30HzGridBeforeEncode": {
+        "accelIodPerS2": 0.0,
+        "ratioTo30HzLimit": 0.0,
+        "chinErrorIod": 0.008781,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "compressedDemo": {
+        "accelIodPerS2": 3.3e-05,
+        "ratioTo30HzLimit": 0.0,
+        "chinErrorIod": 0.00865,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "prePostCropRgbMeanAbs": 0.6478
+    },
+    {
+      "demoFrame": 113,
+      "zone": "left",
+      "demoPtsMs": 3766.667,
+      "rawFrame": 227,
+      "rawPtsMs": 35613.333,
+      "nextRawPtsMs": 36031.667,
+      "sourceRepeat": true,
+      "native": {
+        "accelIodPerS2": 1.029176,
+        "ratioTo30HzLimit": 0.08596,
+        "chinErrorIod": 0.008781,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "on30HzGridBeforeEncode": {
+        "accelIodPerS2": 0.0,
+        "ratioTo30HzLimit": 0.0,
+        "chinErrorIod": 0.008781,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "compressedDemo": {
+        "accelIodPerS2": 0.000469,
+        "ratioTo30HzLimit": 4e-05,
+        "chinErrorIod": 0.00865,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "prePostCropRgbMeanAbs": 0.6465
+    },
+    {
+      "demoFrame": 114,
+      "zone": "left",
+      "demoPtsMs": 3800.0,
+      "rawFrame": 227,
+      "rawPtsMs": 35613.333,
+      "nextRawPtsMs": 36031.667,
+      "sourceRepeat": true,
+      "native": {
+        "accelIodPerS2": 1.029176,
+        "ratioTo30HzLimit": 0.08596,
+        "chinErrorIod": 0.008781,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "on30HzGridBeforeEncode": {
+        "accelIodPerS2": 0.0,
+        "ratioTo30HzLimit": 0.0,
+        "chinErrorIod": 0.008781,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "compressedDemo": {
+        "accelIodPerS2": 0.000502,
+        "ratioTo30HzLimit": 4e-05,
+        "chinErrorIod": 0.00865,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "prePostCropRgbMeanAbs": 0.6465
+    },
+    {
+      "demoFrame": 115,
+      "zone": "left",
+      "demoPtsMs": 3833.333,
+      "rawFrame": 227,
+      "rawPtsMs": 35613.333,
+      "nextRawPtsMs": 36031.667,
+      "sourceRepeat": true,
+      "native": {
+        "accelIodPerS2": 1.029176,
+        "ratioTo30HzLimit": 0.08596,
+        "chinErrorIod": 0.008781,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "on30HzGridBeforeEncode": {
+        "accelIodPerS2": 0.0,
+        "ratioTo30HzLimit": 0.0,
+        "chinErrorIod": 0.008781,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "compressedDemo": {
+        "accelIodPerS2": 8e-06,
+        "ratioTo30HzLimit": 0.0,
+        "chinErrorIod": 0.00865,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "prePostCropRgbMeanAbs": 0.6466
+    },
+    {
+      "demoFrame": 116,
+      "zone": "left",
+      "demoPtsMs": 3866.667,
+      "rawFrame": 227,
+      "rawPtsMs": 35613.333,
+      "nextRawPtsMs": 36031.667,
+      "sourceRepeat": true,
+      "native": {
+        "accelIodPerS2": 1.029176,
+        "ratioTo30HzLimit": 0.08596,
+        "chinErrorIod": 0.008781,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "on30HzGridBeforeEncode": {
+        "accelIodPerS2": 0.0,
+        "ratioTo30HzLimit": 0.0,
+        "chinErrorIod": 0.008781,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "compressedDemo": {
+        "accelIodPerS2": 1.4e-05,
+        "ratioTo30HzLimit": 0.0,
+        "chinErrorIod": 0.00865,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "prePostCropRgbMeanAbs": 0.6464
+    },
+    {
+      "demoFrame": 117,
+      "zone": "left",
+      "demoPtsMs": 3900.0,
+      "rawFrame": 227,
+      "rawPtsMs": 35613.333,
+      "nextRawPtsMs": 36031.667,
+      "sourceRepeat": true,
+      "native": {
+        "accelIodPerS2": 1.029176,
+        "ratioTo30HzLimit": 0.08596,
+        "chinErrorIod": 0.008781,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "on30HzGridBeforeEncode": {
+        "accelIodPerS2": 0.0,
+        "ratioTo30HzLimit": 0.0,
+        "chinErrorIod": 0.008781,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "compressedDemo": {
+        "accelIodPerS2": 1.4e-05,
+        "ratioTo30HzLimit": 0.0,
+        "chinErrorIod": 0.00865,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "prePostCropRgbMeanAbs": 0.6453
+    },
+    {
+      "demoFrame": 118,
+      "zone": "left",
+      "demoPtsMs": 3933.333,
+      "rawFrame": 228,
+      "rawPtsMs": 36031.667,
+      "nextRawPtsMs": 36063.333,
+      "sourceRepeat": false,
+      "native": {
+        "accelIodPerS2": 0.051933,
+        "ratioTo30HzLimit": 0.00434,
+        "chinErrorIod": 0.008779,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "on30HzGridBeforeEncode": {
+        "accelIodPerS2": 0.0619,
+        "ratioTo30HzLimit": 0.00517,
+        "chinErrorIod": 0.008779,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "compressedDemo": {
+        "accelIodPerS2": 0.001923,
+        "ratioTo30HzLimit": 0.00016,
+        "chinErrorIod": 0.008989,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "prePostCropRgbMeanAbs": 0.655
+    },
+    {
+      "demoFrame": 119,
+      "zone": "left",
+      "demoPtsMs": 3966.667,
+      "rawFrame": 230,
+      "rawPtsMs": 36080.0,
+      "nextRawPtsMs": 36096.667,
+      "sourceRepeat": false,
+      "native": {
+        "accelIodPerS2": 7.865711,
+        "ratioTo30HzLimit": 0.65698,
+        "chinErrorIod": 0.008259,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "on30HzGridBeforeEncode": {
+        "accelIodPerS2": 3.3796,
+        "ratioTo30HzLimit": 0.28228,
+        "chinErrorIod": 0.008259,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "compressedDemo": {
+        "accelIodPerS2": 3.122592,
+        "ratioTo30HzLimit": 0.26081,
+        "chinErrorIod": 0.008072,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "prePostCropRgbMeanAbs": 0.7615
+    },
+    {
+      "demoFrame": 120,
+      "zone": "left",
+      "demoPtsMs": 4000.0,
+      "rawFrame": 232,
+      "rawPtsMs": 36113.333,
+      "nextRawPtsMs": 36130.0,
+      "sourceRepeat": false,
+      "native": {
+        "accelIodPerS2": 5.631608,
+        "ratioTo30HzLimit": 0.47038,
+        "chinErrorIod": 0.007272,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "on30HzGridBeforeEncode": {
+        "accelIodPerS2": 8.68016,
+        "ratioTo30HzLimit": 0.72501,
+        "chinErrorIod": 0.007272,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "compressedDemo": {
+        "accelIodPerS2": 9.674205,
+        "ratioTo30HzLimit": 0.80803,
+        "chinErrorIod": 0.006592,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "prePostCropRgbMeanAbs": 0.7934
+    },
+    {
+      "demoFrame": 121,
+      "zone": "left",
+      "demoPtsMs": 4033.333,
+      "rawFrame": 234,
+      "rawPtsMs": 36146.667,
+      "nextRawPtsMs": 36163.333,
+      "sourceRepeat": false,
+      "native": {
+        "accelIodPerS2": 8.029976,
+        "ratioTo30HzLimit": 0.6707,
+        "chinErrorIod": 0.004641,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "on30HzGridBeforeEncode": {
+        "accelIodPerS2": 3.905841,
+        "ratioTo30HzLimit": 0.32623,
+        "chinErrorIod": 0.004641,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "compressedDemo": {
+        "accelIodPerS2": 4.714836,
+        "ratioTo30HzLimit": 0.3938,
+        "chinErrorIod": 0.004492,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "prePostCropRgbMeanAbs": 0.6382
+    },
+    {
+      "demoFrame": 122,
+      "zone": "left",
+      "demoPtsMs": 4066.667,
+      "rawFrame": 236,
+      "rawPtsMs": 36180.0,
+      "nextRawPtsMs": 36196.667,
+      "sourceRepeat": false,
+      "native": {
+        "accelIodPerS2": 8.200479,
+        "ratioTo30HzLimit": 0.68494,
+        "chinErrorIod": 0.002356,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "on30HzGridBeforeEncode": {
+        "accelIodPerS2": 4.711903,
+        "ratioTo30HzLimit": 0.39356,
+        "chinErrorIod": 0.002356,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "compressedDemo": {
+        "accelIodPerS2": 4.861305,
+        "ratioTo30HzLimit": 0.40604,
+        "chinErrorIod": 0.002306,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "prePostCropRgbMeanAbs": 0.7779
+    },
+    {
+      "demoFrame": 123,
+      "zone": "left",
+      "demoPtsMs": 4100.0,
+      "rawFrame": 238,
+      "rawPtsMs": 36215.0,
+      "nextRawPtsMs": 39873.333,
+      "sourceRepeat": false,
+      "native": {
+        "accelIodPerS2": 8.573854,
+        "ratioTo30HzLimit": 0.71613,
+        "chinErrorIod": 0.001197,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "on30HzGridBeforeEncode": {
+        "accelIodPerS2": 3.55308,
+        "ratioTo30HzLimit": 0.29677,
+        "chinErrorIod": 0.001197,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "compressedDemo": {
+        "accelIodPerS2": 4.091345,
+        "ratioTo30HzLimit": 0.34173,
+        "chinErrorIod": 0.001355,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "prePostCropRgbMeanAbs": 0.6274
+    },
+    {
+      "demoFrame": 124,
+      "zone": "left",
+      "demoPtsMs": 4133.333,
+      "rawFrame": 238,
+      "rawPtsMs": 36215.0,
+      "nextRawPtsMs": 39873.333,
+      "sourceRepeat": true,
+      "native": {
+        "accelIodPerS2": 8.573854,
+        "ratioTo30HzLimit": 0.71613,
+        "chinErrorIod": 0.001197,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "on30HzGridBeforeEncode": {
+        "accelIodPerS2": 2.644632,
+        "ratioTo30HzLimit": 0.22089,
+        "chinErrorIod": 0.001197,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "compressedDemo": {
+        "accelIodPerS2": 2.131161,
+        "ratioTo30HzLimit": 0.178,
+        "chinErrorIod": 0.001351,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "prePostCropRgbMeanAbs": 0.6263
+    },
+    {
+      "demoFrame": 125,
+      "zone": "left",
+      "demoPtsMs": 4166.667,
+      "rawFrame": 238,
+      "rawPtsMs": 36215.0,
+      "nextRawPtsMs": 39873.333,
+      "sourceRepeat": true,
+      "native": {
+        "accelIodPerS2": 8.573854,
+        "ratioTo30HzLimit": 0.71613,
+        "chinErrorIod": 0.001197,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "on30HzGridBeforeEncode": {
+        "accelIodPerS2": 0.0,
+        "ratioTo30HzLimit": 0.0,
+        "chinErrorIod": 0.001197,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "compressedDemo": {
+        "accelIodPerS2": 0.036734,
+        "ratioTo30HzLimit": 0.00307,
+        "chinErrorIod": 0.001351,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "prePostCropRgbMeanAbs": 0.6253
+    },
+    {
+      "demoFrame": 126,
+      "zone": "left",
+      "demoPtsMs": 4200.0,
+      "rawFrame": 238,
+      "rawPtsMs": 36215.0,
+      "nextRawPtsMs": 39873.333,
+      "sourceRepeat": true,
+      "native": {
+        "accelIodPerS2": 8.573854,
+        "ratioTo30HzLimit": 0.71613,
+        "chinErrorIod": 0.001197,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "on30HzGridBeforeEncode": {
+        "accelIodPerS2": 0.0,
+        "ratioTo30HzLimit": 0.0,
+        "chinErrorIod": 0.001197,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "compressedDemo": {
+        "accelIodPerS2": 0.000189,
+        "ratioTo30HzLimit": 2e-05,
+        "chinErrorIod": 0.001351,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "prePostCropRgbMeanAbs": 0.6252
+    },
+    {
+      "demoFrame": 127,
+      "zone": "left",
+      "demoPtsMs": 4233.333,
+      "rawFrame": 238,
+      "rawPtsMs": 36215.0,
+      "nextRawPtsMs": 39873.333,
+      "sourceRepeat": true,
+      "native": {
+        "accelIodPerS2": 8.573854,
+        "ratioTo30HzLimit": 0.71613,
+        "chinErrorIod": 0.001197,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "on30HzGridBeforeEncode": {
+        "accelIodPerS2": 0.0,
+        "ratioTo30HzLimit": 0.0,
+        "chinErrorIod": 0.001197,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "compressedDemo": {
+        "accelIodPerS2": 0.086973,
+        "ratioTo30HzLimit": 0.00726,
+        "chinErrorIod": 0.00135,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "prePostCropRgbMeanAbs": 0.6221
+    },
+    {
+      "demoFrame": 128,
+      "zone": "left",
+      "demoPtsMs": 4266.667,
+      "rawFrame": 238,
+      "rawPtsMs": 36215.0,
+      "nextRawPtsMs": 39873.333,
+      "sourceRepeat": true,
+      "native": {
+        "accelIodPerS2": 8.573854,
+        "ratioTo30HzLimit": 0.71613,
+        "chinErrorIod": 0.001197,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "on30HzGridBeforeEncode": {
+        "accelIodPerS2": 0.0,
+        "ratioTo30HzLimit": 0.0,
+        "chinErrorIod": 0.001197,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "compressedDemo": {
+        "accelIodPerS2": 0.097995,
+        "ratioTo30HzLimit": 0.00818,
+        "chinErrorIod": 0.001351,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "prePostCropRgbMeanAbs": 0.6222
+    },
+    {
+      "demoFrame": 129,
+      "zone": "left",
+      "demoPtsMs": 4300.0,
+      "rawFrame": 238,
+      "rawPtsMs": 36215.0,
+      "nextRawPtsMs": 39873.333,
+      "sourceRepeat": true,
+      "native": {
+        "accelIodPerS2": 8.573854,
+        "ratioTo30HzLimit": 0.71613,
+        "chinErrorIod": 0.001197,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "on30HzGridBeforeEncode": {
+        "accelIodPerS2": 0.0,
+        "ratioTo30HzLimit": 0.0,
+        "chinErrorIod": 0.001197,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "compressedDemo": {
+        "accelIodPerS2": 0.003439,
+        "ratioTo30HzLimit": 0.00029,
+        "chinErrorIod": 0.00135,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "prePostCropRgbMeanAbs": 0.6219
+    },
+    {
+      "demoFrame": 130,
+      "zone": "left",
+      "demoPtsMs": 4333.333,
+      "rawFrame": 238,
+      "rawPtsMs": 36215.0,
+      "nextRawPtsMs": 39873.333,
+      "sourceRepeat": true,
+      "native": {
+        "accelIodPerS2": 8.573854,
+        "ratioTo30HzLimit": 0.71613,
+        "chinErrorIod": 0.001197,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "on30HzGridBeforeEncode": {
+        "accelIodPerS2": 0.0,
+        "ratioTo30HzLimit": 0.0,
+        "chinErrorIod": 0.001197,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "compressedDemo": {
+        "accelIodPerS2": 0.001723,
+        "ratioTo30HzLimit": 0.00014,
+        "chinErrorIod": 0.00135,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "prePostCropRgbMeanAbs": 0.6219
+    },
+    {
+      "demoFrame": 131,
+      "zone": "left",
+      "demoPtsMs": 4366.667,
+      "rawFrame": 238,
+      "rawPtsMs": 36215.0,
+      "nextRawPtsMs": 39873.333,
+      "sourceRepeat": true,
+      "native": {
+        "accelIodPerS2": 8.573854,
+        "ratioTo30HzLimit": 0.71613,
+        "chinErrorIod": 0.001197,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "on30HzGridBeforeEncode": {
+        "accelIodPerS2": 0.0,
+        "ratioTo30HzLimit": 0.0,
+        "chinErrorIod": 0.001197,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "compressedDemo": {
+        "accelIodPerS2": 0.022073,
+        "ratioTo30HzLimit": 0.00184,
+        "chinErrorIod": 0.001348,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "prePostCropRgbMeanAbs": 0.6208
+    },
+    {
+      "demoFrame": 132,
+      "zone": "left",
+      "demoPtsMs": 4400.0,
+      "rawFrame": 238,
+      "rawPtsMs": 36215.0,
+      "nextRawPtsMs": 39873.333,
+      "sourceRepeat": true,
+      "native": {
+        "accelIodPerS2": 8.573854,
+        "ratioTo30HzLimit": 0.71613,
+        "chinErrorIod": 0.001197,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "on30HzGridBeforeEncode": {
+        "accelIodPerS2": 0.0,
+        "ratioTo30HzLimit": 0.0,
+        "chinErrorIod": 0.001197,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "compressedDemo": {
+        "accelIodPerS2": 0.112112,
+        "ratioTo30HzLimit": 0.00936,
+        "chinErrorIod": 0.001306,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "prePostCropRgbMeanAbs": 0.6212
+    },
+    {
+      "demoFrame": 133,
+      "zone": "left",
+      "demoPtsMs": 4433.333,
+      "rawFrame": 238,
+      "rawPtsMs": 36215.0,
+      "nextRawPtsMs": 39873.333,
+      "sourceRepeat": true,
+      "native": {
+        "accelIodPerS2": 8.573854,
+        "ratioTo30HzLimit": 0.71613,
+        "chinErrorIod": 0.001197,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "on30HzGridBeforeEncode": {
+        "accelIodPerS2": 0.0,
+        "ratioTo30HzLimit": 0.0,
+        "chinErrorIod": 0.001197,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "compressedDemo": {
+        "accelIodPerS2": 0.093307,
+        "ratioTo30HzLimit": 0.00779,
+        "chinErrorIod": 0.001306,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "prePostCropRgbMeanAbs": 0.6211
+    },
+    {
+      "demoFrame": 134,
+      "zone": "left",
+      "demoPtsMs": 4466.667,
+      "rawFrame": 238,
+      "rawPtsMs": 36215.0,
+      "nextRawPtsMs": 39873.333,
+      "sourceRepeat": true,
+      "native": {
+        "accelIodPerS2": 8.573854,
+        "ratioTo30HzLimit": 0.71613,
+        "chinErrorIod": 0.001197,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "on30HzGridBeforeEncode": {
+        "accelIodPerS2": 0.0,
+        "ratioTo30HzLimit": 0.0,
+        "chinErrorIod": 0.001197,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "compressedDemo": {
+        "accelIodPerS2": 6e-06,
+        "ratioTo30HzLimit": 0.0,
+        "chinErrorIod": 0.001306,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "prePostCropRgbMeanAbs": 0.621
+    },
+    {
+      "demoFrame": 135,
+      "zone": "left",
+      "demoPtsMs": 4500.0,
+      "rawFrame": 238,
+      "rawPtsMs": 36215.0,
+      "nextRawPtsMs": 39873.333,
+      "sourceRepeat": true,
+      "native": {
+        "accelIodPerS2": 8.573854,
+        "ratioTo30HzLimit": 0.71613,
+        "chinErrorIod": 0.001197,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "on30HzGridBeforeEncode": {
+        "accelIodPerS2": 0.0,
+        "ratioTo30HzLimit": 0.0,
+        "chinErrorIod": 0.001197,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "compressedDemo": {
+        "accelIodPerS2": 0.048183,
+        "ratioTo30HzLimit": 0.00402,
+        "chinErrorIod": 0.001325,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "prePostCropRgbMeanAbs": 0.6203
+    },
+    {
+      "demoFrame": 136,
+      "zone": "left",
+      "demoPtsMs": 4533.333,
+      "rawFrame": 238,
+      "rawPtsMs": 36215.0,
+      "nextRawPtsMs": 39873.333,
+      "sourceRepeat": true,
+      "native": {
+        "accelIodPerS2": 8.573854,
+        "ratioTo30HzLimit": 0.71613,
+        "chinErrorIod": 0.001197,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "on30HzGridBeforeEncode": {
+        "accelIodPerS2": 0.0,
+        "ratioTo30HzLimit": 0.0,
+        "chinErrorIod": 0.001197,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "compressedDemo": {
+        "accelIodPerS2": 0.048182,
+        "ratioTo30HzLimit": 0.00402,
+        "chinErrorIod": 0.001325,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "prePostCropRgbMeanAbs": 0.6204
+    },
+    {
+      "demoFrame": 137,
+      "zone": "left",
+      "demoPtsMs": 4566.667,
+      "rawFrame": 238,
+      "rawPtsMs": 36215.0,
+      "nextRawPtsMs": 39873.333,
+      "sourceRepeat": true,
+      "native": {
+        "accelIodPerS2": 8.573854,
+        "ratioTo30HzLimit": 0.71613,
+        "chinErrorIod": 0.001197,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "on30HzGridBeforeEncode": {
+        "accelIodPerS2": 0.0,
+        "ratioTo30HzLimit": 0.0,
+        "chinErrorIod": 0.001197,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "compressedDemo": {
+        "accelIodPerS2": 3e-06,
+        "ratioTo30HzLimit": 0.0,
+        "chinErrorIod": 0.001325,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "prePostCropRgbMeanAbs": 0.6204
+    },
+    {
+      "demoFrame": 138,
+      "zone": "left",
+      "demoPtsMs": 4600.0,
+      "rawFrame": 238,
+      "rawPtsMs": 36215.0,
+      "nextRawPtsMs": 39873.333,
+      "sourceRepeat": true,
+      "native": {
+        "accelIodPerS2": 8.573854,
+        "ratioTo30HzLimit": 0.71613,
+        "chinErrorIod": 0.001197,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "on30HzGridBeforeEncode": {
+        "accelIodPerS2": 0.0,
+        "ratioTo30HzLimit": 0.0,
+        "chinErrorIod": 0.001197,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "compressedDemo": {
+        "accelIodPerS2": 3e-06,
+        "ratioTo30HzLimit": 0.0,
+        "chinErrorIod": 0.001325,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "prePostCropRgbMeanAbs": 0.6204
+    },
+    {
+      "demoFrame": 139,
+      "zone": "left",
+      "demoPtsMs": 4633.333,
+      "rawFrame": 238,
+      "rawPtsMs": 36215.0,
+      "nextRawPtsMs": 39873.333,
+      "sourceRepeat": true,
+      "native": {
+        "accelIodPerS2": 8.573854,
+        "ratioTo30HzLimit": 0.71613,
+        "chinErrorIod": 0.001197,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "on30HzGridBeforeEncode": {
+        "accelIodPerS2": 0.0,
+        "ratioTo30HzLimit": 0.0,
+        "chinErrorIod": 0.001197,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "compressedDemo": {
+        "accelIodPerS2": 0.000356,
+        "ratioTo30HzLimit": 3e-05,
+        "chinErrorIod": 0.001325,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "prePostCropRgbMeanAbs": 0.6198
+    },
+    {
+      "demoFrame": 140,
+      "zone": "right",
+      "demoPtsMs": 4666.667,
+      "rawFrame": 238,
+      "rawPtsMs": 36215.0,
+      "nextRawPtsMs": 39873.333,
+      "sourceRepeat": false,
+      "native": {
+        "accelIodPerS2": 0.0,
+        "ratioTo30HzLimit": 0.0,
+        "chinErrorIod": 0.001197,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "on30HzGridBeforeEncode": {
+        "accelIodPerS2": 0.0,
+        "ratioTo30HzLimit": 0.0,
+        "chinErrorIod": 0.001197,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "compressedDemo": {
+        "accelIodPerS2": 0.0,
+        "ratioTo30HzLimit": 0.0,
+        "chinErrorIod": 0.001325,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "prePostCropRgbMeanAbs": 0.6198
+    },
+    {
+      "demoFrame": 141,
+      "zone": "right",
+      "demoPtsMs": 4700.0,
+      "rawFrame": 238,
+      "rawPtsMs": 36215.0,
+      "nextRawPtsMs": 39873.333,
+      "sourceRepeat": true,
+      "native": {
+        "accelIodPerS2": 0.0,
+        "ratioTo30HzLimit": 0.0,
+        "chinErrorIod": 0.001197,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "on30HzGridBeforeEncode": {
+        "accelIodPerS2": 0.0,
+        "ratioTo30HzLimit": 0.0,
+        "chinErrorIod": 0.001197,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "compressedDemo": {
+        "accelIodPerS2": 0.0,
+        "ratioTo30HzLimit": 0.0,
+        "chinErrorIod": 0.001325,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "prePostCropRgbMeanAbs": 0.6198
+    },
+    {
+      "demoFrame": 142,
+      "zone": "right",
+      "demoPtsMs": 4733.333,
+      "rawFrame": 238,
+      "rawPtsMs": 36215.0,
+      "nextRawPtsMs": 39873.333,
+      "sourceRepeat": true,
+      "native": {
+        "accelIodPerS2": 0.0,
+        "ratioTo30HzLimit": 0.0,
+        "chinErrorIod": 0.001197,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "on30HzGridBeforeEncode": {
+        "accelIodPerS2": 0.0,
+        "ratioTo30HzLimit": 0.0,
+        "chinErrorIod": 0.001197,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "compressedDemo": {
+        "accelIodPerS2": 0.0,
+        "ratioTo30HzLimit": 0.0,
+        "chinErrorIod": 0.001325,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "prePostCropRgbMeanAbs": 0.6198
+    },
+    {
+      "demoFrame": 143,
+      "zone": "right",
+      "demoPtsMs": 4766.667,
+      "rawFrame": 238,
+      "rawPtsMs": 36215.0,
+      "nextRawPtsMs": 39873.333,
+      "sourceRepeat": true,
+      "native": {
+        "accelIodPerS2": 0.0,
+        "ratioTo30HzLimit": 0.0,
+        "chinErrorIod": 0.001197,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "on30HzGridBeforeEncode": {
+        "accelIodPerS2": 0.0,
+        "ratioTo30HzLimit": 0.0,
+        "chinErrorIod": 0.001197,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "compressedDemo": {
+        "accelIodPerS2": 1e-05,
+        "ratioTo30HzLimit": 0.0,
+        "chinErrorIod": 0.001325,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "prePostCropRgbMeanAbs": 0.6193
+    },
+    {
+      "demoFrame": 144,
+      "zone": "right",
+      "demoPtsMs": 4800.0,
+      "rawFrame": 238,
+      "rawPtsMs": 36215.0,
+      "nextRawPtsMs": 39873.333,
+      "sourceRepeat": true,
+      "native": {
+        "accelIodPerS2": 0.0,
+        "ratioTo30HzLimit": 0.0,
+        "chinErrorIod": 0.001197,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "on30HzGridBeforeEncode": {
+        "accelIodPerS2": 0.0,
+        "ratioTo30HzLimit": 0.0,
+        "chinErrorIod": 0.001197,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "compressedDemo": {
+        "accelIodPerS2": 1.5e-05,
+        "ratioTo30HzLimit": 0.0,
+        "chinErrorIod": 0.001325,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "prePostCropRgbMeanAbs": 0.6196
+    },
+    {
+      "demoFrame": 145,
+      "zone": "right",
+      "demoPtsMs": 4833.333,
+      "rawFrame": 238,
+      "rawPtsMs": 36215.0,
+      "nextRawPtsMs": 39873.333,
+      "sourceRepeat": true,
+      "native": {
+        "accelIodPerS2": 0.0,
+        "ratioTo30HzLimit": 0.0,
+        "chinErrorIod": 0.001197,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "on30HzGridBeforeEncode": {
+        "accelIodPerS2": 0.0,
+        "ratioTo30HzLimit": 0.0,
+        "chinErrorIod": 0.001197,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "compressedDemo": {
+        "accelIodPerS2": 1.8e-05,
+        "ratioTo30HzLimit": 0.0,
+        "chinErrorIod": 0.001325,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "prePostCropRgbMeanAbs": 0.6196
+    },
+    {
+      "demoFrame": 146,
+      "zone": "right",
+      "demoPtsMs": 4866.667,
+      "rawFrame": 238,
+      "rawPtsMs": 36215.0,
+      "nextRawPtsMs": 39873.333,
+      "sourceRepeat": true,
+      "native": {
+        "accelIodPerS2": 0.0,
+        "ratioTo30HzLimit": 0.0,
+        "chinErrorIod": 0.001197,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "on30HzGridBeforeEncode": {
+        "accelIodPerS2": 0.0,
+        "ratioTo30HzLimit": 0.0,
+        "chinErrorIod": 0.001197,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "compressedDemo": {
+        "accelIodPerS2": 8e-06,
+        "ratioTo30HzLimit": 0.0,
+        "chinErrorIod": 0.001325,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "prePostCropRgbMeanAbs": 0.6196
+    },
+    {
+      "demoFrame": 147,
+      "zone": "right",
+      "demoPtsMs": 4900.0,
+      "rawFrame": 238,
+      "rawPtsMs": 36215.0,
+      "nextRawPtsMs": 39873.333,
+      "sourceRepeat": true,
+      "native": {
+        "accelIodPerS2": 0.0,
+        "ratioTo30HzLimit": 0.0,
+        "chinErrorIod": 0.001197,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "on30HzGridBeforeEncode": {
+        "accelIodPerS2": 0.0,
+        "ratioTo30HzLimit": 0.0,
+        "chinErrorIod": 0.001197,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "compressedDemo": {
+        "accelIodPerS2": 0.002039,
+        "ratioTo30HzLimit": 0.00017,
+        "chinErrorIod": 0.001325,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "prePostCropRgbMeanAbs": 0.6193
+    },
+    {
+      "demoFrame": 148,
+      "zone": "right",
+      "demoPtsMs": 4933.333,
+      "rawFrame": 238,
+      "rawPtsMs": 36215.0,
+      "nextRawPtsMs": 39873.333,
+      "sourceRepeat": true,
+      "native": {
+        "accelIodPerS2": 0.0,
+        "ratioTo30HzLimit": 0.0,
+        "chinErrorIod": 0.001197,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "on30HzGridBeforeEncode": {
+        "accelIodPerS2": 0.0,
+        "ratioTo30HzLimit": 0.0,
+        "chinErrorIod": 0.001197,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "compressedDemo": {
+        "accelIodPerS2": 0.002066,
+        "ratioTo30HzLimit": 0.00017,
+        "chinErrorIod": 0.001325,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "prePostCropRgbMeanAbs": 0.6192
+    },
+    {
+      "demoFrame": 149,
+      "zone": "right",
+      "demoPtsMs": 4966.667,
+      "rawFrame": 238,
+      "rawPtsMs": 36215.0,
+      "nextRawPtsMs": 39873.333,
+      "sourceRepeat": true,
+      "native": {
+        "accelIodPerS2": 0.0,
+        "ratioTo30HzLimit": 0.0,
+        "chinErrorIod": 0.001197,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "on30HzGridBeforeEncode": {
+        "accelIodPerS2": 0.0,
+        "ratioTo30HzLimit": 0.0,
+        "chinErrorIod": 0.001197,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "compressedDemo": {
+        "accelIodPerS2": 2.2e-05,
+        "ratioTo30HzLimit": 0.0,
+        "chinErrorIod": 0.001325,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "prePostCropRgbMeanAbs": 0.6192
+    },
+    {
+      "demoFrame": 150,
+      "zone": "right",
+      "demoPtsMs": 5000.0,
+      "rawFrame": 238,
+      "rawPtsMs": 36215.0,
+      "nextRawPtsMs": 39873.333,
+      "sourceRepeat": true,
+      "native": {
+        "accelIodPerS2": 0.0,
+        "ratioTo30HzLimit": 0.0,
+        "chinErrorIod": 0.001197,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "on30HzGridBeforeEncode": {
+        "accelIodPerS2": 0.0,
+        "ratioTo30HzLimit": 0.0,
+        "chinErrorIod": 0.001197,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "compressedDemo": {
+        "accelIodPerS2": 9e-06,
+        "ratioTo30HzLimit": 0.0,
+        "chinErrorIod": 0.001325,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "prePostCropRgbMeanAbs": 0.6192
+    },
+    {
+      "demoFrame": 151,
+      "zone": "right",
+      "demoPtsMs": 5033.333,
+      "rawFrame": 240,
+      "rawPtsMs": 39880.0,
+      "nextRawPtsMs": 39930.0,
+      "sourceRepeat": false,
+      "native": {
+        "accelIodPerS2": 0.001723,
+        "ratioTo30HzLimit": 0.00014,
+        "chinErrorIod": 0.001196,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "on30HzGridBeforeEncode": {
+        "accelIodPerS2": 0.000637,
+        "ratioTo30HzLimit": 5e-05,
+        "chinErrorIod": 0.001196,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "compressedDemo": {
+        "accelIodPerS2": 7e-06,
+        "ratioTo30HzLimit": 0.0,
+        "chinErrorIod": 0.001325,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "prePostCropRgbMeanAbs": 0.6222
+    },
+    {
+      "demoFrame": 152,
+      "zone": "right",
+      "demoPtsMs": 5066.667,
+      "rawFrame": 240,
+      "rawPtsMs": 39880.0,
+      "nextRawPtsMs": 39930.0,
+      "sourceRepeat": true,
+      "native": {
+        "accelIodPerS2": 0.001723,
+        "ratioTo30HzLimit": 0.00014,
+        "chinErrorIod": 0.001196,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "on30HzGridBeforeEncode": {
+        "accelIodPerS2": 0.000637,
+        "ratioTo30HzLimit": 5e-05,
+        "chinErrorIod": 0.001196,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "compressedDemo": {
+        "accelIodPerS2": 7e-06,
+        "ratioTo30HzLimit": 0.0,
+        "chinErrorIod": 0.001326,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "prePostCropRgbMeanAbs": 0.6232
+    },
+    {
+      "demoFrame": 153,
+      "zone": "right",
+      "demoPtsMs": 5100.0,
+      "rawFrame": 242,
+      "rawPtsMs": 39946.667,
+      "nextRawPtsMs": 39963.333,
+      "sourceRepeat": false,
+      "native": {
+        "accelIodPerS2": 2.075778,
+        "ratioTo30HzLimit": 0.17338,
+        "chinErrorIod": 0.003873,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "on30HzGridBeforeEncode": {
+        "accelIodPerS2": 13.222961,
+        "ratioTo30HzLimit": 1.10444,
+        "chinErrorIod": 0.003873,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "compressedDemo": {
+        "accelIodPerS2": 13.009803,
+        "ratioTo30HzLimit": 1.08664,
+        "chinErrorIod": 0.003921,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "prePostCropRgbMeanAbs": 0.7692
+    },
+    {
+      "demoFrame": 154,
+      "zone": "right",
+      "demoPtsMs": 5133.333,
+      "rawFrame": 244,
+      "rawPtsMs": 39980.0,
+      "nextRawPtsMs": 39996.667,
+      "sourceRepeat": false,
+      "native": {
+        "accelIodPerS2": 12.715168,
+        "ratioTo30HzLimit": 1.06203,
+        "chinErrorIod": 0.004831,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "on30HzGridBeforeEncode": {
+        "accelIodPerS2": 12.297216,
+        "ratioTo30HzLimit": 1.02712,
+        "chinErrorIod": 0.004831,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "compressedDemo": {
+        "accelIodPerS2": 11.816358,
+        "ratioTo30HzLimit": 0.98696,
+        "chinErrorIod": 0.005195,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "prePostCropRgbMeanAbs": 0.7071
+    },
+    {
+      "demoFrame": 155,
+      "zone": "right",
+      "demoPtsMs": 5166.667,
+      "rawFrame": 245,
+      "rawPtsMs": 39996.667,
+      "nextRawPtsMs": 40415.0,
+      "sourceRepeat": false,
+      "native": {
+        "accelIodPerS2": 3.068106,
+        "ratioTo30HzLimit": 0.25626,
+        "chinErrorIod": 0.00476,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "on30HzGridBeforeEncode": {
+        "accelIodPerS2": 1.638685,
+        "ratioTo30HzLimit": 0.13687,
+        "chinErrorIod": 0.00476,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "compressedDemo": {
+        "accelIodPerS2": 2.359722,
+        "ratioTo30HzLimit": 0.19709,
+        "chinErrorIod": 0.004572,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "prePostCropRgbMeanAbs": 0.6359
+    },
+    {
+      "demoFrame": 156,
+      "zone": "right",
+      "demoPtsMs": 5200.0,
+      "rawFrame": 245,
+      "rawPtsMs": 39996.667,
+      "nextRawPtsMs": 40415.0,
+      "sourceRepeat": true,
+      "native": {
+        "accelIodPerS2": 3.068106,
+        "ratioTo30HzLimit": 0.25626,
+        "chinErrorIod": 0.00476,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "on30HzGridBeforeEncode": {
+        "accelIodPerS2": 0.226599,
+        "ratioTo30HzLimit": 0.01893,
+        "chinErrorIod": 0.00476,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "compressedDemo": {
+        "accelIodPerS2": 0.92044,
+        "ratioTo30HzLimit": 0.07688,
+        "chinErrorIod": 0.004572,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "prePostCropRgbMeanAbs": 0.6355
+    },
+    {
+      "demoFrame": 157,
+      "zone": "right",
+      "demoPtsMs": 5233.333,
+      "rawFrame": 245,
+      "rawPtsMs": 39996.667,
+      "nextRawPtsMs": 40415.0,
+      "sourceRepeat": true,
+      "native": {
+        "accelIodPerS2": 3.068106,
+        "ratioTo30HzLimit": 0.25626,
+        "chinErrorIod": 0.00476,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "on30HzGridBeforeEncode": {
+        "accelIodPerS2": 0.0,
+        "ratioTo30HzLimit": 0.0,
+        "chinErrorIod": 0.00476,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "compressedDemo": {
+        "accelIodPerS2": 0.000588,
+        "ratioTo30HzLimit": 5e-05,
+        "chinErrorIod": 0.004572,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "prePostCropRgbMeanAbs": 0.6348
+    },
+    {
+      "demoFrame": 158,
+      "zone": "right",
+      "demoPtsMs": 5266.667,
+      "rawFrame": 245,
+      "rawPtsMs": 39996.667,
+      "nextRawPtsMs": 40415.0,
+      "sourceRepeat": true,
+      "native": {
+        "accelIodPerS2": 3.068106,
+        "ratioTo30HzLimit": 0.25626,
+        "chinErrorIod": 0.00476,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "on30HzGridBeforeEncode": {
+        "accelIodPerS2": 0.0,
+        "ratioTo30HzLimit": 0.0,
+        "chinErrorIod": 0.00476,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "compressedDemo": {
+        "accelIodPerS2": 1e-05,
+        "ratioTo30HzLimit": 0.0,
+        "chinErrorIod": 0.004572,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "prePostCropRgbMeanAbs": 0.6346
+    },
+    {
+      "demoFrame": 159,
+      "zone": "right",
+      "demoPtsMs": 5300.0,
+      "rawFrame": 245,
+      "rawPtsMs": 39996.667,
+      "nextRawPtsMs": 40415.0,
+      "sourceRepeat": true,
+      "native": {
+        "accelIodPerS2": 3.068106,
+        "ratioTo30HzLimit": 0.25626,
+        "chinErrorIod": 0.00476,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "on30HzGridBeforeEncode": {
+        "accelIodPerS2": 0.0,
+        "ratioTo30HzLimit": 0.0,
+        "chinErrorIod": 0.00476,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "compressedDemo": {
+        "accelIodPerS2": 0.000846,
+        "ratioTo30HzLimit": 7e-05,
+        "chinErrorIod": 0.004572,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "prePostCropRgbMeanAbs": 0.632
+    },
+    {
+      "demoFrame": 160,
+      "zone": "right",
+      "demoPtsMs": 5333.333,
+      "rawFrame": 245,
+      "rawPtsMs": 39996.667,
+      "nextRawPtsMs": 40415.0,
+      "sourceRepeat": true,
+      "native": {
+        "accelIodPerS2": 3.068106,
+        "ratioTo30HzLimit": 0.25626,
+        "chinErrorIod": 0.00476,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "on30HzGridBeforeEncode": {
+        "accelIodPerS2": 0.0,
+        "ratioTo30HzLimit": 0.0,
+        "chinErrorIod": 0.00476,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "compressedDemo": {
+        "accelIodPerS2": 0.005101,
+        "ratioTo30HzLimit": 0.00043,
+        "chinErrorIod": 0.00457,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "prePostCropRgbMeanAbs": 0.6324
+    },
+    {
+      "demoFrame": 161,
+      "zone": "right",
+      "demoPtsMs": 5366.667,
+      "rawFrame": 245,
+      "rawPtsMs": 39996.667,
+      "nextRawPtsMs": 40415.0,
+      "sourceRepeat": true,
+      "native": {
+        "accelIodPerS2": 3.068106,
+        "ratioTo30HzLimit": 0.25626,
+        "chinErrorIod": 0.00476,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "on30HzGridBeforeEncode": {
+        "accelIodPerS2": 0.0,
+        "ratioTo30HzLimit": 0.0,
+        "chinErrorIod": 0.00476,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "compressedDemo": {
+        "accelIodPerS2": 0.005725,
+        "ratioTo30HzLimit": 0.00048,
+        "chinErrorIod": 0.00457,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "prePostCropRgbMeanAbs": 0.6324
+    },
+    {
+      "demoFrame": 162,
+      "zone": "right",
+      "demoPtsMs": 5400.0,
+      "rawFrame": 245,
+      "rawPtsMs": 39996.667,
+      "nextRawPtsMs": 40415.0,
+      "sourceRepeat": true,
+      "native": {
+        "accelIodPerS2": 3.068106,
+        "ratioTo30HzLimit": 0.25626,
+        "chinErrorIod": 0.00476,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "on30HzGridBeforeEncode": {
+        "accelIodPerS2": 0.0,
+        "ratioTo30HzLimit": 0.0,
+        "chinErrorIod": 0.00476,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "compressedDemo": {
+        "accelIodPerS2": 0.000724,
+        "ratioTo30HzLimit": 6e-05,
+        "chinErrorIod": 0.004571,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "prePostCropRgbMeanAbs": 0.6323
+    },
+    {
+      "demoFrame": 163,
+      "zone": "right",
+      "demoPtsMs": 5433.333,
+      "rawFrame": 245,
+      "rawPtsMs": 39996.667,
+      "nextRawPtsMs": 40415.0,
+      "sourceRepeat": true,
+      "native": {
+        "accelIodPerS2": 3.068106,
+        "ratioTo30HzLimit": 0.25626,
+        "chinErrorIod": 0.00476,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "on30HzGridBeforeEncode": {
+        "accelIodPerS2": 0.0,
+        "ratioTo30HzLimit": 0.0,
+        "chinErrorIod": 0.00476,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "compressedDemo": {
+        "accelIodPerS2": 0.007195,
+        "ratioTo30HzLimit": 0.0006,
+        "chinErrorIod": 0.004571,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "prePostCropRgbMeanAbs": 0.6315
+    },
+    {
+      "demoFrame": 164,
+      "zone": "right",
+      "demoPtsMs": 5466.667,
+      "rawFrame": 245,
+      "rawPtsMs": 39996.667,
+      "nextRawPtsMs": 40415.0,
+      "sourceRepeat": true,
+      "native": {
+        "accelIodPerS2": 3.068106,
+        "ratioTo30HzLimit": 0.25626,
+        "chinErrorIod": 0.00476,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "on30HzGridBeforeEncode": {
+        "accelIodPerS2": 0.0,
+        "ratioTo30HzLimit": 0.0,
+        "chinErrorIod": 0.00476,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "compressedDemo": {
+        "accelIodPerS2": 0.011192,
+        "ratioTo30HzLimit": 0.00093,
+        "chinErrorIod": 0.004566,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "prePostCropRgbMeanAbs": 0.6313
+    },
+    {
+      "demoFrame": 165,
+      "zone": "right",
+      "demoPtsMs": 5500.0,
+      "rawFrame": 245,
+      "rawPtsMs": 39996.667,
+      "nextRawPtsMs": 40415.0,
+      "sourceRepeat": true,
+      "native": {
+        "accelIodPerS2": 3.068106,
+        "ratioTo30HzLimit": 0.25626,
+        "chinErrorIod": 0.00476,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "on30HzGridBeforeEncode": {
+        "accelIodPerS2": 0.0,
+        "ratioTo30HzLimit": 0.0,
+        "chinErrorIod": 0.00476,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "compressedDemo": {
+        "accelIodPerS2": 0.024077,
+        "ratioTo30HzLimit": 0.00201,
+        "chinErrorIod": 0.004573,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "prePostCropRgbMeanAbs": 0.631
+    },
+    {
+      "demoFrame": 166,
+      "zone": "right",
+      "demoPtsMs": 5533.333,
+      "rawFrame": 245,
+      "rawPtsMs": 39996.667,
+      "nextRawPtsMs": 40415.0,
+      "sourceRepeat": true,
+      "native": {
+        "accelIodPerS2": 3.068106,
+        "ratioTo30HzLimit": 0.25626,
+        "chinErrorIod": 0.00476,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "on30HzGridBeforeEncode": {
+        "accelIodPerS2": 0.0,
+        "ratioTo30HzLimit": 0.0,
+        "chinErrorIod": 0.00476,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "compressedDemo": {
+        "accelIodPerS2": 0.00581,
+        "ratioTo30HzLimit": 0.00049,
+        "chinErrorIod": 0.004577,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "prePostCropRgbMeanAbs": 0.6311
+    },
+    {
+      "demoFrame": 167,
+      "zone": "right",
+      "demoPtsMs": 5566.667,
+      "rawFrame": 246,
+      "rawPtsMs": 40415.0,
+      "nextRawPtsMs": 40446.667,
+      "sourceRepeat": false,
+      "native": {
+        "accelIodPerS2": 0.069643,
+        "ratioTo30HzLimit": 0.00582,
+        "chinErrorIod": 0.004558,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "on30HzGridBeforeEncode": {
+        "accelIodPerS2": 0.05528,
+        "ratioTo30HzLimit": 0.00462,
+        "chinErrorIod": 0.004558,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "compressedDemo": {
+        "accelIodPerS2": 0.008209,
+        "ratioTo30HzLimit": 0.00069,
+        "chinErrorIod": 0.004587,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "prePostCropRgbMeanAbs": 0.6347
+    },
+    {
+      "demoFrame": 168,
+      "zone": "right",
+      "demoPtsMs": 5600.0,
+      "rawFrame": 247,
+      "rawPtsMs": 40446.667,
+      "nextRawPtsMs": 40463.333,
+      "sourceRepeat": false,
+      "native": {
+        "accelIodPerS2": 0.01903,
+        "ratioTo30HzLimit": 0.00159,
+        "chinErrorIod": 0.004534,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "on30HzGridBeforeEncode": {
+        "accelIodPerS2": 0.179292,
+        "ratioTo30HzLimit": 0.01498,
+        "chinErrorIod": 0.004534,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "compressedDemo": {
+        "accelIodPerS2": 0.021574,
+        "ratioTo30HzLimit": 0.0018,
+        "chinErrorIod": 0.004587,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "prePostCropRgbMeanAbs": 0.6349
+    },
+    {
+      "demoFrame": 169,
+      "zone": "right",
+      "demoPtsMs": 5633.333,
+      "rawFrame": 249,
+      "rawPtsMs": 40480.0,
+      "nextRawPtsMs": 40496.667,
+      "sourceRepeat": false,
+      "native": {
+        "accelIodPerS2": 1.367959,
+        "ratioTo30HzLimit": 0.11426,
+        "chinErrorIod": 0.004599,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "on30HzGridBeforeEncode": {
+        "accelIodPerS2": 0.435358,
+        "ratioTo30HzLimit": 0.03636,
+        "chinErrorIod": 0.004599,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "compressedDemo": {
+        "accelIodPerS2": 0.051702,
+        "ratioTo30HzLimit": 0.00432,
+        "chinErrorIod": 0.00461,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "prePostCropRgbMeanAbs": 0.645
+    },
+    {
+      "demoFrame": 170,
+      "zone": "right",
+      "demoPtsMs": 5666.667,
+      "rawFrame": 250,
+      "rawPtsMs": 40496.667,
+      "nextRawPtsMs": 40530.0,
+      "sourceRepeat": false,
+      "native": {
+        "accelIodPerS2": 1.452314,
+        "ratioTo30HzLimit": 0.1213,
+        "chinErrorIod": 0.004603,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "on30HzGridBeforeEncode": {
+        "accelIodPerS2": 0.278171,
+        "ratioTo30HzLimit": 0.02323,
+        "chinErrorIod": 0.004603,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "compressedDemo": {
+        "accelIodPerS2": 0.713129,
+        "ratioTo30HzLimit": 0.05956,
+        "chinErrorIod": 0.004564,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "prePostCropRgbMeanAbs": 0.7578
+    },
+    {
+      "demoFrame": 171,
+      "zone": "right",
+      "demoPtsMs": 5700.0,
+      "rawFrame": 252,
+      "rawPtsMs": 40546.667,
+      "nextRawPtsMs": 40563.333,
+      "sourceRepeat": false,
+      "native": {
+        "accelIodPerS2": 6.751463,
+        "ratioTo30HzLimit": 0.56391,
+        "chinErrorIod": 0.005823,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "on30HzGridBeforeEncode": {
+        "accelIodPerS2": 6.157686,
+        "ratioTo30HzLimit": 0.51432,
+        "chinErrorIod": 0.005823,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "compressedDemo": {
+        "accelIodPerS2": 6.613946,
+        "ratioTo30HzLimit": 0.55243,
+        "chinErrorIod": 0.006225,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "prePostCropRgbMeanAbs": 0.7586
+    },
+    {
+      "demoFrame": 172,
+      "zone": "right",
+      "demoPtsMs": 5733.333,
+      "rawFrame": 254,
+      "rawPtsMs": 40580.0,
+      "nextRawPtsMs": 40596.667,
+      "sourceRepeat": false,
+      "native": {
+        "accelIodPerS2": 12.764399,
+        "ratioTo30HzLimit": 1.06614,
+        "chinErrorIod": 0.00633,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "on30HzGridBeforeEncode": {
+        "accelIodPerS2": 2.837085,
+        "ratioTo30HzLimit": 0.23697,
+        "chinErrorIod": 0.00633,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "compressedDemo": {
+        "accelIodPerS2": 1.908588,
+        "ratioTo30HzLimit": 0.15941,
+        "chinErrorIod": 0.006059,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "prePostCropRgbMeanAbs": 0.8102
+    },
+    {
+      "demoFrame": 173,
+      "zone": "right",
+      "demoPtsMs": 5766.667,
+      "rawFrame": 256,
+      "rawPtsMs": 40613.333,
+      "nextRawPtsMs": 40630.0,
+      "sourceRepeat": false,
+      "native": {
+        "accelIodPerS2": 7.213055,
+        "ratioTo30HzLimit": 0.60247,
+        "chinErrorIod": 0.007068,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "on30HzGridBeforeEncode": {
+        "accelIodPerS2": 2.65456,
+        "ratioTo30HzLimit": 0.22172,
+        "chinErrorIod": 0.007068,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "compressedDemo": {
+        "accelIodPerS2": 2.182608,
+        "ratioTo30HzLimit": 0.1823,
+        "chinErrorIod": 0.006922,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "prePostCropRgbMeanAbs": 0.6668
+    },
+    {
+      "demoFrame": 174,
+      "zone": "right",
+      "demoPtsMs": 5800.0,
+      "rawFrame": 258,
+      "rawPtsMs": 40646.667,
+      "nextRawPtsMs": 40663.333,
+      "sourceRepeat": false,
+      "native": {
+        "accelIodPerS2": 4.95123,
+        "ratioTo30HzLimit": 0.41355,
+        "chinErrorIod": 0.007349,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "on30HzGridBeforeEncode": {
+        "accelIodPerS2": 1.85737,
+        "ratioTo30HzLimit": 0.15514,
+        "chinErrorIod": 0.007349,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "compressedDemo": {
+        "accelIodPerS2": 2.605419,
+        "ratioTo30HzLimit": 0.21762,
+        "chinErrorIod": 0.00754,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "prePostCropRgbMeanAbs": 0.7716
+    },
+    {
+      "demoFrame": 175,
+      "zone": "right",
+      "demoPtsMs": 5833.333,
+      "rawFrame": 260,
+      "rawPtsMs": 40680.0,
+      "nextRawPtsMs": 40696.667,
+      "sourceRepeat": false,
+      "native": {
+        "accelIodPerS2": 2.021108,
+        "ratioTo30HzLimit": 0.16881,
+        "chinErrorIod": 0.007652,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "on30HzGridBeforeEncode": {
+        "accelIodPerS2": 3.143141,
+        "ratioTo30HzLimit": 0.26253,
+        "chinErrorIod": 0.007652,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "compressedDemo": {
+        "accelIodPerS2": 3.363372,
+        "ratioTo30HzLimit": 0.28092,
+        "chinErrorIod": 0.007655,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "prePostCropRgbMeanAbs": 0.6911
+    },
+    {
+      "demoFrame": 176,
+      "zone": "right",
+      "demoPtsMs": 5866.667,
+      "rawFrame": 262,
+      "rawPtsMs": 40713.333,
+      "nextRawPtsMs": 41146.667,
+      "sourceRepeat": false,
+      "native": {
+        "accelIodPerS2": 1.129094,
+        "ratioTo30HzLimit": 0.09431,
+        "chinErrorIod": 0.007719,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "on30HzGridBeforeEncode": {
+        "accelIodPerS2": 0.752093,
+        "ratioTo30HzLimit": 0.06282,
+        "chinErrorIod": 0.007719,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "compressedDemo": {
+        "accelIodPerS2": 1.089187,
+        "ratioTo30HzLimit": 0.09097,
+        "chinErrorIod": 0.007655,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "prePostCropRgbMeanAbs": 0.6724
+    },
+    {
+      "demoFrame": 177,
+      "zone": "right",
+      "demoPtsMs": 5900.0,
+      "rawFrame": 262,
+      "rawPtsMs": 40713.333,
+      "nextRawPtsMs": 41146.667,
+      "sourceRepeat": true,
+      "native": {
+        "accelIodPerS2": 1.129094,
+        "ratioTo30HzLimit": 0.09431,
+        "chinErrorIod": 0.007719,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "on30HzGridBeforeEncode": {
+        "accelIodPerS2": 0.264249,
+        "ratioTo30HzLimit": 0.02207,
+        "chinErrorIod": 0.007719,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "compressedDemo": {
+        "accelIodPerS2": 0.051698,
+        "ratioTo30HzLimit": 0.00432,
+        "chinErrorIod": 0.007655,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "prePostCropRgbMeanAbs": 0.6575
+    },
+    {
+      "demoFrame": 178,
+      "zone": "right",
+      "demoPtsMs": 5933.333,
+      "rawFrame": 262,
+      "rawPtsMs": 40713.333,
+      "nextRawPtsMs": 41146.667,
+      "sourceRepeat": true,
+      "native": {
+        "accelIodPerS2": 1.129094,
+        "ratioTo30HzLimit": 0.09431,
+        "chinErrorIod": 0.007719,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "on30HzGridBeforeEncode": {
+        "accelIodPerS2": 0.0,
+        "ratioTo30HzLimit": 0.0,
+        "chinErrorIod": 0.007719,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "compressedDemo": {
+        "accelIodPerS2": 0.189108,
+        "ratioTo30HzLimit": 0.0158,
+        "chinErrorIod": 0.007655,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "prePostCropRgbMeanAbs": 0.6571
+    },
+    {
+      "demoFrame": 179,
+      "zone": "right",
+      "demoPtsMs": 5966.667,
+      "rawFrame": 262,
+      "rawPtsMs": 40713.333,
+      "nextRawPtsMs": 41146.667,
+      "sourceRepeat": true,
+      "native": {
+        "accelIodPerS2": 1.129094,
+        "ratioTo30HzLimit": 0.09431,
+        "chinErrorIod": 0.007719,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "on30HzGridBeforeEncode": {
+        "accelIodPerS2": 0.0,
+        "ratioTo30HzLimit": 0.0,
+        "chinErrorIod": 0.007719,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "compressedDemo": {
+        "accelIodPerS2": 0.000601,
+        "ratioTo30HzLimit": 5e-05,
+        "chinErrorIod": 0.007655,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "prePostCropRgbMeanAbs": 0.6561
+    },
+    {
+      "demoFrame": 180,
+      "zone": "right",
+      "demoPtsMs": 6000.0,
+      "rawFrame": 262,
+      "rawPtsMs": 40713.333,
+      "nextRawPtsMs": 41146.667,
+      "sourceRepeat": true,
+      "native": {
+        "accelIodPerS2": 1.129094,
+        "ratioTo30HzLimit": 0.09431,
+        "chinErrorIod": 0.007719,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "on30HzGridBeforeEncode": {
+        "accelIodPerS2": 0.0,
+        "ratioTo30HzLimit": 0.0,
+        "chinErrorIod": 0.007719,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "compressedDemo": {
+        "accelIodPerS2": 2.8e-05,
+        "ratioTo30HzLimit": 0.0,
+        "chinErrorIod": 0.007655,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "prePostCropRgbMeanAbs": 0.656
+    },
+    {
+      "demoFrame": 181,
+      "zone": "right",
+      "demoPtsMs": 6033.333,
+      "rawFrame": 262,
+      "rawPtsMs": 40713.333,
+      "nextRawPtsMs": 41146.667,
+      "sourceRepeat": true,
+      "native": {
+        "accelIodPerS2": 1.129094,
+        "ratioTo30HzLimit": 0.09431,
+        "chinErrorIod": 0.007719,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "on30HzGridBeforeEncode": {
+        "accelIodPerS2": 0.0,
+        "ratioTo30HzLimit": 0.0,
+        "chinErrorIod": 0.007719,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "compressedDemo": {
+        "accelIodPerS2": 0.026172,
+        "ratioTo30HzLimit": 0.00219,
+        "chinErrorIod": 0.007643,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "prePostCropRgbMeanAbs": 0.6524
+    },
+    {
+      "demoFrame": 182,
+      "zone": "right",
+      "demoPtsMs": 6066.667,
+      "rawFrame": 262,
+      "rawPtsMs": 40713.333,
+      "nextRawPtsMs": 41146.667,
+      "sourceRepeat": true,
+      "native": {
+        "accelIodPerS2": 1.129094,
+        "ratioTo30HzLimit": 0.09431,
+        "chinErrorIod": 0.007719,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "on30HzGridBeforeEncode": {
+        "accelIodPerS2": 0.0,
+        "ratioTo30HzLimit": 0.0,
+        "chinErrorIod": 0.007719,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "compressedDemo": {
+        "accelIodPerS2": 0.036049,
+        "ratioTo30HzLimit": 0.00301,
+        "chinErrorIod": 0.007648,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "prePostCropRgbMeanAbs": 0.6518
+    },
+    {
+      "demoFrame": 183,
+      "zone": "right",
+      "demoPtsMs": 6100.0,
+      "rawFrame": 262,
+      "rawPtsMs": 40713.333,
+      "nextRawPtsMs": 41146.667,
+      "sourceRepeat": true,
+      "native": {
+        "accelIodPerS2": 1.129094,
+        "ratioTo30HzLimit": 0.09431,
+        "chinErrorIod": 0.007719,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "on30HzGridBeforeEncode": {
+        "accelIodPerS2": 0.0,
+        "ratioTo30HzLimit": 0.0,
+        "chinErrorIod": 0.007719,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "compressedDemo": {
+        "accelIodPerS2": 0.013066,
+        "ratioTo30HzLimit": 0.00109,
+        "chinErrorIod": 0.007648,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "prePostCropRgbMeanAbs": 0.6516
+    },
+    {
+      "demoFrame": 184,
+      "zone": "right",
+      "demoPtsMs": 6133.333,
+      "rawFrame": 262,
+      "rawPtsMs": 40713.333,
+      "nextRawPtsMs": 41146.667,
+      "sourceRepeat": true,
+      "native": {
+        "accelIodPerS2": 1.129094,
+        "ratioTo30HzLimit": 0.09431,
+        "chinErrorIod": 0.007719,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "on30HzGridBeforeEncode": {
+        "accelIodPerS2": 0.0,
+        "ratioTo30HzLimit": 0.0,
+        "chinErrorIod": 0.007719,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "compressedDemo": {
+        "accelIodPerS2": 0.008247,
+        "ratioTo30HzLimit": 0.00069,
+        "chinErrorIod": 0.007646,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "prePostCropRgbMeanAbs": 0.6516
+    },
+    {
+      "demoFrame": 185,
+      "zone": "right",
+      "demoPtsMs": 6166.667,
+      "rawFrame": 262,
+      "rawPtsMs": 40713.333,
+      "nextRawPtsMs": 41146.667,
+      "sourceRepeat": true,
+      "native": {
+        "accelIodPerS2": 1.129094,
+        "ratioTo30HzLimit": 0.09431,
+        "chinErrorIod": 0.007719,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "on30HzGridBeforeEncode": {
+        "accelIodPerS2": 0.0,
+        "ratioTo30HzLimit": 0.0,
+        "chinErrorIod": 0.007719,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "compressedDemo": {
+        "accelIodPerS2": 0.008236,
+        "ratioTo30HzLimit": 0.00069,
+        "chinErrorIod": 0.007643,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "prePostCropRgbMeanAbs": 0.6509
+    },
+    {
+      "demoFrame": 186,
+      "zone": "right",
+      "demoPtsMs": 6200.0,
+      "rawFrame": 262,
+      "rawPtsMs": 40713.333,
+      "nextRawPtsMs": 41146.667,
+      "sourceRepeat": true,
+      "native": {
+        "accelIodPerS2": 1.129094,
+        "ratioTo30HzLimit": 0.09431,
+        "chinErrorIod": 0.007719,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "on30HzGridBeforeEncode": {
+        "accelIodPerS2": 0.0,
+        "ratioTo30HzLimit": 0.0,
+        "chinErrorIod": 0.007719,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "compressedDemo": {
+        "accelIodPerS2": 0.005641,
+        "ratioTo30HzLimit": 0.00047,
+        "chinErrorIod": 0.007643,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "prePostCropRgbMeanAbs": 0.6506
+    },
+    {
+      "demoFrame": 187,
+      "zone": "right",
+      "demoPtsMs": 6233.333,
+      "rawFrame": 262,
+      "rawPtsMs": 40713.333,
+      "nextRawPtsMs": 41146.667,
+      "sourceRepeat": true,
+      "native": {
+        "accelIodPerS2": 1.129094,
+        "ratioTo30HzLimit": 0.09431,
+        "chinErrorIod": 0.007719,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "on30HzGridBeforeEncode": {
+        "accelIodPerS2": 0.0,
+        "ratioTo30HzLimit": 0.0,
+        "chinErrorIod": 0.007719,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "compressedDemo": {
+        "accelIodPerS2": 1e-05,
+        "ratioTo30HzLimit": 0.0,
+        "chinErrorIod": 0.007643,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "prePostCropRgbMeanAbs": 0.6505
+    },
+    {
+      "demoFrame": 188,
+      "zone": "right",
+      "demoPtsMs": 6266.667,
+      "rawFrame": 262,
+      "rawPtsMs": 40713.333,
+      "nextRawPtsMs": 41146.667,
+      "sourceRepeat": true,
+      "native": {
+        "accelIodPerS2": 1.129094,
+        "ratioTo30HzLimit": 0.09431,
+        "chinErrorIod": 0.007719,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "on30HzGridBeforeEncode": {
+        "accelIodPerS2": 0.0,
+        "ratioTo30HzLimit": 0.0,
+        "chinErrorIod": 0.007719,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "compressedDemo": {
+        "accelIodPerS2": 1.3e-05,
+        "ratioTo30HzLimit": 0.0,
+        "chinErrorIod": 0.007643,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "prePostCropRgbMeanAbs": 0.6504
+    },
+    {
+      "demoFrame": 189,
+      "zone": "right",
+      "demoPtsMs": 6300.0,
+      "rawFrame": 263,
+      "rawPtsMs": 41146.667,
+      "nextRawPtsMs": 41163.333,
+      "sourceRepeat": false,
+      "native": {
+        "accelIodPerS2": 0.006301,
+        "ratioTo30HzLimit": 0.00053,
+        "chinErrorIod": 0.007722,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "on30HzGridBeforeEncode": {
+        "accelIodPerS2": 0.022948,
+        "ratioTo30HzLimit": 0.00192,
+        "chinErrorIod": 0.007722,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "compressedDemo": {
+        "accelIodPerS2": 1.2e-05,
+        "ratioTo30HzLimit": 0.0,
+        "chinErrorIod": 0.007643,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "prePostCropRgbMeanAbs": 0.6484
+    },
+    {
+      "demoFrame": 190,
+      "zone": "right",
+      "demoPtsMs": 6333.333,
+      "rawFrame": 265,
+      "rawPtsMs": 41180.0,
+      "nextRawPtsMs": 41196.667,
+      "sourceRepeat": false,
+      "native": {
+        "accelIodPerS2": 12.754159,
+        "ratioTo30HzLimit": 1.06529,
+        "chinErrorIod": 0.0073,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "on30HzGridBeforeEncode": {
+        "accelIodPerS2": 4.321639,
+        "ratioTo30HzLimit": 0.36096,
+        "chinErrorIod": 0.0073,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "compressedDemo": {
+        "accelIodPerS2": 3.895112,
+        "ratioTo30HzLimit": 0.32534,
+        "chinErrorIod": 0.007161,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "prePostCropRgbMeanAbs": 0.7799
+    },
+    {
+      "demoFrame": 191,
+      "zone": "right",
+      "demoPtsMs": 6366.667,
+      "rawFrame": 267,
+      "rawPtsMs": 41213.333,
+      "nextRawPtsMs": 41230.0,
+      "sourceRepeat": false,
+      "native": {
+        "accelIodPerS2": 9.888167,
+        "ratioTo30HzLimit": 0.8259,
+        "chinErrorIod": 0.006372,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "on30HzGridBeforeEncode": {
+        "accelIodPerS2": 8.470115,
+        "ratioTo30HzLimit": 0.70746,
+        "chinErrorIod": 0.006372,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "compressedDemo": {
+        "accelIodPerS2": 9.563152,
+        "ratioTo30HzLimit": 0.79876,
+        "chinErrorIod": 0.006299,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "prePostCropRgbMeanAbs": 0.777
+    },
+    {
+      "demoFrame": 192,
+      "zone": "right",
+      "demoPtsMs": 6400.0,
+      "rawFrame": 269,
+      "rawPtsMs": 41246.667,
+      "nextRawPtsMs": 41263.333,
+      "sourceRepeat": false,
+      "native": {
+        "accelIodPerS2": 13.826377,
+        "ratioTo30HzLimit": 1.15484,
+        "chinErrorIod": 0.003869,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "on30HzGridBeforeEncode": {
+        "accelIodPerS2": 2.858711,
+        "ratioTo30HzLimit": 0.23877,
+        "chinErrorIod": 0.003869,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "compressedDemo": {
+        "accelIodPerS2": 3.02715,
+        "ratioTo30HzLimit": 0.25284,
+        "chinErrorIod": 0.004146,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "prePostCropRgbMeanAbs": 0.8167
+    },
+    {
+      "demoFrame": 193,
+      "zone": "right",
+      "demoPtsMs": 6433.333,
+      "rawFrame": 271,
+      "rawPtsMs": 41280.0,
+      "nextRawPtsMs": 41296.667,
+      "sourceRepeat": false,
+      "native": {
+        "accelIodPerS2": 8.936293,
+        "ratioTo30HzLimit": 0.7464,
+        "chinErrorIod": 0.002999,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "on30HzGridBeforeEncode": {
+        "accelIodPerS2": 5.096032,
+        "ratioTo30HzLimit": 0.42564,
+        "chinErrorIod": 0.002999,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "compressedDemo": {
+        "accelIodPerS2": 4.941292,
+        "ratioTo30HzLimit": 0.41272,
+        "chinErrorIod": 0.003134,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "prePostCropRgbMeanAbs": 0.6755
+    },
+    {
+      "demoFrame": 194,
+      "zone": "right",
+      "demoPtsMs": 6466.667,
+      "rawFrame": 273,
+      "rawPtsMs": 41313.333,
+      "nextRawPtsMs": 41330.0,
+      "sourceRepeat": false,
+      "native": {
+        "accelIodPerS2": 3.713133,
+        "ratioTo30HzLimit": 0.31014,
+        "chinErrorIod": 0.001161,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "on30HzGridBeforeEncode": {
+        "accelIodPerS2": 4.432927,
+        "ratioTo30HzLimit": 0.37026,
+        "chinErrorIod": 0.001161,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "compressedDemo": {
+        "accelIodPerS2": 3.46503,
+        "ratioTo30HzLimit": 0.28941,
+        "chinErrorIod": 0.001412,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "prePostCropRgbMeanAbs": 0.7501
+    },
+    {
+      "demoFrame": 195,
+      "zone": "right",
+      "demoPtsMs": 6500.0,
+      "rawFrame": 274,
+      "rawPtsMs": 41330.0,
+      "nextRawPtsMs": 44805.0,
+      "sourceRepeat": false,
+      "native": {
+        "accelIodPerS2": 3.509193,
+        "ratioTo30HzLimit": 0.2931,
+        "chinErrorIod": 0.00116,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "on30HzGridBeforeEncode": {
+        "accelIodPerS2": 2.818069,
+        "ratioTo30HzLimit": 0.23538,
+        "chinErrorIod": 0.00116,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "compressedDemo": {
+        "accelIodPerS2": 2.600403,
+        "ratioTo30HzLimit": 0.2172,
+        "chinErrorIod": 0.001294,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "prePostCropRgbMeanAbs": 0.7265
+    },
+    {
+      "demoFrame": 196,
+      "zone": "right",
+      "demoPtsMs": 6533.333,
+      "rawFrame": 274,
+      "rawPtsMs": 41330.0,
+      "nextRawPtsMs": 44805.0,
+      "sourceRepeat": true,
+      "native": {
+        "accelIodPerS2": 3.509193,
+        "ratioTo30HzLimit": 0.2931,
+        "chinErrorIod": 0.00116,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "on30HzGridBeforeEncode": {
+        "accelIodPerS2": 0.120248,
+        "ratioTo30HzLimit": 0.01004,
+        "chinErrorIod": 0.00116,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "compressedDemo": {
+        "accelIodPerS2": 0.063087,
+        "ratioTo30HzLimit": 0.00527,
+        "chinErrorIod": 0.001077,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "prePostCropRgbMeanAbs": 0.7257
+    },
+    {
+      "demoFrame": 197,
+      "zone": "right",
+      "demoPtsMs": 6566.667,
+      "rawFrame": 274,
+      "rawPtsMs": 41330.0,
+      "nextRawPtsMs": 44805.0,
+      "sourceRepeat": true,
+      "native": {
+        "accelIodPerS2": 3.509193,
+        "ratioTo30HzLimit": 0.2931,
+        "chinErrorIod": 0.00116,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "on30HzGridBeforeEncode": {
+        "accelIodPerS2": 0.0,
+        "ratioTo30HzLimit": 0.0,
+        "chinErrorIod": 0.00116,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "compressedDemo": {
+        "accelIodPerS2": 0.050265,
+        "ratioTo30HzLimit": 0.0042,
+        "chinErrorIod": 0.000983,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "prePostCropRgbMeanAbs": 0.7235
+    },
+    {
+      "demoFrame": 198,
+      "zone": "right",
+      "demoPtsMs": 6600.0,
+      "rawFrame": 274,
+      "rawPtsMs": 41330.0,
+      "nextRawPtsMs": 44805.0,
+      "sourceRepeat": true,
+      "native": {
+        "accelIodPerS2": 3.509193,
+        "ratioTo30HzLimit": 0.2931,
+        "chinErrorIod": 0.00116,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "on30HzGridBeforeEncode": {
+        "accelIodPerS2": 0.0,
+        "ratioTo30HzLimit": 0.0,
+        "chinErrorIod": 0.00116,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "compressedDemo": {
+        "accelIodPerS2": 0.029347,
+        "ratioTo30HzLimit": 0.00245,
+        "chinErrorIod": 0.000983,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "prePostCropRgbMeanAbs": 0.7237
+    },
+    {
+      "demoFrame": 199,
+      "zone": "right",
+      "demoPtsMs": 6633.333,
+      "rawFrame": 274,
+      "rawPtsMs": 41330.0,
+      "nextRawPtsMs": 44805.0,
+      "sourceRepeat": true,
+      "native": {
+        "accelIodPerS2": 3.509193,
+        "ratioTo30HzLimit": 0.2931,
+        "chinErrorIod": 0.00116,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "on30HzGridBeforeEncode": {
+        "accelIodPerS2": 0.0,
+        "ratioTo30HzLimit": 0.0,
+        "chinErrorIod": 0.00116,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "compressedDemo": {
+        "accelIodPerS2": 0.000138,
+        "ratioTo30HzLimit": 1e-05,
+        "chinErrorIod": 0.000983,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "prePostCropRgbMeanAbs": 0.7235
+    },
+    {
+      "demoFrame": 200,
+      "zone": "right",
+      "demoPtsMs": 6666.667,
+      "rawFrame": 274,
+      "rawPtsMs": 41330.0,
+      "nextRawPtsMs": 44805.0,
+      "sourceRepeat": true,
+      "native": {
+        "accelIodPerS2": 3.509193,
+        "ratioTo30HzLimit": 0.2931,
+        "chinErrorIod": 0.00116,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "on30HzGridBeforeEncode": {
+        "accelIodPerS2": 0.0,
+        "ratioTo30HzLimit": 0.0,
+        "chinErrorIod": 0.00116,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "compressedDemo": {
+        "accelIodPerS2": 1.1e-05,
+        "ratioTo30HzLimit": 0.0,
+        "chinErrorIod": 0.000983,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "prePostCropRgbMeanAbs": 0.7232
+    },
+    {
+      "demoFrame": 201,
+      "zone": "right",
+      "demoPtsMs": 6700.0,
+      "rawFrame": 274,
+      "rawPtsMs": 41330.0,
+      "nextRawPtsMs": 44805.0,
+      "sourceRepeat": true,
+      "native": {
+        "accelIodPerS2": 3.509193,
+        "ratioTo30HzLimit": 0.2931,
+        "chinErrorIod": 0.00116,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "on30HzGridBeforeEncode": {
+        "accelIodPerS2": 0.0,
+        "ratioTo30HzLimit": 0.0,
+        "chinErrorIod": 0.00116,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "compressedDemo": {
+        "accelIodPerS2": 0.00983,
+        "ratioTo30HzLimit": 0.00082,
+        "chinErrorIod": 0.000986,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "prePostCropRgbMeanAbs": 0.7218
+    },
+    {
+      "demoFrame": 202,
+      "zone": "right",
+      "demoPtsMs": 6733.333,
+      "rawFrame": 274,
+      "rawPtsMs": 41330.0,
+      "nextRawPtsMs": 44805.0,
+      "sourceRepeat": true,
+      "native": {
+        "accelIodPerS2": 3.509193,
+        "ratioTo30HzLimit": 0.2931,
+        "chinErrorIod": 0.00116,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "on30HzGridBeforeEncode": {
+        "accelIodPerS2": 0.0,
+        "ratioTo30HzLimit": 0.0,
+        "chinErrorIod": 0.00116,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "compressedDemo": {
+        "accelIodPerS2": 0.009799,
+        "ratioTo30HzLimit": 0.00082,
+        "chinErrorIod": 0.000986,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "prePostCropRgbMeanAbs": 0.7217
+    },
+    {
+      "demoFrame": 203,
+      "zone": "right",
+      "demoPtsMs": 6766.667,
+      "rawFrame": 274,
+      "rawPtsMs": 41330.0,
+      "nextRawPtsMs": 44805.0,
+      "sourceRepeat": true,
+      "native": {
+        "accelIodPerS2": 3.509193,
+        "ratioTo30HzLimit": 0.2931,
+        "chinErrorIod": 0.00116,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "on30HzGridBeforeEncode": {
+        "accelIodPerS2": 0.0,
+        "ratioTo30HzLimit": 0.0,
+        "chinErrorIod": 0.00116,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "compressedDemo": {
+        "accelIodPerS2": 1.8e-05,
+        "ratioTo30HzLimit": 0.0,
+        "chinErrorIod": 0.000986,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "prePostCropRgbMeanAbs": 0.7218
+    },
+    {
+      "demoFrame": 204,
+      "zone": "right",
+      "demoPtsMs": 6800.0,
+      "rawFrame": 274,
+      "rawPtsMs": 41330.0,
+      "nextRawPtsMs": 44805.0,
+      "sourceRepeat": true,
+      "native": {
+        "accelIodPerS2": 3.509193,
+        "ratioTo30HzLimit": 0.2931,
+        "chinErrorIod": 0.00116,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "on30HzGridBeforeEncode": {
+        "accelIodPerS2": 0.0,
+        "ratioTo30HzLimit": 0.0,
+        "chinErrorIod": 0.00116,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "compressedDemo": {
+        "accelIodPerS2": 0.0,
+        "ratioTo30HzLimit": 0.0,
+        "chinErrorIod": 0.000986,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "prePostCropRgbMeanAbs": 0.7218
+    },
+    {
+      "demoFrame": 205,
+      "zone": "right",
+      "demoPtsMs": 6833.333,
+      "rawFrame": 274,
+      "rawPtsMs": 41330.0,
+      "nextRawPtsMs": 44805.0,
+      "sourceRepeat": true,
+      "native": {
+        "accelIodPerS2": 3.509193,
+        "ratioTo30HzLimit": 0.2931,
+        "chinErrorIod": 0.00116,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "on30HzGridBeforeEncode": {
+        "accelIodPerS2": 0.0,
+        "ratioTo30HzLimit": 0.0,
+        "chinErrorIod": 0.00116,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "compressedDemo": {
+        "accelIodPerS2": 3e-06,
+        "ratioTo30HzLimit": 0.0,
+        "chinErrorIod": 0.000986,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "prePostCropRgbMeanAbs": 0.7215
+    },
+    {
+      "demoFrame": 206,
+      "zone": "right",
+      "demoPtsMs": 6866.667,
+      "rawFrame": 274,
+      "rawPtsMs": 41330.0,
+      "nextRawPtsMs": 44805.0,
+      "sourceRepeat": true,
+      "native": {
+        "accelIodPerS2": 3.509193,
+        "ratioTo30HzLimit": 0.2931,
+        "chinErrorIod": 0.00116,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "on30HzGridBeforeEncode": {
+        "accelIodPerS2": 0.0,
+        "ratioTo30HzLimit": 0.0,
+        "chinErrorIod": 0.00116,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "compressedDemo": {
+        "accelIodPerS2": 1.4e-05,
+        "ratioTo30HzLimit": 0.0,
+        "chinErrorIod": 0.000986,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "prePostCropRgbMeanAbs": 0.7214
+    },
+    {
+      "demoFrame": 207,
+      "zone": "right",
+      "demoPtsMs": 6900.0,
+      "rawFrame": 274,
+      "rawPtsMs": 41330.0,
+      "nextRawPtsMs": 44805.0,
+      "sourceRepeat": true,
+      "native": {
+        "accelIodPerS2": 3.509193,
+        "ratioTo30HzLimit": 0.2931,
+        "chinErrorIod": 0.00116,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "on30HzGridBeforeEncode": {
+        "accelIodPerS2": 0.0,
+        "ratioTo30HzLimit": 0.0,
+        "chinErrorIod": 0.00116,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "compressedDemo": {
+        "accelIodPerS2": 1.6e-05,
+        "ratioTo30HzLimit": 0.0,
+        "chinErrorIod": 0.000986,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "prePostCropRgbMeanAbs": 0.7213
+    },
+    {
+      "demoFrame": 208,
+      "zone": "right",
+      "demoPtsMs": 6933.333,
+      "rawFrame": 274,
+      "rawPtsMs": 41330.0,
+      "nextRawPtsMs": 44805.0,
+      "sourceRepeat": true,
+      "native": {
+        "accelIodPerS2": 3.509193,
+        "ratioTo30HzLimit": 0.2931,
+        "chinErrorIod": 0.00116,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "on30HzGridBeforeEncode": {
+        "accelIodPerS2": 0.0,
+        "ratioTo30HzLimit": 0.0,
+        "chinErrorIod": 0.00116,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "compressedDemo": {
+        "accelIodPerS2": 0.0,
+        "ratioTo30HzLimit": 0.0,
+        "chinErrorIod": 0.000986,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "prePostCropRgbMeanAbs": 0.7214
+    },
+    {
+      "demoFrame": 209,
+      "zone": "right",
+      "demoPtsMs": 6966.667,
+      "rawFrame": 274,
+      "rawPtsMs": 41330.0,
+      "nextRawPtsMs": 44805.0,
+      "sourceRepeat": true,
+      "native": {
+        "accelIodPerS2": 3.509193,
+        "ratioTo30HzLimit": 0.2931,
+        "chinErrorIod": 0.00116,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "on30HzGridBeforeEncode": {
+        "accelIodPerS2": 0.0,
+        "ratioTo30HzLimit": 0.0,
+        "chinErrorIod": 0.00116,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "compressedDemo": {
+        "accelIodPerS2": 0.0,
+        "ratioTo30HzLimit": 0.0,
+        "chinErrorIod": 0.000986,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "prePostCropRgbMeanAbs": 0.7215
+    },
+    {
+      "demoFrame": 210,
+      "zone": "right",
+      "demoPtsMs": 7000.0,
+      "rawFrame": 274,
+      "rawPtsMs": 41330.0,
+      "nextRawPtsMs": 44805.0,
+      "sourceRepeat": true,
+      "native": {
+        "accelIodPerS2": 3.509193,
+        "ratioTo30HzLimit": 0.2931,
+        "chinErrorIod": 0.00116,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "on30HzGridBeforeEncode": {
+        "accelIodPerS2": 0.0,
+        "ratioTo30HzLimit": 0.0,
+        "chinErrorIod": 0.00116,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "compressedDemo": {
+        "accelIodPerS2": 0.0,
+        "ratioTo30HzLimit": 0.0,
+        "chinErrorIod": 0.000986,
+        "faceValid": true,
+        "silhouetteValid": true
+      },
+      "prePostCropRgbMeanAbs": 0.7215
+    }
+  ]
+}

@@ -1,3 +1,4 @@
+import {createGpuPainter} from './gpu-renderer.mjs';
 import {createBodyMesh,skinBodyVertices} from './body-rig.mjs';
 import {createBodyPainter,prepareBackground} from './body-renderer.mjs';
 import {createFaceResponse} from './expression.mjs';
@@ -124,7 +125,7 @@ function bindMaterial(layer, meshes, zonesForLayer) {
   }};
 }
 
-export async function createSkeletalRenderer(canvas) {
+export async function createSkeletalRenderer(canvas,{backend='auto',prewarm=true}={}) {
   const res=await fetch(manifestURL);
   if (!res.ok) throw Error('角色骨骼图层清单读取失败 · '+res.status);
   const manifest=await res.json();
@@ -137,7 +138,7 @@ export async function createSkeletalRenderer(canvas) {
     ...['stage','rear','face','front','lashes','shadow'].map(name=>readTexture('hair-'+name+'.png',portraitURL)),
   ]);
   canvas.width=WIDTH; canvas.height=HEIGHT;
-  const display=canvas.getContext('2d',{willReadFrequently:true});
+  const display=canvas.getContext('2d');
   if (!display) throw Error('设备无法创建骨骼画布');
   const base=makeCanvas(), ctx=readContext(base);
   const bodyMesh=createBodyMesh(WIDTH,HEIGHT);
@@ -187,6 +188,17 @@ export async function createSkeletalRenderer(canvas) {
   ctx.drawImage(neutral,0,0);
   const reference=ctx.getImageData(0,0,WIDTH,HEIGHT).data, correction=[];
   for(let i=0;i<reference.length;i++) if(reference[i]!==rest.data[i]) correction.push([i,reference[i]-rest.data[i]]);
+  let gpu, fallbackReason;
+  if(backend!=='cpu') {
+    try {
+      gpu=createGpuPainter({width:WIDTH,height:HEIGHT,meshes,bodyMesh,drawFace,background,coverage,
+        reference,plates:{stage,rear,face,front,shadow,lashes}});
+    } catch(error) {
+      if(backend==='gpu') throw error;
+      fallbackReason=String(error.message||error);
+    }
+  }
+  canvas.dataset.renderer=gpu?'webgl2':'canvas2d';
   let previous, lastInputs;
   function draw(offsets={}, dynamics={}, view='composite') {
     const pose=solvePose(offsets,dynamics);
@@ -198,12 +210,22 @@ export async function createSkeletalRenderer(canvas) {
     if(previous && inputs.every((v,i)=>v===lastInputs[i])) return previous;
     previous=pose; lastInputs=inputs;
     if(view==='composite' && inputs.slice(1).every(v=>v===0)) {display.drawImage(neutral,0,0);return pose;}
-    const maps=new Map();
-    for(const mesh of meshes) {
+    const vertices=meshes.map(mesh=>{
       const drive=mesh.zone==='lockLeft' ? pose.hairLocks.left : mesh.zone==='lockRight' ? pose.hairLocks.right : pose.commands[mesh.zone];
-      if(drive.some(v=>v!==0) || mesh.zone==='head' && pose.fringe.some(v=>v!==0))
-        maps.set(mesh.zone,remap(mesh,skinVertices(mesh,pose)));
+      return drive.some(v=>v!==0) || mesh.zone==='head' && pose.fringe.some(v=>v!==0) ? skinVertices(mesh,pose) : null;
+    });
+    if(gpu && gpu.lost()) {
+      gpu=null; fallbackReason='WebGL context lost'; canvas.dataset.renderer='canvas2d';
     }
+    if(gpu){
+      gpu.draw(vertices,deformBody(pose),pressure,view);
+      display.globalCompositeOperation='copy';
+      display.drawImage(gpu.canvas,0,0);
+      display.globalCompositeOperation='source-over';
+      return pose;
+    }
+    const maps=new Map();
+    meshes.forEach((mesh,i)=>{if(vertices[i]) maps.set(mesh.zone,remap(mesh,vertices[i]));});
     assemble(view,view==='hair'?null:skinFace.skin(maps),view==='face'?null:skinHair.skin(maps),
       view==='composite'?skinShadow.skin(maps):null,pressure);
     const rgba=ctx.getImageData(0,0,WIDTH,HEIGHT);
@@ -212,6 +234,20 @@ export async function createSkeletalRenderer(canvas) {
     else display.putImageData(rgba,0,0);
     return pose;
   }
+  let warmupMs=0;
+  if(gpu && prewarm){
+    // WebKit can defer a pipeline's first real execution until a textured
+    // draw. Exercise the same five local meshes, expression upload, whole
+    // body pass and 2D handoff on the launch task, before input is enabled.
+    // The following neutral draw occurs before the browser can present.
+    const started=performance.now();
+    draw({head:{x:.008,y:.004},left:{x:.008,y:.004},right:{x:-.008,y:.004}});
+    // Read one rendered texel through the *final* 2D canvas. A GL-only flush
+    // would not wait for the cross-context copy consumed by the real view.
+    display.getImageData(285,300,1,1);
+    warmupMs=performance.now()-started;
+  }
   draw();
-  return {draw,deform,meshes,bodyMesh,deformBody};
+  return {draw,deform,meshes,bodyMesh,deformBody,warmupMs,get backend(){return gpu?'webgl2':'canvas2d';},
+    get fallbackReason(){return fallbackReason;}};
 }

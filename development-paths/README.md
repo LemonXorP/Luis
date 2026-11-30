@@ -4,6 +4,8 @@ Luis 首版在固定窗口里展示上半身角色。用户应能看到它待机
 
 **建议先用视频验证固定窗口的体验，同时把同一批画面导出为序列帧做对照。** 这样只需制作一次动作，就能测出两种播放器在中途打断、透明边缘、包体和内存上的差异。3D 单独做一次建模与绑骨小试，优先回答最影响投入的问题：普通用户只有上半身立绘时，能否在可接受的返工量内，得到肩、肘、腕和嘴形都可驱动的角色？如果首版就要求连续跟手、任意台词口型或多个视角，应把 3D 小试提前。
 
+原生 iOS 触摸现在同时记录画布与可变帧率系统录屏。短拖与持续慢拖分别核验，动作曲线、应用提交和最终录屏提供独立证据。[同手势的前后对照](https://doyoulikelin-wq.github.io/Luis/development-paths/window-animation/ios-player/diagnostics/)
+
 ## 用附件角色直接试摸 2D 骨骼播放器
 
 按住杏栗的发顶向一侧摸，或从鬓边往里揉脸。播放器可在同一帧切换合成、头发和脸部，观察皮肤在发梢下面怎样受压，以及头颈、双肩和手背的跟随。[试摸杏栗](https://doyoulikelin-wq.github.io/Luis/development-paths/window-animation/skeletal-player/) · [单看头发](https://doyoulikelin-wq.github.io/Luis/development-paths/window-animation/skeletal-player/?layer=hair) · [看发脸分层前后的原速对照](https://doyoulikelin-wq.github.io/Luis/development-paths/window-animation/skeletal-player/#comparison) · [实现及实帧验收](window-animation/skeletal-player/README.md)

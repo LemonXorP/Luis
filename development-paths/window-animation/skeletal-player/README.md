@@ -4,6 +4,8 @@
 
 鼠标或手指按住发顶，停住会保持压姿，滑动后能顺着发束摸头。两侧脸颊可以直接揉，也保留了从屏幕两边起手的方式。松开或被系统取消时，角色从当前姿势回位。打开「触区」可看起手矩形和角色本体的椭圆区域，打开「骨骼」可看受力关节与固定关节。动作列表有摸头、揉左脸、揉右脸三段各 2.4 秒的示范，可连播 7.2 秒、暂停或拖时间线；直接触摸角色会接管播放。
 
+生产播放器在支持的 WebGL 2 设备上使用 GPU 做局部网格/分层/全身重采样，图层、脸部表情和骨骼沿用同一份资产。原生 App 与网页共用运行代码。[像素和性能基准](benchmark/perf/README.md) · [iOS 画布与实录对齐](../ios-player/diagnostics/README.md)
+
 ## 在同一帧看头发和脸
 
 在播放器中选「揉左脸」，按暂停，再点画布下方的「头发」或「脸部」。切回「合成」时仍是刚才的姿势。三个视图使用同一角色坐标、手势和骨架，单层输出保留透明度。单看头发时，用静息脸的轮廓遮住原本在脸后面的后发，前面的刘海和鬓发仍覆盖在开口上。预览底色仅用于显示透明处。也可以直接在单层视图中拖动角色。[直接看头发](https://doyoulikelin-wq.github.io/Luis/development-paths/window-animation/skeletal-player/?layer=hair) · [直接看脸部](https://doyoulikelin-wq.github.io/Luis/development-paths/window-animation/skeletal-player/?layer=face)

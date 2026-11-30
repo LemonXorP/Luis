@@ -1,0 +1,502 @@
+{
+  "schema": "luis.ios.early-press-scheduler-trial.v1",
+  "productionPlayerSha256": "070edad9c4caff001a4ec452a27e7f21d9fd008a7f2295c1f4654b0b92d2d388",
+  "rendererSha256": "7803396e55efa6fb52dbb3c8efa6d9df02bf87643b84e13762f97982d85fdc5f",
+  "gpuRendererSha256": "087aca8a1634fd32be52762edebfe697325b6dff530a38b1e7286562e3228f2b",
+  "instrumentedTrialPlayerSha256": "b3c57b194ed0e056085f6f98d580e70b543a8ddda30b359c25f7b2bf40d257ec",
+  "patchSha256": "9d121a5f839da1129589d359fcccbb5f89bf868d91bffb7618a3600f7cc92c66",
+  "interpretation": "Rejected as a production change. The additional JS-submitted intermediate head pressures do not appear as distinct decoded simctl pictures in either trial. simctl cannot establish which images reached a physical panel. Ordinary RAF runs and trial runs are successive simulator runs, not randomized.",
+  "frameIndex": "Native frame and paint IDs are zero-based movie index and one-based diagnostic paint ID respectively. Null indicates no observed native frame displaying that submitted paint. Draw return is a JS submission time measured from production input dispatch.",
+  "imageProjection": "Each encoded crop is reduced to 180x139 with area filtering. In the visible artwork exclude a 12px-radius disk around touch in these thumbnail coordinates and 4-6px image borders. Keep pixels where any settled-minus-rest RGB channel magnitude is >=8/255. Project current-minus-rest onto held-minus-rest by dot-product divided by squared norm. This describes visible displacement toward the held image, not the pressure commanded by the model. Intermediate counts use the open interval (0.05,0.95), during first 130 ms of source samples.",
+  "runs": [
+    {
+      "run": "after-light-1",
+      "traceSha256": "90a97425173346d843153278b9b9dc0b2ccd6c49927b09e2a3e231fb8f16e999",
+      "recordingSha256": "c23c9400e0da909ff031e4b830211b7fd1cce9040d9ccf23775a1d4427c68485",
+      "headMaskPixels": 3915,
+      "referenceRestFrame": 202,
+      "referenceHeldFrame": 209,
+      "headPaints": [
+        {
+          "paintId": 2,
+          "sourceId": 1,
+          "source": "raf",
+          "drawReturnAfterDownMs": 0,
+          "pressure": 0,
+          "nativeFrame": 204,
+          "visibleProjection": -0.0002
+        },
+        {
+          "paintId": 3,
+          "sourceId": 3,
+          "source": "raf",
+          "drawReturnAfterDownMs": 58,
+          "pressure": 0.865,
+          "nativeFrame": 205,
+          "visibleProjection": 0.5344
+        },
+        {
+          "paintId": 4,
+          "sourceId": 4,
+          "source": "raf",
+          "drawReturnAfterDownMs": 70,
+          "pressure": 0.9993,
+          "nativeFrame": 206,
+          "visibleProjection": 0.7821
+        },
+        {
+          "paintId": 5,
+          "sourceId": 5,
+          "source": "raf",
+          "drawReturnAfterDownMs": 87,
+          "pressure": 1,
+          "nativeFrame": 207,
+          "visibleProjection": 0.9386
+        },
+        {
+          "paintId": 6,
+          "sourceId": 6,
+          "source": "raf",
+          "drawReturnAfterDownMs": 104,
+          "pressure": 1,
+          "nativeFrame": 208,
+          "visibleProjection": 0.9922
+        },
+        {
+          "paintId": 7,
+          "sourceId": 7,
+          "source": "raf",
+          "drawReturnAfterDownMs": 121,
+          "pressure": 1,
+          "nativeFrame": 209,
+          "visibleProjection": 1.0
+        }
+      ],
+      "strokes": [
+        {
+          "zone": "head",
+          "submittedIntermediate": 1,
+          "encodedIntermediate": 1,
+          "visibleImageIntermediate": 3,
+          "firstEncodedPressure": 0.865
+        },
+        {
+          "zone": "left",
+          "submittedIntermediate": 3,
+          "encodedIntermediate": 3,
+          "visibleImageIntermediate": 4,
+          "firstEncodedPressure": 0.2464
+        },
+        {
+          "zone": "right",
+          "submittedIntermediate": 2,
+          "encodedIntermediate": 2,
+          "visibleImageIntermediate": 3,
+          "firstEncodedPressure": 0.6321
+        }
+      ]
+    },
+    {
+      "run": "after-light-2",
+      "traceSha256": "939a00f389a941ee156233b7f61e99ad7bb4793d9efa14c89d9d5deb4f745d6b",
+      "recordingSha256": "380825d5f2425a92ae3bc2f434f985fa8789ec895355f489b7168e8d2ad3d817",
+      "headMaskPixels": 3944,
+      "referenceRestFrame": 193,
+      "referenceHeldFrame": 200,
+      "headPaints": [
+        {
+          "paintId": 2,
+          "sourceId": 2,
+          "source": "raf",
+          "drawReturnAfterDownMs": 11,
+          "pressure": 0.0,
+          "nativeFrame": 195,
+          "visibleProjection": -0.0002
+        },
+        {
+          "paintId": 3,
+          "sourceId": 3,
+          "source": "raf",
+          "drawReturnAfterDownMs": 63,
+          "pressure": 0.972,
+          "nativeFrame": 196,
+          "visibleProjection": 0.6768
+        },
+        {
+          "paintId": 4,
+          "sourceId": 4,
+          "source": "raf",
+          "drawReturnAfterDownMs": 80,
+          "pressure": 1,
+          "nativeFrame": 197,
+          "visibleProjection": 0.8667
+        },
+        {
+          "paintId": 5,
+          "sourceId": 5,
+          "source": "raf",
+          "drawReturnAfterDownMs": 96,
+          "pressure": 1,
+          "nativeFrame": 198,
+          "visibleProjection": 0.9716
+        },
+        {
+          "paintId": 6,
+          "sourceId": 6,
+          "source": "raf",
+          "drawReturnAfterDownMs": 113.0,
+          "pressure": 1,
+          "nativeFrame": 199,
+          "visibleProjection": 0.9958
+        },
+        {
+          "paintId": 7,
+          "sourceId": 7,
+          "source": "raf",
+          "drawReturnAfterDownMs": 129.0,
+          "pressure": 1,
+          "nativeFrame": 200,
+          "visibleProjection": 1.0
+        }
+      ],
+      "strokes": [
+        {
+          "zone": "head",
+          "submittedIntermediate": 0,
+          "encodedIntermediate": 0,
+          "visibleImageIntermediate": 2,
+          "firstEncodedPressure": 0.972
+        },
+        {
+          "zone": "left",
+          "submittedIntermediate": 2,
+          "encodedIntermediate": 2,
+          "visibleImageIntermediate": 3,
+          "firstEncodedPressure": 0.5223
+        },
+        {
+          "zone": "right",
+          "submittedIntermediate": 2,
+          "encodedIntermediate": 2,
+          "visibleImageIntermediate": 3,
+          "firstEncodedPressure": 0.6321
+        }
+      ]
+    },
+    {
+      "run": "after-light-3",
+      "traceSha256": "fbce0da67304a0241d639ebd15a782247cc48d3c5295bbdf1001a1a929b3f229",
+      "recordingSha256": "ea9feee9cff46708af2530b059bdd22fc0cc1f804366669580d076ce13aa5e53",
+      "headMaskPixels": 3946,
+      "referenceRestFrame": 190,
+      "referenceHeldFrame": 197,
+      "headPaints": [
+        {
+          "paintId": 2,
+          "sourceId": 2,
+          "source": "raf",
+          "drawReturnAfterDownMs": 11,
+          "pressure": 0.0,
+          "nativeFrame": 192,
+          "visibleProjection": 0.0
+        },
+        {
+          "paintId": 3,
+          "sourceId": 3,
+          "source": "raf",
+          "drawReturnAfterDownMs": 53,
+          "pressure": 0.8478,
+          "nativeFrame": 193,
+          "visibleProjection": 0.5173
+        },
+        {
+          "paintId": 4,
+          "sourceId": 4,
+          "source": "raf",
+          "drawReturnAfterDownMs": 70,
+          "pressure": 0.997,
+          "nativeFrame": 194,
+          "visibleProjection": 0.7582
+        },
+        {
+          "paintId": 5,
+          "sourceId": 5,
+          "source": "raf",
+          "drawReturnAfterDownMs": 86,
+          "pressure": 1,
+          "nativeFrame": 195,
+          "visibleProjection": 0.9276
+        },
+        {
+          "paintId": 6,
+          "sourceId": 6,
+          "source": "raf",
+          "drawReturnAfterDownMs": 103,
+          "pressure": 1,
+          "nativeFrame": 196,
+          "visibleProjection": 0.9926
+        },
+        {
+          "paintId": 7,
+          "sourceId": 7,
+          "source": "raf",
+          "drawReturnAfterDownMs": 119,
+          "pressure": 1,
+          "nativeFrame": 197,
+          "visibleProjection": 1.0
+        }
+      ],
+      "strokes": [
+        {
+          "zone": "head",
+          "submittedIntermediate": 1,
+          "encodedIntermediate": 1,
+          "visibleImageIntermediate": 3,
+          "firstEncodedPressure": 0.8478
+        },
+        {
+          "zone": "left",
+          "submittedIntermediate": 2,
+          "encodedIntermediate": 2,
+          "visibleImageIntermediate": 3,
+          "firstEncodedPressure": 0.6321
+        },
+        {
+          "zone": "right",
+          "submittedIntermediate": 2,
+          "encodedIntermediate": 2,
+          "visibleImageIntermediate": 3,
+          "firstEncodedPressure": 0.5446
+        }
+      ]
+    },
+    {
+      "run": "trial-light-1",
+      "traceSha256": "8b15f47ebafcd853e8b9ddbd1028ab29289566dc15a62a76a12313d521b86794",
+      "recordingSha256": "df490919389286428d48b2e2add04ab4b72a9c865e0182ea1cd7f64e0d530c85",
+      "headMaskPixels": 3936,
+      "referenceRestFrame": 110,
+      "referenceHeldFrame": 117,
+      "headPaints": [
+        {
+          "paintId": 2,
+          "sourceId": 2,
+          "source": "raf",
+          "drawReturnAfterDownMs": 11,
+          "pressure": 0.0,
+          "nativeFrame": 112,
+          "visibleProjection": -0.0002
+        },
+        {
+          "paintId": 3,
+          "sourceId": 3,
+          "source": "timer",
+          "drawReturnAfterDownMs": 24.0,
+          "pressure": 0.1187,
+          "nativeFrame": null,
+          "visibleProjection": null
+        },
+        {
+          "paintId": 4,
+          "sourceId": 4,
+          "source": "timer",
+          "drawReturnAfterDownMs": 41,
+          "pressure": 0.552,
+          "nativeFrame": null,
+          "visibleProjection": null
+        },
+        {
+          "paintId": 5,
+          "sourceId": 5,
+          "source": "raf",
+          "drawReturnAfterDownMs": 54,
+          "pressure": 0.8478,
+          "nativeFrame": 113,
+          "visibleProjection": 0.5169
+        },
+        {
+          "paintId": 6,
+          "sourceId": 6,
+          "source": "raf",
+          "drawReturnAfterDownMs": 70,
+          "pressure": 0.997,
+          "nativeFrame": 114,
+          "visibleProjection": 0.7579
+        },
+        {
+          "paintId": 7,
+          "sourceId": 7,
+          "source": "raf",
+          "drawReturnAfterDownMs": 86,
+          "pressure": 1,
+          "nativeFrame": 115,
+          "visibleProjection": 0.9275
+        },
+        {
+          "paintId": 8,
+          "sourceId": 8,
+          "source": "raf",
+          "drawReturnAfterDownMs": 103,
+          "pressure": 1,
+          "nativeFrame": 116,
+          "visibleProjection": 0.9905
+        },
+        {
+          "paintId": 9,
+          "sourceId": 9,
+          "source": "raf",
+          "drawReturnAfterDownMs": 119,
+          "pressure": 1,
+          "nativeFrame": 117,
+          "visibleProjection": 1.0
+        }
+      ],
+      "strokes": [
+        {
+          "zone": "head",
+          "submittedIntermediate": 3,
+          "encodedIntermediate": 1,
+          "visibleImageIntermediate": 3,
+          "firstEncodedPressure": 0.8478
+        },
+        {
+          "zone": "left",
+          "submittedIntermediate": 4,
+          "encodedIntermediate": 3,
+          "visibleImageIntermediate": 4,
+          "firstEncodedPressure": 0.2851
+        },
+        {
+          "zone": "right",
+          "submittedIntermediate": 5,
+          "encodedIntermediate": 1,
+          "visibleImageIntermediate": 2,
+          "firstEncodedPressure": 0.4777
+        }
+      ]
+    },
+    {
+      "run": "trial-light-2",
+      "traceSha256": "013fa2f464ac5fe5209d7ce8c01f03beb8b652d6ba5d8c75c4bbb0cb6cfd82fa",
+      "recordingSha256": "56133b359423ac7cae38179dc7b5fa2957f78c69bb738fb652a6216faa406481",
+      "headMaskPixels": 3910,
+      "referenceRestFrame": 188,
+      "referenceHeldFrame": 194,
+      "headPaints": [
+        {
+          "paintId": 2,
+          "sourceId": 1,
+          "source": "raf",
+          "drawReturnAfterDownMs": 0.0,
+          "pressure": 0,
+          "nativeFrame": 190,
+          "visibleProjection": -0.001
+        },
+        {
+          "paintId": 3,
+          "sourceId": 3,
+          "source": "timer",
+          "drawReturnAfterDownMs": 35.0,
+          "pressure": 0.1187,
+          "nativeFrame": null,
+          "visibleProjection": null
+        },
+        {
+          "paintId": 4,
+          "sourceId": 4,
+          "source": "timer",
+          "drawReturnAfterDownMs": 40.0,
+          "pressure": 0.526,
+          "nativeFrame": null,
+          "visibleProjection": null
+        },
+        {
+          "paintId": 5,
+          "sourceId": 5,
+          "source": "timer",
+          "drawReturnAfterDownMs": 61.0,
+          "pressure": 0.9236,
+          "nativeFrame": null,
+          "visibleProjection": null
+        },
+        {
+          "paintId": 6,
+          "sourceId": 6,
+          "source": "raf",
+          "drawReturnAfterDownMs": 65.0,
+          "pressure": 0.972,
+          "nativeFrame": 191,
+          "visibleProjection": 0.6777
+        },
+        {
+          "paintId": 7,
+          "sourceId": 7,
+          "source": "timer",
+          "drawReturnAfterDownMs": 82.0,
+          "pressure": 1,
+          "nativeFrame": null,
+          "visibleProjection": null
+        },
+        {
+          "paintId": 8,
+          "sourceId": 8,
+          "source": "raf",
+          "drawReturnAfterDownMs": 85.0,
+          "pressure": 1,
+          "nativeFrame": null,
+          "visibleProjection": null
+        },
+        {
+          "paintId": 9,
+          "sourceId": 9,
+          "source": "raf",
+          "drawReturnAfterDownMs": 98.0,
+          "pressure": 1,
+          "nativeFrame": 192,
+          "visibleProjection": 0.981
+        },
+        {
+          "paintId": 10,
+          "sourceId": 10,
+          "source": "raf",
+          "drawReturnAfterDownMs": 111.0,
+          "pressure": 1,
+          "nativeFrame": 193,
+          "visibleProjection": 0.9962
+        },
+        {
+          "paintId": 11,
+          "sourceId": 11,
+          "source": "raf",
+          "drawReturnAfterDownMs": 128.0,
+          "pressure": 1,
+          "nativeFrame": 194,
+          "visibleProjection": 1.0
+        }
+      ],
+      "strokes": [
+        {
+          "zone": "head",
+          "submittedIntermediate": 3,
+          "encodedIntermediate": 0,
+          "visibleImageIntermediate": 1,
+          "firstEncodedPressure": 0.972
+        },
+        {
+          "zone": "left",
+          "submittedIntermediate": 4,
+          "encodedIntermediate": 2,
+          "visibleImageIntermediate": 3,
+          "firstEncodedPressure": 0.5223
+        },
+        {
+          "zone": "right",
+          "submittedIntermediate": 4,
+          "encodedIntermediate": 2,
+          "visibleImageIntermediate": 3,
+          "firstEncodedPressure": 0.6534
+        }
+      ]
+    }
+  ]
+}

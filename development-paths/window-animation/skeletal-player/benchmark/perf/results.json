@@ -1,0 +1,832 @@
+{
+  "schema": "luis.renderer-parity-and-time.v1",
+  "baseline": "ed7ac8a55c2d3bd70812b41b58ebb44be66d012f",
+  "browser": "158.0.8127.37",
+  "protocol": "Three 60 Hz gesture paths from the production controller. Pixel parity checks every third sample for composite, face and hair, in premultiplied display space at source resolution. Timing uses all changing frames, a dependent 1-pixel read, one warm-up and two measured alternating release orders. Desktop offscreen diagnostic; use simulator traces for interactive FPS.",
+  "startup": [
+    {
+      "prewarm": false,
+      "readyMs": 461.7,
+      "warmupMs": 0,
+      "firstSubmitMs": 3.1,
+      "firstSynchronizedMs": 109
+    },
+    {
+      "prewarm": true,
+      "readyMs": 118.8,
+      "warmupMs": 13.5,
+      "firstSubmitMs": 0.5,
+      "firstSynchronizedMs": 14.4
+    },
+    {
+      "prewarm": true,
+      "readyMs": 109,
+      "warmupMs": 6.6,
+      "firstSubmitMs": 0.6,
+      "firstSynchronizedMs": 12.1
+    },
+    {
+      "prewarm": false,
+      "readyMs": 109.4,
+      "warmupMs": 0,
+      "firstSubmitMs": 2.9,
+      "firstSynchronizedMs": 8.8
+    },
+    {
+      "prewarm": false,
+      "readyMs": 106.8,
+      "warmupMs": 0,
+      "firstSubmitMs": 2.8,
+      "firstSynchronizedMs": 9.1
+    },
+    {
+      "prewarm": true,
+      "readyMs": 106.2,
+      "warmupMs": 5.8,
+      "firstSubmitMs": 0.8,
+      "firstSynchronizedMs": 15.8
+    },
+    {
+      "prewarm": true,
+      "readyMs": 114.2,
+      "warmupMs": 10.3,
+      "firstSubmitMs": 0.5,
+      "firstSynchronizedMs": 7.4
+    },
+    {
+      "prewarm": false,
+      "readyMs": 101.3,
+      "warmupMs": 0,
+      "firstSubmitMs": 2.5,
+      "firstSynchronizedMs": 7.9
+    }
+  ],
+  "quality": {
+    "composite": {
+      "worstPoint": {
+        "tick": 42,
+        "x": 172,
+        "y": 276,
+        "cpu": [
+          183,
+          129,
+          106,
+          255
+        ],
+        "gpu": [
+          184,
+          126,
+          106,
+          255
+        ]
+      },
+      "frames": 61,
+      "channels": 66063000,
+      "maxPremultiplied255": 3,
+      "meanPremultiplied255": 0.009572,
+      "channelsOver3": 0,
+      "maxAlpha255": 0,
+      "sillAndBelowMax255": 0,
+      "neutralMax255": 0
+    },
+    "face": {
+      "worstPoint": {
+        "tick": 54,
+        "x": 366,
+        "y": 357,
+        "cpu": [
+          254,
+          225,
+          207,
+          242
+        ],
+        "gpu": [
+          254,
+          228,
+          208,
+          242
+        ]
+      },
+      "frames": 61,
+      "channels": 66063000,
+      "maxPremultiplied255": 2.84706,
+      "meanPremultiplied255": 0.003146,
+      "channelsOver3": 0,
+      "maxAlpha255": 2
+    },
+    "hair": {
+      "worstPoint": {
+        "tick": 36,
+        "x": 292,
+        "y": 240,
+        "cpu": [
+          188,
+          105,
+          63,
+          253
+        ],
+        "gpu": [
+          188,
+          105,
+          66,
+          253
+        ]
+      },
+      "frames": 61,
+      "channels": 66063000,
+      "maxPremultiplied255": 2.97647,
+      "meanPremultiplied255": 0.008986,
+      "channelsOver3": 0,
+      "maxAlpha255": 2
+    }
+  },
+  "timing": {
+    "before": {
+      "samples": 262,
+      "p50Ms": 7.7,
+      "p95Ms": 10.3,
+      "maxMs": 14.4,
+      "above16_67": 0
+    },
+    "after": {
+      "samples": 262,
+      "p50Ms": 1.8,
+      "p95Ms": 6.9,
+      "maxMs": 42.1,
+      "above16_67": 1
+    }
+  },
+  "events": [
+    {
+      "tMs": 200,
+      "type": "down",
+      "id": 1,
+      "x": 120,
+      "y": 52
+    },
+    {
+      "tMs": 334,
+      "type": "move",
+      "id": 1,
+      "x": 125.50426027861383,
+      "y": 52.84375676178726
+    },
+    {
+      "tMs": 348,
+      "type": "move",
+      "id": 1,
+      "x": 130.6886329570067,
+      "y": 53.6752096500129
+    },
+    {
+      "tMs": 362,
+      "type": "move",
+      "id": 1,
+      "x": 135.2518211395383,
+      "y": 54.48223420929775
+    },
+    {
+      "tMs": 376,
+      "type": "move",
+      "id": 1,
+      "x": 138.9286289155541,
+      "y": 55.25306220430638
+    },
+    {
+      "tMs": 390,
+      "type": "move",
+      "id": 1,
+      "x": 141.50537358176453,
+      "y": 55.97645322711809
+    },
+    {
+      "tMs": 404,
+      "type": "move",
+      "id": 1,
+      "x": 142.83230410425523,
+      "y": 56.64185860768556
+    },
+    {
+      "tMs": 418,
+      "type": "move",
+      "id": 1,
+      "x": 142.83230410425523,
+      "y": 57.239575237197705
+    },
+    {
+      "tMs": 432,
+      "type": "move",
+      "id": 1,
+      "x": 141.50537358176453,
+      "y": 57.760887061255595
+    },
+    {
+      "tMs": 446,
+      "type": "move",
+      "id": 1,
+      "x": 138.9286289155541,
+      "y": 58.19819217957247
+    },
+    {
+      "tMs": 460,
+      "type": "move",
+      "id": 1,
+      "x": 135.2518211395383,
+      "y": 58.545113698797905
+    },
+    {
+      "tMs": 474,
+      "type": "move",
+      "id": 1,
+      "x": 130.6886329570067,
+      "y": 58.796592721982364
+    },
+    {
+      "tMs": 488,
+      "type": "move",
+      "id": 1,
+      "x": 125.50426027861383,
+      "y": 58.94896211868638
+    },
+    {
+      "tMs": 502,
+      "type": "move",
+      "id": 1,
+      "x": 120,
+      "y": 59
+    },
+    {
+      "tMs": 516,
+      "type": "move",
+      "id": 1,
+      "x": 114.49573972138617,
+      "y": 58.94896211868638
+    },
+    {
+      "tMs": 530,
+      "type": "move",
+      "id": 1,
+      "x": 109.31136704299334,
+      "y": 58.796592721982364
+    },
+    {
+      "tMs": 544,
+      "type": "move",
+      "id": 1,
+      "x": 104.7481788604617,
+      "y": 58.545113698797905
+    },
+    {
+      "tMs": 558,
+      "type": "move",
+      "id": 1,
+      "x": 101.0713710844459,
+      "y": 58.19819217957247
+    },
+    {
+      "tMs": 572,
+      "type": "move",
+      "id": 1,
+      "x": 98.49462641823547,
+      "y": 57.760887061255595
+    },
+    {
+      "tMs": 586,
+      "type": "move",
+      "id": 1,
+      "x": 97.16769589574476,
+      "y": 57.23957523719771
+    },
+    {
+      "tMs": 600,
+      "type": "move",
+      "id": 1,
+      "x": 97.16769589574476,
+      "y": 56.64185860768556
+    },
+    {
+      "tMs": 614,
+      "type": "move",
+      "id": 1,
+      "x": 98.49462641823546,
+      "y": 55.97645322711809
+    },
+    {
+      "tMs": 628,
+      "type": "move",
+      "id": 1,
+      "x": 101.0713710844459,
+      "y": 55.25306220430638
+    },
+    {
+      "tMs": 642,
+      "type": "move",
+      "id": 1,
+      "x": 104.7481788604617,
+      "y": 54.48223420929775
+    },
+    {
+      "tMs": 656,
+      "type": "move",
+      "id": 1,
+      "x": 109.31136704299333,
+      "y": 53.6752096500129
+    },
+    {
+      "tMs": 670,
+      "type": "move",
+      "id": 1,
+      "x": 114.49573972138617,
+      "y": 52.84375676178726
+    },
+    {
+      "tMs": 684,
+      "type": "move",
+      "id": 1,
+      "x": 120,
+      "y": 52
+    },
+    {
+      "tMs": 760,
+      "type": "up",
+      "id": 1,
+      "x": 120,
+      "y": 52
+    },
+    {
+      "tMs": 1100,
+      "type": "down",
+      "id": 2,
+      "x": 93,
+      "y": 136
+    },
+    {
+      "tMs": 1234,
+      "type": "move",
+      "id": 2,
+      "x": 98.50426027861383,
+      "y": 136.84375676178726
+    },
+    {
+      "tMs": 1248,
+      "type": "move",
+      "id": 2,
+      "x": 103.68863295700667,
+      "y": 137.6752096500129
+    },
+    {
+      "tMs": 1262,
+      "type": "move",
+      "id": 2,
+      "x": 108.2518211395383,
+      "y": 138.48223420929776
+    },
+    {
+      "tMs": 1276,
+      "type": "move",
+      "id": 2,
+      "x": 111.9286289155541,
+      "y": 139.2530622043064
+    },
+    {
+      "tMs": 1290,
+      "type": "move",
+      "id": 2,
+      "x": 114.50537358176454,
+      "y": 139.9764532271181
+    },
+    {
+      "tMs": 1304,
+      "type": "move",
+      "id": 2,
+      "x": 115.83230410425524,
+      "y": 140.64185860768558
+    },
+    {
+      "tMs": 1318,
+      "type": "move",
+      "id": 2,
+      "x": 115.83230410425524,
+      "y": 141.2395752371977
+    },
+    {
+      "tMs": 1332,
+      "type": "move",
+      "id": 2,
+      "x": 114.50537358176454,
+      "y": 141.7608870612556
+    },
+    {
+      "tMs": 1346,
+      "type": "move",
+      "id": 2,
+      "x": 111.9286289155541,
+      "y": 142.19819217957246
+    },
+    {
+      "tMs": 1360,
+      "type": "move",
+      "id": 2,
+      "x": 108.2518211395383,
+      "y": 142.5451136987979
+    },
+    {
+      "tMs": 1374,
+      "type": "move",
+      "id": 2,
+      "x": 103.68863295700667,
+      "y": 142.79659272198236
+    },
+    {
+      "tMs": 1388,
+      "type": "move",
+      "id": 2,
+      "x": 98.50426027861383,
+      "y": 142.94896211868638
+    },
+    {
+      "tMs": 1402,
+      "type": "move",
+      "id": 2,
+      "x": 93,
+      "y": 143
+    },
+    {
+      "tMs": 1416,
+      "type": "move",
+      "id": 2,
+      "x": 87.49573972138617,
+      "y": 142.94896211868638
+    },
+    {
+      "tMs": 1430,
+      "type": "move",
+      "id": 2,
+      "x": 82.31136704299334,
+      "y": 142.79659272198236
+    },
+    {
+      "tMs": 1444,
+      "type": "move",
+      "id": 2,
+      "x": 77.7481788604617,
+      "y": 142.5451136987979
+    },
+    {
+      "tMs": 1458,
+      "type": "move",
+      "id": 2,
+      "x": 74.0713710844459,
+      "y": 142.19819217957246
+    },
+    {
+      "tMs": 1472,
+      "type": "move",
+      "id": 2,
+      "x": 71.49462641823547,
+      "y": 141.7608870612556
+    },
+    {
+      "tMs": 1486,
+      "type": "move",
+      "id": 2,
+      "x": 70.16769589574476,
+      "y": 141.2395752371977
+    },
+    {
+      "tMs": 1500,
+      "type": "move",
+      "id": 2,
+      "x": 70.16769589574476,
+      "y": 140.64185860768558
+    },
+    {
+      "tMs": 1514,
+      "type": "move",
+      "id": 2,
+      "x": 71.49462641823546,
+      "y": 139.9764532271181
+    },
+    {
+      "tMs": 1528,
+      "type": "move",
+      "id": 2,
+      "x": 74.0713710844459,
+      "y": 139.2530622043064
+    },
+    {
+      "tMs": 1542,
+      "type": "move",
+      "id": 2,
+      "x": 77.7481788604617,
+      "y": 138.48223420929776
+    },
+    {
+      "tMs": 1556,
+      "type": "move",
+      "id": 2,
+      "x": 82.31136704299333,
+      "y": 137.6752096500129
+    },
+    {
+      "tMs": 1570,
+      "type": "move",
+      "id": 2,
+      "x": 87.49573972138617,
+      "y": 136.84375676178726
+    },
+    {
+      "tMs": 1584,
+      "type": "move",
+      "id": 2,
+      "x": 93,
+      "y": 136
+    },
+    {
+      "tMs": 1660,
+      "type": "up",
+      "id": 2,
+      "x": 93,
+      "y": 136
+    },
+    {
+      "tMs": 2000,
+      "type": "down",
+      "id": 3,
+      "x": 151,
+      "y": 136
+    },
+    {
+      "tMs": 2134,
+      "type": "move",
+      "id": 3,
+      "x": 145.49573972138617,
+      "y": 136.84375676178726
+    },
+    {
+      "tMs": 2148,
+      "type": "move",
+      "id": 3,
+      "x": 140.3113670429933,
+      "y": 137.6752096500129
+    },
+    {
+      "tMs": 2162,
+      "type": "move",
+      "id": 3,
+      "x": 135.7481788604617,
+      "y": 138.48223420929776
+    },
+    {
+      "tMs": 2176,
+      "type": "move",
+      "id": 3,
+      "x": 132.0713710844459,
+      "y": 139.2530622043064
+    },
+    {
+      "tMs": 2190,
+      "type": "move",
+      "id": 3,
+      "x": 129.49462641823547,
+      "y": 139.9764532271181
+    },
+    {
+      "tMs": 2204,
+      "type": "move",
+      "id": 3,
+      "x": 128.16769589574477,
+      "y": 140.64185860768558
+    },
+    {
+      "tMs": 2218,
+      "type": "move",
+      "id": 3,
+      "x": 128.16769589574477,
+      "y": 141.2395752371977
+    },
+    {
+      "tMs": 2232,
+      "type": "move",
+      "id": 3,
+      "x": 129.49462641823547,
+      "y": 141.7608870612556
+    },
+    {
+      "tMs": 2246,
+      "type": "move",
+      "id": 3,
+      "x": 132.0713710844459,
+      "y": 142.19819217957246
+    },
+    {
+      "tMs": 2260,
+      "type": "move",
+      "id": 3,
+      "x": 135.7481788604617,
+      "y": 142.5451136987979
+    },
+    {
+      "tMs": 2274,
+      "type": "move",
+      "id": 3,
+      "x": 140.3113670429933,
+      "y": 142.79659272198236
+    },
+    {
+      "tMs": 2288,
+      "type": "move",
+      "id": 3,
+      "x": 145.49573972138617,
+      "y": 142.94896211868638
+    },
+    {
+      "tMs": 2302,
+      "type": "move",
+      "id": 3,
+      "x": 151,
+      "y": 143
+    },
+    {
+      "tMs": 2316,
+      "type": "move",
+      "id": 3,
+      "x": 156.50426027861383,
+      "y": 142.94896211868638
+    },
+    {
+      "tMs": 2330,
+      "type": "move",
+      "id": 3,
+      "x": 161.68863295700666,
+      "y": 142.79659272198236
+    },
+    {
+      "tMs": 2344,
+      "type": "move",
+      "id": 3,
+      "x": 166.2518211395383,
+      "y": 142.5451136987979
+    },
+    {
+      "tMs": 2358,
+      "type": "move",
+      "id": 3,
+      "x": 169.9286289155541,
+      "y": 142.19819217957246
+    },
+    {
+      "tMs": 2372,
+      "type": "move",
+      "id": 3,
+      "x": 172.50537358176453,
+      "y": 141.7608870612556
+    },
+    {
+      "tMs": 2386,
+      "type": "move",
+      "id": 3,
+      "x": 173.83230410425523,
+      "y": 141.2395752371977
+    },
+    {
+      "tMs": 2400,
+      "type": "move",
+      "id": 3,
+      "x": 173.83230410425523,
+      "y": 140.64185860768558
+    },
+    {
+      "tMs": 2414,
+      "type": "move",
+      "id": 3,
+      "x": 172.50537358176453,
+      "y": 139.9764532271181
+    },
+    {
+      "tMs": 2428,
+      "type": "move",
+      "id": 3,
+      "x": 169.9286289155541,
+      "y": 139.2530622043064
+    },
+    {
+      "tMs": 2442,
+      "type": "move",
+      "id": 3,
+      "x": 166.2518211395383,
+      "y": 138.48223420929776
+    },
+    {
+      "tMs": 2456,
+      "type": "move",
+      "id": 3,
+      "x": 161.68863295700666,
+      "y": 137.6752096500129
+    },
+    {
+      "tMs": 2470,
+      "type": "move",
+      "id": 3,
+      "x": 156.50426027861383,
+      "y": 136.84375676178726
+    },
+    {
+      "tMs": 2484,
+      "type": "move",
+      "id": 3,
+      "x": 151,
+      "y": 136
+    },
+    {
+      "tMs": 2560,
+      "type": "up",
+      "id": 3,
+      "x": 151,
+      "y": 136
+    }
+  ],
+  "backend": "webgl2",
+  "sourcesSha256": {
+    "before": {
+      "skeletal-player/renderer.mjs": "c4874d54ac4e5022d6e1dcdc5b394cfb6e0a7ee87c562ca3b2ee8f0ad28189e7",
+      "skeletal-player/body-renderer.mjs": "67cc764f6726cae6b1897dd7775acb1a9a4ae8513e4ee6541ccc0452d750553a",
+      "skeletal-player/body-rig.mjs": "71966586f13e322c8eb389372a1fe8353952150a7867460fa541ba73062b5e68",
+      "skeletal-player/expression.mjs": "255b214797627447e67c0f9cf1657c2bb5afa34bb32783355a5034be4e852901",
+      "skeletal-player/hair-motion.mjs": "3c2bec9031f919e7828db00026f586bd67dc8a22e60d2d63c728dde3ec594a78",
+      "skeletal-player/rig.mjs": "88fe8a63e82b60fd83154acc9bce185e2b0623bc10bba0fcc0fbb9f7c165c375",
+      "examples/apricot/layers/manifest.json": "0a85ebc3b7e24bd2035f94f13428babfa3b0e87271f8e84dc7754d7228c5a303",
+      "skeletal-player/reference-skin/body.png": "b7d8fd9c52967b44676a78ea99bfdfe4ad27179777bc683f249b3bcd9a933351",
+      "skeletal-player/reference-skin/background.png": "d70aa32e06242190d028c8d875a02fa3da672ffef7fc92c0ba30ab268f43253e",
+      "skeletal-player/reference-skin/face.png": "d54e5dfa53ddabbf0cbecab6e50ff9cf7c224a7d0f4f85b120077545f120feb0",
+      "skeletal-player/reference-skin/cheekLeft.png": "c6392be039823247a0839fac585f806f81d3c561655b106d95977e5141db86a8",
+      "skeletal-player/reference-skin/backHair.png": "689f6bd6c5e835ec32aa94c7e5a343be8c23c7dad98b99e9c58a7f0a30dda4b1",
+      "skeletal-player/reference-skin/neutral.png": "258d3724aa259cfb640fe67371b66fff3d8aeed07c53fce91caf8c8df7614d48",
+      "skeletal-player/reference-skin/cheekRight.png": "8ccddd080c7c59ce8d9bc5d88941d979da6150942f07f50a3ef0e9e0414c86eb",
+      "skeletal-player/reference-skin/eyeWhiteLeft.png": "50991ecf22efb5e011f0878ce124cff02d63d00c2b04ca16c2366bc1d9c2bc21",
+      "skeletal-player/reference-skin/lashLeft.png": "4cc1aa17d238a9b0561d6760defd8ec8e007eeedfc79a4b1eec22edbe86c8ad0",
+      "skeletal-player/reference-skin/irisLeft.png": "0e1d5483b178527b3809628e82e97ce58c7d2a550cb5345f5f2023277bb025d8",
+      "skeletal-player/reference-skin/eyeWhiteRight.png": "671d2624833d9c90f5923d2edd31d3745b1aa15d34b58aa36cf2e1fb3decd43b",
+      "skeletal-player/reference-skin/irisRight.png": "d46687d5d8e10510a1e9fde5c564e687fec87e53fa95f2a7f4ff455c1d7f3306",
+      "skeletal-player/reference-skin/lashRight.png": "fc1d3a1105d2bb89632a8fe1c0ea71fedce0f83a0baf25dfb9138e131f9c3e79",
+      "skeletal-player/reference-skin/frontHair.png": "d9f95d70bb97804740b25310b4b2544faff7264d4b663620d05e942a5d443a62",
+      "skeletal-player/reference-skin/copperFringe.png": "1dc2c59b11aa6d7dc0b1b8d948b9e0a85cf0a07b942969de049bf3ae86dc6844",
+      "skeletal-player/reference-skin/starClip.png": "46553f2ad2b0ed054cda0021d34665cad5c99212a632be846b4afdb8a83e5e95",
+      "skeletal-player/reference-skin/sill.png": "a5710f9e6998c4c5fd51ed0c086872eaf583df4d4aeb1f4230f5f447337c8db5",
+      "skeletal-player/reference-skin/fingersLeft.png": "5821be65c4568803fcd7b3d7edf1346c304aec7c64059465cd0ba6ef3ff5451d",
+      "skeletal-player/reference-skin/fingersRight.png": "313dd275c15c5d6d2e75302c6c19b046ff80566ad6c80e4764815c135edccc42",
+      "examples/apricot/layers/weight-head.png": "36399649871450c27d59245b0466798435ab6a600a876b2360998c0d8c7c6b99",
+      "examples/apricot/layers/weight-right.png": "ef528b0ebfbd526f3ae8b52a88b3338062a1f59eb32092f61712264eb8665353",
+      "examples/apricot/layers/weight-left.png": "e0b128a212131b2d7a8b352ccf9c7b5cba4561583378b2b85098908b58a0de3d",
+      "skeletal-player/reference-skin/hair-stage.png": "f6536481ae2a3e172265f05661cf0f4ec5767a83a4bc73901d7346158570f081",
+      "skeletal-player/reference-skin/hair-rear.png": "620f2854c2d24f4b878bd92141dce3cb9fef536e8122bb97b16ad005f0781460",
+      "skeletal-player/reference-skin/hair-front.png": "349527ab9cfecb5682be1f5d34d003cc916e63878cf362ac52b0a255e6d1f0c0",
+      "skeletal-player/reference-skin/hair-face.png": "cf98bce9eaac5fc8c286b27ddaa4970397908e3834284c1eea8350bd44c90f8a",
+      "skeletal-player/reference-skin/hair-lashes.png": "6404935a94fffe7dcf34cc846e6615310a398822f6bfd91c4a60b3ec1007061b",
+      "skeletal-player/reference-skin/hair-shadow.png": "ef2638f1b74bbbf7911899d3b598cbc2e03270622765a6121840952e571af7ef"
+    },
+    "after": {
+      "skeletal-player/renderer.mjs": "7803396e55efa6fb52dbb3c8efa6d9df02bf87643b84e13762f97982d85fdc5f",
+      "skeletal-player/gpu-renderer.mjs": "087aca8a1634fd32be52762edebfe697325b6dff530a38b1e7286562e3228f2b",
+      "skeletal-player/body-rig.mjs": "71966586f13e322c8eb389372a1fe8353952150a7867460fa541ba73062b5e68",
+      "skeletal-player/body-renderer.mjs": "67cc764f6726cae6b1897dd7775acb1a9a4ae8513e4ee6541ccc0452d750553a",
+      "skeletal-player/expression.mjs": "255b214797627447e67c0f9cf1657c2bb5afa34bb32783355a5034be4e852901",
+      "skeletal-player/rig.mjs": "88fe8a63e82b60fd83154acc9bce185e2b0623bc10bba0fcc0fbb9f7c165c375",
+      "skeletal-player/hair-motion.mjs": "3c2bec9031f919e7828db00026f586bd67dc8a22e60d2d63c728dde3ec594a78",
+      "examples/apricot/layers/manifest.json": "0a85ebc3b7e24bd2035f94f13428babfa3b0e87271f8e84dc7754d7228c5a303",
+      "skeletal-player/reference-skin/background.png": "d70aa32e06242190d028c8d875a02fa3da672ffef7fc92c0ba30ab268f43253e",
+      "skeletal-player/reference-skin/neutral.png": "258d3724aa259cfb640fe67371b66fff3d8aeed07c53fce91caf8c8df7614d48",
+      "skeletal-player/reference-skin/body.png": "b7d8fd9c52967b44676a78ea99bfdfe4ad27179777bc683f249b3bcd9a933351",
+      "skeletal-player/reference-skin/backHair.png": "689f6bd6c5e835ec32aa94c7e5a343be8c23c7dad98b99e9c58a7f0a30dda4b1",
+      "skeletal-player/reference-skin/face.png": "d54e5dfa53ddabbf0cbecab6e50ff9cf7c224a7d0f4f85b120077545f120feb0",
+      "skeletal-player/reference-skin/cheekLeft.png": "c6392be039823247a0839fac585f806f81d3c561655b106d95977e5141db86a8",
+      "skeletal-player/reference-skin/cheekRight.png": "8ccddd080c7c59ce8d9bc5d88941d979da6150942f07f50a3ef0e9e0414c86eb",
+      "skeletal-player/reference-skin/irisLeft.png": "0e1d5483b178527b3809628e82e97ce58c7d2a550cb5345f5f2023277bb025d8",
+      "skeletal-player/reference-skin/eyeWhiteLeft.png": "50991ecf22efb5e011f0878ce124cff02d63d00c2b04ca16c2366bc1d9c2bc21",
+      "skeletal-player/reference-skin/lashLeft.png": "4cc1aa17d238a9b0561d6760defd8ec8e007eeedfc79a4b1eec22edbe86c8ad0",
+      "skeletal-player/reference-skin/irisRight.png": "d46687d5d8e10510a1e9fde5c564e687fec87e53fa95f2a7f4ff455c1d7f3306",
+      "skeletal-player/reference-skin/eyeWhiteRight.png": "671d2624833d9c90f5923d2edd31d3745b1aa15d34b58aa36cf2e1fb3decd43b",
+      "skeletal-player/reference-skin/lashRight.png": "fc1d3a1105d2bb89632a8fe1c0ea71fedce0f83a0baf25dfb9138e131f9c3e79",
+      "skeletal-player/reference-skin/frontHair.png": "d9f95d70bb97804740b25310b4b2544faff7264d4b663620d05e942a5d443a62",
+      "skeletal-player/reference-skin/starClip.png": "46553f2ad2b0ed054cda0021d34665cad5c99212a632be846b4afdb8a83e5e95",
+      "skeletal-player/reference-skin/copperFringe.png": "1dc2c59b11aa6d7dc0b1b8d948b9e0a85cf0a07b942969de049bf3ae86dc6844",
+      "skeletal-player/reference-skin/sill.png": "a5710f9e6998c4c5fd51ed0c086872eaf583df4d4aeb1f4230f5f447337c8db5",
+      "skeletal-player/reference-skin/fingersLeft.png": "5821be65c4568803fcd7b3d7edf1346c304aec7c64059465cd0ba6ef3ff5451d",
+      "examples/apricot/layers/weight-head.png": "36399649871450c27d59245b0466798435ab6a600a876b2360998c0d8c7c6b99",
+      "skeletal-player/reference-skin/fingersRight.png": "313dd275c15c5d6d2e75302c6c19b046ff80566ad6c80e4764815c135edccc42",
+      "examples/apricot/layers/weight-left.png": "e0b128a212131b2d7a8b352ccf9c7b5cba4561583378b2b85098908b58a0de3d",
+      "examples/apricot/layers/weight-right.png": "ef528b0ebfbd526f3ae8b52a88b3338062a1f59eb32092f61712264eb8665353",
+      "skeletal-player/reference-skin/hair-rear.png": "620f2854c2d24f4b878bd92141dce3cb9fef536e8122bb97b16ad005f0781460",
+      "skeletal-player/reference-skin/hair-stage.png": "f6536481ae2a3e172265f05661cf0f4ec5767a83a4bc73901d7346158570f081",
+      "skeletal-player/reference-skin/hair-face.png": "cf98bce9eaac5fc8c286b27ddaa4970397908e3834284c1eea8350bd44c90f8a",
+      "skeletal-player/reference-skin/hair-front.png": "349527ab9cfecb5682be1f5d34d003cc916e63878cf362ac52b0a255e6d1f0c0",
+      "skeletal-player/reference-skin/hair-shadow.png": "ef2638f1b74bbbf7911899d3b598cbc2e03270622765a6121840952e571af7ef",
+      "skeletal-player/reference-skin/hair-lashes.png": "6404935a94fffe7dcf34cc846e6615310a398822f6bfd91c4a60b3ec1007061b",
+      "skeletal-player/benchmark/replay.mjs": "e4e46c893f11cec0a899c28b6be0902f2cf27b146748e22e9af049e0c02612ac",
+      "skeletal-player/gesture.mjs": "789050065f9df201e737d1a1e38ef8cfa19baa2cf96958ca01faee5e7468d1cb",
+      "skeletal-player/motion-response.mjs": "8dfb118e96dcd85ea90b00d066caafb95c0ceb4dd2553cd98503cca320442ab6",
+      "touch.mjs": "0bde24fe625fab0fd7304b71726bf2649d91f52194abc2e7bbb6cfce122df03d",
+      "examples/apricot/character.json": "faeff41431c00d8a34d961c6cbfefa45f1b1271217eb7f13a5fba2c46c47401f"
+    }
+  }
+}

@@ -15,6 +15,8 @@ Luis 是一个面向上半身虚拟角色的制作与运行项目。仓库分为
 
 *网页实录：同一动作切到「前臂脱节」并暂停，可以对照骨段末端与前臂起点。*
 
+杏栗的模拟器实录已经逐帧对回播放器画布。可以同时查看旧版与修改后的摸头、揉脸，核查上一版三个告警在哪个环节出现。[iOS 手势前后对照](https://doyoulikelin-wq.github.io/Luis/development-paths/window-animation/ios-player/diagnostics/)
+
 ## 开发路径探讨
 
 [三条角色动画路线对照](development-paths/README.md)比较外接 Tripo 制模与实时骨骼、共享首尾姿态的视频、序列帧与图集。包含制作输入、打断策略、Web 与 iOS 成本，以及按同一批素材做消融的办法。

@@ -1,0 +1,62 @@
+{
+  "run": "before-pixels",
+  "zone": "right",
+  "displaySeriesPeakMs": 24866.67,
+  "displaySeriesPeakFeature": "face_contour_accel_iod_s2",
+  "benchmarkGridHz": 30,
+  "selectedNativeFrameTriplet": [
+    180,
+    181,
+    183
+  ],
+  "designCropXYXY": [
+    152,
+    229,
+    422,
+    402
+  ],
+  "recordingSha256": "c4ba96dabefae0b2adb7f370455ce30c96461547b0f7ceda3c322f84008bfbf3",
+  "traceSha256": "540313eba36380793263a488fbece722035cbcf575124f852d4df51cf45ab217",
+  "frames": [
+    {
+      "id": 68,
+      "rawPngSha256": "91875c2f631a868760c33de8913b6ff5a87c3b8d825386b31eeb3a695af61ae6",
+      "paintRafMs": 5959,
+      "sourceId": 68,
+      "nativeFrame": 180,
+      "ptsMs": 24793.333
+    },
+    {
+      "id": 69,
+      "rawPngSha256": "91875c2f631a868760c33de8913b6ff5a87c3b8d825386b31eeb3a695af61ae6",
+      "paintRafMs": 6937,
+      "sourceId": 69,
+      "nativeFrame": 181,
+      "ptsMs": 24816.667
+    },
+    {
+      "id": 70,
+      "rawPngSha256": "5dc93678cd6a83bfb61c528c152659c91a487cfd26be8ac24b73d4b0af272175",
+      "paintRafMs": 6977,
+      "sourceId": 70,
+      "nativeFrame": 182,
+      "ptsMs": 24865.0
+    },
+    {
+      "id": 71,
+      "rawPngSha256": "a184a8fbc235be8de773977ac9ec0135bac0ed9bac09a2bcfeb861431b90c89b",
+      "paintRafMs": 6994,
+      "sourceId": 71,
+      "nativeFrame": 183,
+      "ptsMs": 24880.0
+    },
+    {
+      "id": 72,
+      "rawPngSha256": "d7fdcddb46791b8ece94665277adc739afb8f5d8d84cb945f98baf7388e35cf5",
+      "paintRafMs": 7014,
+      "sourceId": 72,
+      "nativeFrame": 184,
+      "ptsMs": 24896.667
+    }
+  ]
+}
