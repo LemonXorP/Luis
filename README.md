@@ -15,7 +15,7 @@ Luis 是一个面向上半身虚拟角色的制作与运行项目。仓库分为
 
 *网页实录：同一动作切到「前臂脱节」并暂停，可以对照骨段末端与前臂起点。*
 
-杏栗的模拟器实录已经逐帧对回播放器画布。可以同时查看旧版与修改后的摸头、揉脸，核查上一版三个告警在哪个环节出现。[iOS 手势前后对照](https://doyoulikelin-wq.github.io/Luis/development-paths/window-animation/ios-player/diagnostics/)
+杏栗模拟器在持续慢揉时，左脸从手指移动到画面可测变化由 551 ms 降到 235 ms。常规短手势的 30 Hz 录屏仍有 6/9 段在揉脸放手时告警，可看原速影片并查回对应画布。[iOS 手势前后对照](https://doyoulikelin-wq.github.io/Luis/development-paths/window-animation/ios-player/diagnostics/)
 
 ## 开发路径探讨
 

@@ -9,7 +9,7 @@
     h1{font-size:clamp(27px,5vw,42px);line-height:1.2;margin:24px 0 12px}h2{font-size:21px;margin:32px 0 4px}p{margin:7px 0 16px}
     fieldset{border:0;padding:0;margin:20px 0 10px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}legend{position:absolute;width:1px;height:1px;overflow:hidden}
     button,select{font:inherit;border:1px solid #9caaa0;background:white;color:#233b33;border-radius:5px;padding:5px 12px;cursor:pointer}button[aria-pressed=true]{background:#224d40;color:white}
-    label{margin-left:auto}select{padding:5px 4px}figure{margin:0}video,img{display:block;width:100%;height:auto}video{background:#151b18;border-radius:0 0 6px 6px}
+    label{display:inline-flex;align-items:center;gap:4px}select{padding:5px 4px}figure{margin:0}video,img{display:block;width:100%;height:auto}video{background:#151b18;border-radius:0 0 6px 6px}
     .names{display:grid;grid-template-columns:1fr 1fr;text-align:center;background:#233d34;color:white;font-size:15px;padding:6px;border-radius:6px 6px 0 0}figcaption,.small{font-size:14px;color:#536059;margin:8px 0 14px}
     .links{display:flex;gap:10px 20px;flex-wrap:wrap;margin-top:16px}.frame-row{display:grid;grid-template-columns:64px 1fr;gap:10px;border-top:1px solid #d5dcd5;padding:12px 0}.frame-row strong{font-variant-numeric:tabular-nums}
     @media(max-width:440px){label{margin-left:0}button,select{padding:6px 8px}}
@@ -18,35 +18,45 @@
 <body><main>
 <nav><a href="../../route/">动画技术路线</a>　/　<a href="../../skeletal-player/">试摸杏栗</a></nav>
 <h1>iOS 摸头与揉脸实录对照</h1>
-<p>同一台 iPhone 17 Pro 模拟器、同一组原生按压和拖动。先按原速看按下和松开的瞬间，再用慢放对照脸颊、头和发梢的起动顺序。</p>
+<p>同一台 iPhone 17 Pro 模拟器、同一组原生按压和拖动。选「持续慢拖」看手指已经移动时，脸颊何时开始跟随。切回「原手势」并用慢放观察按下、松手时有没有跳过中间姿势。</p>
 <fieldset><legend>选择手势</legend>
 <button type="button" data-zone="left" aria-pressed="true">揉左脸</button>
 <button type="button" data-zone="right" aria-pressed="false">揉右脸</button>
 <button type="button" data-zone="head" aria-pressed="false">摸头</button>
 <label>手势 <select id="pass"><option value="comparison">原手势</option><option value="long">持续慢拖</option></select></label>
+<label>右侧版本 <select id="version"><option value="final">GPU ＋ 慢拖识别</option><option value="warm">仅换 GPU 并预热</option></select></label>
 <label>速度 <select id="rate"><option value="1">原速</option><option value="0.5">½ 倍</option><option value="0.25">¼ 倍</option></select></label></fieldset>
-<figure><div class="names"><span>修改前 · CPU</span><span>修改后 · GPU 与预热</span></div>
-<video id="film" controls playsinline muted preload="auto" src="results/comparison/left.mp4" aria-label="左右并排的模拟器录屏"></video>
+<figure><div class="names"><span>修改前 · CPU</span><span id="right-label">修改后 · GPU ＋ 慢拖识别</span></div>
+<video id="film" controls playsinline muted preload="auto" src="results/final/comparison/left.mp4" aria-label="左右并排的模拟器录屏"></video>
 <figcaption>画面按两次按下事件对齐，从按下前约 120 ms 起播。合片保留两侧原始录屏时间戳的并集，每侧显示最近一张真实画面。两次原生拖动的输入采样时刻略有差异。</figcaption></figure>
+<h2>手指移动以后，脸多久才跟上？</h2>
+<p>持续慢揉左脸，录屏中脸颊达到同一可测变化量，旧版需要 <strong>551 ms</strong>，仅换 GPU 为 <strong>569 ms</strong>，增加慢拖识别后为 <strong>235 ms</strong>。测量前已去掉移动的触点圈。摸头和右脸也从约 0.58 秒缩短到 0.22–0.24 秒。</p>
+<p>三处持续慢拖合计从每秒 41.4 次画面更新升到 56.1 次。回弹仍会跳：三轮正常速度的九段手势中，旧版有三段告警，新版有六段，全部在松开脸颊时。<a href="results/final/after-pixels-right-alignment.png">查看一次右脸放手的画布与录屏</a></p>
 <h2>上次录屏里的 3 个告警</h2>
 <div class="frame-row"><strong>#83</strong><span>左揉脸。原录屏已有姿势步进；30 fps 剪辑从原帧 #207 取到 #209，跳过 #208。</span></div>
 <div class="frame-row"><strong>#84</strong><span>左揉脸。沿用原帧 #209，连续两张输出相同，速度骤降产生第二次加速度告警。</span></div>
 <div class="frame-row"><strong>#153</strong><span>右揉脸。从重复的 #240 直接取 #242。中间的 #241 在原片里可见，转成 30 fps 后越线。</span></div>
-<div class="links"><a href="results/historical-source.png">查看原片与发布帧</a><a href="results/historical-alignment.json">逐帧来源与 PTS</a><a href="results/frozen-regression.json">冻结门限复测</a><a href="https://github.com/doyoulikelin-wq/Luis/tree/main/development-paths/window-animation/ios-player/diagnostics">方法、帧率与全部证据</a></div>
+<div class="links"><a href="results/historical-source.png">查看原片与发布帧</a><a href="results/historical-alignment.json">逐帧来源与 PTS</a><a href="results/final/frozen-regression.json">冻结门限复测</a><a href="https://github.com/doyoulikelin-wq/Luis/tree/main/development-paths/window-animation/ios-player/diagnostics">方法、帧率与全部证据</a></div>
 </main><script type="module">
 const film=document.querySelector('#film'), rate=document.querySelector('#rate');
 const buttons=[...document.querySelectorAll('[data-zone]')], trial=document.querySelector('#pass');
-let active='left';
-function select(zone) {
+const version=document.querySelector('#version'), rightLabel=document.querySelector('#right-label');
+const query=new URLSearchParams(location.search);
+let active=buttons.some(b=>b.dataset.zone===query.get('zone'))?query.get('zone'):'left';
+if(query.get('pass')==='long')trial.value='long';
+if(query.get('version')==='warm')version.value='warm';
+function select(zone,play) {
   const selected=buttons.find(b=>b.dataset.zone===zone);
-  if(!selected)return;
   for(const b of buttons)b.setAttribute('aria-pressed',String(b===selected));
   active=zone;
-  film.src='results/'+trial.value+'/'+zone+'.mp4';
+  rightLabel.textContent='修改后 · '+version.selectedOptions[0].textContent;
+  const prefix=version.value==='warm'?'results/':'results/final/';
+  film.src=prefix+trial.value+'/'+zone+'.mp4';
   film.defaultPlaybackRate=film.playbackRate=Number(rate.value);
+  if(play)film.play().catch(()=>{});
 }
-for(const button of buttons)button.addEventListener('click',()=>{select(button.dataset.zone);film.play().catch(()=>{});});
-trial.addEventListener('change',()=>{select(active);film.play().catch(()=>{});});
+for(const button of buttons)button.addEventListener('click',()=>select(button.dataset.zone,true));
+for(const choice of [trial,version])choice.addEventListener('change',()=>select(active,true));
 rate.addEventListener('change',()=>{film.defaultPlaybackRate=film.playbackRate=Number(rate.value);});
-select(new URLSearchParams(location.search).get('zone'));
+select(active,false);
 </script></body></html>

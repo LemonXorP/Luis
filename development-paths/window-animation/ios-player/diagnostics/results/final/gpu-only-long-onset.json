@@ -1,0 +1,774 @@
+{
+  "schema": "luis.simulator.visible-drag-onset.v1",
+  "sourceRun": "after-long-light",
+  "sourceSha256": "28a1f958c7cd987ed62393cf96c0261dfcc25fec2e17c86379fe66defef081fb",
+  "lowpassRgbSha256": "cd48d0a815dec7cf82315c5299dbdd9fe8dc673f5b57e81330f365312a8fe73a",
+  "sourceTraceSha256": "00067583398e4aa70c49abcf115c3a6d912b4d1ea467469012f6d7c1bbc4a4e0",
+  "alignmentReportSha256": "e5184fd1443da5a3a5f9c485d1e0bc746d0c995f4ebe0af3bbd37d007c7e5ecb",
+  "levelsRgb255": [
+    0.35,
+    0.7,
+    1.4
+  ],
+  "primaryLevel": 0.7,
+  "sensitivityMs": 7.117,
+  "method": "Raw simctl crop, design-space area sampling and box-downsample to 179x138. Compare ROI RGB to last observation strictly before first delivered moving pointer event on the marker-aligned movie clock. Exclude 30 design-pixel radius along the entire reported touch path. Require two successive decoded observations above the level inside the first-to-last moving event window. The interval bounds distinguish observation cadence from motion estimation. These are image-domain thresholds, not a human perceptual JND.",
+  "zones": {
+    "head": {
+      "regionDesignXYXY": [
+        100,
+        32,
+        470,
+        238
+      ],
+      "thumbnailPixels": 7585,
+      "nominal": {
+        "durationMs": 2166.0,
+        "baselineNativeFrame": 195,
+        "baselineAgeMs": 368.333,
+        "samples": 130,
+        "peakMae": 17.1772,
+        "at": {
+          "0.35": {
+            "firstObservedMs": 548.334,
+            "sincePriorObservationMs": 16.667,
+            "crossingIntervalMs": [
+              531.667,
+              548.334
+            ],
+            "pairNativeFrames": [
+              228,
+              229
+            ],
+            "firstPaintId": 43,
+            "firstMae": 0.5022
+          },
+          "0.7": {
+            "firstObservedMs": 565.0,
+            "sincePriorObservationMs": 16.666,
+            "crossingIntervalMs": [
+              548.334,
+              565.0
+            ],
+            "pairNativeFrames": [
+              229,
+              230
+            ],
+            "firstPaintId": 44,
+            "firstMae": 0.7455
+          },
+          "1.4": {
+            "firstObservedMs": 616.667,
+            "sincePriorObservationMs": 20.0,
+            "crossingIntervalMs": [
+              596.667,
+              616.667
+            ],
+            "pairNativeFrames": [
+              232,
+              233
+            ],
+            "firstPaintId": 47,
+            "firstMae": 1.7408
+          }
+        },
+        "atFractionOfPeak": {
+          "0.05": {
+            "firstObservedMs": 583.334,
+            "sincePriorObservationMs": 18.334,
+            "crossingIntervalMs": [
+              565.0,
+              583.334
+            ],
+            "pairNativeFrames": [
+              230,
+              231
+            ],
+            "firstPaintId": 45,
+            "firstMae": 1.0593
+          },
+          "0.1": {
+            "firstObservedMs": 616.667,
+            "sincePriorObservationMs": 20.0,
+            "crossingIntervalMs": [
+              596.667,
+              616.667
+            ],
+            "pairNativeFrames": [
+              232,
+              233
+            ],
+            "firstPaintId": 47,
+            "firstMae": 1.7408
+          }
+        }
+      },
+      "earlier": {
+        "durationMs": 2166.0,
+        "baselineNativeFrame": 195,
+        "baselineAgeMs": 361.216,
+        "samples": 129,
+        "peakMae": 17.1495,
+        "at": {
+          "0.35": {
+            "firstObservedMs": 555.451,
+            "sincePriorObservationMs": 16.667,
+            "crossingIntervalMs": [
+              538.784,
+              555.451
+            ],
+            "pairNativeFrames": [
+              228,
+              229
+            ],
+            "firstPaintId": 43,
+            "firstMae": 0.5022
+          },
+          "0.7": {
+            "firstObservedMs": 572.117,
+            "sincePriorObservationMs": 16.666,
+            "crossingIntervalMs": [
+              555.451,
+              572.117
+            ],
+            "pairNativeFrames": [
+              229,
+              230
+            ],
+            "firstPaintId": 44,
+            "firstMae": 0.7455
+          },
+          "1.4": {
+            "firstObservedMs": 623.784,
+            "sincePriorObservationMs": 20.0,
+            "crossingIntervalMs": [
+              603.784,
+              623.784
+            ],
+            "pairNativeFrames": [
+              232,
+              233
+            ],
+            "firstPaintId": 47,
+            "firstMae": 1.7408
+          }
+        },
+        "atFractionOfPeak": {
+          "0.05": {
+            "firstObservedMs": 590.451,
+            "sincePriorObservationMs": 18.334,
+            "crossingIntervalMs": [
+              572.117,
+              590.451
+            ],
+            "pairNativeFrames": [
+              230,
+              231
+            ],
+            "firstPaintId": 45,
+            "firstMae": 1.0593
+          },
+          "0.1": {
+            "firstObservedMs": 623.784,
+            "sincePriorObservationMs": 20.0,
+            "crossingIntervalMs": [
+              603.784,
+              623.784
+            ],
+            "pairNativeFrames": [
+              232,
+              233
+            ],
+            "firstPaintId": 47,
+            "firstMae": 1.7408
+          }
+        }
+      },
+      "later": {
+        "durationMs": 2166.0,
+        "baselineNativeFrame": 195,
+        "baselineAgeMs": 375.45,
+        "samples": 130,
+        "peakMae": 17.1772,
+        "at": {
+          "0.35": {
+            "firstObservedMs": 541.217,
+            "sincePriorObservationMs": 16.667,
+            "crossingIntervalMs": [
+              524.55,
+              541.217
+            ],
+            "pairNativeFrames": [
+              228,
+              229
+            ],
+            "firstPaintId": 43,
+            "firstMae": 0.5022
+          },
+          "0.7": {
+            "firstObservedMs": 557.883,
+            "sincePriorObservationMs": 16.666,
+            "crossingIntervalMs": [
+              541.217,
+              557.883
+            ],
+            "pairNativeFrames": [
+              229,
+              230
+            ],
+            "firstPaintId": 44,
+            "firstMae": 0.7455
+          },
+          "1.4": {
+            "firstObservedMs": 609.55,
+            "sincePriorObservationMs": 20.0,
+            "crossingIntervalMs": [
+              589.55,
+              609.55
+            ],
+            "pairNativeFrames": [
+              232,
+              233
+            ],
+            "firstPaintId": 47,
+            "firstMae": 1.7408
+          }
+        },
+        "atFractionOfPeak": {
+          "0.05": {
+            "firstObservedMs": 576.217,
+            "sincePriorObservationMs": 18.334,
+            "crossingIntervalMs": [
+              557.883,
+              576.217
+            ],
+            "pairNativeFrames": [
+              230,
+              231
+            ],
+            "firstPaintId": 45,
+            "firstMae": 1.0593
+          },
+          "0.1": {
+            "firstObservedMs": 609.55,
+            "sincePriorObservationMs": 20.0,
+            "crossingIntervalMs": [
+              589.55,
+              609.55
+            ],
+            "pairNativeFrames": [
+              232,
+              233
+            ],
+            "firstPaintId": 47,
+            "firstMae": 1.7408
+          }
+        }
+      }
+    },
+    "left": {
+      "regionDesignXYXY": [
+        150,
+        228,
+        430,
+        405
+      ],
+      "thumbnailPixels": 4717,
+      "nominal": {
+        "durationMs": 1850.0,
+        "baselineNativeFrame": 353,
+        "baselineAgeMs": 416.0,
+        "samples": 111,
+        "peakMae": 17.2148,
+        "at": {
+          "0.35": {
+            "firstObservedMs": 522.334,
+            "sincePriorObservationMs": 21.667,
+            "crossingIntervalMs": [
+              500.667,
+              522.334
+            ],
+            "pairNativeFrames": [
+              385,
+              386
+            ],
+            "firstPaintId": 200,
+            "firstMae": 0.3559
+          },
+          "0.7": {
+            "firstObservedMs": 569.0,
+            "sincePriorObservationMs": 15.0,
+            "crossingIntervalMs": [
+              554.0,
+              569.0
+            ],
+            "pairNativeFrames": [
+              388,
+              389
+            ],
+            "firstPaintId": 203,
+            "firstMae": 0.9992
+          },
+          "1.4": {
+            "firstObservedMs": 602.334,
+            "sincePriorObservationMs": 20.0,
+            "crossingIntervalMs": [
+              582.334,
+              602.334
+            ],
+            "pairNativeFrames": [
+              390,
+              391
+            ],
+            "firstPaintId": 205,
+            "firstMae": 1.6427
+          }
+        },
+        "atFractionOfPeak": {
+          "0.05": {
+            "firstObservedMs": 569.0,
+            "sincePriorObservationMs": 15.0,
+            "crossingIntervalMs": [
+              554.0,
+              569.0
+            ],
+            "pairNativeFrames": [
+              388,
+              389
+            ],
+            "firstPaintId": 203,
+            "firstMae": 0.9992
+          },
+          "0.1": {
+            "firstObservedMs": 624.0,
+            "sincePriorObservationMs": 21.666,
+            "crossingIntervalMs": [
+              602.334,
+              624.0
+            ],
+            "pairNativeFrames": [
+              391,
+              392
+            ],
+            "firstPaintId": 206,
+            "firstMae": 1.9406
+          }
+        }
+      },
+      "earlier": {
+        "durationMs": 1850.0,
+        "baselineNativeFrame": 353,
+        "baselineAgeMs": 408.883,
+        "samples": 111,
+        "peakMae": 17.2148,
+        "at": {
+          "0.35": {
+            "firstObservedMs": 529.451,
+            "sincePriorObservationMs": 21.667,
+            "crossingIntervalMs": [
+              507.784,
+              529.451
+            ],
+            "pairNativeFrames": [
+              385,
+              386
+            ],
+            "firstPaintId": 200,
+            "firstMae": 0.3559
+          },
+          "0.7": {
+            "firstObservedMs": 576.117,
+            "sincePriorObservationMs": 15.0,
+            "crossingIntervalMs": [
+              561.117,
+              576.117
+            ],
+            "pairNativeFrames": [
+              388,
+              389
+            ],
+            "firstPaintId": 203,
+            "firstMae": 0.9992
+          },
+          "1.4": {
+            "firstObservedMs": 609.451,
+            "sincePriorObservationMs": 20.0,
+            "crossingIntervalMs": [
+              589.451,
+              609.451
+            ],
+            "pairNativeFrames": [
+              390,
+              391
+            ],
+            "firstPaintId": 205,
+            "firstMae": 1.6427
+          }
+        },
+        "atFractionOfPeak": {
+          "0.05": {
+            "firstObservedMs": 576.117,
+            "sincePriorObservationMs": 15.0,
+            "crossingIntervalMs": [
+              561.117,
+              576.117
+            ],
+            "pairNativeFrames": [
+              388,
+              389
+            ],
+            "firstPaintId": 203,
+            "firstMae": 0.9992
+          },
+          "0.1": {
+            "firstObservedMs": 631.117,
+            "sincePriorObservationMs": 21.666,
+            "crossingIntervalMs": [
+              609.451,
+              631.117
+            ],
+            "pairNativeFrames": [
+              391,
+              392
+            ],
+            "firstPaintId": 206,
+            "firstMae": 1.9406
+          }
+        }
+      },
+      "later": {
+        "durationMs": 1850.0,
+        "baselineNativeFrame": 354,
+        "baselineAgeMs": 1.45,
+        "samples": 111,
+        "peakMae": 17.2936,
+        "at": {
+          "0.35": {
+            "firstObservedMs": 515.217,
+            "sincePriorObservationMs": 21.667,
+            "crossingIntervalMs": [
+              493.55,
+              515.217
+            ],
+            "pairNativeFrames": [
+              385,
+              386
+            ],
+            "firstPaintId": 200,
+            "firstMae": 0.3584
+          },
+          "0.7": {
+            "firstObservedMs": 561.883,
+            "sincePriorObservationMs": 15.0,
+            "crossingIntervalMs": [
+              546.883,
+              561.883
+            ],
+            "pairNativeFrames": [
+              388,
+              389
+            ],
+            "firstPaintId": 203,
+            "firstMae": 1.0002
+          },
+          "1.4": {
+            "firstObservedMs": 595.217,
+            "sincePriorObservationMs": 20.0,
+            "crossingIntervalMs": [
+              575.217,
+              595.217
+            ],
+            "pairNativeFrames": [
+              390,
+              391
+            ],
+            "firstPaintId": 205,
+            "firstMae": 1.6412
+          }
+        },
+        "atFractionOfPeak": {
+          "0.05": {
+            "firstObservedMs": 561.883,
+            "sincePriorObservationMs": 15.0,
+            "crossingIntervalMs": [
+              546.883,
+              561.883
+            ],
+            "pairNativeFrames": [
+              388,
+              389
+            ],
+            "firstPaintId": 203,
+            "firstMae": 1.0002
+          },
+          "0.1": {
+            "firstObservedMs": 616.883,
+            "sincePriorObservationMs": 21.666,
+            "crossingIntervalMs": [
+              595.217,
+              616.883
+            ],
+            "pairNativeFrames": [
+              391,
+              392
+            ],
+            "firstPaintId": 206,
+            "firstMae": 1.9363
+          }
+        }
+      }
+    },
+    "right": {
+      "regionDesignXYXY": [
+        150,
+        228,
+        430,
+        405
+      ],
+      "thumbnailPixels": 4718,
+      "nominal": {
+        "durationMs": 1866.0,
+        "baselineNativeFrame": 492,
+        "baselineAgeMs": 394.666,
+        "samples": 113,
+        "peakMae": 17.0302,
+        "at": {
+          "0.35": {
+            "firstObservedMs": 537.0,
+            "sincePriorObservationMs": 16.666,
+            "crossingIntervalMs": [
+              520.334,
+              537.0
+            ],
+            "pairNativeFrames": [
+              525,
+              526
+            ],
+            "firstPaintId": 340,
+            "firstMae": 0.4426
+          },
+          "0.7": {
+            "firstObservedMs": 570.334,
+            "sincePriorObservationMs": 18.334,
+            "crossingIntervalMs": [
+              552.0,
+              570.334
+            ],
+            "pairNativeFrames": [
+              527,
+              528
+            ],
+            "firstPaintId": 342,
+            "firstMae": 0.8899
+          },
+          "1.4": {
+            "firstObservedMs": 602.0,
+            "sincePriorObservationMs": 11.666,
+            "crossingIntervalMs": [
+              590.334,
+              602.0
+            ],
+            "pairNativeFrames": [
+              529,
+              530
+            ],
+            "firstPaintId": 344,
+            "firstMae": 1.5279
+          }
+        },
+        "atFractionOfPeak": {
+          "0.05": {
+            "firstObservedMs": 570.334,
+            "sincePriorObservationMs": 18.334,
+            "crossingIntervalMs": [
+              552.0,
+              570.334
+            ],
+            "pairNativeFrames": [
+              527,
+              528
+            ],
+            "firstPaintId": 342,
+            "firstMae": 0.8899
+          },
+          "0.1": {
+            "firstObservedMs": 617.0,
+            "sincePriorObservationMs": 15.0,
+            "crossingIntervalMs": [
+              602.0,
+              617.0
+            ],
+            "pairNativeFrames": [
+              530,
+              531
+            ],
+            "firstPaintId": 345,
+            "firstMae": 1.8309
+          }
+        }
+      },
+      "earlier": {
+        "durationMs": 1866.0,
+        "baselineNativeFrame": 492,
+        "baselineAgeMs": 387.549,
+        "samples": 112,
+        "peakMae": 16.9769,
+        "at": {
+          "0.35": {
+            "firstObservedMs": 544.117,
+            "sincePriorObservationMs": 16.666,
+            "crossingIntervalMs": [
+              527.451,
+              544.117
+            ],
+            "pairNativeFrames": [
+              525,
+              526
+            ],
+            "firstPaintId": 340,
+            "firstMae": 0.4426
+          },
+          "0.7": {
+            "firstObservedMs": 577.451,
+            "sincePriorObservationMs": 18.334,
+            "crossingIntervalMs": [
+              559.117,
+              577.451
+            ],
+            "pairNativeFrames": [
+              527,
+              528
+            ],
+            "firstPaintId": 342,
+            "firstMae": 0.8899
+          },
+          "1.4": {
+            "firstObservedMs": 609.117,
+            "sincePriorObservationMs": 11.666,
+            "crossingIntervalMs": [
+              597.451,
+              609.117
+            ],
+            "pairNativeFrames": [
+              529,
+              530
+            ],
+            "firstPaintId": 344,
+            "firstMae": 1.5279
+          }
+        },
+        "atFractionOfPeak": {
+          "0.05": {
+            "firstObservedMs": 577.451,
+            "sincePriorObservationMs": 18.334,
+            "crossingIntervalMs": [
+              559.117,
+              577.451
+            ],
+            "pairNativeFrames": [
+              527,
+              528
+            ],
+            "firstPaintId": 342,
+            "firstMae": 0.8899
+          },
+          "0.1": {
+            "firstObservedMs": 624.117,
+            "sincePriorObservationMs": 15.0,
+            "crossingIntervalMs": [
+              609.117,
+              624.117
+            ],
+            "pairNativeFrames": [
+              530,
+              531
+            ],
+            "firstPaintId": 345,
+            "firstMae": 1.8309
+          }
+        }
+      },
+      "later": {
+        "durationMs": 1866.0,
+        "baselineNativeFrame": 493,
+        "baselineAgeMs": 1.783,
+        "samples": 112,
+        "peakMae": 17.029,
+        "at": {
+          "0.35": {
+            "firstObservedMs": 529.883,
+            "sincePriorObservationMs": 16.666,
+            "crossingIntervalMs": [
+              513.217,
+              529.883
+            ],
+            "pairNativeFrames": [
+              525,
+              526
+            ],
+            "firstPaintId": 340,
+            "firstMae": 0.4444
+          },
+          "0.7": {
+            "firstObservedMs": 563.217,
+            "sincePriorObservationMs": 18.334,
+            "crossingIntervalMs": [
+              544.883,
+              563.217
+            ],
+            "pairNativeFrames": [
+              527,
+              528
+            ],
+            "firstPaintId": 342,
+            "firstMae": 0.8906
+          },
+          "1.4": {
+            "firstObservedMs": 594.883,
+            "sincePriorObservationMs": 11.666,
+            "crossingIntervalMs": [
+              583.217,
+              594.883
+            ],
+            "pairNativeFrames": [
+              529,
+              530
+            ],
+            "firstPaintId": 344,
+            "firstMae": 1.5277
+          }
+        },
+        "atFractionOfPeak": {
+          "0.05": {
+            "firstObservedMs": 563.217,
+            "sincePriorObservationMs": 18.334,
+            "crossingIntervalMs": [
+              544.883,
+              563.217
+            ],
+            "pairNativeFrames": [
+              527,
+              528
+            ],
+            "firstPaintId": 342,
+            "firstMae": 0.8906
+          },
+          "0.1": {
+            "firstObservedMs": 609.883,
+            "sincePriorObservationMs": 15.0,
+            "crossingIntervalMs": [
+              594.883,
+              609.883
+            ],
+            "pairNativeFrames": [
+              530,
+              531
+            ],
+            "firstPaintId": 345,
+            "firstMae": 1.831
+          }
+        }
+      }
+    }
+  }
+}

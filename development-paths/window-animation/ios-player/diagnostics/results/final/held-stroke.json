@@ -1,0 +1,335 @@
+{
+  "method": "Time zero is the first received pointer move with a changed coordinate. A source must actually be submitted during the moving window. Local bone travel is the projection of its offset relative to the last press frame on the native drag direction, in design pixels. RAF and draw return use the app clock. Human perception and physical display latency are not measured.",
+  "runs": {
+    "original": {
+      "traceSha256": "cf7a7935292a5c61d5b9e1df5299fcc840ab87139f69df60a3e697d187d57abe",
+      "zones": {
+        "head": {
+          "movingWindowMs": 2184.0,
+          "baselineFrame": 6,
+          "changedDraws": 96,
+          "drag": {
+            "frameId": 30,
+            "callbackSinceFirstMoveMs": 499,
+            "drawReturnSinceFirstMoveMs": 510,
+            "signedLocalDesignPx": 0.01298,
+            "fingerDistanceCssPx": 12.0
+          },
+          "thresholds": {
+            "0.1": {
+              "frameId": 31,
+              "callbackSinceFirstMoveMs": 520,
+              "drawReturnSinceFirstMoveMs": 530,
+              "signedLocalDesignPx": 0.11925,
+              "fingerDistanceCssPx": 12.0
+            },
+            "0.5": {
+              "frameId": 33,
+              "callbackSinceFirstMoveMs": 559,
+              "drawReturnSinceFirstMoveMs": 569.0,
+              "signedLocalDesignPx": 0.67921,
+              "fingerDistanceCssPx": 13.0
+            },
+            "1.0": {
+              "frameId": 35,
+              "callbackSinceFirstMoveMs": 598,
+              "drawReturnSinceFirstMoveMs": 607,
+              "signedLocalDesignPx": 1.21259,
+              "fingerDistanceCssPx": 14.0
+            }
+          }
+        },
+        "left": {
+          "movingWindowMs": 1849,
+          "baselineFrame": 151,
+          "changedDraws": 85,
+          "drag": {
+            "frameId": 172,
+            "callbackSinceFirstMoveMs": 450,
+            "drawReturnSinceFirstMoveMs": 458,
+            "signedLocalDesignPx": 0.0,
+            "fingerDistanceCssPx": 11.667
+          },
+          "thresholds": {
+            "0.1": {
+              "frameId": 175,
+              "callbackSinceFirstMoveMs": 503,
+              "drawReturnSinceFirstMoveMs": 510,
+              "signedLocalDesignPx": 0.15666,
+              "fingerDistanceCssPx": 13.0
+            },
+            "0.5": {
+              "frameId": 178,
+              "callbackSinceFirstMoveMs": 550,
+              "drawReturnSinceFirstMoveMs": 557,
+              "signedLocalDesignPx": 0.63728,
+              "fingerDistanceCssPx": 14.0
+            },
+            "1.0": {
+              "frameId": 180,
+              "callbackSinceFirstMoveMs": 582,
+              "drawReturnSinceFirstMoveMs": 591,
+              "signedLocalDesignPx": 1.02299,
+              "fingerDistanceCssPx": 15.333
+            }
+          }
+        },
+        "right": {
+          "movingWindowMs": 1866,
+          "baselineFrame": 281,
+          "changedDraws": 83,
+          "drag": {
+            "frameId": 311,
+            "callbackSinceFirstMoveMs": 499,
+            "drawReturnSinceFirstMoveMs": 507,
+            "signedLocalDesignPx": 0.01296,
+            "fingerDistanceCssPx": 12.333
+          },
+          "thresholds": {
+            "0.1": {
+              "frameId": 313,
+              "callbackSinceFirstMoveMs": 534,
+              "drawReturnSinceFirstMoveMs": 541,
+              "signedLocalDesignPx": 0.23383,
+              "fingerDistanceCssPx": 13.333
+            },
+            "0.5": {
+              "frameId": 315,
+              "callbackSinceFirstMoveMs": 569,
+              "drawReturnSinceFirstMoveMs": 576,
+              "signedLocalDesignPx": 0.5996,
+              "fingerDistanceCssPx": 14.333
+            },
+            "1.0": {
+              "frameId": 318,
+              "callbackSinceFirstMoveMs": 616,
+              "drawReturnSinceFirstMoveMs": 623,
+              "signedLocalDesignPx": 1.16146,
+              "fingerDistanceCssPx": 15.667
+            }
+          }
+        }
+      }
+    },
+    "gpuOnly": {
+      "traceSha256": "00067583398e4aa70c49abcf115c3a6d912b4d1ea467469012f6d7c1bbc4a4e0",
+      "zones": {
+        "head": {
+          "movingWindowMs": 2166,
+          "baselineFrame": 9,
+          "changedDraws": 101,
+          "drag": {
+            "frameId": 40,
+            "callbackSinceFirstMoveMs": 499,
+            "drawReturnSinceFirstMoveMs": 501,
+            "signedLocalDesignPx": 0.01298,
+            "fingerDistanceCssPx": 12.0
+          },
+          "thresholds": {
+            "0.1": {
+              "frameId": 42,
+              "callbackSinceFirstMoveMs": 532,
+              "drawReturnSinceFirstMoveMs": 534,
+              "signedLocalDesignPx": 0.25054,
+              "fingerDistanceCssPx": 13.0
+            },
+            "0.5": {
+              "frameId": 43,
+              "callbackSinceFirstMoveMs": 549,
+              "drawReturnSinceFirstMoveMs": 552,
+              "signedLocalDesignPx": 0.51512,
+              "fingerDistanceCssPx": 13.333
+            },
+            "1.0": {
+              "frameId": 45,
+              "callbackSinceFirstMoveMs": 582,
+              "drawReturnSinceFirstMoveMs": 585,
+              "signedLocalDesignPx": 1.03199,
+              "fingerDistanceCssPx": 14.333
+            }
+          }
+        },
+        "left": {
+          "movingWindowMs": 1850,
+          "baselineFrame": 168,
+          "changedDraws": 83,
+          "drag": {
+            "frameId": 198,
+            "callbackSinceFirstMoveMs": 483,
+            "drawReturnSinceFirstMoveMs": 485,
+            "signedLocalDesignPx": 0.00706,
+            "fingerDistanceCssPx": 12.0
+          },
+          "thresholds": {
+            "0.1": {
+              "frameId": 200,
+              "callbackSinceFirstMoveMs": 516,
+              "drawReturnSinceFirstMoveMs": 518,
+              "signedLocalDesignPx": 0.12831,
+              "fingerDistanceCssPx": 13.0
+            },
+            "0.5": {
+              "frameId": 203,
+              "callbackSinceFirstMoveMs": 567,
+              "drawReturnSinceFirstMoveMs": 569.0,
+              "signedLocalDesignPx": 0.63342,
+              "fingerDistanceCssPx": 14.333
+            },
+            "1.0": {
+              "frameId": 205,
+              "callbackSinceFirstMoveMs": 600,
+              "drawReturnSinceFirstMoveMs": 601.0,
+              "signedLocalDesignPx": 1.02432,
+              "fingerDistanceCssPx": 15.333
+            }
+          }
+        },
+        "right": {
+          "movingWindowMs": 1866.0,
+          "baselineFrame": 308,
+          "changedDraws": 83,
+          "drag": {
+            "frameId": 338,
+            "callbackSinceFirstMoveMs": 499.0,
+            "drawReturnSinceFirstMoveMs": 501.0,
+            "signedLocalDesignPx": 0.01296,
+            "fingerDistanceCssPx": 12.333
+          },
+          "thresholds": {
+            "0.1": {
+              "frameId": 340,
+              "callbackSinceFirstMoveMs": 533.0,
+              "drawReturnSinceFirstMoveMs": 535.0,
+              "signedLocalDesignPx": 0.22441,
+              "fingerDistanceCssPx": 13.333
+            },
+            "0.5": {
+              "frameId": 342,
+              "callbackSinceFirstMoveMs": 566.0,
+              "drawReturnSinceFirstMoveMs": 569.0,
+              "signedLocalDesignPx": 0.56653,
+              "fingerDistanceCssPx": 14.333
+            },
+            "1.0": {
+              "frameId": 345,
+              "callbackSinceFirstMoveMs": 616.0,
+              "drawReturnSinceFirstMoveMs": 619.0,
+              "signedLocalDesignPx": 1.16146,
+              "fingerDistanceCssPx": 15.667
+            }
+          }
+        }
+      }
+    },
+    "final": {
+      "traceSha256": "29455d2061eb47a0815ef09c2a3e3dfb1ee3d12a8a6b63309536d418dc4513b7",
+      "zones": {
+        "head": {
+          "movingWindowMs": 2166,
+          "baselineFrame": 8,
+          "changedDraws": 124,
+          "drag": {
+            "frameId": 16,
+            "callbackSinceFirstMoveMs": 116,
+            "drawReturnSinceFirstMoveMs": 118,
+            "signedLocalDesignPx": 0.01756,
+            "fingerDistanceCssPx": 3.0
+          },
+          "thresholds": {
+            "0.1": {
+              "frameId": 18,
+              "callbackSinceFirstMoveMs": 150,
+              "drawReturnSinceFirstMoveMs": 151.0,
+              "signedLocalDesignPx": 0.21931,
+              "fingerDistanceCssPx": 3.667
+            },
+            "0.5": {
+              "frameId": 22,
+              "callbackSinceFirstMoveMs": 215,
+              "drawReturnSinceFirstMoveMs": 218,
+              "signedLocalDesignPx": 0.58678,
+              "fingerDistanceCssPx": 5.0
+            },
+            "1.0": {
+              "frameId": 26,
+              "callbackSinceFirstMoveMs": 283,
+              "drawReturnSinceFirstMoveMs": 285,
+              "signedLocalDesignPx": 1.02418,
+              "fingerDistanceCssPx": 6.333
+            }
+          }
+        },
+        "left": {
+          "movingWindowMs": 1850,
+          "baselineFrame": 165,
+          "changedDraws": 104,
+          "drag": {
+            "frameId": 174,
+            "callbackSinceFirstMoveMs": 134,
+            "drawReturnSinceFirstMoveMs": 136,
+            "signedLocalDesignPx": 0.00817,
+            "fingerDistanceCssPx": 3.0
+          },
+          "thresholds": {
+            "0.1": {
+              "frameId": 176,
+              "callbackSinceFirstMoveMs": 166,
+              "drawReturnSinceFirstMoveMs": 168,
+              "signedLocalDesignPx": 0.11571,
+              "fingerDistanceCssPx": 4.0
+            },
+            "0.5": {
+              "frameId": 181,
+              "callbackSinceFirstMoveMs": 250,
+              "drawReturnSinceFirstMoveMs": 251,
+              "signedLocalDesignPx": 0.55061,
+              "fingerDistanceCssPx": 6.0
+            },
+            "1.0": {
+              "frameId": 187,
+              "callbackSinceFirstMoveMs": 350,
+              "drawReturnSinceFirstMoveMs": 352,
+              "signedLocalDesignPx": 1.05406,
+              "fingerDistanceCssPx": 8.333
+            }
+          }
+        },
+        "right": {
+          "movingWindowMs": 1866,
+          "baselineFrame": 304,
+          "changedDraws": 105,
+          "drag": {
+            "frameId": 312,
+            "callbackSinceFirstMoveMs": 133,
+            "drawReturnSinceFirstMoveMs": 135,
+            "signedLocalDesignPx": 0.00695,
+            "fingerDistanceCssPx": 3.0
+          },
+          "thresholds": {
+            "0.1": {
+              "frameId": 314,
+              "callbackSinceFirstMoveMs": 166,
+              "drawReturnSinceFirstMoveMs": 168,
+              "signedLocalDesignPx": 0.11421,
+              "fingerDistanceCssPx": 3.667
+            },
+            "0.5": {
+              "frameId": 319,
+              "callbackSinceFirstMoveMs": 250,
+              "drawReturnSinceFirstMoveMs": 252,
+              "signedLocalDesignPx": 0.52835,
+              "fingerDistanceCssPx": 5.667
+            },
+            "1.0": {
+              "frameId": 325,
+              "callbackSinceFirstMoveMs": 350,
+              "drawReturnSinceFirstMoveMs": 351,
+              "signedLocalDesignPx": 1.03819,
+              "fingerDistanceCssPx": 8.333
+            }
+          }
+        }
+      }
+    }
+  }
+}

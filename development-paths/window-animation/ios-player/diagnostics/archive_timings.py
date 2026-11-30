@@ -14,12 +14,13 @@ def digest(path):
         return hashlib.file_digest(stream, "sha256").hexdigest()
 
 
-def collect(runs, output):
+def collect(runs, output, named=()):
     seen = set()
     entries = []
     with zipfile.ZipFile(output, "w") as archive:
-        for run in runs:
-            name = run.name
+        for name, run in [(r.name, r) for r in runs] + [(label, Path(path)) for label, path in named]:
+            if not name or "/" in name or name in (".", ".."):
+                raise ValueError("Invalid trial label")
             if name in seen:
                 raise ValueError("Duplicate trial label: " + name)
             seen.add(name)
@@ -54,7 +55,8 @@ def collect(runs, output):
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--out", type=Path, required=True)
+    ap.add_argument("--also", nargs=2, action="append", default=[], metavar=("LABEL", "DIRECTORY"))
     ap.add_argument("runs", nargs="+", type=Path)
     args = ap.parse_args()
-    for row in collect(args.runs, args.out):
+    for row in collect(args.runs, args.out, args.also):
         print(row["name"], row["paints"], row["backend"], row["warmupMs"])

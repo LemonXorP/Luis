@@ -52,6 +52,7 @@ def stage(work, ref, pixels):
     sources = {
         p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in (work / "skeletal-player").glob("*.mjs")
     }
+    sources["../touch.mjs"] = hashlib.sha256((work / "touch.mjs").read_bytes()).hexdigest()
     s = js.read_text()
     s = replace_exact(
         s,

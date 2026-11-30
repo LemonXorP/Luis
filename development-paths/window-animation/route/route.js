@@ -10,6 +10,7 @@ const materials = {
   '04C': [['打开可互动的 2D 骨骼播放器','../skeletal-player/'],['给面颊、发束与肩腕绑骨',github+'skeletal-player/rigging-workflow.md'],['单看头发','../skeletal-player/?layer=hair'],['单看脸部','../skeletal-player/?layer=face'],['看发脸分层前后的原速对照','../skeletal-player/#comparison'],['iOS 离线 App 与运行方法',github+'ios-player/README.md'],['iPhone 模拟器实录','../ios-player/demo.mp4'],['同帧骨架录像','../skeletal-player/interaction.mp4'],['骨骼、蒙皮与触区',github+'skeletal-player/README.md']],
   '05': [
     ['iOS 摸头、揉脸原速前后对照','../ios-player/diagnostics/'],
+    ['慢揉起动与松手对照','../ios-player/diagnostics/?zone=left&pass=long'],
     ['原画布、录屏与三帧溯源',github+'ios-player/diagnostics/README.md'],
     ['外形跳变与脸型偏移的逐帧矩阵','../skeletal-player/benchmark/temporal/index.html'],
     ['指标定义、阈值与留出评测',github+'skeletal-player/benchmark/temporal/README.md'],

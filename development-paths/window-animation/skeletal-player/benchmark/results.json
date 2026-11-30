@@ -10,7 +10,7 @@
     "../renderer.mjs": "7803396e55efa6fb52dbb3c8efa6d9df02bf87643b84e13762f97982d85fdc5f",
     "../gpu-renderer.mjs": "087aca8a1634fd32be52762edebfe697325b6dff530a38b1e7286562e3228f2b",
     "../body-renderer.mjs": "67cc764f6726cae6b1897dd7775acb1a9a4ae8513e4ee6541ccc0452d750553a",
-    "../gesture.mjs": "789050065f9df201e737d1a1e38ef8cfa19baa2cf96958ca01faee5e7468d1cb",
+    "../gesture.mjs": "b0198dd10f38a24f608835dfa6af6d7c2ba9ed84877b6d58738be85fa78bf19e",
     "../motion-response.mjs": "8dfb118e96dcd85ea90b00d066caafb95c0ceb4dd2553cd98503cca320442ab6",
     "../expression.mjs": "255b214797627447e67c0f9cf1657c2bb5afa34bb32783355a5034be4e852901",
     "../player.mjs": "070edad9c4caff001a4ec452a27e7f21d9fd008a7f2295c1f4654b0b92d2d388",
@@ -19,7 +19,7 @@
     "../hair-motion.mjs": "3c2bec9031f919e7828db00026f586bd67dc8a22e60d2d63c728dde3ec594a78",
     "./trace.mjs": "90e2aa872c59717e6666da59513e1773f95a50aecf1b263c732e8e8af539e66f",
     "../../motion-benchmark/trace.mjs": "495197ccdc65e1ca9f07b32d657dd19403a1abd8605f1c368e3aef608c6ee275",
-    "../../touch.mjs": "0bde24fe625fab0fd7304b71726bf2649d91f52194abc2e7bbb6cfce122df03d"
+    "../../touch.mjs": "19864cdd7b04e535f756e867598223c418e63b3c9110d9395c61f1ab374f4fe5"
   },
   "browser": "158.0.8127.37",
   "method": "Same 60 Hz pointer-event stream through production CharacterTouchModel at two display sampling grids (7.7 seconds), full forward-skinned triangles, 570×475 final RGBA. Independent desktop/mobile web UI checks. Controlled sampling does not measure device FPS.",
@@ -78,7 +78,7 @@
         "triangles": 4794
       },
       "headPatternMax": {
-        "leftIris": 0.2602,
+        "leftIris": 0.2667,
         "rightIris": 0.262,
         "star": 0.2674
       },
@@ -457,10 +457,10 @@
             "frame": 33
           },
           "reverse": {
-            "x": -1.88705,
-            "y": 5.68347,
+            "x": -1.95172,
+            "y": 5.73602,
             "vertexCount": 85,
-            "localChangedPixels": 5524,
+            "localChangedPixels": 5539,
             "frame": 45
           }
         },
@@ -480,10 +480,10 @@
             "frame": 87
           },
           "reverse": {
-            "x": 2.17467,
-            "y": 0.15209,
+            "x": 2.09819,
+            "y": 0.11213,
             "vertexCount": 28,
-            "localChangedPixels": 977,
+            "localChangedPixels": 944,
             "frame": 99
           }
         },
@@ -503,10 +503,10 @@
             "frame": 141
           },
           "reverse": {
-            "x": -2.21687,
-            "y": 0.11581,
+            "x": -2.13873,
+            "y": 0.07707,
             "vertexCount": 28,
-            "localChangedPixels": 957,
+            "localChangedPixels": 926,
             "frame": 153
           }
         }
@@ -515,19 +515,19 @@
         "head": {
           "pressProjectionPx": 4.12439,
           "forwardProjectionPx": 5.75581,
-          "reverseProjectionPx": 7.64286,
+          "reverseProjectionPx": 7.70753,
           "passed": true
         },
         "left": {
           "pressProjectionPx": 3.47084,
           "forwardProjectionPx": 4.10569,
-          "reverseProjectionPx": 5.40186,
+          "reverseProjectionPx": 5.47834,
           "passed": true
         },
         "right": {
           "pressProjectionPx": 3.54145,
           "forwardProjectionPx": 4.19001,
-          "reverseProjectionPx": 5.51459,
+          "reverseProjectionPx": 5.59273,
           "passed": true
         }
       },
@@ -563,11 +563,11 @@
               204.2101
             ],
             "reverse": [
-              189.826,
-              191.9897,
-              194.3463,
-              196.8115,
-              199.9469
+              189.7588,
+              191.9014,
+              194.2796,
+              196.7515,
+              199.9036
             ]
           },
           "press": {
@@ -594,13 +594,13 @@
           },
           "relaxAfterReversal": {
             "signedPx": [
-              5.1868,
-              5.2803,
-              5.0484,
-              4.7778,
-              4.2632
+              5.254,
+              5.3686,
+              5.1151,
+              4.8378,
+              4.3065
             ],
-            "medianPx": 5.0484,
+            "medianPx": 5.1151,
             "passed": true
           },
           "passed": true
@@ -629,11 +629,11 @@
               368.4433
             ],
             "reverse": [
-              382.9219,
-              380.4205,
-              378.3774,
-              376.0177,
-              373.1805
+              382.8721,
+              380.5065,
+              378.4338,
+              376.1066,
+              373.2371
             ]
           },
           "press": {
@@ -660,13 +660,13 @@
           },
           "relaxAfterReversal": {
             "signedPx": [
-              6.9481,
-              7.6918,
-              7.0737,
-              6.1517,
-              4.7372
+              6.8983,
+              7.7778,
+              7.1301,
+              6.2406,
+              4.7938
             ],
-            "medianPx": 6.9481,
+            "medianPx": 6.8983,
             "passed": true
           },
           "passed": true
@@ -824,7 +824,7 @@
         "triangles": 4794
       },
       "headPatternMax": {
-        "leftIris": 0.2637,
+        "leftIris": 0.2667,
         "rightIris": 0.262,
         "star": 0.2674
       },
@@ -1203,10 +1203,10 @@
             "frame": 66
           },
           "reverse": {
-            "x": -1.88705,
-            "y": 5.68347,
+            "x": -1.95172,
+            "y": 5.73602,
             "vertexCount": 85,
-            "localChangedPixels": 5524,
+            "localChangedPixels": 5539,
             "frame": 90
           }
         },
@@ -1226,10 +1226,10 @@
             "frame": 174
           },
           "reverse": {
-            "x": 2.17467,
-            "y": 0.15209,
+            "x": 2.09819,
+            "y": 0.11213,
             "vertexCount": 28,
-            "localChangedPixels": 977,
+            "localChangedPixels": 944,
             "frame": 198
           }
         },
@@ -1249,10 +1249,10 @@
             "frame": 282
           },
           "reverse": {
-            "x": -2.21687,
-            "y": 0.11581,
+            "x": -2.13873,
+            "y": 0.07707,
             "vertexCount": 28,
-            "localChangedPixels": 957,
+            "localChangedPixels": 926,
             "frame": 306
           }
         }
@@ -1261,19 +1261,19 @@
         "head": {
           "pressProjectionPx": 4.12439,
           "forwardProjectionPx": 5.75581,
-          "reverseProjectionPx": 7.64286,
+          "reverseProjectionPx": 7.70753,
           "passed": true
         },
         "left": {
           "pressProjectionPx": 3.47084,
           "forwardProjectionPx": 4.10569,
-          "reverseProjectionPx": 5.40186,
+          "reverseProjectionPx": 5.47834,
           "passed": true
         },
         "right": {
           "pressProjectionPx": 3.54145,
           "forwardProjectionPx": 4.19001,
-          "reverseProjectionPx": 5.51459,
+          "reverseProjectionPx": 5.59273,
           "passed": true
         }
       },
@@ -1309,11 +1309,11 @@
               204.2101
             ],
             "reverse": [
-              189.826,
-              191.9897,
-              194.3463,
-              196.8115,
-              199.9469
+              189.7588,
+              191.9014,
+              194.2796,
+              196.7515,
+              199.9036
             ]
           },
           "press": {
@@ -1340,13 +1340,13 @@
           },
           "relaxAfterReversal": {
             "signedPx": [
-              5.1868,
-              5.2803,
-              5.0484,
-              4.7778,
-              4.2632
+              5.254,
+              5.3686,
+              5.1151,
+              4.8378,
+              4.3065
             ],
-            "medianPx": 5.0484,
+            "medianPx": 5.1151,
             "passed": true
           },
           "passed": true
@@ -1375,11 +1375,11 @@
               368.4433
             ],
             "reverse": [
-              382.9219,
-              380.4205,
-              378.3774,
-              376.0177,
-              373.1805
+              382.8721,
+              380.5065,
+              378.4338,
+              376.1066,
+              373.2371
             ]
           },
           "press": {
@@ -1406,13 +1406,13 @@
           },
           "relaxAfterReversal": {
             "signedPx": [
-              6.9481,
-              7.6918,
-              7.0737,
-              6.1517,
-              4.7372
+              6.8983,
+              7.7778,
+              7.1301,
+              6.2406,
+              4.7938
             ],
-            "medianPx": 6.9481,
+            "medianPx": 6.8983,
             "passed": true
           },
           "passed": true

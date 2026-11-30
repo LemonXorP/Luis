@@ -61,6 +61,8 @@ def verify(app, screenshot, xcresult, trace_path):
         sourceVerified=True,
         backendModuleSha256=bundled["skeletal-player/gpu-renderer.mjs"],
         rendererSha256=bundled["skeletal-player/renderer.mjs"],
+        characterGestureSha256=bundled["skeletal-player/gesture.mjs"],
+        sharedTouchSha256=bundled["touch.mjs"],
         debugGestureProbePackaged=False,
         instrumentedPlayerModule=False,
         tests={k: summary[k] for k in ("result", "passedTests", "failedTests", "skippedTests")},

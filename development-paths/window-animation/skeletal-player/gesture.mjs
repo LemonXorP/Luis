@@ -20,6 +20,37 @@ export function zoneAt(touchZones, u, v) {
   );
 }
 
+// A deliberate slow stroke after a settled press can travel several design
+// pixels before the normal edge-gesture threshold. Require fresh directional
+// evidence; repeated coordinates, a resting finger and reversals cannot arm it.
+function heldStrokeThreshold(contact, x, y, now) {
+  if (!contact?.zone || now - contact.pressedAt < 180 || (contact.dragging && !contact.slowStroke)) {
+    return contact?.threshold;
+  }
+  const dx = x - contact.x, dy = y - contact.y;
+  const distance = Math.hypot(x - contact.originX, y - contact.originY);
+  if (!contact.slowStroke && (dx || dy)) {
+    let run = contact.motionEvidence;
+    const length = Math.hypot(dx, dy);
+    if (!run || now-run.lastAt > 100 || dx*run.ux + dy*run.uy < .6*length) {
+      run = {x:contact.x, y:contact.y, since:now, lastAt:now, ux:dx/length, uy:dy/length};
+      contact.motionEvidence = run;
+    } else {
+      run.lastAt = now;
+      if (now-run.since >= 24 && distance >= 2.5 && Math.hypot(x-run.x,y-run.y) >= 2.5) {
+        contact.slowStroke = true;
+      }
+    }
+  }
+  if (!contact.slowStroke) return contact.threshold;
+
+  // Effective travel has a continuous slope. At 3*(normalThreshold-2)
+  // beyond the 2px dead zone, it rejoins the normal large-stroke response.
+  const travel = Math.max(0, distance-2);
+  const u = travel / (3*(contact.threshold-2));
+  return u >= 1 ? contact.threshold : Math.max(2, distance-travel*(.5+u*u/6));
+}
+
 // The shared window controller owns hit testing, pointer capture and drag limits.
 // Its instantaneous target feeds a separate time-domain character response.
 export class CharacterTouchModel {
@@ -70,13 +101,15 @@ export class CharacterTouchModel {
       };
     }
     if (!this.input.down(id,x,y,inputRect,now)) return false;
-    Object.assign(this.contact,{u,v});
+    Object.assign(this.contact,{u,v,pressedAt:now});
     this.update(now,true);
     return true;
   }
 
   move(id, x, y, now = performance.now()) {
-    if (!this.input.move(id,x,y)) return false;
+    if (!this.contact || this.contact.id !== id) return false;
+    const threshold = heldStrokeThreshold(this.contact,x,y,now);
+    this.input.moveWithThreshold(id,x,y,threshold);
     this.update(now,false);
     return true;
   }

@@ -1,0 +1,78 @@
+{
+  "run": "after-pixels",
+  "zone": "right",
+  "displaySeriesPeakMs": 19333.33,
+  "displaySeriesPeakFeature": "face_contour_accel_iod_s2",
+  "benchmarkGridHz": 30,
+  "selectedNativeFrameTriplet": [
+    293,
+    294,
+    296
+  ],
+  "designCropXYXY": [
+    152,
+    229,
+    422,
+    402
+  ],
+  "recordingSha256": "57e0985875260a80c0c822b846eb2a07de136e334a95e0e390503b27edc7c0a7",
+  "traceSha256": "0db46b76549723b2b459cb7bb00cce98aaf6a77f5891d7d7d70a1672ea0368f6",
+  "frames": [
+    {
+      "id": 104,
+      "rawPngSha256": "f58c4354bc0be418775c97df74177a6160b47b5382c6060e57d0201cd8288985",
+      "paintRafMs": 7302,
+      "sourceId": 104,
+      "nativeFrame": 292,
+      "ptsMs": 18803.333
+    },
+    {
+      "id": 105,
+      "rawPngSha256": "6fb4a253ef21e259ade1c943a27c5e5efcd0cb28fa299b150ca6d0e780f104a3",
+      "paintRafMs": 7318,
+      "sourceId": 105,
+      "nativeFrame": 293,
+      "ptsMs": 18820.0
+    },
+    {
+      "id": 106,
+      "rawPngSha256": "6fb4a253ef21e259ade1c943a27c5e5efcd0cb28fa299b150ca6d0e780f104a3",
+      "paintRafMs": 7770,
+      "sourceId": 105,
+      "nativeFrame": 294,
+      "ptsMs": 19288.333
+    },
+    {
+      "id": 107,
+      "rawPngSha256": "463c162ad0463957d1558be3687beee19fc9278f086fe30b250995244b5db5df",
+      "paintRafMs": 7789,
+      "sourceId": 107,
+      "nativeFrame": 295,
+      "ptsMs": 19325.0
+    },
+    {
+      "id": 108,
+      "rawPngSha256": "f6c1187fed7be84c5f23d29535022b94e94b8a0f2f0cbd3bed5b0a3872f2f5ac",
+      "paintRafMs": 7829,
+      "sourceId": 108,
+      "nativeFrame": 296,
+      "ptsMs": 19338.333
+    },
+    {
+      "id": 109,
+      "rawPngSha256": "c217cca4404d54da9d86f24b885410cebd84777dfed6381c8d267817063466eb",
+      "paintRafMs": 7850,
+      "sourceId": 109,
+      "nativeFrame": null,
+      "ptsMs": null
+    },
+    {
+      "id": 110,
+      "rawPngSha256": "027377b2601512c6e5f7adf22c00ba83cfb860e4b4c61955d3077eef4dd9a7ee",
+      "paintRafMs": 7869,
+      "sourceId": 110,
+      "nativeFrame": 297,
+      "ptsMs": 19370.0
+    }
+  ]
+}

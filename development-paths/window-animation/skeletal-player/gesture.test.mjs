@@ -160,3 +160,58 @@ test('the pointer binder preserves timing across a coalesced reversal and bounds
     }
   }
 });
+
+test('a settled slow stroke starts at small travel and keeps the original limit',()=>{
+  for(const [zone,x,y,sign] of [['head',120,52,1],['left',92,136,1],['right',151,136,-1]]) {
+    const m=model(); m.down(1,x,y,rect,0);
+    const held=m.sample(400);
+    const base=local(held,zone,'x');
+    m.move(1,x+sign*.8,y,500);
+    m.move(1,x+sign*1.6,y,516);
+    assert.equal(m.sample(516).phase,'press');
+    m.move(1,x+sign*2.6,y,533);
+    assert.equal(m.sample(533).phase,'drag');
+    close(local(m.sample(533),zone,'x'),base);
+    assert.ok((local(m.sample(650),zone,'x')-base)*sign>0);
+    assert.ok(Math.abs(local(m.sample(650),zone,'x')-base)<.6);
+    m.move(1,x+sign*38,y,700);
+    const immediate=model();immediate.down(1,x,y,rect,0);immediate.move(1,x+sign*38,y,10);
+    close(local(m.sample(890),zone,'x'),local(immediate.sample(890),zone,'x'));
+    m.move(1,x-sign*28,y,900);
+    close(local(m.sample(900),zone,'x'),local(m.sample(899.99),zone,'x'),.01);
+    m.up(1,930);
+    assert.equal(m.sample(1110).phase,'idle');
+    close(local(m.sample(1110),zone,'x'),0);
+  }
+});
+
+test('rest, jitter, duplicate events, and a stalled direction do not promote a held press',()=>{
+  const m=model();m.down(1,92,136,rect,0);
+  const base=local(m.sample(400),'left','x');
+  for(let t=410;t<=1210;t+=10) {
+    const d=t%20===0?1:-1;
+    m.move(1,92+d,136-d,t);
+    assert.equal(m.sample(t).phase,'press');
+    close(local(m.sample(t),'left','x'),base);
+  }
+  m.move(1,95.1,136,1500);
+  for(let t=1510;t<=2000;t+=10)m.move(1,95.1,136,t);
+  assert.equal(m.sample(2000).phase,'press');
+  m.move(1,95.2,136,2002);
+  assert.equal(m.sample(2110).phase,'press');
+  m.up(1,2110);
+  assert.equal(m.sample(2290).phase,'idle');
+});
+
+test('only the character opts into early slow travel; shared window retains threshold with event timestamps',async()=>{
+  const {WindowTouchModel}=await import('../touch.mjs');
+  const m=new WindowTouchModel(touchZones,{reducedMotion:true});
+  m.down(1,30,130,rect,0);
+  for(let i=1;i<=6;i++)m.move(1,30+i,130,400+i*32);
+  assert.equal(m.sample(680).phase,'press');
+  m.move(1,38,130,710);
+  assert.equal(m.sample(710).phase,'drag');
+  const quick=model();quick.down(1,30,130,rect,0);
+  for(let i=1;i<=3;i++)quick.move(1,30+i,130,20*i);
+  assert.equal(quick.sample(80).phase,'press');
+});

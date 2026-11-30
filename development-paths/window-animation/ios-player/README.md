@@ -4,7 +4,7 @@
 
 模拟器录屏中可以同时观察鬓发怎样滑过脸颊、手背怎样承力，以及贴在窗沿的指腹。画面来自原生 App 的触摸测试。[播放 App 实际操作](demo.mp4)
 
-当前生产后端优先使用 WebGL 2 做逐像素蒙皮与重采样，就绪前预热真实绘制链，再显示静息图，保留 Canvas 2D 回退。旧版实录的三帧告警已对回原始时间戳。新实验提供同次原生触摸的无损画布、系统录屏和独立帧率测量。[短拖与慢拖的原速前后对照](https://doyoulikelin-wq.github.io/Luis/development-paths/window-animation/ios-player/diagnostics/) · [逐帧归因与复现](diagnostics/README.md)
+当前生产后端优先使用 WebGL 2 做逐像素蒙皮与重采样，就绪前预热真实绘制链，再显示静息图，保留 Canvas 2D 回退。旧版实录的三帧告警已对回原始时间戳。长按后慢揉左右脸，去除触点后录屏首次可测形变由 551/583 ms 降至 235/235 ms。常规短手势三轮里 6/9 段仍在松手时触发时序告警。[短拖与慢拖的原速前后对照](https://doyoulikelin-wq.github.io/Luis/development-paths/window-animation/ios-player/diagnostics/) · [逐帧归因与复现](diagnostics/README.md)
 
 ## Xcode 入口
 
@@ -40,7 +40,7 @@ xcodebuild -project ApricotWindow.xcodeproj -scheme ApricotWindow \
 
 UI 测试由 XCTest 在窗口内实际按住、拖动与抬手，检查播放器接受了哪个触区、画布是否发生变化，以及释放后是否恢复静息。带 `-gesture-probe` 参数的 Debug 测试只读页面状态和缩小的画布，记录实测轨迹。Release 包内仅装生产播放器。[XCTest 源码](UITests/PlayerUITests.swift) · [只读观测脚本](UITests/gesture-probe.js)
 
-本轮使用 Xcode 26.3 构建，并在 iOS 26.3.1 的 iPhone 17 Pro 模拟器通过摸头、左右揉脸、恢复静息、切换三层和播放暂停的端到端操作。另一次 XCTest 从 App 界面展开原速对照，点击播放本地 MP4，从 WKWebView 内的视频元素读回解码画幅和已前进的播放时间。Release 模拟器包同时包含 arm64 和 x86_64 两种架构，另以实体机 SDK 编译了 arm64 目标。两个版本内的 45 项播放器资源都与仓库文件逐字节一致。实体 iPhone 的签名安装和实际手感仍待真机验证。
+本轮使用 Xcode 26.3 构建，并在 iOS 26.3.1 的 iPhone 17 Pro 模拟器通过摸头、左右揉脸、恢复静息、切换三层和播放暂停的端到端操作。另一次 XCTest 从 App 界面展开原速对照，点击播放本地 MP4，从 WKWebView 内的视频元素读回解码画幅和已前进的播放时间。Release 模拟器包同时包含 arm64 和 x86_64 两种架构，另以实体机 SDK 编译了 arm64 目标。当时的两个版本各校验了 45 项播放器资源。此次模拟器 Release 新增 GPU 模块，校验 46 项，逐一与仓库比对。实体 iPhone 的签名安装和实际手感仍待真机验证。
 
 录屏指标由实际模拟器输出的 H.264 计算。使用与报告中 SHA-256 匹配的原片、FFmpeg、Python、Pillow 和 NumPy，在本目录运行下列命令。使用新录屏时，从 XCTest 的手势日志和新画幅重新标定时间窗口及角色裁切位置。[7 秒实录](demo.mp4) · [采样区域和各手势结果](simulator-results.json)
 

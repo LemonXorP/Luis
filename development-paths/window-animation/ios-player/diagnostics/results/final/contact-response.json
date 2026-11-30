@@ -1,0 +1,509 @@
+{
+  "method": "Times are JS model dispatch to draw() return; the recorded pressure is the commanded expression response, not a physical touch-force measurement. Count rendered press samples with 5\u201395% of the local target; last active pose to first moving coordinate measures the quiet hold.",
+  "summary": {
+    "before": {
+      "head": {
+        "firstLocal05DrawMs": {
+          "median": 71.0,
+          "range": [
+            67,
+            82
+          ]
+        },
+        "firstLocal05Value": {
+          "median": 0.6534,
+          "range": [
+            0.6033,
+            0.9885
+          ]
+        },
+        "intermediateLocal05to95Paints": {
+          "median": 1,
+          "range": [
+            0,
+            1
+          ]
+        },
+        "stableHoldBeforeMoveMs": {
+          "median": 368.0,
+          "range": [
+            364,
+            368.0
+          ]
+        },
+        "pressToFirstPositionChangeMs": {
+          "median": 527.0,
+          "range": [
+            516,
+            529.0
+          ]
+        }
+      },
+      "left": {
+        "firstLocal05DrawMs": {
+          "median": 51,
+          "range": [
+            39,
+            53
+          ]
+        },
+        "firstLocal05Value": {
+          "median": 0.5223,
+          "range": [
+            0.2655,
+            0.5667
+          ]
+        },
+        "intermediateLocal05to95Paints": {
+          "median": 2,
+          "range": [
+            2,
+            3
+          ]
+        },
+        "stableHoldBeforeMoveMs": {
+          "median": 406,
+          "range": [
+            404,
+            406
+          ]
+        },
+        "pressToFirstPositionChangeMs": {
+          "median": 530,
+          "range": [
+            529,
+            532
+          ]
+        }
+      },
+      "right": {
+        "firstLocal05DrawMs": {
+          "median": 49.0,
+          "range": [
+            44,
+            50.0
+          ]
+        },
+        "firstLocal05Value": {
+          "median": 0.5,
+          "range": [
+            0.3894,
+            0.5223
+          ]
+        },
+        "intermediateLocal05to95Paints": {
+          "median": 2,
+          "range": [
+            2,
+            2
+          ]
+        },
+        "stableHoldBeforeMoveMs": {
+          "median": 405.0,
+          "range": [
+            391.0,
+            407
+          ]
+        },
+        "pressToFirstPositionChangeMs": {
+          "median": 526,
+          "range": [
+            521,
+            528.0
+          ]
+        }
+      }
+    },
+    "after": {
+      "head": {
+        "firstLocal05DrawMs": {
+          "median": 53,
+          "range": [
+            51,
+            61.0
+          ]
+        },
+        "firstLocal05Value": {
+          "median": 0.8478,
+          "range": [
+            0.6777,
+            0.9463
+          ]
+        },
+        "intermediateLocal05to95Paints": {
+          "median": 1,
+          "range": [
+            1,
+            1
+          ]
+        },
+        "stableHoldBeforeMoveMs": {
+          "median": 366,
+          "range": [
+            366,
+            384
+          ]
+        },
+        "pressToFirstPositionChangeMs": {
+          "median": 526.0,
+          "range": [
+            519,
+            528
+          ]
+        }
+      },
+      "left": {
+        "firstLocal05DrawMs": {
+          "median": 36,
+          "range": [
+            34,
+            47
+          ]
+        },
+        "firstLocal05Value": {
+          "median": 0.3257,
+          "range": [
+            0.2851,
+            0.5667
+          ]
+        },
+        "intermediateLocal05to95Paints": {
+          "median": 3,
+          "range": [
+            2,
+            3
+          ]
+        },
+        "stableHoldBeforeMoveMs": {
+          "median": 416,
+          "range": [
+            416,
+            416
+          ]
+        },
+        "pressToFirstPositionChangeMs": {
+          "median": 533,
+          "range": [
+            530,
+            533
+          ]
+        }
+      },
+      "right": {
+        "firstLocal05DrawMs": {
+          "median": 38,
+          "range": [
+            33,
+            39.0
+          ]
+        },
+        "firstLocal05Value": {
+          "median": 0.3466,
+          "range": [
+            0.2464,
+            0.3894
+          ]
+        },
+        "intermediateLocal05to95Paints": {
+          "median": 2,
+          "range": [
+            2,
+            3
+          ]
+        },
+        "stableHoldBeforeMoveMs": {
+          "median": 400,
+          "range": [
+            399,
+            416.0
+          ]
+        },
+        "pressToFirstPositionChangeMs": {
+          "median": 521,
+          "range": [
+            520,
+            531
+          ]
+        }
+      }
+    }
+  },
+  "runs": {
+    "before-light": {
+      "head": {
+        "firstLocal05DrawMs": 93,
+        "firstLocal05Value": 1,
+        "intermediateLocal05to95Paints": 0,
+        "stableHoldBeforeMoveMs": 343.0,
+        "pressToFirstPositionChangeMs": 509
+      },
+      "left": {
+        "firstLocal05DrawMs": 39,
+        "firstLocal05Value": 0.2655,
+        "intermediateLocal05to95Paints": 3,
+        "stableHoldBeforeMoveMs": 397.0,
+        "pressToFirstPositionChangeMs": 531
+      },
+      "right": {
+        "firstLocal05DrawMs": 48,
+        "firstLocal05Value": 0.4777,
+        "intermediateLocal05to95Paints": 2,
+        "stableHoldBeforeMoveMs": 407,
+        "pressToFirstPositionChangeMs": 525
+      }
+    },
+    "after-light": {
+      "head": {
+        "firstLocal05DrawMs": 54,
+        "firstLocal05Value": 0.8295,
+        "intermediateLocal05to95Paints": 1,
+        "stableHoldBeforeMoveMs": 366,
+        "pressToFirstPositionChangeMs": 517
+      },
+      "left": {
+        "firstLocal05DrawMs": 44.0,
+        "firstLocal05Value": 0.4777,
+        "intermediateLocal05to95Paints": 2,
+        "stableHoldBeforeMoveMs": 399,
+        "pressToFirstPositionChangeMs": 525
+      },
+      "right": {
+        "firstLocal05DrawMs": 42,
+        "firstLocal05Value": 0.4333,
+        "intermediateLocal05to95Paints": 2,
+        "stableHoldBeforeMoveMs": 399,
+        "pressToFirstPositionChangeMs": 523
+      }
+    },
+    "after-pixels": {
+      "head": {
+        "firstLocal05DrawMs": 88,
+        "firstLocal05Value": 1,
+        "intermediateLocal05to95Paints": 0,
+        "stableHoldBeforeMoveMs": 367,
+        "pressToFirstPositionChangeMs": 518
+      },
+      "left": {
+        "firstLocal05DrawMs": 38.0,
+        "firstLocal05Value": 0.3466,
+        "intermediateLocal05to95Paints": 2,
+        "stableHoldBeforeMoveMs": 399,
+        "pressToFirstPositionChangeMs": 519.0
+      },
+      "right": {
+        "firstLocal05DrawMs": 47,
+        "firstLocal05Value": 0.5667,
+        "intermediateLocal05to95Paints": 2,
+        "stableHoldBeforeMoveMs": 416,
+        "pressToFirstPositionChangeMs": 529
+      }
+    },
+    "before-light-1": {
+      "head": {
+        "firstLocal05DrawMs": 82,
+        "firstLocal05Value": 0.9885,
+        "intermediateLocal05to95Paints": 0,
+        "stableHoldBeforeMoveMs": 364,
+        "pressToFirstPositionChangeMs": 516
+      },
+      "left": {
+        "firstLocal05DrawMs": 53,
+        "firstLocal05Value": 0.5667,
+        "intermediateLocal05to95Paints": 2,
+        "stableHoldBeforeMoveMs": 406,
+        "pressToFirstPositionChangeMs": 530
+      },
+      "right": {
+        "firstLocal05DrawMs": 44,
+        "firstLocal05Value": 0.3894,
+        "intermediateLocal05to95Paints": 2,
+        "stableHoldBeforeMoveMs": 391.0,
+        "pressToFirstPositionChangeMs": 521
+      }
+    },
+    "before-light-2": {
+      "head": {
+        "firstLocal05DrawMs": 67,
+        "firstLocal05Value": 0.6033,
+        "intermediateLocal05to95Paints": 1,
+        "stableHoldBeforeMoveMs": 368.0,
+        "pressToFirstPositionChangeMs": 527.0
+      },
+      "left": {
+        "firstLocal05DrawMs": 51,
+        "firstLocal05Value": 0.5223,
+        "intermediateLocal05to95Paints": 2,
+        "stableHoldBeforeMoveMs": 406,
+        "pressToFirstPositionChangeMs": 529
+      },
+      "right": {
+        "firstLocal05DrawMs": 50.0,
+        "firstLocal05Value": 0.5223,
+        "intermediateLocal05to95Paints": 2,
+        "stableHoldBeforeMoveMs": 407,
+        "pressToFirstPositionChangeMs": 528.0
+      }
+    },
+    "before-light-3": {
+      "head": {
+        "firstLocal05DrawMs": 71.0,
+        "firstLocal05Value": 0.6534,
+        "intermediateLocal05to95Paints": 1,
+        "stableHoldBeforeMoveMs": 368,
+        "pressToFirstPositionChangeMs": 529.0
+      },
+      "left": {
+        "firstLocal05DrawMs": 39,
+        "firstLocal05Value": 0.2655,
+        "intermediateLocal05to95Paints": 3,
+        "stableHoldBeforeMoveMs": 404,
+        "pressToFirstPositionChangeMs": 532
+      },
+      "right": {
+        "firstLocal05DrawMs": 49.0,
+        "firstLocal05Value": 0.5,
+        "intermediateLocal05to95Paints": 2,
+        "stableHoldBeforeMoveMs": 405.0,
+        "pressToFirstPositionChangeMs": 526
+      }
+    },
+    "after-light-1": {
+      "head": {
+        "firstLocal05DrawMs": 53,
+        "firstLocal05Value": 0.8478,
+        "intermediateLocal05to95Paints": 1,
+        "stableHoldBeforeMoveMs": 366,
+        "pressToFirstPositionChangeMs": 519
+      },
+      "left": {
+        "firstLocal05DrawMs": 34,
+        "firstLocal05Value": 0.2851,
+        "intermediateLocal05to95Paints": 3,
+        "stableHoldBeforeMoveMs": 416,
+        "pressToFirstPositionChangeMs": 533
+      },
+      "right": {
+        "firstLocal05DrawMs": 39.0,
+        "firstLocal05Value": 0.3894,
+        "intermediateLocal05to95Paints": 2,
+        "stableHoldBeforeMoveMs": 400,
+        "pressToFirstPositionChangeMs": 521
+      }
+    },
+    "after-light-2": {
+      "head": {
+        "firstLocal05DrawMs": 61.0,
+        "firstLocal05Value": 0.9463,
+        "intermediateLocal05to95Paints": 1,
+        "stableHoldBeforeMoveMs": 366,
+        "pressToFirstPositionChangeMs": 526.0
+      },
+      "left": {
+        "firstLocal05DrawMs": 36,
+        "firstLocal05Value": 0.3257,
+        "intermediateLocal05to95Paints": 3,
+        "stableHoldBeforeMoveMs": 416,
+        "pressToFirstPositionChangeMs": 533
+      },
+      "right": {
+        "firstLocal05DrawMs": 33,
+        "firstLocal05Value": 0.2464,
+        "intermediateLocal05to95Paints": 3,
+        "stableHoldBeforeMoveMs": 416.0,
+        "pressToFirstPositionChangeMs": 531
+      }
+    },
+    "after-light-3": {
+      "head": {
+        "firstLocal05DrawMs": 51,
+        "firstLocal05Value": 0.6777,
+        "intermediateLocal05to95Paints": 1,
+        "stableHoldBeforeMoveMs": 384,
+        "pressToFirstPositionChangeMs": 528
+      },
+      "left": {
+        "firstLocal05DrawMs": 47,
+        "firstLocal05Value": 0.5667,
+        "intermediateLocal05to95Paints": 2,
+        "stableHoldBeforeMoveMs": 416,
+        "pressToFirstPositionChangeMs": 530
+      },
+      "right": {
+        "firstLocal05DrawMs": 38,
+        "firstLocal05Value": 0.3466,
+        "intermediateLocal05to95Paints": 2,
+        "stableHoldBeforeMoveMs": 399,
+        "pressToFirstPositionChangeMs": 520
+      }
+    },
+    "before-long-light": {
+      "head": {
+        "firstLocal05DrawMs": 75.0,
+        "firstLocal05Value": 0.7473,
+        "intermediateLocal05to95Paints": 1,
+        "stableHoldBeforeMoveMs": 361,
+        "pressToFirstPositionChangeMs": 514
+      },
+      "left": {
+        "firstLocal05DrawMs": 42,
+        "firstLocal05Value": 0.3466,
+        "intermediateLocal05to95Paints": 2,
+        "stableHoldBeforeMoveMs": 407,
+        "pressToFirstPositionChangeMs": 536
+      },
+      "right": {
+        "firstLocal05DrawMs": 38,
+        "firstLocal05Value": 0.2655,
+        "intermediateLocal05to95Paints": 3,
+        "stableHoldBeforeMoveMs": 408,
+        "pressToFirstPositionChangeMs": 532
+      }
+    },
+    "after-long-light": {
+      "head": {
+        "firstLocal05DrawMs": 63.0,
+        "firstLocal05Value": 0.9645,
+        "intermediateLocal05to95Paints": 0,
+        "stableHoldBeforeMoveMs": 383,
+        "pressToFirstPositionChangeMs": 528
+      },
+      "left": {
+        "firstLocal05DrawMs": 47,
+        "firstLocal05Value": 0.5667,
+        "intermediateLocal05to95Paints": 2,
+        "stableHoldBeforeMoveMs": 415,
+        "pressToFirstPositionChangeMs": 529
+      },
+      "right": {
+        "firstLocal05DrawMs": 41,
+        "firstLocal05Value": 0.4333,
+        "intermediateLocal05to95Paints": 2,
+        "stableHoldBeforeMoveMs": 399,
+        "pressToFirstPositionChangeMs": 523
+      }
+    },
+    "gpu-only-long": {
+      "head": {
+        "firstLocal05DrawMs": 58,
+        "firstLocal05Value": 0.865,
+        "intermediateLocal05to95Paints": 1,
+        "stableHoldBeforeMoveMs": 366,
+        "pressToFirstPositionChangeMs": 520
+      },
+      "left": {
+        "firstLocal05DrawMs": 49,
+        "firstLocal05Value": 0.5887,
+        "intermediateLocal05to95Paints": 2,
+        "stableHoldBeforeMoveMs": 416,
+        "pressToFirstPositionChangeMs": 530
+      },
+      "right": {
+        "firstLocal05DrawMs": 42,
+        "firstLocal05Value": 0.4554,
+        "intermediateLocal05to95Paints": 2,
+        "stableHoldBeforeMoveMs": 400.0,
+        "pressToFirstPositionChangeMs": 524.0
+      }
+    }
+  }
+}

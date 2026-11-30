@@ -10,7 +10,7 @@ Luis 首版在固定窗口里展示上半身角色。用户应能看到它待机
 
 按住杏栗的发顶向一侧摸，或从鬓边往里揉脸。播放器可在同一帧切换合成、头发和脸部，观察皮肤在发梢下面怎样受压，以及头颈、双肩和手背的跟随。[试摸杏栗](https://doyoulikelin-wq.github.io/Luis/development-paths/window-animation/skeletal-player/) · [单看头发](https://doyoulikelin-wq.github.io/Luis/development-paths/window-animation/skeletal-player/?layer=hair) · [看发脸分层前后的原速对照](https://doyoulikelin-wq.github.io/Luis/development-paths/window-animation/skeletal-player/#comparison) · [实现及实帧验收](window-animation/skeletal-player/README.md)
 
-iOS 版「杏栗小窗」将同一套角色素材和播放器打入 App，可在 iPhone 模拟器离线摸头、揉脸和查看分层。[Xcode 工程与运行方法](window-animation/ios-player/README.md)
+iOS 版「杏栗小窗」将同一套角色素材和播放器打入 App。持续慢揉时的起动等待和放手时跳过的画面已用两路采集逐帧核对。[原速慢揉前后对照](https://doyoulikelin-wq.github.io/Luis/development-paths/window-animation/ios-player/diagnostics/?pass=long&zone=left) · [Xcode 工程与运行方法](window-animation/ios-player/README.md)
 
 从附图复做这一支时，先标注发丝、软颊、指腹和窗沿的遮挡关系，补齐极限姿势会显露的底色，再给脸颊、发根发梢和肩腕分别绑骨。用固定手势回放渲染后的画面，检查单帧错位、持续变窄和渐进下巴漂移。校准轨迹与留出轨迹分开；iOS 回放另存一份跨端测量记录。[分层与绑骨手册](window-animation/skeletal-player/rigging-workflow.md) · [打开逐帧时序矩阵](https://doyoulikelin-wq.github.io/Luis/development-paths/window-animation/skeletal-player/benchmark/temporal/index.html) · [复现时序 benchmark](window-animation/skeletal-player/benchmark/temporal/README.md) · [浏览器实验报告](window-animation/skeletal-player/benchmark/temporal/results/report.json) · [iOS 回放记录](window-animation/skeletal-player/benchmark/temporal/results/ios-replay.json)
 

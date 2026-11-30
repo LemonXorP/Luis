@@ -4,7 +4,7 @@
 
 [试摸角色并看触区](https://doyoulikelin-wq.github.io/Luis/development-paths/window-animation/demo.html) · [在同一画布试晃动与语音续片](https://doyoulikelin-wq.github.io/Luis/development-paths/window-animation/continuation.html) · [示例角色清单](example/character.json) · [模型工位定义与原始出处](models.json)
 
-iOS 端已将旧版揉脸的三个告警追溯到原片，新增同源画布/录屏编号、持续慢拖与冻结门限复测。[观看原速前后对照](https://doyoulikelin-wq.github.io/Luis/development-paths/window-animation/ios-player/diagnostics/) · [逐帧归因和运行方法](ios-player/diagnostics/README.md)
+iOS 端已将旧版揉脸的三个告警追溯到原片，用同源画布与录屏核对手势时序。慢拖三部位合计从每秒 41.4 次更新到 56.1 次；新版常规短手势 6/9 段在松手时仍告警。[观看原速前后对照](https://doyoulikelin-wq.github.io/Luis/development-paths/window-animation/ios-player/diagnostics/) · [逐帧归因和运行方法](ios-player/diagnostics/README.md)
 
 ## 用附件角色直接试摸 2D 骨骼播放器
 

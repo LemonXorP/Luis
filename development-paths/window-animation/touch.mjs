@@ -83,13 +83,17 @@ export class WindowTouchModel {
   }
 
   move(id, x, y) {
+    return this.moveWithThreshold(id,x,y,this.contact?.threshold);
+  }
+
+  moveWithThreshold(id, x, y, threshold) {
     const c = this.contact;
     if (!c || c.id !== id) return false;
     const dx = x - c.originX, dy = y - c.originY;
     c.x = x; c.y = y; c.distance = Math.hypot(dx, dy);
     if (!c.zone) return true;
-    if (c.distance >= c.threshold) c.dragging = true;
-    const active = c.dragging && c.distance > 0 ? Math.max(0, 1 - c.threshold / c.distance) : 0;
+    if (c.distance >= threshold) c.dragging = true;
+    const active = c.dragging && c.distance > 0 ? Math.max(0, 1 - threshold / c.distance) : 0;
     const head = c.zone === 'head';
     const push = head ? 0 : (c.zone === 'left' ? 10 : -10);
     this.target[c.zone] = {

@@ -1,0 +1,28 @@
+{
+  "bundleID": "lin.lamd.ApricotWindow",
+  "sdk": "iphonesimulator26.2",
+  "xcode": "17C529",
+  "sourceAssets": 46,
+  "sourceVerified": true,
+  "backendModuleSha256": "087aca8a1634fd32be52762edebfe697325b6dff530a38b1e7286562e3228f2b",
+  "rendererSha256": "7803396e55efa6fb52dbb3c8efa6d9df02bf87643b84e13762f97982d85fdc5f",
+  "characterGestureSha256": "b0198dd10f38a24f608835dfa6af6d7c2ba9ed84877b6d58738be85fa78bf19e",
+  "sharedTouchSha256": "19864cdd7b04e535f756e867598223c418e63b3c9110d9395c61f1ab374f4fe5",
+  "debugGestureProbePackaged": false,
+  "instrumentedPlayerModule": false,
+  "tests": {
+    "result": "Passed",
+    "passedTests": 2,
+    "failedTests": 0,
+    "skippedTests": 0
+  },
+  "simulatorScreenshotSha256": "d3f212a03c422cdef6f91fd381fe996843bd0a05334c4ff4877973012274dc96",
+  "visibleCropPhysicalXYXY": [
+    51,
+    636,
+    1155,
+    1488
+  ],
+  "neutralPearson": 0.995286,
+  "neutralRgbMae255": 2.2637
+}
