@@ -3,7 +3,8 @@
 (() => {
   const stage = document.querySelector('#stage');
   const portrait = document.querySelector('#character');
-  if (!stage || !portrait) return;
+  const fullBody = document.querySelector('#avatar');
+  if (!stage || (!portrait && !fullBody)) return;
   const output = document.createElement('span');
   output.setAttribute('role', 'img');
   Object.assign(output.style, {
@@ -11,6 +12,23 @@
     width: '1px', overflow: 'hidden', clipPath: 'inset(50%)'
   });
   document.body.append(output);
+  if (fullBody) {
+    let voiced = false;
+    const readMouth = () => {
+      const { voice, mouth, renderer } = stage.dataset;
+      if (voice === 'audio-rms' && Number(mouth) > 0.12 && !voiced) {
+        voiced = true;
+        output.setAttribute('aria-label', 'fullbody-probe ' + renderer + ' rms-open');
+      }
+      if (voiced && voice === 'off' && Number(mouth) === 0) {
+        output.setAttribute('aria-label', 'fullbody-probe ' + renderer + ' rms-open closed');
+        observer.disconnect();
+      }
+    };
+    const observer = new MutationObserver(readMouth);
+    observer.observe(stage, { attributes: true, attributeFilter: ['data-mouth', 'data-voice'] });
+    return;
+  }
   const preview = document.createElement('canvas');
   preview.width = 96;
   preview.height = 76;

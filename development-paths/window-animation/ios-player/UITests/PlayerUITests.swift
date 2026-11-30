@@ -29,6 +29,46 @@ final class PlayerUITests: XCTestCase {
         add(snapshot)
     }
 
+    func testSwitchBetweenWindowAndFullBody() throws {
+        launchPlayer()
+        waitForGesture("ready")
+        let routes = app.segmentedControls["playerRoutes"]
+        XCTAssertTrue(routes.buttons["杏栗小窗"].isSelected)
+        capture("default-window")
+        routes.buttons["全身 VTuber"].tap()
+
+        let stage = element("蓝鲸女仆全身舞台")
+        XCTAssertTrue(stage.waitForExistence(timeout: 15), app.debugDescription)
+        XCTAssertTrue(routes.buttons["全身 VTuber"].isSelected)
+        XCTAssertTrue(element("待机").waitForExistence(timeout: 15), app.debugDescription)
+        capture("fullbody-stage")
+        let bow = element("鞠躬")
+        XCTAssertTrue(bow.waitForExistence(timeout: 5), app.debugDescription)
+        let web = app.webViews.firstMatch
+        for _ in 0..<3 where !bow.isHittable { web.swipeUp() }
+        XCTAssertTrue(bow.isHittable, app.debugDescription)
+        bow.tap()
+        XCTAssertTrue(element("鞠躬中").exists, app.debugDescription)
+        XCTAssertTrue(element("待机").waitForExistence(timeout: 5), app.debugDescription)
+
+        let speak = element("口型示范")
+        for _ in 0..<3 where !speak.isHittable { web.swipeUp() }
+        XCTAssertTrue(speak.isHittable, app.debugDescription)
+        speak.tap()
+        XCTAssertTrue(element("说话中").waitForExistence(timeout: 3), app.debugDescription)
+        XCTAssertTrue(element("你好呀，我是蓝鲸。今天也很高兴见到你。").exists)
+        XCTAssertTrue(element("待机").waitForExistence(timeout: 8), app.debugDescription)
+        let mouthProbe = web.descendants(matching: .any)
+            .matching(NSPredicate(format: "label BEGINSWITH 'fullbody-probe' AND label ENDSWITH 'rms-open closed'")).firstMatch
+        XCTAssertTrue(mouthProbe.waitForExistence(timeout: 3), app.debugDescription)
+        print(mouthProbe.label)
+
+        routes.buttons["杏栗小窗"].tap()
+        waitForGesture("ready")
+        XCTAssertTrue(element("杏栗趴在窗沿，双手扶住窗沿").exists)
+        XCTAssertTrue(routes.buttons["杏栗小窗"].isSelected)
+    }
+
     func testRealTouchesAndLayerPlayback() throws {
         launchPlayer()
         let portrait = element("杏栗趴在窗沿，双手扶住窗沿")

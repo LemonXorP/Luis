@@ -1,0 +1,21 @@
+{
+  "reference": {
+    "file": "User-supplied three-view PNG",
+    "sha256": "f3d39213213aa8cf8d0fbf17cd7bd305d38b324ae62d90b2768a1b2404c4a7be"
+  },
+  "tool": "Codex built-in image generation",
+  "generation": [
+    {
+      "input": "reference",
+      "output": "../player/assets/front.png",
+      "transparent_background": true,
+      "prompt": "Use case: identity-preserve. Create a production-ready 2D full-body VTuber front sprite by faithfully extracting and cleanly redrawing ONLY the left/front view in the supplied three-view character reference. One full-body chibi girl, perfectly front-facing, standing in the centered original relaxed neutral symmetrical pose, arms slightly separated at sides, shoes fully visible and separated. Preserve the distinctive 2.2-head chibi proportions, giant head, exact large bright blue eyes and original small closed mouth, expression, navy-to-cyan very long wavy hair, looped ahoge, white ruffled maid headband, paired blue bows with little white wing decorations, navy dress with delicate gold trim, white apron with a single crisp blue whale emblem, fluffy white petticoat, short white socks and navy Mary Janes. Match the pictured character and flat detailed anime linework and color palette as exactly as possible. Clean fine dark outline and flat cel shading. Entire top hair loop, all flyaway hair, shoes and side decorations visible, leave small transparent margins, figure fills portrait canvas. Genuinely transparent background. No floor, shadow, gradient backdrop, glow, text, other poses, watermark, or props. Image 1 is the identity reference and extraction target."
+    },
+    {
+      "input": "../player/assets/front.png",
+      "output": "expression.png",
+      "transparent_background": true,
+      "prompt": "Use case: identity-preserve. Edit the supplied transparent full-body neutral sprite into the closed-eye speaking expression cel for the exact same 2D puppet. Change ONLY the pixels INSIDE the two eye sockets and the tiny mouth. Close BOTH eyes fully into slim dark curved eyelashes along the previous sockets, removing all blue iris and eye white and using the matching fair peach skin under the lashes; make the mouth a small, natural, visibly open vertical anime speaking mouth with dark rose interior and a little pink tongue. Retain the cheek blush and everything else exactly. Lock the original pixel registration: same entire canvas and transparent padding, identical character size, silhouette, bangs crossing the eyes, and face position. Preserve all the input's linework, colors, expression outside those three local features, pose, skin tone, accessories, whale apron and footwear; no movement, no tilt, no change in framing. Output the entire single full-body sprite over true transparent alpha with no shadow, no captions and no extra views."
+    }
+  ]
+}

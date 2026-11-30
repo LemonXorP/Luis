@@ -1,0 +1,250 @@
+{
+  "browser": "158.0.8127.37",
+  "viewports": [
+    {
+      "width": 390,
+      "height": 800,
+      "renderer": "webgl",
+      "blink": {
+        "changed": 2951,
+        "bounds": [
+          121,
+          266,
+          250,
+          312
+        ],
+        "stage": [
+          372,
+          537
+        ]
+      },
+      "halfMouth": {
+        "changed": 41,
+        "bounds": [
+          182,
+          314,
+          189,
+          320
+        ],
+        "stage": [
+          372,
+          537
+        ]
+      },
+      "mouth": {
+        "changed": 97,
+        "bounds": [
+          181,
+          311,
+          190,
+          323
+        ],
+        "stage": [
+          372,
+          537
+        ]
+      },
+      "bow": {
+        "changed": 59532,
+        "bounds": [
+          32,
+          109,
+          339,
+          479
+        ],
+        "stage": [
+          372,
+          537
+        ]
+      },
+      "returned": {
+        "changed": 0,
+        "bounds": null,
+        "stage": [
+          372,
+          537
+        ]
+      },
+      "followed": {
+        "changed": 50663,
+        "bounds": [
+          39,
+          107,
+          335,
+          476
+        ],
+        "stage": [
+          372,
+          537
+        ]
+      },
+      "recentered": {
+        "changed": 0,
+        "bounds": null,
+        "stage": [
+          372,
+          537
+        ]
+      },
+      "audioTrace": {
+        "frames": 182,
+        "peak": 0.989,
+        "quietFrames": 32,
+        "openFrames": 75
+      },
+      "gestureButtons": 3,
+      "spokenGreeting": true,
+      "userAudioRMS": true,
+      "timedProtocol": true,
+      "pageErrors": [],
+      "externalRequests": []
+    },
+    {
+      "width": 1050,
+      "height": 800,
+      "renderer": "webgl",
+      "blink": {
+        "changed": 4589,
+        "bounds": [
+          419,
+          219,
+          580,
+          277
+        ],
+        "stage": [
+          1000,
+          553
+        ]
+      },
+      "halfMouth": {
+        "changed": 65,
+        "bounds": [
+          495,
+          279,
+          504,
+          286
+        ],
+        "stage": [
+          1000,
+          553
+        ]
+      },
+      "mouth": {
+        "changed": 149,
+        "bounds": [
+          494,
+          275,
+          505,
+          291
+        ],
+        "stage": [
+          1000,
+          553
+        ]
+      },
+      "bow": {
+        "changed": 92649,
+        "bounds": [
+          307,
+          24,
+          691,
+          484
+        ],
+        "stage": [
+          1000,
+          553
+        ]
+      },
+      "returned": {
+        "changed": 0,
+        "bounds": null,
+        "stage": [
+          1000,
+          553
+        ]
+      },
+      "followed": {
+        "changed": 78766,
+        "bounds": [
+          317,
+          21,
+          686,
+          482
+        ],
+        "stage": [
+          1000,
+          553
+        ]
+      },
+      "recentered": {
+        "changed": 0,
+        "bounds": null,
+        "stage": [
+          1000,
+          553
+        ]
+      },
+      "audioTrace": {
+        "frames": 182,
+        "peak": 0.989,
+        "quietFrames": 34,
+        "openFrames": 75
+      },
+      "gestureButtons": 3,
+      "spokenGreeting": true,
+      "userAudioRMS": true,
+      "timedProtocol": true,
+      "pageErrors": [],
+      "externalRequests": []
+    }
+  ],
+  "mesh": {
+    "poses": 567,
+    "trianglesPerPose": 2068,
+    "landmarks": [
+      {
+        "sourceY": 7,
+        "referenceY": 54,
+        "displayY": 7
+      },
+      {
+        "sourceY": 554,
+        "referenceY": 185,
+        "displayY": 617.414
+      },
+      {
+        "sourceY": 663,
+        "referenceY": 213,
+        "displayY": 747.884
+      },
+      {
+        "sourceY": 805,
+        "referenceY": 251,
+        "displayY": 924.951
+      },
+      {
+        "sourceY": 1116,
+        "referenceY": 320,
+        "displayY": 1246.467
+      },
+      {
+        "sourceY": 1234,
+        "referenceY": 325,
+        "displayY": 1269.765
+      },
+      {
+        "sourceY": 1335,
+        "referenceY": 339,
+        "displayY": 1335
+      }
+    ],
+    "widthScale": 1.115,
+    "minimumSignedAreaRatio": 0.3419,
+    "maximumPrincipalStretch": 1.4636,
+    "maximumSoleVertexShiftPx": 0
+  },
+  "localFile": {
+    "renderer": "canvas2d",
+    "greeting": "audio-envelope"
+  }
+}

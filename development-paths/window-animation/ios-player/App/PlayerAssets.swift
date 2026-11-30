@@ -8,7 +8,8 @@ final class PlayerAssets: NSObject, WKURLSchemeHandler {
     private let mimeTypes = [
         "html": "text/html; charset=utf-8", "js": "text/javascript; charset=utf-8",
         "mjs": "text/javascript; charset=utf-8", "css": "text/css; charset=utf-8",
-        "json": "application/json", "png": "image/png", "jpg": "image/jpeg", "mp4": "video/mp4"
+        "json": "application/json", "png": "image/png", "jpg": "image/jpeg",
+        "mp4": "video/mp4", "wav": "audio/wav"
     ]
 
     func webView(_ webView: WKWebView, start task: WKURLSchemeTask) {

@@ -8,6 +8,8 @@
 
 iOS 端已将旧版揉脸的三个告警追溯到原片，用同源画布与录屏核对手势时序。慢拖三部位合计从每秒 41.4 次更新到 56.1 次；新版常规短手势 6/9 段在松手时仍告警。[观看原速前后对照](https://doyoulikelin-wq.github.io/Luis/development-paths/window-animation/ios-player/diagnostics/) · [逐帧归因和运行方法](ios-player/diagnostics/README.md)
 
+同一 iOS App 顶部提供「杏栗小窗」和「全身 VTuber」两个入口。全身路线将三视图中的蓝鲸女仆做成可鞠躬、可随音量开口的正面角色。启动 App 会先进入杏栗。[打开全身舞台](https://doyoulikelin-wq.github.io/Luis/development-paths/fullbody-vtuber/player/) · [查看全身路线](../fullbody-vtuber/README.md)
+
 ## 用附件角色直接试摸 2D 骨骼播放器
 
 按住杏栗的发顶向一侧摸，或从鬓边往里揉脸。播放器可在同一帧切换合成、头发和脸部，观察皮肤在发梢下面怎样受压，以及头颈、双肩和手背的跟随。[试摸杏栗](https://doyoulikelin-wq.github.io/Luis/development-paths/window-animation/skeletal-player/) · [单看头发](https://doyoulikelin-wq.github.io/Luis/development-paths/window-animation/skeletal-player/?layer=hair) · [看发脸分层前后的原速对照](https://doyoulikelin-wq.github.io/Luis/development-paths/window-animation/skeletal-player/#comparison) · [实现及实帧验收](skeletal-player/README.md)

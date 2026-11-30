@@ -1,0 +1,49 @@
+{
+  "platform": "iPhone 17 Pro simulator, iOS 26.3.1 (23D8133), Xcode 26.3 (17C529)",
+  "uiTests": {
+    "suitePasses": 4,
+    "suiteFailures": 0,
+    "finalRouteRerunPasses": 1,
+    "finalRouteRerunFailures": 0,
+    "observed": [
+      "Default window ready",
+      "Native segmented control opens full body",
+      "Bow action and return to idle",
+      "Bundled greeting displays transcript during playback",
+      "WebGL renderer, RMS mouth parameter exceeds 0.12 and returns to zero",
+      "Switch back to responsive original window"
+    ]
+  },
+  "packaging": {
+    "simulatorReleaseArchitectures": [
+      "x86_64",
+      "arm64"
+    ],
+    "unsignedDeviceSDKBuildArchitectures": [
+      "arm64"
+    ],
+    "simulatorZip": {
+      "filename": "ApricotWindow-Fullbody-VTuber-Simulator.zip",
+      "bytes": 11124135,
+      "sha256": "4aaab26b8d60e15724db7200c238a9e83071d8ea410cc80ad20d38cb8c170995"
+    },
+    "fullBodyFilesMatchingSourceSHA256": {
+      "assets/blink.png": "75b342e831ac43d486edb66867bd3cb8e44dc055184169ba50c5001b354a7335",
+      "assets/front.png": "13f6dc8424a99890a5be060398ce89ae7059f62f4fa1d866570a1a0ec3db0275",
+      "assets/greeting.wav": "75b94d020dc4157b2351de5641a8e52aa2d6f0e0b67de5d0607303be0ea6bab8",
+      "assets/mouth.png": "9a20611fcc7bd30487914131d93db9f56a550318abb3923efe0d7fff804beb64",
+      "avatar.js": "093bb7bfdd00855822ce9e171d3b731761da7574f7679535dadcf2fe221f53fb",
+      "greeting-envelope.js": "93044ff13c739ac92a936f3965b856e729014da3ffa22eccb15c1fd3ca9330f5",
+      "index.html": "f002d8083cd7973ab6ea52e38bd1def2b4277a146a62742162ea34bb4a1815b5",
+      "stage.css": "df8c3ebccfbda588024db422bc6034aa4d5112980ec817bc7b942e775758689f",
+      "stage.js": "f4950d4fc0851132508924299964473eced8b069446bd49294d2eeb087c0d1ea",
+      "zerolan.js": "ba8b3620277ba44692125e0ab938df84a7672b8df71a394ac706880d256bc10b"
+    },
+    "existingPlayerFilesMatchingSourceAndPreviouslyInstalledBuild": 48
+  },
+  "boundaries": [
+    "UI input and rendering were tested on a simulator.",
+    "The unsigned device SDK build was compiled only.",
+    "The mouth observation measures the runtime parameter, not phoneme accuracy or acoustic playback quality."
+  ]
+}

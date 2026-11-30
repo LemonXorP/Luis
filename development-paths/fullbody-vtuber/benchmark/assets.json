@@ -1,0 +1,53 @@
+{
+  "textures": {
+    "front": {
+      "width": 1161,
+      "height": 1355,
+      "sha256": "13f6dc8424a99890a5be060398ce89ae7059f62f4fa1d866570a1a0ec3db0275",
+      "nontransparentPixels": 714202,
+      "inclusiveBounds": [
+        0,
+        7,
+        1142,
+        1336
+      ]
+    },
+    "blink": {
+      "width": 1161,
+      "height": 1355,
+      "sha256": "75b342e831ac43d486edb66867bd3cb8e44dc055184169ba50c5001b354a7335",
+      "nontransparentPixels": 48645,
+      "inclusiveBounds": [
+        382,
+        472,
+        780,
+        612
+      ],
+      "nontransparentOutsideFeature": 0
+    },
+    "mouth": {
+      "width": 1161,
+      "height": 1355,
+      "sha256": "9a20611fcc7bd30487914131d93db9f56a550318abb3923efe0d7fff804beb64",
+      "nontransparentPixels": 3060,
+      "inclusiveBounds": [
+        551,
+        597,
+        610,
+        647
+      ],
+      "nontransparentOutsideFeature": 0
+    }
+  },
+  "blueIrisPixels": [
+    {
+      "open": 3933,
+      "closed": 0
+    },
+    {
+      "open": 3796,
+      "closed": 0
+    }
+  ],
+  "openMouthInterior": 659
+}

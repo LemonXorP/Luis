@@ -16,7 +16,12 @@ mkdir -p "$target_dir"
   --include='/skeletal-player/reference-skin/*.png' --include='/examples/' --include='/examples/apricot/' \
   --include='/examples/apricot/character.json' --include='/examples/apricot/layers/' \
   --include='/examples/apricot/layers/manifest.json' --include='/examples/apricot/layers/weight-*.png' \
-  --exclude='*' "$source_dir" "$target_dir"
+  --filter='P /fullbody-vtuber/***' --exclude='*' "$source_dir" "$target_dir"
+
+# This sibling route keeps its complete, offline runtime in player/.
+fullbody_source="$SRCROOT/../../fullbody-vtuber/player/"
+test -s "${fullbody_source}index.html"
+/usr/bin/rsync -rt --delete --exclude='.DS_Store' "$fullbody_source" "${target_dir}fullbody-vtuber/"
 
 # Retain the test-only accessibility observer only in Debug products.
 probe="$TARGET_BUILD_DIR/$UNLOCALIZED_RESOURCES_FOLDER_PATH/gesture-probe.js"

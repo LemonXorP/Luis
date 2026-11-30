@@ -2,7 +2,9 @@
 
 [在手机上打开蓝发角色小窗](https://doyoulikelin-wq.github.io/Luis/platform/web/window/) · 支持点按、长按、长按拖拽和滑动。按住黑窗后左右拖动，中途折回可观察视线和头部的跟随差异。
 
-Luis 是一个面向上半身虚拟角色的制作与运行项目。仓库分为两部分：**benchmark** 定义如何判断一个角色可交付、如何比较模型和工作流；**platform** 在网页播放角色与动作，能导出相同输入供独立复核。趴窗角色的 iOS App 已在 iPhone 模拟器运行。
+[在线试玩蓝鲸女仆全身 VTuber](https://doyoulikelin-wq.github.io/Luis/development-paths/fullbody-vtuber/player/) · [看有声演示](https://doyoulikelin-wq.github.io/Luis/development-paths/fullbody-vtuber/benchmark/demo.mp4)。同一款「杏栗小窗」App 顶部可切换到全身舞台。蓝鲸会鞠躬、眨眼，也能跟随本地音频开口。[制作方法、角色资产与验收](development-paths/fullbody-vtuber/README.md)
+
+Luis 从上半身虚拟角色小窗起步，现有上半身和全身两种运行入口。仓库分为两部分：**benchmark** 定义如何判断一个角色可交付、如何比较模型和工作流；**platform** 在网页播放角色与动作，能导出相同输入供独立复核。趴窗角色的 iOS App 已在 iPhone 模拟器运行。
 
 | 部分 | 已经可以做什么 | 入口 |
 | --- | --- | --- |

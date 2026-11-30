@@ -1,0 +1,17 @@
+{
+    "protocol": "ZerolanProtocol",
+    "version": "1.1",
+    "message": "",
+    "action": "play_speech",
+    "code": 0,
+    "data": {
+        "bot_id": "luis",
+        "bot_display_name": "Luis",
+        "file_id": "4d3be758-54a3-4b6f-a9a6-62dbb95912c1",
+        "transcript": "听见海浪了吗？",
+        "audio_type": "ogg",
+        "sample_rate": 44100,
+        "channels": 2,
+        "duration": 1.875
+    }
+}

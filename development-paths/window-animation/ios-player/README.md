@@ -12,6 +12,14 @@
 
 从模拟器终端用 `xcrun simctl launch "$SIMULATOR_UDID" lin.lamd.ApricotWindow -vtuber-on` 可以直接进入演示；`-vtuber-off` 用于基线对照。若 App 已在运行，先退出再传启动参数。
 
+## 全身 VTuber
+
+启动后默认打开「杏栗小窗」。点窗口顶部的「全身 VTuber」可切换到蓝鲸女仆全身舞台，点「杏栗小窗」可返回原角色。两条路线随 App 一起安装，在本机离线加载。
+
+全身舞台使用独立的[网页播放器](../../fullbody-vtuber/player/)。构建阶段收录其 `player/` 目录，宿主从 `apricot://player/fullbody-vtuber/index.html` 打开。自动化复测可使用启动参数 `-fullbody` 直接进入这一页。[路线说明及角色素材](../../fullbody-vtuber/)
+
+iPhone 17 Pro 模拟器（iOS 26.3.1）的 XCTest 已从默认入口切到全身舞台，触发鞠躬、播放问候语、读回字幕并切回杏栗。WebGL 绘制时，随声音响度变化的张口参数在播放中超过 0.12，结束后回到零。包含旧路线在内的四项 UI 测试通过。最终模拟器包校验了 10 项全身资源和原播放器的 48 项资源。实体机 SDK 已完成无签名编译，实体 iPhone 的安装和互动待测。[原生截图](../../fullbody-vtuber/benchmark/ios-stage.png) · [测试与包体校验](../../fullbody-vtuber/benchmark/ios.json)
+
 ## Xcode 入口
 
 打开 `ApricotWindow.xcodeproj`，选择共享 scheme `ApricotWindow`。部署目标为 iOS 16.4 及以上，App Bundle ID 是 `lin.lamd.ApricotWindow`。仓库中自带 Xcode 工程，构建时只用 Xcode、系统 rsync 和仓库中的静态资源。

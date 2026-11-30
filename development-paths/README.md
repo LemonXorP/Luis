@@ -6,6 +6,10 @@ Luis 首版在固定窗口里展示上半身角色。用户应能看到它待机
 
 原生 iOS 触摸现在同时记录画布与可变帧率系统录屏。短拖与持续慢拖分别核验，动作曲线、应用提交和最终录屏提供独立证据。[同手势的前后对照](https://doyoulikelin-wq.github.io/Luis/development-paths/window-animation/ios-player/diagnostics/)
 
+## 蓝鲸女仆全身 VTuber
+
+使用三视图中的正面生成全身母版，按原角色的眼、下巴、腰、裙缘和鞋底配准。舞台对头部、袖口、发梢、裙摆施加不同位移，脚底保持支撑。眼、嘴可以单独动作。点击「口型示范」会收到一条 Zerolan 1.1 的语音消息，播放随包中文问候，随音量张口。也可以导入本地音频。[在线试玩](https://doyoulikelin-wq.github.io/Luis/development-paths/fullbody-vtuber/player/) · [有声录屏](https://doyoulikelin-wq.github.io/Luis/development-paths/fullbody-vtuber/benchmark/demo.mp4) · [制作过程和复现命令](fullbody-vtuber/README.md)
+
 ## 用附件角色直接试摸 2D 骨骼播放器
 
 按住杏栗的发顶向一侧摸，或从鬓边往里揉脸。播放器可在同一帧切换合成、头发和脸部，观察皮肤在发梢下面怎样受压，以及头颈、双肩和手背的跟随。[试摸杏栗](https://doyoulikelin-wq.github.io/Luis/development-paths/window-animation/skeletal-player/) · [单看头发](https://doyoulikelin-wq.github.io/Luis/development-paths/window-animation/skeletal-player/?layer=hair) · [看发脸分层前后的原速对照](https://doyoulikelin-wq.github.io/Luis/development-paths/window-animation/skeletal-player/#comparison) · [实现及实帧验收](window-animation/skeletal-player/README.md)
