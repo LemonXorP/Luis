@@ -18,7 +18,7 @@ def sha(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-def verify(app, screenshot, xcresult, trace_path):
+def verify(app, screenshot, xcresult, trace_path, active_screenshots=()):
     src = app / "PlayerAssets"
     files = sorted(p for p in src.rglob("*") if p.is_file())
     if len(files) < 45 or (app / "gesture-probe.js").exists():
@@ -49,11 +49,28 @@ def verify(app, screenshot, xcresult, trace_path):
             ["xcrun", "xcresulttool", "get", "test-results", "summary", "--path", str(xcresult)]
         )
     )
-    if summary["result"] != "Passed" or summary["passedTests"] != 2 or summary["failedTests"]:
-        raise ValueError("The two existing native UI tests must pass")
+    vtuber = "vtuber-motion.mjs" in player.read_text()
+    if vtuber and "skeletal-player/vtuber-motion.mjs" not in bundled:
+        raise ValueError("VTuber module missing from Release")
+    expected_tests = 3 if vtuber else 2
+    if summary["result"] != "Passed" or summary["passedTests"] != expected_tests or summary["failedTests"]:
+        raise ValueError(f"Expected {expected_tests} passing native UI tests")
     with (app / "Info.plist").open("rb") as f:
         info = plistlib.load(f)
+    activity = {}
+    if active_screenshots:
+        def read_portrait(path):
+            with Image.open(path) as image:
+                return np.asarray(image.convert("RGB").crop(rect).resize((537, 415), Image.Resampling.BOX), dtype=float)
+        delta = np.abs(read_portrait(active_screenshots[0]) - read_portrait(active_screenshots[1]))
+        mean_delta = float(delta.mean())
+        if not vtuber or mean_delta <= 0.01:
+            raise ValueError("No autonomous movement observed in the launched Release portrait")
+        activity = {"activeScreenshots": {"sha256": [sha(p) for p in active_screenshots],
+                    "meanRgbDelta255": round(mean_delta, 4),
+                    "sillRgbDelta255": round(float(delta[402:412,220:302].mean()), 4)}}
     return dict(
+        **activity,
         bundleID=info["CFBundleIdentifier"],
         sdk=info["DTSDKName"],
         xcode=info["DTXcodeBuild"],
@@ -63,6 +80,7 @@ def verify(app, screenshot, xcresult, trace_path):
         rendererSha256=bundled["skeletal-player/renderer.mjs"],
         characterGestureSha256=bundled["skeletal-player/gesture.mjs"],
         sharedTouchSha256=bundled["touch.mjs"],
+        **({"vtuberModuleSha256": bundled["skeletal-player/vtuber-motion.mjs"]} if vtuber else {}),
         debugGestureProbePackaged=False,
         instrumentedPlayerModule=False,
         tests={k: summary[k] for k in ("result", "passedTests", "failedTests", "skippedTests")},
@@ -77,5 +95,6 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser(description=__doc__)
     for name in ("app", "screenshot", "xcresult", "trace", "out"):
         ap.add_argument("--" + name, type=Path, required=True)
+    ap.add_argument("--active-screenshots", type=Path, nargs=2, default=(), help="Two untapped samples from the running VTuber Release")
     a = ap.parse_args()
-    a.out.write_text(json.dumps(verify(a.app, a.screenshot, a.xcresult, a.trace), indent=2) + "\n")
+    a.out.write_text(json.dumps(verify(a.app, a.screenshot, a.xcresult, a.trace, a.active_screenshots), indent=2) + "\n")

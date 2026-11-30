@@ -15,7 +15,14 @@ final class AppDelegate: UIResponder, UIApplicationDelegate {
 }
 
 final class PlayerViewController: UIViewController, WKNavigationDelegate {
-    private let entry = URL(string: "apricot://player/skeletal-player/index.html")!
+    private let entry: URL = {
+        var url = URLComponents(string: "apricot://player/skeletal-player/index.html")!
+        let arguments = ProcessInfo.processInfo.arguments
+        if let mode = ["on", "off"].first(where: { arguments.contains("-vtuber-" + $0) }) {
+            url.queryItems = [URLQueryItem(name: "vtuber", value: mode)]
+        }
+        return url.url!
+    }()
     private var webView: WKWebView!
 
     override func viewDidLoad() {

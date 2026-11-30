@@ -15,6 +15,8 @@ Luis 是一个面向上半身虚拟角色的制作与运行项目。仓库分为
 
 *网页实录：同一动作切到「前臂脱节」并暂停，可以对照骨段末端与前臂起点。*
 
+杏栗增加了可选的 VTuber 表现。按住头顶时视线上移，揉脸时看向受触的一侧；静息和长按时胸肩仍会呼吸，发梢稍后跟随。闭眼沿本角色的睫毛和肤色绘制。[试摸杏栗](https://doyoulikelin-wq.github.io/Luis/development-paths/window-animation/skeletal-player/?vtuber=on) · [看同手势原速对照](https://doyoulikelin-wq.github.io/Luis/development-paths/window-animation/skeletal-player/benchmark/vtuber/)
+
 杏栗模拟器在持续慢揉时，左脸从手指移动到画面可测变化由 551 ms 降到 235 ms。常规短手势的 30 Hz 录屏仍有 6/9 段在揉脸放手时告警，可看原速影片并查回对应画布。[iOS 手势前后对照](https://doyoulikelin-wq.github.io/Luis/development-paths/window-animation/ios-player/diagnostics/) · [查 109 张原生画面的编号、时刻与校验值](development-paths/window-animation/ios-player/diagnostics/results/historical-native.json)
 
 ## 开发路径探讨

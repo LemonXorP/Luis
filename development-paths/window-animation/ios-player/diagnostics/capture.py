@@ -124,7 +124,9 @@ def prepare(source, ref, mode, device, build_log):
     return build, sources
 
 
-def capture_run(build, sources, out, mode, device, test="testTrace"):
+def capture_run(build, sources, out, mode, device, test="testTrace", vtuber=None):
+    if vtuber is not None:
+        test += {"on": "VTuberOn", "off": "VTuberOff"}[vtuber]
     (out / "sources.json").write_text(json.dumps(sources, indent=2) + "\n")
     # Isolated diagnostic bundle. Remove traces left in this test container only.
     existing = subprocess.run(
@@ -166,6 +168,8 @@ def capture_run(build, sources, out, mode, device, test="testTrace"):
     if mode == "pixels":
         shutil.copytree(captured / "frames", out / "frames")
     data = json.loads((out / "trace.json").read_text())
+    if vtuber is not None and data.get("vtuber") is not (vtuber == "on"):
+        raise ValueError(f"Expected VTuber {vtuber}, observed checkbox {data.get('vtuber')!r}")
     rows = data["frames"]
     if len(rows) < 4 or len([e for e in data["dispatches"] if e["type"] == "down"]) != 3:
         raise ValueError("Incomplete pointer trace")
@@ -181,6 +185,7 @@ def main():
     ap.add_argument("--source", required=True, help="git commit or working")
     ap.add_argument("--mode", choices=("light", "pixels"), required=True)
     ap.add_argument("--device", required=True)
+    ap.add_argument("--vtuber", choices=("on", "off"), help="Force the performance layer on a supporting build")
     ap.add_argument("--long-drag", action="store_true", help="Use 25 UIKit points/s on the same paths")
     ap.add_argument("--out", type=Path, required=True)
     ap.add_argument(
@@ -199,7 +204,7 @@ def main():
             while not args.start_after_file.exists():
                 time.sleep(0.5)
         capture_run(
-            build, sources, out, args.mode, args.device, "testLongTrace" if args.long_drag else "testTrace"
+            build, sources, out, args.mode, args.device, "testLongTrace" if args.long_drag else "testTrace", args.vtuber
         )
 
 

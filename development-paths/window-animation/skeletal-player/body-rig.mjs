@@ -23,13 +23,13 @@ export function trunkLoad(commands) {
 }
 
 export function bodyJoint(driver, load) {
-  const {side,down,left,right}=load;
+  const {side,down,left,right,breath=0}=load;
   switch (driver) {
-    case 'chest': return [.043*side,.060*down,.00043*side];
+    case 'chest': return [.043*side,.060*down-.9*breath,.00043*side];
     case 'neck': return [.06*side,.087*down,.00115*side];
-    case 'skull': return [.05*side,.100*down,.00037*side];
-    case 'shoulderLeft': return [.060*side,-.065*down-.10*left+.028*right,-.00063*left];
-    case 'shoulderRight': return [.060*side,-.065*down-.10*right+.028*left,.00063*right];
+    case 'skull': return [.05*side,.100*down-.25*breath,.00037*side];
+    case 'shoulderLeft': return [.060*side,-.065*down-.10*left+.028*right-.4*breath,-.00063*left];
+    case 'shoulderRight': return [.060*side,-.065*down-.10*right+.028*left-.4*breath,.00063*right];
     case 'wristLeft': return [.062*side,.087*down+.070*left,.0014*left];
     case 'wristRight': return [.062*side,.087*down+.070*right,-.0014*right];
   }

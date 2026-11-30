@@ -1,0 +1,2463 @@
+{
+  "policySha256": "a05e556f94a0a5a00b821a1c5122a1a192a1a9e529ee5dd33c6f2a69fc1e2ade",
+  "manifestSha256": "43635bef6cd30360b72a3700b9036a682fc03f8348983d5c11c83d23b92c85c0",
+  "changedObservation": "Known skull, confidence and residual from bilateral outer lash tips + star; width from outer tips and bilateral green-iris centroid when both retain >=85% neutral area. Width changes divided by original 124px IOD. Closed irises are unobservable. Jaw and silhouette unchanged.",
+  "groupResults": {
+    "calibration": {
+      "30": {
+        "positive": 36,
+        "negative": 6,
+        "hit": 36,
+        "missed": 0,
+        "falseAlarm": 6,
+        "cleanReview": 0,
+        "cleanPass": 0,
+        "eventRecall": 1.0,
+        "cleanAlertRate": 1.0,
+        "positiveEarlyAlarm": 0,
+        "medianDelayMs": 0.0
+      },
+      "60": {
+        "positive": 36,
+        "negative": 6,
+        "hit": 36,
+        "missed": 0,
+        "falseAlarm": 6,
+        "cleanReview": 0,
+        "cleanPass": 0,
+        "eventRecall": 1.0,
+        "cleanAlertRate": 1.0,
+        "positiveEarlyAlarm": 0,
+        "medianDelayMs": 0.0
+      }
+    },
+    "holdout": {
+      "30": {
+        "positive": 45,
+        "negative": 6,
+        "hit": 45,
+        "missed": 0,
+        "falseAlarm": 6,
+        "cleanReview": 0,
+        "cleanPass": 0,
+        "eventRecall": 1.0,
+        "cleanAlertRate": 1.0,
+        "positiveEarlyAlarm": 0,
+        "medianDelayMs": 0.0
+      },
+      "60": {
+        "positive": 45,
+        "negative": 6,
+        "hit": 45,
+        "missed": 0,
+        "falseAlarm": 6,
+        "cleanReview": 0,
+        "cleanPass": 0,
+        "eventRecall": 1.0,
+        "cleanAlertRate": 1.0,
+        "positiveEarlyAlarm": 0,
+        "medianDelayMs": 0.0
+      }
+    },
+    "audit": {
+      "30": {
+        "positive": 15,
+        "negative": 2,
+        "hit": 15,
+        "missed": 0,
+        "falseAlarm": 2,
+        "cleanReview": 0,
+        "cleanPass": 0,
+        "eventRecall": 1.0,
+        "cleanAlertRate": 1.0,
+        "positiveEarlyAlarm": 0,
+        "medianDelayMs": 0.0
+      },
+      "60": {
+        "positive": 15,
+        "negative": 2,
+        "hit": 15,
+        "missed": 0,
+        "falseAlarm": 2,
+        "cleanReview": 0,
+        "cleanPass": 0,
+        "eventRecall": 1.0,
+        "cleanAlertRate": 1.0,
+        "positiveEarlyAlarm": 0,
+        "medianDelayMs": 0.0
+      }
+    },
+    "final": {
+      "30": {
+        "positive": 21,
+        "negative": 2,
+        "hit": 21,
+        "missed": 0,
+        "falseAlarm": 2,
+        "cleanReview": 0,
+        "cleanPass": 0,
+        "eventRecall": 1.0,
+        "cleanAlertRate": 1.0,
+        "positiveEarlyAlarm": 3,
+        "medianDelayMs": 0.0
+      },
+      "60": {
+        "positive": 21,
+        "negative": 2,
+        "hit": 21,
+        "missed": 0,
+        "falseAlarm": 2,
+        "cleanReview": 0,
+        "cleanPass": 0,
+        "eventRecall": 1.0,
+        "cleanAlertRate": 1.0,
+        "positiveEarlyAlarm": 3,
+        "medianDelayMs": 0.0
+      }
+    }
+  },
+  "caseCount": 266,
+  "frameRows": 30191,
+  "irisOnlyChallenge": [
+    {
+      "frame": 62,
+      "tMs": 1033.33,
+      "warpPerEyePx": 0,
+      "sign": 1,
+      "irisObservable": true,
+      "changedPixels": 0,
+      "widthRatio": 0.013,
+      "exceedsFrozenWidthBudget": false
+    },
+    {
+      "frame": 62,
+      "tMs": 1033.33,
+      "warpPerEyePx": 1.5,
+      "sign": -1,
+      "irisObservable": true,
+      "changedPixels": 9728,
+      "widthRatio": 2.131,
+      "exceedsFrozenWidthBudget": true
+    },
+    {
+      "frame": 62,
+      "tMs": 1033.33,
+      "warpPerEyePx": 1.5,
+      "sign": 1,
+      "irisObservable": true,
+      "changedPixels": 9689,
+      "widthRatio": 1.901,
+      "exceedsFrozenWidthBudget": true
+    },
+    {
+      "frame": 62,
+      "tMs": 1033.33,
+      "warpPerEyePx": 3,
+      "sign": -1,
+      "irisObservable": true,
+      "changedPixels": 10635,
+      "widthRatio": 4.003,
+      "exceedsFrozenWidthBudget": true
+    },
+    {
+      "frame": 62,
+      "tMs": 1033.33,
+      "warpPerEyePx": 3,
+      "sign": 1,
+      "irisObservable": true,
+      "changedPixels": 10584,
+      "widthRatio": 4.019,
+      "exceedsFrozenWidthBudget": true
+    },
+    {
+      "frame": 62,
+      "tMs": 1033.33,
+      "warpPerEyePx": 6,
+      "sign": -1,
+      "irisObservable": true,
+      "changedPixels": 11128,
+      "widthRatio": 7.635,
+      "exceedsFrozenWidthBudget": true
+    },
+    {
+      "frame": 62,
+      "tMs": 1033.33,
+      "warpPerEyePx": 6,
+      "sign": 1,
+      "irisObservable": true,
+      "changedPixels": 11091,
+      "widthRatio": 8.013,
+      "exceedsFrozenWidthBudget": true
+    },
+    {
+      "frame": 91,
+      "tMs": 1516.67,
+      "warpPerEyePx": 0,
+      "sign": 1,
+      "irisObservable": false,
+      "changedPixels": 0,
+      "widthRatio": 0.203,
+      "exceedsFrozenWidthBudget": null
+    },
+    {
+      "frame": 91,
+      "tMs": 1516.67,
+      "warpPerEyePx": 1.5,
+      "sign": -1,
+      "irisObservable": false,
+      "changedPixels": 0,
+      "widthRatio": 0.203,
+      "exceedsFrozenWidthBudget": null
+    },
+    {
+      "frame": 91,
+      "tMs": 1516.67,
+      "warpPerEyePx": 1.5,
+      "sign": 1,
+      "irisObservable": false,
+      "changedPixels": 0,
+      "widthRatio": 0.203,
+      "exceedsFrozenWidthBudget": null
+    },
+    {
+      "frame": 91,
+      "tMs": 1516.67,
+      "warpPerEyePx": 3,
+      "sign": -1,
+      "irisObservable": false,
+      "changedPixels": 0,
+      "widthRatio": 0.203,
+      "exceedsFrozenWidthBudget": null
+    },
+    {
+      "frame": 91,
+      "tMs": 1516.67,
+      "warpPerEyePx": 3,
+      "sign": 1,
+      "irisObservable": false,
+      "changedPixels": 0,
+      "widthRatio": 0.203,
+      "exceedsFrozenWidthBudget": null
+    },
+    {
+      "frame": 91,
+      "tMs": 1516.67,
+      "warpPerEyePx": 6,
+      "sign": -1,
+      "irisObservable": false,
+      "changedPixels": 0,
+      "widthRatio": 0.203,
+      "exceedsFrozenWidthBudget": null
+    },
+    {
+      "frame": 91,
+      "tMs": 1516.67,
+      "warpPerEyePx": 6,
+      "sign": 1,
+      "irisObservable": false,
+      "changedPixels": 0,
+      "widthRatio": 0.203,
+      "exceedsFrozenWidthBudget": null
+    },
+    {
+      "frame": 359,
+      "tMs": 5983.33,
+      "warpPerEyePx": 0,
+      "sign": 1,
+      "irisObservable": true,
+      "changedPixels": 0,
+      "widthRatio": 0.308,
+      "exceedsFrozenWidthBudget": false
+    },
+    {
+      "frame": 359,
+      "tMs": 5983.33,
+      "warpPerEyePx": 1.5,
+      "sign": -1,
+      "irisObservable": true,
+      "changedPixels": 9474,
+      "widthRatio": 1.933,
+      "exceedsFrozenWidthBudget": true
+    },
+    {
+      "frame": 359,
+      "tMs": 5983.33,
+      "warpPerEyePx": 1.5,
+      "sign": 1,
+      "irisObservable": true,
+      "changedPixels": 9425,
+      "widthRatio": 2.106,
+      "exceedsFrozenWidthBudget": true
+    },
+    {
+      "frame": 359,
+      "tMs": 5983.33,
+      "warpPerEyePx": 3,
+      "sign": -1,
+      "irisObservable": true,
+      "changedPixels": 10433,
+      "widthRatio": 3.85,
+      "exceedsFrozenWidthBudget": true
+    },
+    {
+      "frame": 359,
+      "tMs": 5983.33,
+      "warpPerEyePx": 3,
+      "sign": 1,
+      "irisObservable": true,
+      "changedPixels": 10392,
+      "widthRatio": 4.113,
+      "exceedsFrozenWidthBudget": true
+    },
+    {
+      "frame": 359,
+      "tMs": 5983.33,
+      "warpPerEyePx": 6,
+      "sign": -1,
+      "irisObservable": true,
+      "changedPixels": 11068,
+      "widthRatio": 7.491,
+      "exceedsFrozenWidthBudget": true
+    },
+    {
+      "frame": 359,
+      "tMs": 5983.33,
+      "warpPerEyePx": 6,
+      "sign": 1,
+      "irisObservable": true,
+      "changedPixels": 11005,
+      "widthRatio": 7.879,
+      "exceedsFrozenWidthBudget": true
+    }
+  ],
+  "cases": [
+    {
+      "case": "cal-head-arc-30-clean-control",
+      "state": "alert",
+      "hit": null,
+      "earlyAlarm": null,
+      "peak": "eye_spacing_error_iod",
+      "peakRatio": 1.335
+    },
+    {
+      "case": "cal-head-arc-30-exposure-control",
+      "state": "alert",
+      "hit": null,
+      "earlyAlarm": null,
+      "peak": "eye_spacing_error_iod",
+      "peakRatio": 1.335
+    },
+    {
+      "case": "cal-head-arc-30-silhouette_pop-weak",
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": false,
+      "peak": "face_contour_accel_iod_s2",
+      "peakRatio": 2.5069
+    },
+    {
+      "case": "cal-head-arc-30-silhouette_pop-medium",
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": false,
+      "peak": "face_contour_accel_iod_s2",
+      "peakRatio": 7.5401
+    },
+    {
+      "case": "cal-head-arc-30-silhouette_pop-strong",
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": false,
+      "peak": "face_contour_accel_iod_s2",
+      "peakRatio": 15.142
+    },
+    {
+      "case": "cal-head-arc-30-jaw_collapse-weak",
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": false,
+      "peak": "face_contour_accel_iod_s2",
+      "peakRatio": 1.8574
+    },
+    {
+      "case": "cal-head-arc-30-jaw_collapse-medium",
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": false,
+      "peak": "face_contour_accel_iod_s2",
+      "peakRatio": 4.9168
+    },
+    {
+      "case": "cal-head-arc-30-jaw_collapse-strong",
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": false,
+      "peak": "face_contour_accel_iod_s2",
+      "peakRatio": 9.7663
+    },
+    {
+      "case": "cal-head-arc-30-chin_drift-weak",
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": false,
+      "peak": "jaw_shape_mean_200ms",
+      "peakRatio": 2.2773
+    },
+    {
+      "case": "cal-head-arc-30-chin_drift-medium",
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": false,
+      "peak": "jaw_shape_mean_200ms",
+      "peakRatio": 5.3855
+    },
+    {
+      "case": "cal-head-arc-30-chin_drift-strong",
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": false,
+      "peak": "jaw_shape_nme",
+      "peakRatio": 7.2592
+    },
+    {
+      "case": "cal-head-arc-30-cheek_shear-weak",
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": false,
+      "peak": "face_contour_accel_iod_s2",
+      "peakRatio": 1.837
+    },
+    {
+      "case": "cal-head-arc-30-cheek_shear-medium",
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": false,
+      "peak": "face_contour_accel_iod_s2",
+      "peakRatio": 4.928
+    },
+    {
+      "case": "cal-head-arc-30-cheek_shear-strong",
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": false,
+      "peak": "face_contour_accel_iod_s2",
+      "peakRatio": 9.2382
+    },
+    {
+      "case": "cal-head-arc-60-clean-control",
+      "state": "alert",
+      "hit": null,
+      "earlyAlarm": null,
+      "peak": "eye_spacing_error_iod",
+      "peakRatio": 1.496
+    },
+    {
+      "case": "cal-head-arc-60-exposure-control",
+      "state": "alert",
+      "hit": null,
+      "earlyAlarm": null,
+      "peak": "eye_spacing_error_iod",
+      "peakRatio": 1.496
+    },
+    {
+      "case": "cal-head-arc-60-silhouette_pop-weak",
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": false,
+      "peak": "face_contour_accel_iod_s2",
+      "peakRatio": 4.9312
+    },
+    {
+      "case": "cal-head-arc-60-silhouette_pop-medium",
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": false,
+      "peak": "face_contour_accel_iod_s2",
+      "peakRatio": 14.804
+    },
+    {
+      "case": "cal-head-arc-60-silhouette_pop-strong",
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": false,
+      "peak": "face_contour_accel_iod_s2",
+      "peakRatio": 29.7054
+    },
+    {
+      "case": "cal-head-arc-60-jaw_collapse-weak",
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": false,
+      "peak": "face_contour_accel_iod_s2",
+      "peakRatio": 3.6593
+    },
+    {
+      "case": "cal-head-arc-60-jaw_collapse-medium",
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": false,
+      "peak": "face_contour_accel_iod_s2",
+      "peakRatio": 9.6815
+    },
+    {
+      "case": "cal-head-arc-60-jaw_collapse-strong",
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": false,
+      "peak": "face_contour_accel_iod_s2",
+      "peakRatio": 19.2228
+    },
+    {
+      "case": "cal-head-arc-60-chin_drift-weak",
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": false,
+      "peak": "jaw_shape_mean_200ms",
+      "peakRatio": 2.2436
+    },
+    {
+      "case": "cal-head-arc-60-chin_drift-medium",
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": false,
+      "peak": "jaw_shape_mean_200ms",
+      "peakRatio": 5.3127
+    },
+    {
+      "case": "cal-head-arc-60-chin_drift-strong",
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": false,
+      "peak": "jaw_shape_mean_200ms",
+      "peakRatio": 8.3572
+    },
+    {
+      "case": "cal-head-arc-60-cheek_shear-weak",
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": false,
+      "peak": "face_contour_accel_iod_s2",
+      "peakRatio": 3.6412
+    },
+    {
+      "case": "cal-head-arc-60-cheek_shear-medium",
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": false,
+      "peak": "face_contour_accel_iod_s2",
+      "peakRatio": 9.6661
+    },
+    {
+      "case": "cal-head-arc-60-cheek_shear-strong",
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": false,
+      "peak": "face_contour_accel_iod_s2",
+      "peakRatio": 18.1022
+    },
+    {
+      "case": "cal-left-press-30-clean-control",
+      "state": "alert",
+      "hit": null,
+      "earlyAlarm": null,
+      "peak": "eye_spacing_error_iod",
+      "peakRatio": 1.8655
+    },
+    {
+      "case": "cal-left-press-30-exposure-control",
+      "state": "alert",
+      "hit": null,
+      "earlyAlarm": null,
+      "peak": "eye_spacing_error_iod",
+      "peakRatio": 1.8655
+    },
+    {
+      "case": "cal-left-press-30-silhouette_pop-weak",
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": false,
+      "peak": "face_contour_accel_iod_s2",
+      "peakRatio": 2.6297
+    },
+    {
+      "case": "cal-left-press-30-silhouette_pop-medium",
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": false,
+      "peak": "face_contour_accel_iod_s2",
+      "peakRatio": 7.7817
+    },
+    {
+      "case": "cal-left-press-30-silhouette_pop-strong",
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": false,
+      "peak": "face_contour_accel_iod_s2",
+      "peakRatio": 15.4471
+    },
+    {
+      "case": "cal-left-press-30-jaw_collapse-weak",
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": false,
+      "peak": "face_contour_accel_iod_s2",
+      "peakRatio": 1.9348
+    },
+    {
+      "case": "cal-left-press-30-jaw_collapse-medium",
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": false,
+      "peak": "face_contour_accel_iod_s2",
+      "peakRatio": 5.0065
+    },
+    {
+      "case": "cal-left-press-30-jaw_collapse-strong",
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": false,
+      "peak": "face_contour_accel_iod_s2",
+      "peakRatio": 9.8079
+    },
+    {
+      "case": "cal-left-press-30-chin_drift-weak",
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": false,
+      "peak": "eye_spacing_error_iod",
+      "peakRatio": 1.8655
+    },
+    {
+      "case": "cal-left-press-30-chin_drift-medium",
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": false,
+      "peak": "jaw_width_error_iod",
+      "peakRatio": 7.3369
+    },
+    {
+      "case": "cal-left-press-30-chin_drift-strong",
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": false,
+      "peak": "chin_error_iod",
+      "peakRatio": 12.4869
+    },
+    {
+      "case": "cal-left-press-30-cheek_shear-weak",
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": false,
+      "peak": "face_contour_accel_iod_s2",
+      "peakRatio": 1.9715
+    },
+    {
+      "case": "cal-left-press-30-cheek_shear-medium",
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": false,
+      "peak": "face_contour_accel_iod_s2",
+      "peakRatio": 5.0475
+    },
+    {
+      "case": "cal-left-press-30-cheek_shear-strong",
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": false,
+      "peak": "face_contour_accel_iod_s2",
+      "peakRatio": 9.3822
+    },
+    {
+      "case": "cal-left-press-60-clean-control",
+      "state": "alert",
+      "hit": null,
+      "earlyAlarm": null,
+      "peak": "eye_spacing_error_iod",
+      "peakRatio": 1.8655
+    },
+    {
+      "case": "cal-left-press-60-exposure-control",
+      "state": "alert",
+      "hit": null,
+      "earlyAlarm": null,
+      "peak": "eye_spacing_error_iod",
+      "peakRatio": 1.8655
+    },
+    {
+      "case": "cal-left-press-60-silhouette_pop-weak",
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": false,
+      "peak": "face_contour_accel_iod_s2",
+      "peakRatio": 5.0425
+    },
+    {
+      "case": "cal-left-press-60-silhouette_pop-medium",
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": false,
+      "peak": "face_contour_accel_iod_s2",
+      "peakRatio": 15.181
+    },
+    {
+      "case": "cal-left-press-60-silhouette_pop-strong",
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": false,
+      "peak": "face_contour_accel_iod_s2",
+      "peakRatio": 30.1931
+    },
+    {
+      "case": "cal-left-press-60-jaw_collapse-weak",
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": false,
+      "peak": "face_contour_accel_iod_s2",
+      "peakRatio": 3.7114
+    },
+    {
+      "case": "cal-left-press-60-jaw_collapse-medium",
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": false,
+      "peak": "face_contour_accel_iod_s2",
+      "peakRatio": 9.6724
+    },
+    {
+      "case": "cal-left-press-60-jaw_collapse-strong",
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": false,
+      "peak": "face_contour_accel_iod_s2",
+      "peakRatio": 19.1545
+    },
+    {
+      "case": "cal-left-press-60-chin_drift-weak",
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": false,
+      "peak": "eye_spacing_error_iod",
+      "peakRatio": 1.8655
+    },
+    {
+      "case": "cal-left-press-60-chin_drift-medium",
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": false,
+      "peak": "jaw_width_error_iod",
+      "peakRatio": 7.3473
+    },
+    {
+      "case": "cal-left-press-60-chin_drift-strong",
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": false,
+      "peak": "chin_error_iod",
+      "peakRatio": 12.4755
+    },
+    {
+      "case": "cal-left-press-60-cheek_shear-weak",
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": false,
+      "peak": "face_contour_accel_iod_s2",
+      "peakRatio": 3.678
+    },
+    {
+      "case": "cal-left-press-60-cheek_shear-medium",
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": false,
+      "peak": "face_contour_accel_iod_s2",
+      "peakRatio": 9.7137
+    },
+    {
+      "case": "cal-left-press-60-cheek_shear-strong",
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": false,
+      "peak": "face_contour_accel_iod_s2",
+      "peakRatio": 18.1778
+    },
+    {
+      "case": "cal-right-handoff-30-clean-control",
+      "state": "alert",
+      "hit": null,
+      "earlyAlarm": null,
+      "peak": "eye_spacing_error_iod",
+      "peakRatio": 1.8114
+    },
+    {
+      "case": "cal-right-handoff-30-exposure-control",
+      "state": "alert",
+      "hit": null,
+      "earlyAlarm": null,
+      "peak": "eye_spacing_error_iod",
+      "peakRatio": 1.8114
+    },
+    {
+      "case": "cal-right-handoff-30-silhouette_pop-weak",
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": false,
+      "peak": "face_contour_accel_iod_s2",
+      "peakRatio": 2.5969
+    },
+    {
+      "case": "cal-right-handoff-30-silhouette_pop-medium",
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": false,
+      "peak": "face_contour_accel_iod_s2",
+      "peakRatio": 7.6027
+    },
+    {
+      "case": "cal-right-handoff-30-silhouette_pop-strong",
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": false,
+      "peak": "face_contour_accel_iod_s2",
+      "peakRatio": 15.4034
+    },
+    {
+      "case": "cal-right-handoff-30-jaw_collapse-weak",
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": false,
+      "peak": "face_contour_accel_iod_s2",
+      "peakRatio": 2.5542
+    },
+    {
+      "case": "cal-right-handoff-30-jaw_collapse-medium",
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": false,
+      "peak": "face_contour_accel_iod_s2",
+      "peakRatio": 5.5639
+    },
+    {
+      "case": "cal-right-handoff-30-jaw_collapse-strong",
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": false,
+      "peak": "face_contour_accel_iod_s2",
+      "peakRatio": 10.3794
+    },
+    {
+      "case": "cal-right-handoff-30-chin_drift-weak",
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": false,
+      "peak": "jaw_shape_mean_200ms",
+      "peakRatio": 2.1287
+    },
+    {
+      "case": "cal-right-handoff-30-chin_drift-medium",
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": false,
+      "peak": "jaw_shape_mean_200ms",
+      "peakRatio": 5.1529
+    },
+    {
+      "case": "cal-right-handoff-30-chin_drift-strong",
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": false,
+      "peak": "jaw_shape_nme",
+      "peakRatio": 7.9568
+    },
+    {
+      "case": "cal-right-handoff-30-cheek_shear-weak",
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": false,
+      "peak": "eye_spacing_error_iod",
+      "peakRatio": 1.8114
+    },
+    {
+      "case": "cal-right-handoff-30-cheek_shear-medium",
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": false,
+      "peak": "face_contour_accel_iod_s2",
+      "peakRatio": 4.7417
+    },
+    {
+      "case": "cal-right-handoff-30-cheek_shear-strong",
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": false,
+      "peak": "face_contour_accel_iod_s2",
+      "peakRatio": 8.9228
+    },
+    {
+      "case": "cal-right-handoff-60-clean-control",
+      "state": "alert",
+      "hit": null,
+      "earlyAlarm": null,
+      "peak": "eye_spacing_error_iod",
+      "peakRatio": 1.8114
+    },
+    {
+      "case": "cal-right-handoff-60-exposure-control",
+      "state": "alert",
+      "hit": null,
+      "earlyAlarm": null,
+      "peak": "eye_spacing_error_iod",
+      "peakRatio": 1.8114
+    },
+    {
+      "case": "cal-right-handoff-60-silhouette_pop-weak",
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": false,
+      "peak": "face_contour_accel_iod_s2",
+      "peakRatio": 4.9062
+    },
+    {
+      "case": "cal-right-handoff-60-silhouette_pop-medium",
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": false,
+      "peak": "face_contour_accel_iod_s2",
+      "peakRatio": 14.9129
+    },
+    {
+      "case": "cal-right-handoff-60-silhouette_pop-strong",
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": false,
+      "peak": "face_contour_accel_iod_s2",
+      "peakRatio": 30.2136
+    },
+    {
+      "case": "cal-right-handoff-60-jaw_collapse-weak",
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": false,
+      "peak": "face_contour_accel_iod_s2",
+      "peakRatio": 3.755
+    },
+    {
+      "case": "cal-right-handoff-60-jaw_collapse-medium",
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": false,
+      "peak": "face_contour_accel_iod_s2",
+      "peakRatio": 9.6789
+    },
+    {
+      "case": "cal-right-handoff-60-jaw_collapse-strong",
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": false,
+      "peak": "face_contour_accel_iod_s2",
+      "peakRatio": 19.1383
+    },
+    {
+      "case": "cal-right-handoff-60-chin_drift-weak",
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": false,
+      "peak": "jaw_shape_mean_200ms",
+      "peakRatio": 2.1055
+    },
+    {
+      "case": "cal-right-handoff-60-chin_drift-medium",
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": false,
+      "peak": "jaw_shape_mean_200ms",
+      "peakRatio": 5.1037
+    },
+    {
+      "case": "cal-right-handoff-60-chin_drift-strong",
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": false,
+      "peak": "jaw_shape_nme",
+      "peakRatio": 7.9969
+    },
+    {
+      "case": "cal-right-handoff-60-cheek_shear-weak",
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": false,
+      "peak": "face_contour_accel_iod_s2",
+      "peakRatio": 3.4813
+    },
+    {
+      "case": "cal-right-handoff-60-cheek_shear-medium",
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": false,
+      "peak": "face_contour_accel_iod_s2",
+      "peakRatio": 9.2988
+    },
+    {
+      "case": "cal-right-handoff-60-cheek_shear-strong",
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": false,
+      "peak": "face_contour_accel_iod_s2",
+      "peakRatio": 17.4761
+    },
+    {
+      "case": "hold-right-zig-30-clean-control",
+      "state": "alert",
+      "hit": null,
+      "earlyAlarm": null,
+      "peak": "eye_spacing_error_iod",
+      "peakRatio": 2.0045
+    },
+    {
+      "case": "hold-right-zig-30-exposure-control",
+      "state": "alert",
+      "hit": null,
+      "earlyAlarm": null,
+      "peak": "eye_spacing_error_iod",
+      "peakRatio": 2.0045
+    },
+    {
+      "case": "hold-right-zig-30-silhouette_pop-weak",
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": false,
+      "peak": "face_contour_accel_iod_s2",
+      "peakRatio": 2.6725
+    },
+    {
+      "case": "hold-right-zig-30-silhouette_pop-medium",
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": false,
+      "peak": "face_contour_accel_iod_s2",
+      "peakRatio": 7.7643
+    },
+    {
+      "case": "hold-right-zig-30-silhouette_pop-strong",
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": false,
+      "peak": "face_contour_accel_iod_s2",
+      "peakRatio": 15.3971
+    },
+    {
+      "case": "hold-right-zig-30-jaw_collapse-weak",
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": false,
+      "peak": "face_contour_accel_iod_s2",
+      "peakRatio": 2.0431
+    },
+    {
+      "case": "hold-right-zig-30-jaw_collapse-medium",
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": false,
+      "peak": "face_contour_accel_iod_s2",
+      "peakRatio": 5.114
+    },
+    {
+      "case": "hold-right-zig-30-jaw_collapse-strong",
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": false,
+      "peak": "face_contour_accel_iod_s2",
+      "peakRatio": 9.8678
+    },
+    {
+      "case": "hold-right-zig-30-chin_drift-weak",
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": false,
+      "peak": "jaw_shape_mean_200ms",
+      "peakRatio": 2.3776
+    },
+    {
+      "case": "hold-right-zig-30-chin_drift-medium",
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": false,
+      "peak": "jaw_shape_mean_200ms",
+      "peakRatio": 5.4978
+    },
+    {
+      "case": "hold-right-zig-30-chin_drift-strong",
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": false,
+      "peak": "jaw_shape_nme",
+      "peakRatio": 8.0096
+    },
+    {
+      "case": "hold-right-zig-30-cheek_shear-weak",
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": false,
+      "peak": "eye_spacing_error_iod",
+      "peakRatio": 2.0045
+    },
+    {
+      "case": "hold-right-zig-30-cheek_shear-medium",
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": false,
+      "peak": "face_contour_accel_iod_s2",
+      "peakRatio": 4.9925
+    },
+    {
+      "case": "hold-right-zig-30-cheek_shear-strong",
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": false,
+      "peak": "face_contour_accel_iod_s2",
+      "peakRatio": 9.3113
+    },
+    {
+      "case": "hold-right-zig-30-eye_spacing-weak",
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": false,
+      "peak": "eye_spacing_error_iod",
+      "peakRatio": 2.4981
+    },
+    {
+      "case": "hold-right-zig-30-eye_spacing-medium",
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": false,
+      "peak": "eye_spacing_error_iod",
+      "peakRatio": 6.5078
+    },
+    {
+      "case": "hold-right-zig-30-eye_spacing-strong",
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": false,
+      "peak": "eye_spacing_error_iod",
+      "peakRatio": 12.1838
+    },
+    {
+      "case": "hold-right-zig-60-clean-control",
+      "state": "alert",
+      "hit": null,
+      "earlyAlarm": null,
+      "peak": "eye_spacing_error_iod",
+      "peakRatio": 2.0045
+    },
+    {
+      "case": "hold-right-zig-60-exposure-control",
+      "state": "alert",
+      "hit": null,
+      "earlyAlarm": null,
+      "peak": "eye_spacing_error_iod",
+      "peakRatio": 2.0045
+    },
+    {
+      "case": "hold-right-zig-60-silhouette_pop-weak",
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": false,
+      "peak": "face_contour_accel_iod_s2",
+      "peakRatio": 5.0772
+    },
+    {
+      "case": "hold-right-zig-60-silhouette_pop-medium",
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": false,
+      "peak": "face_contour_accel_iod_s2",
+      "peakRatio": 15.0349
+    },
+    {
+      "case": "hold-right-zig-60-silhouette_pop-strong",
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": false,
+      "peak": "face_contour_accel_iod_s2",
+      "peakRatio": 30.0767
+    },
+    {
+      "case": "hold-right-zig-60-jaw_collapse-weak",
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": false,
+      "peak": "face_contour_accel_iod_s2",
+      "peakRatio": 3.8124
+    },
+    {
+      "case": "hold-right-zig-60-jaw_collapse-medium",
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": false,
+      "peak": "face_contour_accel_iod_s2",
+      "peakRatio": 9.913
+    },
+    {
+      "case": "hold-right-zig-60-jaw_collapse-strong",
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": false,
+      "peak": "face_contour_accel_iod_s2",
+      "peakRatio": 19.188
+    },
+    {
+      "case": "hold-right-zig-60-chin_drift-weak",
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": false,
+      "peak": "jaw_shape_mean_200ms",
+      "peakRatio": 2.3675
+    },
+    {
+      "case": "hold-right-zig-60-chin_drift-medium",
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": false,
+      "peak": "jaw_shape_mean_200ms",
+      "peakRatio": 5.4733
+    },
+    {
+      "case": "hold-right-zig-60-chin_drift-strong",
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": false,
+      "peak": "jaw_shape_nme",
+      "peakRatio": 8.0396
+    },
+    {
+      "case": "hold-right-zig-60-cheek_shear-weak",
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": false,
+      "peak": "face_contour_accel_iod_s2",
+      "peakRatio": 3.6796
+    },
+    {
+      "case": "hold-right-zig-60-cheek_shear-medium",
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": false,
+      "peak": "face_contour_accel_iod_s2",
+      "peakRatio": 9.7129
+    },
+    {
+      "case": "hold-right-zig-60-cheek_shear-strong",
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": false,
+      "peak": "face_contour_accel_iod_s2",
+      "peakRatio": 18.2382
+    },
+    {
+      "case": "hold-right-zig-60-eye_spacing-weak",
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": false,
+      "peak": "eye_spacing_error_iod",
+      "peakRatio": 2.4981
+    },
+    {
+      "case": "hold-right-zig-60-eye_spacing-medium",
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": false,
+      "peak": "eye_spacing_error_iod",
+      "peakRatio": 6.5281
+    },
+    {
+      "case": "hold-right-zig-60-eye_spacing-strong",
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": false,
+      "peak": "eye_spacing_error_iod",
+      "peakRatio": 12.1838
+    },
+    {
+      "case": "hold-head-left-30-clean-control",
+      "state": "alert",
+      "hit": null,
+      "earlyAlarm": null,
+      "peak": "eye_spacing_error_iod",
+      "peakRatio": 1.8524
+    },
+    {
+      "case": "hold-head-left-30-exposure-control",
+      "state": "alert",
+      "hit": null,
+      "earlyAlarm": null,
+      "peak": "eye_spacing_error_iod",
+      "peakRatio": 1.8524
+    },
+    {
+      "case": "hold-head-left-30-silhouette_pop-weak",
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": false,
+      "peak": "face_contour_accel_iod_s2",
+      "peakRatio": 3.122
+    },
+    {
+      "case": "hold-head-left-30-silhouette_pop-medium",
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": false,
+      "peak": "face_contour_accel_iod_s2",
+      "peakRatio": 7.9206
+    },
+    {
+      "case": "hold-head-left-30-silhouette_pop-strong",
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": false,
+      "peak": "face_contour_accel_iod_s2",
+      "peakRatio": 15.294
+    },
+    {
+      "case": "hold-head-left-30-jaw_collapse-weak",
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": false,
+      "peak": "face_contour_accel_iod_s2",
+      "peakRatio": 1.8686
+    },
+    {
+      "case": "hold-head-left-30-jaw_collapse-medium",
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": false,
+      "peak": "face_contour_accel_iod_s2",
+      "peakRatio": 4.9326
+    },
+    {
+      "case": "hold-head-left-30-jaw_collapse-strong",
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": false,
+      "peak": "face_contour_accel_iod_s2",
+      "peakRatio": 9.7357
+    },
+    {
+      "case": "hold-head-left-30-chin_drift-weak",
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": false,
+      "peak": "eye_spacing_error_iod",
+      "peakRatio": 1.8524
+    },
+    {
+      "case": "hold-head-left-30-chin_drift-medium",
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": false,
+      "peak": "jaw_width_error_iod",
+      "peakRatio": 7.696
+    },
+    {
+      "case": "hold-head-left-30-chin_drift-strong",
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": false,
+      "peak": "jaw_width_error_iod",
+      "peakRatio": 14.5682
+    },
+    {
+      "case": "hold-head-left-30-cheek_shear-weak",
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": false,
+      "peak": "face_contour_accel_iod_s2",
+      "peakRatio": 1.9952
+    },
+    {
+      "case": "hold-head-left-30-cheek_shear-medium",
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": false,
+      "peak": "face_contour_accel_iod_s2",
+      "peakRatio": 5.0826
+    },
+    {
+      "case": "hold-head-left-30-cheek_shear-strong",
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": false,
+      "peak": "face_contour_accel_iod_s2",
+      "peakRatio": 9.4116
+    },
+    {
+      "case": "hold-head-left-30-eye_spacing-weak",
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": false,
+      "peak": "eye_spacing_error_iod",
+      "peakRatio": 4.5311
+    },
+    {
+      "case": "hold-head-left-30-eye_spacing-medium",
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": false,
+      "peak": "eye_spacing_error_iod",
+      "peakRatio": 8.5586
+    },
+    {
+      "case": "hold-head-left-30-eye_spacing-strong",
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": false,
+      "peak": "eye_spacing_error_iod",
+      "peakRatio": 13.2405
+    },
+    {
+      "case": "hold-head-left-60-clean-control",
+      "state": "alert",
+      "hit": null,
+      "earlyAlarm": null,
+      "peak": "eye_spacing_error_iod",
+      "peakRatio": 1.8524
+    },
+    {
+      "case": "hold-head-left-60-exposure-control",
+      "state": "alert",
+      "hit": null,
+      "earlyAlarm": null,
+      "peak": "eye_spacing_error_iod",
+      "peakRatio": 1.8524
+    },
+    {
+      "case": "hold-head-left-60-silhouette_pop-weak",
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": false,
+      "peak": "face_contour_accel_iod_s2",
+      "peakRatio": 5.2441
+    },
+    {
+      "case": "hold-head-left-60-silhouette_pop-medium",
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": false,
+      "peak": "face_contour_accel_iod_s2",
+      "peakRatio": 14.8535
+    },
+    {
+      "case": "hold-head-left-60-silhouette_pop-strong",
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": false,
+      "peak": "face_contour_accel_iod_s2",
+      "peakRatio": 29.3194
+    },
+    {
+      "case": "hold-head-left-60-jaw_collapse-weak",
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": false,
+      "peak": "face_contour_accel_iod_s2",
+      "peakRatio": 3.6162
+    },
+    {
+      "case": "hold-head-left-60-jaw_collapse-medium",
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": false,
+      "peak": "face_contour_accel_iod_s2",
+      "peakRatio": 9.6243
+    },
+    {
+      "case": "hold-head-left-60-jaw_collapse-strong",
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": false,
+      "peak": "face_contour_accel_iod_s2",
+      "peakRatio": 19.0424
+    },
+    {
+      "case": "hold-head-left-60-chin_drift-weak",
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": false,
+      "peak": "eye_spacing_error_iod",
+      "peakRatio": 1.8524
+    },
+    {
+      "case": "hold-head-left-60-chin_drift-medium",
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": false,
+      "peak": "jaw_width_error_iod",
+      "peakRatio": 7.701
+    },
+    {
+      "case": "hold-head-left-60-chin_drift-strong",
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": false,
+      "peak": "jaw_width_error_iod",
+      "peakRatio": 14.5969
+    },
+    {
+      "case": "hold-head-left-60-cheek_shear-weak",
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": false,
+      "peak": "face_contour_accel_iod_s2",
+      "peakRatio": 3.7019
+    },
+    {
+      "case": "hold-head-left-60-cheek_shear-medium",
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": false,
+      "peak": "face_contour_accel_iod_s2",
+      "peakRatio": 9.7866
+    },
+    {
+      "case": "hold-head-left-60-cheek_shear-strong",
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": false,
+      "peak": "face_contour_accel_iod_s2",
+      "peakRatio": 18.3141
+    },
+    {
+      "case": "hold-head-left-60-eye_spacing-weak",
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": false,
+      "peak": "eye_spacing_error_iod",
+      "peakRatio": 4.5311
+    },
+    {
+      "case": "hold-head-left-60-eye_spacing-medium",
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": false,
+      "peak": "eye_spacing_error_iod",
+      "peakRatio": 8.5586
+    },
+    {
+      "case": "hold-head-left-60-eye_spacing-strong",
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": false,
+      "peak": "eye_spacing_error_iod",
+      "peakRatio": 13.2405
+    },
+    {
+      "case": "hold-left-right-taps-30-clean-control",
+      "state": "alert",
+      "hit": null,
+      "earlyAlarm": null,
+      "peak": "eye_spacing_error_iod",
+      "peakRatio": 2.0393
+    },
+    {
+      "case": "hold-left-right-taps-30-exposure-control",
+      "state": "alert",
+      "hit": null,
+      "earlyAlarm": null,
+      "peak": "eye_spacing_error_iod",
+      "peakRatio": 2.0393
+    },
+    {
+      "case": "hold-left-right-taps-30-silhouette_pop-weak",
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": false,
+      "peak": "face_contour_accel_iod_s2",
+      "peakRatio": 2.5028
+    },
+    {
+      "case": "hold-left-right-taps-30-silhouette_pop-medium",
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": false,
+      "peak": "face_contour_accel_iod_s2",
+      "peakRatio": 7.5321
+    },
+    {
+      "case": "hold-left-right-taps-30-silhouette_pop-strong",
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": false,
+      "peak": "face_contour_accel_iod_s2",
+      "peakRatio": 15.1098
+    },
+    {
+      "case": "hold-left-right-taps-30-jaw_collapse-weak",
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": false,
+      "peak": "eye_spacing_error_iod",
+      "peakRatio": 2.0393
+    },
+    {
+      "case": "hold-left-right-taps-30-jaw_collapse-medium",
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": false,
+      "peak": "face_contour_accel_iod_s2",
+      "peakRatio": 5.1531
+    },
+    {
+      "case": "hold-left-right-taps-30-jaw_collapse-strong",
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": false,
+      "peak": "face_contour_accel_iod_s2",
+      "peakRatio": 9.9256
+    },
+    {
+      "case": "hold-left-right-taps-30-chin_drift-weak",
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": false,
+      "peak": "jaw_shape_mean_200ms",
+      "peakRatio": 2.3058
+    },
+    {
+      "case": "hold-left-right-taps-30-chin_drift-medium",
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": false,
+      "peak": "jaw_shape_mean_200ms",
+      "peakRatio": 5.3085
+    },
+    {
+      "case": "hold-left-right-taps-30-chin_drift-strong",
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": false,
+      "peak": "jaw_shape_nme",
+      "peakRatio": 7.8502
+    },
+    {
+      "case": "hold-left-right-taps-30-cheek_shear-weak",
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": false,
+      "peak": "face_contour_accel_iod_s2",
+      "peakRatio": 2.0734
+    },
+    {
+      "case": "hold-left-right-taps-30-cheek_shear-medium",
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": false,
+      "peak": "face_contour_accel_iod_s2",
+      "peakRatio": 5.1126
+    },
+    {
+      "case": "hold-left-right-taps-30-cheek_shear-strong",
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": false,
+      "peak": "face_contour_accel_iod_s2",
+      "peakRatio": 9.3741
+    },
+    {
+      "case": "hold-left-right-taps-30-eye_spacing-weak",
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": false,
+      "peak": "eye_spacing_error_iod",
+      "peakRatio": 2.4845
+    },
+    {
+      "case": "hold-left-right-taps-30-eye_spacing-medium",
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": false,
+      "peak": "eye_spacing_error_iod",
+      "peakRatio": 6.5567
+    },
+    {
+      "case": "hold-left-right-taps-30-eye_spacing-strong",
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": false,
+      "peak": "eye_spacing_error_iod",
+      "peakRatio": 12.1078
+    },
+    {
+      "case": "hold-left-right-taps-60-clean-control",
+      "state": "alert",
+      "hit": null,
+      "earlyAlarm": null,
+      "peak": "eye_spacing_error_iod",
+      "peakRatio": 2.0393
+    },
+    {
+      "case": "hold-left-right-taps-60-exposure-control",
+      "state": "alert",
+      "hit": null,
+      "earlyAlarm": null,
+      "peak": "eye_spacing_error_iod",
+      "peakRatio": 2.0393
+    },
+    {
+      "case": "hold-left-right-taps-60-silhouette_pop-weak",
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": false,
+      "peak": "face_contour_accel_iod_s2",
+      "peakRatio": 4.9085
+    },
+    {
+      "case": "hold-left-right-taps-60-silhouette_pop-medium",
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": false,
+      "peak": "face_contour_accel_iod_s2",
+      "peakRatio": 14.7636
+    },
+    {
+      "case": "hold-left-right-taps-60-silhouette_pop-strong",
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": false,
+      "peak": "face_contour_accel_iod_s2",
+      "peakRatio": 29.6122
+    },
+    {
+      "case": "hold-left-right-taps-60-jaw_collapse-weak",
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": false,
+      "peak": "face_contour_accel_iod_s2",
+      "peakRatio": 3.7488
+    },
+    {
+      "case": "hold-left-right-taps-60-jaw_collapse-medium",
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": false,
+      "peak": "face_contour_accel_iod_s2",
+      "peakRatio": 9.7914
+    },
+    {
+      "case": "hold-left-right-taps-60-jaw_collapse-strong",
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": false,
+      "peak": "face_contour_accel_iod_s2",
+      "peakRatio": 19.2588
+    },
+    {
+      "case": "hold-left-right-taps-60-chin_drift-weak",
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": false,
+      "peak": "jaw_shape_mean_200ms",
+      "peakRatio": 2.3041
+    },
+    {
+      "case": "hold-left-right-taps-60-chin_drift-medium",
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": false,
+      "peak": "jaw_shape_mean_200ms",
+      "peakRatio": 5.2771
+    },
+    {
+      "case": "hold-left-right-taps-60-chin_drift-strong",
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": false,
+      "peak": "jaw_shape_mean_200ms",
+      "peakRatio": 8.1569
+    },
+    {
+      "case": "hold-left-right-taps-60-cheek_shear-weak",
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": false,
+      "peak": "face_contour_accel_iod_s2",
+      "peakRatio": 3.7049
+    },
+    {
+      "case": "hold-left-right-taps-60-cheek_shear-medium",
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": false,
+      "peak": "face_contour_accel_iod_s2",
+      "peakRatio": 9.7308
+    },
+    {
+      "case": "hold-left-right-taps-60-cheek_shear-strong",
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": false,
+      "peak": "face_contour_accel_iod_s2",
+      "peakRatio": 18.328
+    },
+    {
+      "case": "hold-left-right-taps-60-eye_spacing-weak",
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": false,
+      "peak": "eye_spacing_error_iod",
+      "peakRatio": 2.5099
+    },
+    {
+      "case": "hold-left-right-taps-60-eye_spacing-medium",
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": false,
+      "peak": "eye_spacing_error_iod",
+      "peakRatio": 6.5567
+    },
+    {
+      "case": "hold-left-right-taps-60-eye_spacing-strong",
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": false,
+      "peak": "eye_spacing_error_iod",
+      "peakRatio": 12.1078
+    },
+    {
+      "case": "audit-head-right-30-clean-control",
+      "state": "alert",
+      "hit": null,
+      "earlyAlarm": null,
+      "peak": "eye_spacing_error_iod",
+      "peakRatio": 1.9703
+    },
+    {
+      "case": "audit-head-right-30-exposure-control",
+      "state": "alert",
+      "hit": null,
+      "earlyAlarm": null,
+      "peak": "eye_spacing_error_iod",
+      "peakRatio": 1.9703
+    },
+    {
+      "case": "audit-head-right-30-silhouette_pop-weak",
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": false,
+      "peak": "face_contour_accel_iod_s2",
+      "peakRatio": 2.5146
+    },
+    {
+      "case": "audit-head-right-30-silhouette_pop-medium",
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": false,
+      "peak": "face_contour_accel_iod_s2",
+      "peakRatio": 7.5118
+    },
+    {
+      "case": "audit-head-right-30-silhouette_pop-strong",
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": false,
+      "peak": "face_contour_accel_iod_s2",
+      "peakRatio": 15.0116
+    },
+    {
+      "case": "audit-head-right-30-jaw_collapse-weak",
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": false,
+      "peak": "face_contour_accel_iod_s2",
+      "peakRatio": 2.3961
+    },
+    {
+      "case": "audit-head-right-30-jaw_collapse-medium",
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": false,
+      "peak": "face_contour_accel_iod_s2",
+      "peakRatio": 5.4644
+    },
+    {
+      "case": "audit-head-right-30-jaw_collapse-strong",
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": false,
+      "peak": "face_contour_accel_iod_s2",
+      "peakRatio": 10.2286
+    },
+    {
+      "case": "audit-head-right-30-chin_drift-weak",
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": false,
+      "peak": "eye_spacing_error_iod",
+      "peakRatio": 1.9703
+    },
+    {
+      "case": "audit-head-right-30-chin_drift-medium",
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": false,
+      "peak": "jaw_width_error_iod",
+      "peakRatio": 8.0876
+    },
+    {
+      "case": "audit-head-right-30-chin_drift-strong",
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": false,
+      "peak": "chin_error_iod",
+      "peakRatio": 12.1682
+    },
+    {
+      "case": "audit-head-right-30-cheek_shear-weak",
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": false,
+      "peak": "eye_spacing_error_iod",
+      "peakRatio": 1.9703
+    },
+    {
+      "case": "audit-head-right-30-cheek_shear-medium",
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": false,
+      "peak": "face_contour_accel_iod_s2",
+      "peakRatio": 4.7467
+    },
+    {
+      "case": "audit-head-right-30-cheek_shear-strong",
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": false,
+      "peak": "face_contour_accel_iod_s2",
+      "peakRatio": 8.9064
+    },
+    {
+      "case": "audit-head-right-30-eye_spacing-weak",
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": false,
+      "peak": "eye_spacing_error_iod",
+      "peakRatio": 4.6697
+    },
+    {
+      "case": "audit-head-right-30-eye_spacing-medium",
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": false,
+      "peak": "eye_spacing_error_iod",
+      "peakRatio": 8.7293
+    },
+    {
+      "case": "audit-head-right-30-eye_spacing-strong",
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": false,
+      "peak": "eye_spacing_error_iod",
+      "peakRatio": 13.7275
+    },
+    {
+      "case": "audit-head-right-60-clean-control",
+      "state": "alert",
+      "hit": null,
+      "earlyAlarm": null,
+      "peak": "eye_spacing_error_iod",
+      "peakRatio": 1.9703
+    },
+    {
+      "case": "audit-head-right-60-exposure-control",
+      "state": "alert",
+      "hit": null,
+      "earlyAlarm": null,
+      "peak": "eye_spacing_error_iod",
+      "peakRatio": 1.9703
+    },
+    {
+      "case": "audit-head-right-60-silhouette_pop-weak",
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": false,
+      "peak": "face_contour_accel_iod_s2",
+      "peakRatio": 4.9049
+    },
+    {
+      "case": "audit-head-right-60-silhouette_pop-medium",
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": false,
+      "peak": "face_contour_accel_iod_s2",
+      "peakRatio": 14.7214
+    },
+    {
+      "case": "audit-head-right-60-silhouette_pop-strong",
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": false,
+      "peak": "face_contour_accel_iod_s2",
+      "peakRatio": 29.4175
+    },
+    {
+      "case": "audit-head-right-60-jaw_collapse-weak",
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": false,
+      "peak": "face_contour_accel_iod_s2",
+      "peakRatio": 3.8758
+    },
+    {
+      "case": "audit-head-right-60-jaw_collapse-medium",
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": false,
+      "peak": "face_contour_accel_iod_s2",
+      "peakRatio": 9.8883
+    },
+    {
+      "case": "audit-head-right-60-jaw_collapse-strong",
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": false,
+      "peak": "face_contour_accel_iod_s2",
+      "peakRatio": 19.2997
+    },
+    {
+      "case": "audit-head-right-60-chin_drift-weak",
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": false,
+      "peak": "eye_spacing_error_iod",
+      "peakRatio": 1.9703
+    },
+    {
+      "case": "audit-head-right-60-chin_drift-medium",
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": false,
+      "peak": "jaw_width_error_iod",
+      "peakRatio": 8.0844
+    },
+    {
+      "case": "audit-head-right-60-chin_drift-strong",
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": false,
+      "peak": "chin_error_iod",
+      "peakRatio": 12.1804
+    },
+    {
+      "case": "audit-head-right-60-cheek_shear-weak",
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": false,
+      "peak": "face_contour_accel_iod_s2",
+      "peakRatio": 3.4864
+    },
+    {
+      "case": "audit-head-right-60-cheek_shear-medium",
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": false,
+      "peak": "face_contour_accel_iod_s2",
+      "peakRatio": 9.2955
+    },
+    {
+      "case": "audit-head-right-60-cheek_shear-strong",
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": false,
+      "peak": "face_contour_accel_iod_s2",
+      "peakRatio": 17.4433
+    },
+    {
+      "case": "audit-head-right-60-eye_spacing-weak",
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": false,
+      "peak": "eye_spacing_error_iod",
+      "peakRatio": 4.6697
+    },
+    {
+      "case": "audit-head-right-60-eye_spacing-medium",
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": false,
+      "peak": "eye_spacing_error_iod",
+      "peakRatio": 8.7293
+    },
+    {
+      "case": "audit-head-right-60-eye_spacing-strong",
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": false,
+      "peak": "eye_spacing_error_iod",
+      "peakRatio": 13.7275
+    },
+    {
+      "case": "final-left-head-right-30-clean-control",
+      "state": "alert",
+      "hit": null,
+      "earlyAlarm": null,
+      "peak": "eye_spacing_error_iod",
+      "peakRatio": 1.9292
+    },
+    {
+      "case": "final-left-head-right-30-exposure-control",
+      "state": "alert",
+      "hit": null,
+      "earlyAlarm": null,
+      "peak": "eye_spacing_error_iod",
+      "peakRatio": 1.9292
+    },
+    {
+      "case": "final-left-head-right-30-silhouette_pop-weak",
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": false,
+      "peak": "face_contour_accel_iod_s2",
+      "peakRatio": 2.4438
+    },
+    {
+      "case": "final-left-head-right-30-silhouette_pop-medium",
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": false,
+      "peak": "face_contour_accel_iod_s2",
+      "peakRatio": 7.2729
+    },
+    {
+      "case": "final-left-head-right-30-silhouette_pop-strong",
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": false,
+      "peak": "face_contour_accel_iod_s2",
+      "peakRatio": 14.5771
+    },
+    {
+      "case": "final-left-head-right-30-jaw_collapse-weak",
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": false,
+      "peak": "face_contour_accel_iod_s2",
+      "peakRatio": 2.309
+    },
+    {
+      "case": "final-left-head-right-30-jaw_collapse-medium",
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": false,
+      "peak": "face_contour_accel_iod_s2",
+      "peakRatio": 5.3916
+    },
+    {
+      "case": "final-left-head-right-30-jaw_collapse-strong",
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": false,
+      "peak": "face_contour_accel_iod_s2",
+      "peakRatio": 10.2785
+    },
+    {
+      "case": "final-left-head-right-30-chin_drift-weak",
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": false,
+      "peak": "jaw_shape_nme",
+      "peakRatio": 2.3682
+    },
+    {
+      "case": "final-left-head-right-30-chin_drift-medium",
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": false,
+      "peak": "jaw_shape_mean_200ms",
+      "peakRatio": 5.2958
+    },
+    {
+      "case": "final-left-head-right-30-chin_drift-strong",
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": false,
+      "peak": "jaw_shape_nme",
+      "peakRatio": 7.8284
+    },
+    {
+      "case": "final-left-head-right-30-cheek_shear-weak",
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": false,
+      "peak": "face_contour_accel_iod_s2",
+      "peakRatio": 2.1227
+    },
+    {
+      "case": "final-left-head-right-30-cheek_shear-medium",
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": false,
+      "peak": "face_contour_accel_iod_s2",
+      "peakRatio": 5.2194
+    },
+    {
+      "case": "final-left-head-right-30-cheek_shear-strong",
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": false,
+      "peak": "face_contour_accel_iod_s2",
+      "peakRatio": 9.5427
+    },
+    {
+      "case": "final-left-head-right-30-eye_spacing-weak",
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": true,
+      "peak": "eye_spacing_error_iod",
+      "peakRatio": 2.5504
+    },
+    {
+      "case": "final-left-head-right-30-eye_spacing-medium",
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": true,
+      "peak": "eye_spacing_error_iod",
+      "peakRatio": 6.5568
+    },
+    {
+      "case": "final-left-head-right-30-eye_spacing-strong",
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": true,
+      "peak": "eye_spacing_error_iod",
+      "peakRatio": 12.3703
+    },
+    {
+      "case": "final-left-head-right-30-silhouette_vertical-weak",
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": false,
+      "peak": "face_contour_accel_iod_s2",
+      "peakRatio": 5.7903
+    },
+    {
+      "case": "final-left-head-right-30-silhouette_vertical-medium",
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": false,
+      "peak": "face_contour_accel_iod_s2",
+      "peakRatio": 19.1007
+    },
+    {
+      "case": "final-left-head-right-30-silhouette_vertical-strong",
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": false,
+      "peak": "face_contour_accel_iod_s2",
+      "peakRatio": 38.353
+    },
+    {
+      "case": "final-left-head-right-30-jaw_widen-weak",
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": false,
+      "peak": "eye_spacing_error_iod",
+      "peakRatio": 1.9292
+    },
+    {
+      "case": "final-left-head-right-30-jaw_widen-medium",
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": false,
+      "peak": "face_contour_accel_iod_s2",
+      "peakRatio": 4.9997
+    },
+    {
+      "case": "final-left-head-right-30-jaw_widen-strong",
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": false,
+      "peak": "face_contour_accel_iod_s2",
+      "peakRatio": 9.9445
+    },
+    {
+      "case": "final-left-head-right-60-clean-control",
+      "state": "alert",
+      "hit": null,
+      "earlyAlarm": null,
+      "peak": "eye_spacing_error_iod",
+      "peakRatio": 1.9292
+    },
+    {
+      "case": "final-left-head-right-60-exposure-control",
+      "state": "alert",
+      "hit": null,
+      "earlyAlarm": null,
+      "peak": "eye_spacing_error_iod",
+      "peakRatio": 1.9292
+    },
+    {
+      "case": "final-left-head-right-60-silhouette_pop-weak",
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": false,
+      "peak": "face_contour_accel_iod_s2",
+      "peakRatio": 4.7518
+    },
+    {
+      "case": "final-left-head-right-60-silhouette_pop-medium",
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": false,
+      "peak": "face_contour_accel_iod_s2",
+      "peakRatio": 14.3732
+    },
+    {
+      "case": "final-left-head-right-60-silhouette_pop-strong",
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": false,
+      "peak": "face_contour_accel_iod_s2",
+      "peakRatio": 28.8213
+    },
+    {
+      "case": "final-left-head-right-60-jaw_collapse-weak",
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": false,
+      "peak": "face_contour_accel_iod_s2",
+      "peakRatio": 3.7767
+    },
+    {
+      "case": "final-left-head-right-60-jaw_collapse-medium",
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": false,
+      "peak": "face_contour_accel_iod_s2",
+      "peakRatio": 9.7853
+    },
+    {
+      "case": "final-left-head-right-60-jaw_collapse-strong",
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": false,
+      "peak": "face_contour_accel_iod_s2",
+      "peakRatio": 19.3218
+    },
+    {
+      "case": "final-left-head-right-60-chin_drift-weak",
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": false,
+      "peak": "jaw_shape_nme",
+      "peakRatio": 2.3682
+    },
+    {
+      "case": "final-left-head-right-60-chin_drift-medium",
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": false,
+      "peak": "jaw_shape_mean_200ms",
+      "peakRatio": 5.2764
+    },
+    {
+      "case": "final-left-head-right-60-chin_drift-strong",
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": false,
+      "peak": "jaw_shape_mean_200ms",
+      "peakRatio": 8.7483
+    },
+    {
+      "case": "final-left-head-right-60-cheek_shear-weak",
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": false,
+      "peak": "face_contour_accel_iod_s2",
+      "peakRatio": 3.6957
+    },
+    {
+      "case": "final-left-head-right-60-cheek_shear-medium",
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": false,
+      "peak": "face_contour_accel_iod_s2",
+      "peakRatio": 9.8334
+    },
+    {
+      "case": "final-left-head-right-60-cheek_shear-strong",
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": false,
+      "peak": "face_contour_accel_iod_s2",
+      "peakRatio": 18.2724
+    },
+    {
+      "case": "final-left-head-right-60-eye_spacing-weak",
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": true,
+      "peak": "eye_spacing_error_iod",
+      "peakRatio": 2.5504
+    },
+    {
+      "case": "final-left-head-right-60-eye_spacing-medium",
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": true,
+      "peak": "eye_spacing_error_iod",
+      "peakRatio": 6.5568
+    },
+    {
+      "case": "final-left-head-right-60-eye_spacing-strong",
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": true,
+      "peak": "eye_spacing_error_iod",
+      "peakRatio": 12.3703
+    },
+    {
+      "case": "final-left-head-right-60-silhouette_vertical-weak",
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": false,
+      "peak": "face_contour_accel_iod_s2",
+      "peakRatio": 11.1633
+    },
+    {
+      "case": "final-left-head-right-60-silhouette_vertical-medium",
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": false,
+      "peak": "face_contour_accel_iod_s2",
+      "peakRatio": 37.2932
+    },
+    {
+      "case": "final-left-head-right-60-silhouette_vertical-strong",
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": false,
+      "peak": "face_contour_accel_iod_s2",
+      "peakRatio": 75.0129
+    },
+    {
+      "case": "final-left-head-right-60-jaw_widen-weak",
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": false,
+      "peak": "face_contour_accel_iod_s2",
+      "peakRatio": 3.6749
+    },
+    {
+      "case": "final-left-head-right-60-jaw_widen-medium",
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": false,
+      "peak": "face_contour_accel_iod_s2",
+      "peakRatio": 9.7181
+    },
+    {
+      "case": "final-left-head-right-60-jaw_widen-strong",
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": false,
+      "peak": "face_contour_accel_iod_s2",
+      "peakRatio": 19.4697
+    }
+  ]
+}

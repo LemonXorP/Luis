@@ -5,8 +5,14 @@ final class PlayerUITests: XCTestCase {
 
     func testLongTrace() throws { try performStrokes(velocity: XCUIGestureVelocity(rawValue: 25)) }
 
-    private func performStrokes(velocity: XCUIGestureVelocity) throws {
+    func testTraceVTuberOn() throws { try performStrokes(velocity: .slow, vtuber: "on") }
+    func testTraceVTuberOff() throws { try performStrokes(velocity: .slow, vtuber: "off") }
+    func testLongTraceVTuberOn() throws { try performStrokes(velocity: XCUIGestureVelocity(rawValue: 25), vtuber: "on") }
+    func testLongTraceVTuberOff() throws { try performStrokes(velocity: XCUIGestureVelocity(rawValue: 25), vtuber: "off") }
+
+    private func performStrokes(velocity: XCUIGestureVelocity, vtuber: String? = nil) throws {
         let app = XCUIApplication()
+        if let vtuber { app.launchArguments.append("-vtuber-" + vtuber) }
         app.launch()
         let web = app.webViews.firstMatch
         func element(_ label:String) -> XCUIElement {

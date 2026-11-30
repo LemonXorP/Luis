@@ -131,11 +131,12 @@ export async function createSkeletalRenderer(canvas,{backend='auto',prewarm=true
   const manifest=await res.json();
   if (manifest.schema!=='luis.window-layers.v1' || manifest.canvas.width!==WIDTH || manifest.canvas.height!==HEIGHT)
     throw Error('骨骼和原画坐标系不匹配');
-  const [neutral,layers,weights,stage,rear,face,front,lashes,shadow]=await Promise.all([
+  const [neutral,layers,weights,stage,rear,face,front,lashes,shadow,blinkSkin]=await Promise.all([
     readTexture('neutral.png',portraitURL),
     Promise.all(manifest.layers.map(async layer=>({...layer,image:await readTexture(layer.file,portraitURL)}))),
     Promise.all(zones.map(zone=>readTexture(manifest.weights[zone],manifestURL).then(fieldFromImage))),
     ...['stage','rear','face','front','lashes','shadow'].map(name=>readTexture('hair-'+name+'.png',portraitURL)),
+    readTexture('blink-skin.png',portraitURL),
   ]);
   canvas.width=WIDTH; canvas.height=HEIGHT;
   const display=canvas.getContext('2d');
@@ -150,7 +151,7 @@ export async function createSkeletalRenderer(canvas,{backend='auto',prewarm=true
   const coverage=prepareBackground(foreground,background,WIDTH,HEIGHT);
   const paintBody=createBodyPainter(display,WIDTH,HEIGHT,bodyMesh,coverage,background);
   const deformBody=pose=>skinBodyVertices(bodyMesh,pose);
-  const drawFace=createFaceResponse(face,layers);
+  const drawFace=createFaceResponse(face,layers,blinkSkin);
   const meshes=[...zones.map((zone,i)=>createSkinMesh(zone,weights[i])),...createLockMeshes()];
   const skinFace=bindMaterial({image:face},meshes,['left','right']);
   const skinHair=bindMaterial({image:front},meshes,['head','lockLeft','lockRight']);
@@ -205,8 +206,11 @@ export async function createSkeletalRenderer(canvas,{backend='auto',prewarm=true
     const pressure=Object.fromEntries(zones.map(zone=>[zone,dynamics.pressure?.[zone] ??
       Math.min(1, Math.max(0, zone==='head' ? pose.commands.head[1]/9 :
         pose.commands[zone][0]*(zone==='left'?1:-1)/10))]));
+    const performance=dynamics.performance;
+    const expression=performance ? {...pressure,performance} : pressure;
     const inputs=[view,...zones.flatMap(z=>pose.commands[z]),...pose.fringe,...zones.flatMap(z=>pose.body[z]),
-      ...pose.hairLocks.left,...pose.hairLocks.right,...Object.values(pressure)];
+      ...pose.hairLocks.left,...pose.hairLocks.right,...Object.values(pressure),
+      performance?.breath??0,performance?.blink??0,performance?.gazeX??0,performance?.gazeY??0];
     if(previous && inputs.every((v,i)=>v===lastInputs[i])) return previous;
     previous=pose; lastInputs=inputs;
     if(view==='composite' && inputs.slice(1).every(v=>v===0)) {display.drawImage(neutral,0,0);return pose;}
@@ -218,7 +222,7 @@ export async function createSkeletalRenderer(canvas,{backend='auto',prewarm=true
       gpu=null; fallbackReason='WebGL context lost'; canvas.dataset.renderer='canvas2d';
     }
     if(gpu){
-      gpu.draw(vertices,deformBody(pose),pressure,view);
+      gpu.draw(vertices,deformBody(pose),expression,view);
       display.globalCompositeOperation='copy';
       display.drawImage(gpu.canvas,0,0);
       display.globalCompositeOperation='source-over';
@@ -227,10 +231,10 @@ export async function createSkeletalRenderer(canvas,{backend='auto',prewarm=true
     const maps=new Map();
     meshes.forEach((mesh,i)=>{if(vertices[i]) maps.set(mesh.zone,remap(mesh,vertices[i]));});
     assemble(view,view==='hair'?null:skinFace.skin(maps),view==='face'?null:skinHair.skin(maps),
-      view==='composite'?skinShadow.skin(maps):null,pressure);
+      view==='composite'?skinShadow.skin(maps):null,expression);
     const rgba=ctx.getImageData(0,0,WIDTH,HEIGHT);
     if(view==='composite') for(const [i,difference] of correction) rgba.data[i]+=difference;
-    if (zones.some(z=>pose.body[z].some(v=>v!==0))) paintBody(rgba,deformBody(pose),view!=='composite');
+    if (performance?.breath || zones.some(z=>pose.body[z].some(v=>v!==0))) paintBody(rgba,deformBody(pose),view!=='composite');
     else display.putImageData(rgba,0,0);
     return pose;
   }

@@ -4,6 +4,8 @@
 
 鼠标或手指按住发顶，停住会保持压姿，滑动后能顺着发束摸头。两侧脸颊可以直接揉，也保留了从屏幕两边起手的方式。松开或被系统取消时，角色从当前姿势回位。打开「触区」可看起手矩形和角色本体的椭圆区域，打开「骨骼」可看受力关节与固定关节。动作列表有摸头、揉左脸、揉右脸三段各 2.4 秒的示范，可连播 7.2 秒、暂停或拖时间线；直接触摸角色会接管播放。
 
+杏栗增加了可选的 VTuber 表现。按住头顶时视线上移，揉脸时看向受触的一侧；静息和长按时胸肩仍会呼吸，发梢稍后跟随。闭眼沿本角色的睫毛和肤色绘制。表现层在原骨骼受力之后、图层绘制之前计算，开关在播放器的设置区。示范按时间轴播放，拖动定位和暂停会停在同一姿态。系统开启减少动态效果时自动关闭这一层。[试摸杏栗](https://doyoulikelin-wq.github.io/Luis/development-paths/window-animation/skeletal-player/?vtuber=on) · [看同手势原速对照](https://doyoulikelin-wq.github.io/Luis/development-paths/window-animation/skeletal-player/benchmark/vtuber/) · [控制器和动作时间](vtuber-motion.mjs)
+
 生产播放器在支持的 WebGL 2 设备上使用 GPU 做局部网格/分层/全身重采样，图层、脸部表情和骨骼沿用同一份资产。原生 App 与网页共用运行代码。[像素和性能基准](benchmark/perf/README.md) · [iOS 画布与实录对齐](../ios-player/diagnostics/README.md)
 
 ## 在同一帧看头发和脸

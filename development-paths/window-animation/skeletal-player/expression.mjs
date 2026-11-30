@@ -85,15 +85,90 @@ function mouth(neutral) {
   };
 }
 
-export function createFaceResponse(neutral,layers) {
+function pupilGaze(neutral,white,left) {
+  const plate=panel(neutral,left,242,82,66);
+  const {ctx,patch,w,h,write}=plate;
+  ctx.clearRect(0,0,w,h);
+  ctx.drawImage(white,left,plate.y,w,h,0,0,w,h);
+  const mask=ctx.getImageData(0,0,w,h).data;
+  const rows=[];
+  for (let x=0;x<w;x++) {
+    let top=h,bottom=-1;
+    for(let y=0;y<h;y++) if(mask[4*(y*w+x)+3]>80) {
+      top=Math.min(top,y);bottom=y;
+    }
+    rows.push([top,bottom]);
+  }
+  let lastX,lastY;
+  return (target,xTravel,yTravel)=>{
+    if (!(xTravel || yTravel)) return;
+    if (xTravel!==lastX || yTravel!==lastY) {
+      patch.data.fill(0);
+      for(let x=0;x<w;x++) {
+        const [top,bottom]=rows[x];
+        for(let y=top+1;y<bottom;y++) {
+          const edge=ease((y-top)/7)*ease((bottom-y)/6)*ease(Math.min(x,w-1-x)/11);
+          if(edge) write(4*(y*w+x),x-xTravel*edge,y-yTravel*edge);
+        }
+      }
+      ctx.putImageData(patch,0,0);
+      lastX=xTravel;lastY=yTravel;
+    }
+    target.drawImage(plate.canvas,left,plate.y);
+  };
+}
+
+// Upper and lower contours share the closed cubic exactly. The rest skin under
+// the original eye was reconstructed using a harmonic fill constrained to the
+// annotated eye/eyelash masks; forehead ink and the brow stay on their own plate.
+function blinkEye(ctx,skin,closed,press,right) {
+  if (!closed) return;
+  const mix=(a,b)=>a+(b-a)*closed;
+  const x=v=>right ? 576-v : v;
+  const upper=[mix(191,195),mix(240+press,280),mix(232,231),mix(228+press,283)];
+  const lower=[mix(190,195),mix(307,280),mix(242,231),mix(323,283)];
+  const upperPath=(offset=0)=>ctx.bezierCurveTo(x(upper[0]),upper[1]+offset,x(upper[2]),upper[3]+offset,x(256),264);
+  ctx.save();
+  ctx.globalAlpha=ease(closed/.25);
+  ctx.beginPath();
+  ctx.rect(right ? 316 : 164,233,98,79);
+  ctx.moveTo(x(177),267);
+  upperPath();
+  ctx.bezierCurveTo(x(lower[2]),lower[3],x(lower[0]),lower[1],x(177),267);
+  ctx.closePath();
+  ctx.save();
+  ctx.clip('evenodd');
+  ctx.drawImage(skin,0,0);
+  ctx.restore();
+
+  const thickness=mix(10.5,3.7);
+  ctx.fillStyle='#412118';
+  ctx.beginPath();
+  ctx.moveTo(x(171),265);
+  ctx.quadraticCurveTo(x(176),269,x(177),267);
+  upperPath();
+  ctx.bezierCurveTo(x(upper[2]),upper[3]+thickness,x(upper[0]),upper[1]+thickness,x(178),270);
+  ctx.quadraticCurveTo(x(173),270,x(171),265);
+  ctx.fill();
+  ctx.restore();
+}
+
+export function createFaceResponse(neutral,layers,blinkSkin) {
   const image=id=>layers.find(layer=>layer.id===id).image;
   const left=eyelid(neutral,image('lashLeft'),182,256);
   const right=eyelid(neutral,image('lashRight'),322,394);
+  const gazeLeft=pupilGaze(neutral,image('eyeWhiteLeft'),178);
+  const gazeRight=pupilGaze(neutral,image('eyeWhiteRight'),317);
   const corners=mouth(neutral);
   return (ctx,pressure={})=>{
     const h=limit(pressure.head), l=limit(pressure.left), r=limit(pressure.right);
+    const {gazeX=0,gazeY=0,blink=0}=pressure.performance??{};
+    gazeLeft(ctx,gazeX,gazeY);
+    gazeRight(ctx,gazeX,gazeY);
     left(ctx,Math.min(7,4.6*h+6.4*l+1.35*r));
     right(ctx,Math.min(7,4.6*h+6.4*r+1.35*l));
+    blinkEye(ctx,blinkSkin,blink,4.6*h+6.4*l+1.35*r,false);
+    blinkEye(ctx,blinkSkin,blink,4.6*h+6.4*r+1.35*l,true);
     corners(ctx,Math.min(2.2,1.45*h+1.95*l+.35*r),Math.min(2.2,1.45*h+1.95*r+.35*l));
   };
 }

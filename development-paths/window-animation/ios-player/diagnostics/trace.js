@@ -30,7 +30,7 @@ function createFrameTrace(pixels) {
     if (flushing) return;
     flushing = true;
     const art = document.querySelector('#art'), character=document.querySelector('#character');
-    const trace = {version:1, pixels, renderer:window.traceRendererInfo, backend:character.dataset.renderer??"canvas2d", fallbackReason:character.dataset.fallbackReason??null, timeOrigin:performance.timeOrigin, frames, events, dispatches:traceDispatch,
+    const trace = {version:1, pixels, renderer:window.traceRendererInfo, vtuber:document.querySelector('#vtuber')?.checked??null, backend:character.dataset.renderer??"canvas2d", fallbackReason:character.dataset.fallbackReason??null, timeOrigin:performance.timeOrigin, frames, events, dispatches:traceDispatch,
       marker:{rect:box(marker),cells:18,description:'1010, 12-bit ID LSB first, XOR parity, 1'},
       viewport:{width:innerWidth,height:innerHeight,dpr:devicePixelRatio,art:box(art),character:box(character)}};
     try {

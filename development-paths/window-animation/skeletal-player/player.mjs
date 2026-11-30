@@ -1,3 +1,4 @@
+import { composeVtuberFrame } from './vtuber-motion.mjs';
 import { bindWindowTouch } from '../touch.mjs';
 import { CharacterTouchModel, directAreas, durationMs, sampleClip, zones } from './gesture.mjs';
 
@@ -119,13 +120,27 @@ async function boot() {
   });
   const touchZones = data.touchZones;
   buildZones(touchZones);
+  const vtuber = get('vtuber');
+  let vtuberRequested = new URLSearchParams(location.search).get('vtuber') === 'on';
   const motionSettings = matchMedia('(prefers-reduced-motion: reduce)');
   const touch = new CharacterTouchModel(touchZones, {
     touchReturnMs: data.interruptRules.touchReturnMs,
     reducedMotion: motionSettings.matches,
   });
+  function applyMotionSetting() {
+    vtuber.disabled = motionSettings.matches;
+    vtuber.checked = vtuberRequested && !vtuber.disabled;
+    stage.dataset.vtuber = vtuber.checked ? 'on' : 'off';
+  }
+  vtuber.addEventListener('change', () => {
+    vtuberRequested = vtuber.checked;
+    applyMotionSetting();
+    schedule();
+  });
+  applyMotionSetting();
   motionSettings.addEventListener('change', (event) => {
     touch.reducedMotion = event.matches;
+    applyMotionSetting();
     schedule();
   });
   let mode = 'manual',
@@ -139,8 +154,10 @@ async function boot() {
     return clip === 'full' ? durationMs * zones.length : durationMs;
   }
   let lastPoseKey, lastBonePoseKey, releaseZone;
+  let manualOrigin = performance.now();
+  let hiddenSince;
   function schedule() {
-    if (!queued) queued = requestAnimationFrame(paint);
+    if (!document.hidden && !queued) queued = requestAnimationFrame(paint);
   }
 
   function paint(now) {
@@ -162,6 +179,9 @@ async function boot() {
       }
       frame = sampleClip(clip, position, touchZones, {reducedMotion:touch.reducedMotion});
     }
+    frame = composeVtuberFrame(frame, mode === 'manual' ? now-manualOrigin : position, {
+      enabled:vtuber.checked, reducedMotion:touch.reducedMotion,
+    });
     const key = JSON.stringify([frame.offsets,frame.dynamics,view]);
     if (key !== lastPoseKey) {
       lastBonePose = renderer.draw(frame.offsets,frame.dynamics,view);
@@ -202,6 +222,7 @@ async function boot() {
     timeline.setAttribute('aria-valuetext', (position / 1000).toFixed(2) + ' 秒');
     time.value = (position / 1000).toFixed(2);
     if (mode === 'playing' || (mode === 'manual' && frame.transitioning)) schedule();
+    else if (mode === 'manual' && vtuber.checked) schedule();
   }
   // Mouse/touch input always owns the stage immediately. Transition from the
   // currently displayed skeleton if a pointer interrupts a playing/frozen clip.
@@ -210,6 +231,7 @@ async function boot() {
       if (mode !== 'manual' && lastFrame) touch.adopt(lastFrame);
       const accepted = touch.down(id, x, y, art.getBoundingClientRect(), now);
       if (accepted && mode !== 'manual') {
+        manualOrigin = now-position;
         mode = 'manual';
         position = 0;
       }
@@ -262,12 +284,22 @@ async function boot() {
   });
   reset.addEventListener('click', () => {
     clearManualInput();
+    manualOrigin=performance.now();
     mode = 'manual';
     position = 0;
     schedule();
   });
   for (const control of [boneSwitch, zoneSwitch]) control.addEventListener('change', schedule);
   document.addEventListener('visibilitychange', () => {
+    if (document.hidden) {
+      hiddenSince=performance.now();
+      cancelAnimationFrame(queued);
+      queued=0;
+    } else {
+      if (hiddenSince!=null) manualOrigin+=performance.now()-hiddenSince;
+      hiddenSince=null;
+      schedule();
+    }
     if (document.hidden && mode === 'playing') {
       position = Math.min(length(), performance.now() - origin);
       mode = 'paused';

@@ -97,10 +97,13 @@ function limit(zone, input={}) {
 const trunkDrivers = new Set(bodyBones.map(b=>b.driver));
 export function solvePose(offsets={}, dynamics={}) {
   const commands=Object.fromEntries(zones.map(zone=>[zone,limit(zone,offsets[zone])]));
-  const fringe=offsets.fringe ? limit('head',offsets.fringe) : commands.head;
+  const fringe=offsets.fringe ? limit('head',offsets.fringe) : [...commands.head];
+  const performance=dynamics.performance;
+  if (performance?.hair) fringe[1]=clamp(fringe[1]+.85*performance.hair,-6,24);
   const body=Object.fromEntries(zones.map(zone=>[zone,dynamics.body ? limit(zone,dynamics.body[zone]) : commands[zone]]));
   const hairLocks=lockCommands(commands,body,fringe,dynamics.hairLocks);
   const load=trunkLoad(body);
+  load.breath=performance?.breath??0;
   const byId=new Map();
   for (const bone of prepared.values()) {
     const parent=byId.get(bone.parent);

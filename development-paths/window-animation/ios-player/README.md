@@ -6,6 +6,12 @@
 
 当前生产后端优先使用 WebGL 2 做逐像素蒙皮与重采样，就绪前预热真实绘制链，再显示静息图，保留 Canvas 2D 回退。旧版实录的三帧告警已对回原始时间戳。长按后慢揉左右脸，去除触点后录屏首次可测形变由 551/583 ms 降至 235/235 ms。常规短手势三轮里 6/9 段仍在松手时触发时序告警。[短拖与慢拖的原速前后对照](https://doyoulikelin-wq.github.io/Luis/development-paths/window-animation/ios-player/diagnostics/) · [逐帧归因与复现](diagnostics/README.md)
 
+## VTuber 表现
+
+打开「VTuber 表现」可以让杏栗在静息与按稳后继续呼吸和眨眼，摸头或揉脸时改变注视方向。普通触摸和表现模式使用同一张母图。系统启用「减弱动态效果」时会关闭这层动作。[原生三部位录屏与复测](diagnostics/vtuber/README.md) · [理想时钟下的完整开关对照](../skeletal-player/benchmark/vtuber/README.md)
+
+从模拟器终端用 `xcrun simctl launch "$SIMULATOR_UDID" lin.lamd.ApricotWindow -vtuber-on` 可以直接进入演示；`-vtuber-off` 用于基线对照。若 App 已在运行，先退出再传启动参数。
+
 ## Xcode 入口
 
 打开 `ApricotWindow.xcodeproj`，选择共享 scheme `ApricotWindow`。部署目标为 iOS 16.4 及以上，App Bundle ID 是 `lin.lamd.ApricotWindow`。仓库中自带 Xcode 工程，构建时只用 Xcode、系统 rsync 和仓库中的静态资源。
@@ -40,7 +46,7 @@ xcodebuild -project ApricotWindow.xcodeproj -scheme ApricotWindow \
 
 UI 测试由 XCTest 在窗口内实际按住、拖动与抬手，检查播放器接受了哪个触区、画布是否发生变化，以及释放后是否恢复静息。带 `-gesture-probe` 参数的 Debug 测试只读页面状态和缩小的画布，记录实测轨迹。Release 包内仅装生产播放器。[XCTest 源码](UITests/PlayerUITests.swift) · [只读观测脚本](UITests/gesture-probe.js)
 
-本轮使用 Xcode 26.3 构建，并在 iOS 26.3.1 的 iPhone 17 Pro 模拟器通过摸头、左右揉脸、恢复静息、切换三层和播放暂停的端到端操作。另一次 XCTest 从 App 界面展开原速对照，点击播放本地 MP4，从 WKWebView 内的视频元素读回解码画幅和已前进的播放时间。Release 模拟器包同时包含 arm64 和 x86_64 两种架构，另以实体机 SDK 编译了 arm64 目标。当时的两个版本各校验了 45 项播放器资源。此次模拟器 Release 新增 GPU 模块，校验 46 项，逐一与仓库比对。实体 iPhone 的签名安装和实际手感仍待真机验证。
+本轮使用 Xcode 26.3 构建，并在 iOS 26.3.1 的 iPhone 17 Pro 模拟器通过摸头、左右揉脸、恢复静息、切换三层和播放暂停的端到端操作。另一次 XCTest 从 App 界面展开原速对照，点击播放本地 MP4，从 WKWebView 内的视频元素读回解码画幅和已前进的播放时间。Release 模拟器包同时包含 arm64 和 x86_64 两种架构，另以实体机 SDK 编译了 arm64 目标。当时的两个版本各校验了 45 项播放器资源。加入 GPU 的模拟器版校验了 46 项，本次 VTuber 版连同表现控制器和闭眼补底共校验 48 项，均逐一与仓库比对。实体 iPhone 的签名安装和实际手感仍待真机验证。
 
 录屏指标由实际模拟器输出的 H.264 计算。使用与报告中 SHA-256 匹配的原片、FFmpeg、Python、Pillow 和 NumPy，在本目录运行下列命令。使用新录屏时，从 XCTest 的手势日志和新画幅重新标定时间窗口及角色裁切位置。[7 秒实录](demo.mp4) · [采样区域和各手势结果](simulator-results.json)
 

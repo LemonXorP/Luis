@@ -1,0 +1,896 @@
+{
+  "schema": "luis.simulator.independent-window.v1",
+  "clock": "Start/end are first/last nonstationary pointermove callbacks converted from web to MOV PTS by median (first seen marker ID PTS - endMs). Count state transitions in the half-open MOV interval against the last observed state before its start. Light recordings use distinct canvas source IDs. P95/longest intervals do not bridge windows. The source rate is confirmed separately by hash-bearing raw Canvas samples on the short gesture.",
+  "sequence": [
+    "after-light-1",
+    "before-light-1",
+    "before-light-2",
+    "after-light-2",
+    "after-light-3",
+    "before-light-3",
+    "before-long-light",
+    "after-long-light"
+  ],
+  "independentCounts": {
+    "before-short": {
+      "runFiles": [
+        "before-light-1.json",
+        "before-light-2.json",
+        "before-light-3.json"
+      ],
+      "gestures": {
+        "head": {
+          "windows": 3,
+          "durationMs": 648.0,
+          "updates": 30,
+          "updatesPerSecond": 46.296,
+          "intervalMs": {
+            "count": 27,
+            "median": 16.667,
+            "p95": 18.334,
+            "max": 21.667,
+            "over25": 0,
+            "over33_4": 0,
+            "over50": 0
+          },
+          "gapsWithWindowEdges": {
+            "count": 33,
+            "median": 16.667,
+            "p95": 41.333,
+            "max": 68.333,
+            "over25": 3,
+            "over33_4": 3,
+            "over50": 2
+          },
+          "firstWaitMs": [
+            68.333,
+            52.333,
+            34.0
+          ],
+          "lastHoldMs": [
+            16.0,
+            15.333,
+            15.333
+          ],
+          "visibleRgbCountsAndRates": {
+            "0.1": {
+              "count": 26,
+              "perSecond": 40.123
+            },
+            "0.35": {
+              "count": 25,
+              "perSecond": 38.58
+            },
+            "0.7": {
+              "count": 23,
+              "perSecond": 35.494
+            }
+          },
+          "windowRateSensEarlier": 46.296,
+          "windowRateSensLater": 50.926,
+          "runsWith30HzAlert": 0,
+          "windowsWithReferenceShape30HzAlert": 0,
+          "max30HzRatio": 0.5684
+        },
+        "left": {
+          "windows": 3,
+          "durationMs": 549.0,
+          "updates": 24,
+          "updatesPerSecond": 43.716,
+          "intervalMs": {
+            "count": 21,
+            "median": 16.667,
+            "p95": 18.333,
+            "max": 18.334,
+            "over25": 0,
+            "over33_4": 0,
+            "over50": 0
+          },
+          "gapsWithWindowEdges": {
+            "count": 27,
+            "median": 16.667,
+            "p95": 52.334,
+            "max": 53.0,
+            "over25": 3,
+            "over33_4": 3,
+            "over50": 3
+          },
+          "firstWaitMs": [
+            52.333,
+            53.0,
+            52.333
+          ],
+          "lastHoldMs": [
+            15.667,
+            15.0,
+            15.667
+          ],
+          "visibleRgbCountsAndRates": {
+            "0.1": {
+              "count": 23,
+              "perSecond": 41.894
+            },
+            "0.35": {
+              "count": 19,
+              "perSecond": 34.608
+            },
+            "0.7": {
+              "count": 17,
+              "perSecond": 30.965
+            }
+          },
+          "windowRateSensEarlier": 43.716,
+          "windowRateSensLater": 49.18,
+          "runsWith30HzAlert": 1,
+          "windowsWithReferenceShape30HzAlert": 0,
+          "max30HzRatio": 1.0867
+        },
+        "right": {
+          "windows": 3,
+          "durationMs": 534.0,
+          "updates": 23,
+          "updatesPerSecond": 43.071,
+          "intervalMs": {
+            "count": 20,
+            "median": 16.667,
+            "p95": 18.333,
+            "max": 18.334,
+            "over25": 0,
+            "over33_4": 0,
+            "over50": 0
+          },
+          "gapsWithWindowEdges": {
+            "count": 26,
+            "median": 16.667,
+            "p95": 49.083,
+            "max": 69.0,
+            "over25": 3,
+            "over33_4": 3,
+            "over50": 2
+          },
+          "firstWaitMs": [
+            36.333,
+            53.333,
+            69.0
+          ],
+          "lastHoldMs": [
+            15.667,
+            17.333,
+            15.667
+          ],
+          "visibleRgbCountsAndRates": {
+            "0.1": {
+              "count": 19,
+              "perSecond": 35.581
+            },
+            "0.35": {
+              "count": 18,
+              "perSecond": 33.708
+            },
+            "0.7": {
+              "count": 16,
+              "perSecond": 29.963
+            }
+          },
+          "windowRateSensEarlier": 43.071,
+          "windowRateSensLater": 48.689,
+          "runsWith30HzAlert": 1,
+          "windowsWithReferenceShape30HzAlert": 0,
+          "max30HzRatio": 1.1683
+        },
+        "all": {
+          "windows": 9,
+          "durationMs": 1731.0,
+          "updates": 77,
+          "updatesPerSecond": 44.483,
+          "intervalMs": {
+            "count": 68,
+            "median": 16.667,
+            "p95": 18.334,
+            "max": 21.667,
+            "over25": 0,
+            "over33_4": 0,
+            "over50": 0
+          },
+          "gapsWithWindowEdges": {
+            "count": 86,
+            "median": 16.667,
+            "p95": 52.334,
+            "max": 69.0,
+            "over25": 9,
+            "over33_4": 9,
+            "over50": 7
+          },
+          "firstWaitMs": [
+            68.333,
+            52.333,
+            36.333,
+            52.333,
+            53.0,
+            53.333,
+            34.0,
+            52.333,
+            69.0
+          ],
+          "lastHoldMs": [
+            16.0,
+            15.667,
+            15.667,
+            15.333,
+            15.0,
+            17.333,
+            15.333,
+            15.667,
+            15.667
+          ],
+          "visibleRgbCountsAndRates": {
+            "0.1": {
+              "count": 68,
+              "perSecond": 39.284
+            },
+            "0.35": {
+              "count": 62,
+              "perSecond": 35.817
+            },
+            "0.7": {
+              "count": 56,
+              "perSecond": 32.351
+            }
+          },
+          "windowRateSensEarlier": 44.483,
+          "windowRateSensLater": 49.682,
+          "runsWith30HzAlert": 2,
+          "windowsWithReferenceShape30HzAlert": 0,
+          "max30HzRatio": 1.1683
+        }
+      }
+    },
+    "before-long": {
+      "runFiles": [
+        "before-long-light.json"
+      ],
+      "gestures": {
+        "head": {
+          "windows": 1,
+          "durationMs": 2166.0,
+          "updates": 122,
+          "updatesPerSecond": 56.325,
+          "intervalMs": {
+            "count": 121,
+            "median": 16.667,
+            "p95": 20.0,
+            "max": 23.333,
+            "over25": 0,
+            "over33_4": 0,
+            "over50": 0
+          },
+          "gapsWithWindowEdges": {
+            "count": 123,
+            "median": 16.667,
+            "p95": 20.0,
+            "max": 135.0,
+            "over25": 1,
+            "over33_4": 1,
+            "over50": 1
+          },
+          "firstWaitMs": [
+            135.0
+          ],
+          "lastHoldMs": [
+            16.0
+          ],
+          "visibleRgbCountsAndRates": {
+            "0.1": {
+              "count": 112,
+              "perSecond": 51.708
+            },
+            "0.35": {
+              "count": 0,
+              "perSecond": 0.0
+            },
+            "0.7": {
+              "count": 0,
+              "perSecond": 0.0
+            }
+          },
+          "windowRateSensEarlier": 56.325,
+          "windowRateSensLater": 56.787,
+          "runsWith30HzAlert": 0,
+          "windowsWithReferenceShape30HzAlert": 0,
+          "max30HzRatio": 0.5619
+        },
+        "left": {
+          "windows": 1,
+          "durationMs": 1850.0,
+          "updates": 104,
+          "updatesPerSecond": 56.216,
+          "intervalMs": {
+            "count": 103,
+            "median": 16.667,
+            "p95": 20.0,
+            "max": 20.0,
+            "over25": 0,
+            "over33_4": 0,
+            "over50": 0
+          },
+          "gapsWithWindowEdges": {
+            "count": 105,
+            "median": 16.667,
+            "p95": 20.0,
+            "max": 117.334,
+            "over25": 1,
+            "over33_4": 1,
+            "over50": 1
+          },
+          "firstWaitMs": [
+            117.333
+          ],
+          "lastHoldMs": [
+            14.333
+          ],
+          "visibleRgbCountsAndRates": {
+            "0.1": {
+              "count": 96,
+              "perSecond": 51.892
+            },
+            "0.35": {
+              "count": 0,
+              "perSecond": 0.0
+            },
+            "0.7": {
+              "count": 0,
+              "perSecond": 0.0
+            }
+          },
+          "windowRateSensEarlier": 56.216,
+          "windowRateSensLater": 56.757,
+          "runsWith30HzAlert": 1,
+          "windowsWithReferenceShape30HzAlert": 0,
+          "max30HzRatio": 1.0027
+        },
+        "right": {
+          "windows": 1,
+          "durationMs": 1866.0,
+          "updates": 104,
+          "updatesPerSecond": 55.734,
+          "intervalMs": {
+            "count": 103,
+            "median": 16.667,
+            "p95": 18.334,
+            "max": 21.667,
+            "over25": 0,
+            "over33_4": 0,
+            "over50": 0
+          },
+          "gapsWithWindowEdges": {
+            "count": 105,
+            "median": 16.667,
+            "p95": 18.334,
+            "max": 134.0,
+            "over25": 1,
+            "over33_4": 1,
+            "over50": 1
+          },
+          "firstWaitMs": [
+            134.0
+          ],
+          "lastHoldMs": [
+            15.333
+          ],
+          "visibleRgbCountsAndRates": {
+            "0.1": {
+              "count": 100,
+              "perSecond": 53.591
+            },
+            "0.35": {
+              "count": 0,
+              "perSecond": 0.0
+            },
+            "0.7": {
+              "count": 0,
+              "perSecond": 0.0
+            }
+          },
+          "windowRateSensEarlier": 55.734,
+          "windowRateSensLater": 56.27,
+          "runsWith30HzAlert": 0,
+          "windowsWithReferenceShape30HzAlert": 0,
+          "max30HzRatio": 0.8347
+        },
+        "all": {
+          "windows": 3,
+          "durationMs": 5882.0,
+          "updates": 330,
+          "updatesPerSecond": 56.103,
+          "intervalMs": {
+            "count": 327,
+            "median": 16.667,
+            "p95": 20.0,
+            "max": 23.333,
+            "over25": 0,
+            "over33_4": 0,
+            "over50": 0
+          },
+          "gapsWithWindowEdges": {
+            "count": 333,
+            "median": 16.667,
+            "p95": 20.0,
+            "max": 135.0,
+            "over25": 3,
+            "over33_4": 3,
+            "over50": 3
+          },
+          "firstWaitMs": [
+            135.0,
+            117.333,
+            134.0
+          ],
+          "lastHoldMs": [
+            16.0,
+            14.333,
+            15.333
+          ],
+          "visibleRgbCountsAndRates": {
+            "0.1": {
+              "count": 308,
+              "perSecond": 52.363
+            },
+            "0.35": {
+              "count": 0,
+              "perSecond": 0.0
+            },
+            "0.7": {
+              "count": 0,
+              "perSecond": 0.0
+            }
+          },
+          "windowRateSensEarlier": 56.103,
+          "windowRateSensLater": 56.613,
+          "runsWith30HzAlert": 1,
+          "windowsWithReferenceShape30HzAlert": 0,
+          "max30HzRatio": 1.0027
+        }
+      }
+    },
+    "after-short": {
+      "runFiles": [
+        "after-light-1.json",
+        "after-light-2.json",
+        "after-light-3.json"
+      ],
+      "gestures": {
+        "head": {
+          "windows": 3,
+          "durationMs": 649.0,
+          "updates": 39,
+          "updatesPerSecond": 60.092,
+          "intervalMs": {
+            "count": 36,
+            "median": 16.667,
+            "p95": 18.334,
+            "max": 18.334,
+            "over25": 0,
+            "over33_4": 0,
+            "over50": 0
+          },
+          "gapsWithWindowEdges": {
+            "count": 42,
+            "median": 16.667,
+            "p95": 18.334,
+            "max": 18.334,
+            "over25": 0,
+            "over33_4": 0,
+            "over50": 0
+          },
+          "firstWaitMs": [
+            3.0,
+            1.0,
+            0.667
+          ],
+          "lastHoldMs": [
+            14.0,
+            15.0,
+            15.333
+          ],
+          "visibleRgbCountsAndRates": {
+            "0.1": {
+              "count": 29,
+              "perSecond": 44.684
+            },
+            "0.35": {
+              "count": 26,
+              "perSecond": 40.062
+            },
+            "0.7": {
+              "count": 23,
+              "perSecond": 35.439
+            }
+          },
+          "windowRateSensEarlier": 60.092,
+          "windowRateSensLater": 60.092,
+          "runsWith30HzAlert": 3,
+          "windowsWithReferenceShape30HzAlert": 1,
+          "max30HzRatio": 14.1815
+        },
+        "left": {
+          "windows": 3,
+          "durationMs": 549.0,
+          "updates": 30,
+          "updatesPerSecond": 54.645,
+          "intervalMs": {
+            "count": 27,
+            "median": 16.667,
+            "p95": 20.0,
+            "max": 76.667,
+            "over25": 1,
+            "over33_4": 1,
+            "over50": 1
+          },
+          "gapsWithWindowEdges": {
+            "count": 33,
+            "median": 16.666,
+            "p95": 20.0,
+            "max": 76.667,
+            "over25": 1,
+            "over33_4": 1,
+            "over50": 1
+          },
+          "firstWaitMs": [
+            2.0,
+            3.333,
+            2.0
+          ],
+          "lastHoldMs": [
+            4.333,
+            15.0,
+            15.667
+          ],
+          "visibleRgbCountsAndRates": {
+            "0.1": {
+              "count": 22,
+              "perSecond": 40.073
+            },
+            "0.35": {
+              "count": 16,
+              "perSecond": 29.144
+            },
+            "0.7": {
+              "count": 14,
+              "perSecond": 25.501
+            }
+          },
+          "windowRateSensEarlier": 52.823,
+          "windowRateSensLater": 52.823,
+          "runsWith30HzAlert": 3,
+          "windowsWithReferenceShape30HzAlert": 3,
+          "max30HzRatio": 27.8481
+        },
+        "right": {
+          "windows": 3,
+          "durationMs": 549.0,
+          "updates": 33,
+          "updatesPerSecond": 60.109,
+          "intervalMs": {
+            "count": 30,
+            "median": 16.667,
+            "p95": 18.334,
+            "max": 18.334,
+            "over25": 0,
+            "over33_4": 0,
+            "over50": 0
+          },
+          "gapsWithWindowEdges": {
+            "count": 36,
+            "median": 16.666,
+            "p95": 18.334,
+            "max": 18.334,
+            "over25": 0,
+            "over33_4": 0,
+            "over50": 0
+          },
+          "firstWaitMs": [
+            0.667,
+            1.333,
+            2.333
+          ],
+          "lastHoldMs": [
+            15.667,
+            15.0,
+            14.0
+          ],
+          "visibleRgbCountsAndRates": {
+            "0.1": {
+              "count": 24,
+              "perSecond": 43.716
+            },
+            "0.35": {
+              "count": 20,
+              "perSecond": 36.43
+            },
+            "0.7": {
+              "count": 18,
+              "perSecond": 32.787
+            }
+          },
+          "windowRateSensEarlier": 60.109,
+          "windowRateSensLater": 60.109,
+          "runsWith30HzAlert": 3,
+          "windowsWithReferenceShape30HzAlert": 3,
+          "max30HzRatio": 1.6265
+        },
+        "all": {
+          "windows": 9,
+          "durationMs": 1747.0,
+          "updates": 102,
+          "updatesPerSecond": 58.386,
+          "intervalMs": {
+            "count": 93,
+            "median": 16.667,
+            "p95": 18.334,
+            "max": 76.667,
+            "over25": 1,
+            "over33_4": 1,
+            "over50": 1
+          },
+          "gapsWithWindowEdges": {
+            "count": 111,
+            "median": 16.666,
+            "p95": 18.334,
+            "max": 76.667,
+            "over25": 1,
+            "over33_4": 1,
+            "over50": 1
+          },
+          "firstWaitMs": [
+            3.0,
+            2.0,
+            0.667,
+            1.0,
+            3.333,
+            1.333,
+            0.667,
+            2.0,
+            2.333
+          ],
+          "lastHoldMs": [
+            14.0,
+            4.333,
+            15.667,
+            15.0,
+            15.0,
+            15.0,
+            15.333,
+            15.667,
+            14.0
+          ],
+          "visibleRgbCountsAndRates": {
+            "0.1": {
+              "count": 75,
+              "perSecond": 42.931
+            },
+            "0.35": {
+              "count": 62,
+              "perSecond": 35.489
+            },
+            "0.7": {
+              "count": 55,
+              "perSecond": 31.483
+            }
+          },
+          "windowRateSensEarlier": 57.813,
+          "windowRateSensLater": 57.813,
+          "runsWith30HzAlert": 9,
+          "windowsWithReferenceShape30HzAlert": 7,
+          "max30HzRatio": 27.8481
+        }
+      }
+    },
+    "after-long": {
+      "runFiles": [
+        "after-long-light.json"
+      ],
+      "gestures": {
+        "head": {
+          "windows": 1,
+          "durationMs": 2167.0,
+          "updates": 130,
+          "updatesPerSecond": 59.991,
+          "intervalMs": {
+            "count": 129,
+            "median": 16.667,
+            "p95": 18.334,
+            "max": 20.0,
+            "over25": 0,
+            "over33_4": 0,
+            "over50": 0
+          },
+          "gapsWithWindowEdges": {
+            "count": 131,
+            "median": 16.667,
+            "p95": 18.334,
+            "max": 20.0,
+            "over25": 0,
+            "over33_4": 0,
+            "over50": 0
+          },
+          "firstWaitMs": [
+            1.333
+          ],
+          "lastHoldMs": [
+            14.0
+          ],
+          "visibleRgbCountsAndRates": {
+            "0.1": {
+              "count": 119,
+              "perSecond": 54.915
+            },
+            "0.35": {
+              "count": 0,
+              "perSecond": 0.0
+            },
+            "0.7": {
+              "count": 0,
+              "perSecond": 0.0
+            }
+          },
+          "windowRateSensEarlier": 59.991,
+          "windowRateSensLater": 59.991,
+          "runsWith30HzAlert": 0,
+          "windowsWithReferenceShape30HzAlert": 0,
+          "max30HzRatio": 0.9529
+        },
+        "left": {
+          "windows": 1,
+          "durationMs": 1850.0,
+          "updates": 111,
+          "updatesPerSecond": 60.0,
+          "intervalMs": {
+            "count": 110,
+            "median": 16.667,
+            "p95": 18.334,
+            "max": 21.667,
+            "over25": 0,
+            "over33_4": 0,
+            "over50": 0
+          },
+          "gapsWithWindowEdges": {
+            "count": 112,
+            "median": 16.667,
+            "p95": 18.334,
+            "max": 21.667,
+            "over25": 0,
+            "over33_4": 0,
+            "over50": 0
+          },
+          "firstWaitMs": [
+            1.333
+          ],
+          "lastHoldMs": [
+            17.0
+          ],
+          "visibleRgbCountsAndRates": {
+            "0.1": {
+              "count": 99,
+              "perSecond": 53.514
+            },
+            "0.35": {
+              "count": 0,
+              "perSecond": 0.0
+            },
+            "0.7": {
+              "count": 0,
+              "perSecond": 0.0
+            }
+          },
+          "windowRateSensEarlier": 60.0,
+          "windowRateSensLater": 59.459,
+          "runsWith30HzAlert": 1,
+          "windowsWithReferenceShape30HzAlert": 1,
+          "max30HzRatio": 1.3816
+        },
+        "right": {
+          "windows": 1,
+          "durationMs": 1866.0,
+          "updates": 112,
+          "updatesPerSecond": 60.021,
+          "intervalMs": {
+            "count": 111,
+            "median": 16.667,
+            "p95": 18.334,
+            "max": 18.334,
+            "over25": 0,
+            "over33_4": 0,
+            "over50": 0
+          },
+          "gapsWithWindowEdges": {
+            "count": 113,
+            "median": 16.667,
+            "p95": 18.334,
+            "max": 18.334,
+            "over25": 0,
+            "over33_4": 0,
+            "over50": 0
+          },
+          "firstWaitMs": [
+            2.667
+          ],
+          "lastHoldMs": [
+            15.0
+          ],
+          "visibleRgbCountsAndRates": {
+            "0.1": {
+              "count": 107,
+              "perSecond": 57.342
+            },
+            "0.35": {
+              "count": 0,
+              "perSecond": 0.0
+            },
+            "0.7": {
+              "count": 0,
+              "perSecond": 0.0
+            }
+          },
+          "windowRateSensEarlier": 60.021,
+          "windowRateSensLater": 60.021,
+          "runsWith30HzAlert": 1,
+          "windowsWithReferenceShape30HzAlert": 1,
+          "max30HzRatio": 27.3135
+        },
+        "all": {
+          "windows": 3,
+          "durationMs": 5883.0,
+          "updates": 353,
+          "updatesPerSecond": 60.003,
+          "intervalMs": {
+            "count": 350,
+            "median": 16.667,
+            "p95": 18.334,
+            "max": 21.667,
+            "over25": 0,
+            "over33_4": 0,
+            "over50": 0
+          },
+          "gapsWithWindowEdges": {
+            "count": 356,
+            "median": 16.667,
+            "p95": 18.334,
+            "max": 21.667,
+            "over25": 0,
+            "over33_4": 0,
+            "over50": 0
+          },
+          "firstWaitMs": [
+            1.333,
+            1.333,
+            2.667
+          ],
+          "lastHoldMs": [
+            14.0,
+            17.0,
+            15.0
+          ],
+          "visibleRgbCountsAndRates": {
+            "0.1": {
+              "count": 325,
+              "perSecond": 55.244
+            },
+            "0.35": {
+              "count": 0,
+              "perSecond": 0.0
+            },
+            "0.7": {
+              "count": 0,
+              "perSecond": 0.0
+            }
+          },
+          "windowRateSensEarlier": 60.003,
+          "windowRateSensLater": 59.833,
+          "runsWith30HzAlert": 2,
+          "windowsWithReferenceShape30HzAlert": 2,
+          "max30HzRatio": 27.3135
+        }
+      }
+    }
+  }
+}

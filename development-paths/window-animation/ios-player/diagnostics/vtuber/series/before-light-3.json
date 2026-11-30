@@ -1,0 +1,1470 @@
+{
+  "schema": "luis.ios-synchronous-trace.v1",
+  "name": "before-light-3",
+  "pixels": false,
+  "rawVideoSha256": "5cc80746ca4fc834a455908e579d49fc159585d19efbbb234f222493aacc1334",
+  "traceSha256": "47c3a7be73d437afb15acf0ffbff15876781ffd70b1aaf263f08400671da63d4",
+  "sources": {
+    "body-rig.mjs": "2b0ff676c9c07cba462222aa50c61405951cf35d020c5b63ace039562bab9006",
+    "vtuber-motion.test.mjs": "650ec09de0d1e6a4704799b36af1e97e98ceeb61850a4ffa4826cbe8e43eaf46",
+    "rig.test.mjs": "f003c19ed21f339b75801fd06f7d92b97f63938b7f38a105f302f9f1d4d83b0a",
+    "vtuber-motion.mjs": "5efef410e2cf8bf62aee656ae6e8e5b07566744bcbeaf1c66911515f94cf0a15",
+    "rig.mjs": "40527988683256510d5393802984b5b89741b21bc39d22530f3aeac240e81fdd",
+    "player.mjs": "51bd62168078382640aee79b7dc0808087fefe078d28738573e384e89d3b1fa2",
+    "record-comparison.mjs": "0f0a4ba9907d228a2cc4a969d76b50386c91266dda607c1c65caf890e29b9373",
+    "hair-motion.mjs": "3c2bec9031f919e7828db00026f586bd67dc8a22e60d2d63c728dde3ec594a78",
+    "gesture.mjs": "b0198dd10f38a24f608835dfa6af6d7c2ba9ed84877b6d58738be85fa78bf19e",
+    "face-check.mjs": "7aa97d7da292980ebfd636a280c6e891b9dd4c3bab21d5e34de7064642cfd1c0",
+    "record.mjs": "8c0babad2a3dd8d19f55a278216c0f1ac24bb96008da6d2d6d3e4ccdf941b210",
+    "motion-response.mjs": "8dfb118e96dcd85ea90b00d066caafb95c0ceb4dd2553cd98503cca320442ab6",
+    "expression.mjs": "4dcbeea7fe8ef322c1b328f9e2a903d8ceaa30648aa9435481e1dd423ad509d0",
+    "gpu-renderer.mjs": "e8d3387deb6508c81f4124422f213258bf98812b41fc446685139a117c57ebd2",
+    "body-renderer.mjs": "67cc764f6726cae6b1897dd7775acb1a9a4ae8513e4ee6541ccc0452d750553a",
+    "gesture.test.mjs": "74134dd021d4734194c21654863f02c47d76dcefb4d5bbaf1425f867ebdd7676",
+    "renderer.mjs": "d0c1bbe2b8eedbad35366be58838b6b84d4e49070913f2f18677ffef056a7417",
+    "../touch.mjs": "19864cdd7b04e535f756e867598223c418e63b3c9110d9395c61f1ab374f4fe5"
+  },
+  "thresholdsSha256": "a05e556f94a0a5a00b821a1c5122a1a192a1a9e529ee5dd33c6f2a69fc1e2ade",
+  "nativeScreenFrames": 324,
+  "appPaints": 120,
+  "matchedEncodedFrames": 119,
+  "observedPaintIds": 116,
+  "firstMarkerPts": 6288.333,
+  "lastMarkerPts": 14068.333,
+  "clockOffsetMedianMs": 5917.333,
+  "clockResidualMs": {
+    "count": 116,
+    "median": 1.333,
+    "p95": 12.333,
+    "max": 21.333,
+    "over25": 0,
+    "over33_4": 0,
+    "over50": 0
+  },
+  "globals": {
+    "screenMarkerRectCss": [
+      8,
+      4,
+      144,
+      8
+    ],
+    "nativeViewport": [
+      0,
+      62,
+      402,
+      778
+    ],
+    "cropXYWH": [
+      51,
+      636,
+      1104,
+      852
+    ],
+    "scale": 3
+  },
+  "zones": {
+    "head": {
+      "clockMs": {
+        "pointerDown": 1962,
+        "pointerUp": 3252,
+        "moveStart": 2482,
+        "moveEnd": 2698
+      },
+      "videoExcerptMs": [
+        7771.667,
+        10471.667
+      ],
+      "paintIdRange": [
+        1,
+        45
+      ],
+      "movingDeliveredEvents": 14,
+      "raf": {
+        "samples": 13,
+        "windowMs": 216,
+        "samplesPerWindowSecond": 60.185,
+        "intervalEquivalentFps": 60.302,
+        "gapMs": {
+          "count": 12,
+          "median": 17.0,
+          "p95": 17.45,
+          "max": 18.0,
+          "over25": 0,
+          "over33_4": 0,
+          "over50": 0
+        }
+      },
+      "changedPaint": {
+        "samples": 11,
+        "windowMs": 216,
+        "samplesPerWindowSecond": 50.926,
+        "intervalEquivalentFps": 60.606,
+        "gapMs": {
+          "count": 10,
+          "median": 17.0,
+          "p95": 17.0,
+          "max": 17.0,
+          "over25": 0,
+          "over33_4": 0,
+          "over50": 0
+        }
+      },
+      "encodedPaint": {
+        "samples": 11,
+        "windowMs": 216,
+        "samplesPerWindowSecond": 50.926,
+        "intervalEquivalentFps": 60.0,
+        "gapMs": {
+          "count": 10,
+          "median": 16.667,
+          "p95": 18.333,
+          "max": 18.333,
+          "over25": 0,
+          "over33_4": 0,
+          "over50": 0
+        }
+      },
+      "encodedDistinctCanvas": {
+        "samples": 11,
+        "windowMs": 216,
+        "samplesPerWindowSecond": 50.926,
+        "intervalEquivalentFps": 60.0,
+        "gapMs": {
+          "count": 10,
+          "median": 16.667,
+          "p95": 18.333,
+          "max": 18.333,
+          "over25": 0,
+          "over33_4": 0,
+          "over50": 0
+        }
+      },
+      "changedPaintIds": [
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22
+      ],
+      "encodedChangedPaintIds": [
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22
+      ],
+      "recorderFramesInMotionIds": 13,
+      "drawMs": {
+        "count": 11,
+        "median": 2.0,
+        "p95": 3.0,
+        "max": 3.0,
+        "over25": 0,
+        "over33_4": 0,
+        "over50": 0
+      },
+      "readbackMs": {
+        "count": 11,
+        "median": 0.0,
+        "p95": 0.0,
+        "max": 0.0,
+        "over25": 0,
+        "over33_4": 0,
+        "over50": 0
+      },
+      "hardwareEventToJsMs": {
+        "count": 14,
+        "median": 12.0,
+        "p95": 13.0,
+        "max": 13.0,
+        "over25": 0,
+        "over33_4": 0,
+        "over50": 0
+      },
+      "independentVideoWindow": {
+        "startVideoMs": 8399.333,
+        "endVideoMs": 8615.333,
+        "durationMs": 216.0,
+        "baselineNativeFrame": 192,
+        "videoSamples": 13,
+        "updates": 11,
+        "fps": 50.926,
+        "firstWaitMs": 34.0,
+        "lastHoldMs": 15.333,
+        "betweenUpdates": {
+          "count": 10,
+          "median": 16.667,
+          "p95": 18.333,
+          "max": 18.333,
+          "over25": 0,
+          "over33_4": 0,
+          "over50": 0
+        },
+        "includingBoundaryGaps": {
+          "count": 12,
+          "median": 16.833,
+          "p95": 25.383,
+          "max": 34.0,
+          "over25": 1,
+          "over33_4": 1,
+          "over50": 0
+        },
+        "updatePtsMs": [
+          8433.333,
+          8451.667,
+          8466.667,
+          8485.0,
+          8500.0,
+          8518.333,
+          8533.333,
+          8551.667,
+          8566.667,
+          8585.0,
+          8600.0
+        ],
+        "decodedAppearance": {
+          "0.1": {
+            "updates": 9,
+            "fps": 41.667
+          },
+          "0.35": {
+            "updates": 9,
+            "fps": 41.667
+          },
+          "0.7": {
+            "updates": 8,
+            "fps": 37.037
+          }
+        },
+        "stateEvidence": "changed source ID proxy"
+      },
+      "videoWindowTimingSensitivity": {
+        "p95AbsSyncResidualMs": 12.333,
+        "earlier": {
+          "startVideoMs": 8387.0,
+          "endVideoMs": 8603.0,
+          "durationMs": 216.0,
+          "baselineNativeFrame": 192,
+          "videoSamples": 13,
+          "updates": 11,
+          "fps": 50.926,
+          "firstWaitMs": 46.333,
+          "lastHoldMs": 3.0,
+          "betweenUpdates": {
+            "count": 10,
+            "median": 16.667,
+            "p95": 18.333,
+            "max": 18.333,
+            "over25": 0,
+            "over33_4": 0,
+            "over50": 0
+          },
+          "includingBoundaryGaps": {
+            "count": 12,
+            "median": 16.667,
+            "p95": 30.933,
+            "max": 46.333,
+            "over25": 1,
+            "over33_4": 1,
+            "over50": 0
+          },
+          "updatePtsMs": [
+            8433.333,
+            8451.667,
+            8466.667,
+            8485.0,
+            8500.0,
+            8518.333,
+            8533.333,
+            8551.667,
+            8566.667,
+            8585.0,
+            8600.0
+          ],
+          "decodedAppearance": {
+            "0.1": {
+              "updates": 9,
+              "fps": 41.667
+            },
+            "0.35": {
+              "updates": 9,
+              "fps": 41.667
+            },
+            "0.7": {
+              "updates": 8,
+              "fps": 37.037
+            }
+          }
+        },
+        "later": {
+          "startVideoMs": 8411.667,
+          "endVideoMs": 8627.667,
+          "durationMs": 216.0,
+          "baselineNativeFrame": 193,
+          "videoSamples": 13,
+          "updates": 12,
+          "fps": 55.556,
+          "firstWaitMs": 21.667,
+          "lastHoldMs": 11.0,
+          "betweenUpdates": {
+            "count": 11,
+            "median": 16.667,
+            "p95": 18.333,
+            "max": 18.333,
+            "over25": 0,
+            "over33_4": 0,
+            "over50": 0
+          },
+          "includingBoundaryGaps": {
+            "count": 13,
+            "median": 16.667,
+            "p95": 19.667,
+            "max": 21.667,
+            "over25": 0,
+            "over33_4": 0,
+            "over50": 0
+          },
+          "updatePtsMs": [
+            8433.333,
+            8451.667,
+            8466.667,
+            8485.0,
+            8500.0,
+            8518.333,
+            8533.333,
+            8551.667,
+            8566.667,
+            8585.0,
+            8600.0,
+            8616.667
+          ],
+          "decodedAppearance": {
+            "0.1": {
+              "updates": 10,
+              "fps": 46.296
+            },
+            "0.35": {
+              "updates": 10,
+              "fps": 46.296
+            },
+            "0.7": {
+              "updates": 9,
+              "fps": 41.667
+            }
+          }
+        }
+      },
+      "eventSourceClockWindow": {
+        "startVideoMs": 8387.333,
+        "endVideoMs": 8603.333,
+        "durationMs": 216.0,
+        "baselineNativeFrame": 192,
+        "videoSamples": 13,
+        "updates": 11,
+        "fps": 50.926,
+        "firstWaitMs": 46.0,
+        "lastHoldMs": 3.333,
+        "betweenUpdates": {
+          "count": 10,
+          "median": 16.667,
+          "p95": 18.333,
+          "max": 18.333,
+          "over25": 0,
+          "over33_4": 0,
+          "over50": 0
+        },
+        "includingBoundaryGaps": {
+          "count": 12,
+          "median": 16.667,
+          "p95": 30.783,
+          "max": 46.0,
+          "over25": 1,
+          "over33_4": 1,
+          "over50": 0
+        },
+        "updatePtsMs": [
+          8433.333,
+          8451.667,
+          8466.667,
+          8485.0,
+          8500.0,
+          8518.333,
+          8533.333,
+          8551.667,
+          8566.667,
+          8585.0,
+          8600.0
+        ],
+        "decodedAppearance": {
+          "0.1": {
+            "updates": 9,
+            "fps": 41.667
+          },
+          "0.35": {
+            "updates": 9,
+            "fps": 41.667
+          },
+          "0.7": {
+            "updates": 8,
+            "fps": 37.037
+          }
+        }
+      },
+      "videoAtNativePtsVs60": {
+        "groups": {
+          "combined": {
+            "peakRatio": 0.5711,
+            "peakMs": 7968.33,
+            "peakFeature": "face_contour_accel_iod_s2",
+            "p95Ratio": 0.5527,
+            "validFrames": 47,
+            "observableFrames": 47,
+            "frameCount": 47,
+            "state": "clear",
+            "alertRuns": 0,
+            "durationAboveMs": 0.0,
+            "longestRunMs": 0,
+            "excessRatioSeconds": 0.0,
+            "firstAlertMs": null
+          },
+          "adjacent_geometry": {
+            "peakRatio": 0.5711,
+            "peakMs": 7968.33,
+            "peakFeature": "face_contour_accel_iod_s2",
+            "p95Ratio": 0.3162,
+            "validFrames": 47,
+            "observableFrames": 47,
+            "frameCount": 47,
+            "state": "clear",
+            "alertRuns": 0,
+            "durationAboveMs": 0.0,
+            "longestRunMs": 0,
+            "excessRatioSeconds": 0.0,
+            "firstAlertMs": null
+          },
+          "reference_shape": {
+            "peakRatio": 0.5528,
+            "peakMs": 8766.67,
+            "peakFeature": "jaw_shape_mean_200ms",
+            "p95Ratio": 0.5526,
+            "validFrames": 47,
+            "observableFrames": 47,
+            "frameCount": 47,
+            "state": "clear",
+            "alertRuns": 0,
+            "durationAboveMs": 0.0,
+            "longestRunMs": 0,
+            "excessRatioSeconds": 0.0,
+            "firstAlertMs": null
+          }
+        },
+        "alarms": []
+      },
+      "videoOn30HzGrid": {
+        "groups": {
+          "combined": {
+            "peakRatio": 0.5536,
+            "peakMs": 8800.0,
+            "peakFeature": "jaw_shape_mean_200ms",
+            "p95Ratio": 0.5511,
+            "validFrames": 120,
+            "observableFrames": 120,
+            "frameCount": 120,
+            "state": "clear",
+            "alertRuns": 0,
+            "durationAboveMs": 0.0,
+            "longestRunMs": 0,
+            "excessRatioSeconds": 0.0,
+            "firstAlertMs": null
+          },
+          "adjacent_geometry": {
+            "peakRatio": 0.3266,
+            "peakMs": 9266.67,
+            "peakFeature": "silhouette_speed_iod_s",
+            "p95Ratio": 0.2289,
+            "validFrames": 120,
+            "observableFrames": 120,
+            "frameCount": 120,
+            "state": "clear",
+            "alertRuns": 0,
+            "durationAboveMs": 0.0,
+            "longestRunMs": 0,
+            "excessRatioSeconds": 0.0,
+            "firstAlertMs": null
+          },
+          "reference_shape": {
+            "peakRatio": 0.5536,
+            "peakMs": 8800.0,
+            "peakFeature": "jaw_shape_mean_200ms",
+            "p95Ratio": 0.5511,
+            "validFrames": 120,
+            "observableFrames": 120,
+            "frameCount": 120,
+            "state": "clear",
+            "alertRuns": 0,
+            "durationAboveMs": 0.0,
+            "longestRunMs": 0,
+            "excessRatioSeconds": 0.0,
+            "firstAlertMs": null
+          }
+        },
+        "alarms": []
+      },
+      "displayAlertContext": [],
+      "steadyHoldImage": {
+        "durationMs": 264.0,
+        "newVideoSamples": 0,
+        "baselineSourceFrame": 215,
+        "peakRgbMae255": {
+          "crown": 0.0,
+          "face": 0.0,
+          "sill": 0.0
+        }
+      }
+    },
+    "left": {
+      "clockMs": {
+        "pointerDown": 4346,
+        "pointerUp": 5616.000000000001,
+        "moveStart": 4882,
+        "moveEnd": 5065
+      },
+      "videoExcerptMs": [
+        10128.333,
+        12828.333
+      ],
+      "paintIdRange": [
+        45,
+        82
+      ],
+      "movingDeliveredEvents": 9,
+      "raf": {
+        "samples": 12,
+        "windowMs": 183,
+        "samplesPerWindowSecond": 65.574,
+        "intervalEquivalentFps": 60.44,
+        "gapMs": {
+          "count": 11,
+          "median": 16.0,
+          "p95": 22.5,
+          "max": 26.0,
+          "over25": 1,
+          "over33_4": 0,
+          "over50": 0
+        }
+      },
+      "changedPaint": {
+        "samples": 10,
+        "windowMs": 183,
+        "samplesPerWindowSecond": 54.645,
+        "intervalEquivalentFps": 60.403,
+        "gapMs": {
+          "count": 9,
+          "median": 16.0,
+          "p95": 23.2,
+          "max": 26.0,
+          "over25": 1,
+          "over33_4": 0,
+          "over50": 0
+        }
+      },
+      "encodedPaint": {
+        "samples": 9,
+        "windowMs": 183,
+        "samplesPerWindowSecond": 49.18,
+        "intervalEquivalentFps": 60.0,
+        "gapMs": {
+          "count": 8,
+          "median": 16.667,
+          "p95": 18.333,
+          "max": 18.333,
+          "over25": 0,
+          "over33_4": 0,
+          "over50": 0
+        }
+      },
+      "encodedDistinctCanvas": {
+        "samples": 9,
+        "windowMs": 183,
+        "samplesPerWindowSecond": 49.18,
+        "intervalEquivalentFps": 60.0,
+        "gapMs": {
+          "count": 8,
+          "median": 16.667,
+          "p95": 18.333,
+          "max": 18.333,
+          "over25": 0,
+          "over33_4": 0,
+          "over50": 0
+        }
+      },
+      "changedPaintIds": [
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64
+      ],
+      "encodedChangedPaintIds": [
+        55,
+        56,
+        57,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64
+      ],
+      "recorderFramesInMotionIds": 11,
+      "drawMs": {
+        "count": 10,
+        "median": 1.0,
+        "p95": 3.55,
+        "max": 4.0,
+        "over25": 0,
+        "over33_4": 0,
+        "over50": 0
+      },
+      "readbackMs": {
+        "count": 10,
+        "median": 0.0,
+        "p95": 0.0,
+        "max": 0.0,
+        "over25": 0,
+        "over33_4": 0,
+        "over50": 0
+      },
+      "hardwareEventToJsMs": {
+        "count": 9,
+        "median": 5.0,
+        "p95": 21.6,
+        "max": 22.0,
+        "over25": 0,
+        "over33_4": 0,
+        "over50": 0
+      },
+      "independentVideoWindow": {
+        "startVideoMs": 10799.333,
+        "endVideoMs": 10982.333,
+        "durationMs": 183.0,
+        "baselineNativeFrame": 236,
+        "videoSamples": 10,
+        "updates": 8,
+        "fps": 43.716,
+        "firstWaitMs": 52.333,
+        "lastHoldMs": 15.667,
+        "betweenUpdates": {
+          "count": 7,
+          "median": 16.667,
+          "p95": 18.333,
+          "max": 18.333,
+          "over25": 0,
+          "over33_4": 0,
+          "over50": 0
+        },
+        "includingBoundaryGaps": {
+          "count": 9,
+          "median": 16.667,
+          "p95": 38.733,
+          "max": 52.333,
+          "over25": 1,
+          "over33_4": 1,
+          "over50": 1
+        },
+        "updatePtsMs": [
+          10851.667,
+          10870.0,
+          10885.0,
+          10900.0,
+          10918.333,
+          10933.333,
+          10950.0,
+          10966.667
+        ],
+        "decodedAppearance": {
+          "0.1": {
+            "updates": 8,
+            "fps": 43.716
+          },
+          "0.35": {
+            "updates": 6,
+            "fps": 32.787
+          },
+          "0.7": {
+            "updates": 6,
+            "fps": 32.787
+          }
+        },
+        "stateEvidence": "changed source ID proxy"
+      },
+      "videoWindowTimingSensitivity": {
+        "p95AbsSyncResidualMs": 12.333,
+        "earlier": {
+          "startVideoMs": 10787.0,
+          "endVideoMs": 10970.0,
+          "durationMs": 183.0,
+          "baselineNativeFrame": 236,
+          "videoSamples": 10,
+          "updates": 8,
+          "fps": 43.716,
+          "firstWaitMs": 64.667,
+          "lastHoldMs": 3.333,
+          "betweenUpdates": {
+            "count": 7,
+            "median": 16.667,
+            "p95": 18.333,
+            "max": 18.333,
+            "over25": 0,
+            "over33_4": 0,
+            "over50": 0
+          },
+          "includingBoundaryGaps": {
+            "count": 9,
+            "median": 16.667,
+            "p95": 46.133,
+            "max": 64.667,
+            "over25": 1,
+            "over33_4": 1,
+            "over50": 1
+          },
+          "updatePtsMs": [
+            10851.667,
+            10870.0,
+            10885.0,
+            10900.0,
+            10918.333,
+            10933.333,
+            10950.0,
+            10966.667
+          ],
+          "decodedAppearance": {
+            "0.1": {
+              "updates": 8,
+              "fps": 43.716
+            },
+            "0.35": {
+              "updates": 6,
+              "fps": 32.787
+            },
+            "0.7": {
+              "updates": 6,
+              "fps": 32.787
+            }
+          }
+        },
+        "later": {
+          "startVideoMs": 10811.667,
+          "endVideoMs": 10994.667,
+          "durationMs": 183.0,
+          "baselineNativeFrame": 237,
+          "videoSamples": 10,
+          "updates": 9,
+          "fps": 49.18,
+          "firstWaitMs": 40.0,
+          "lastHoldMs": 9.667,
+          "betweenUpdates": {
+            "count": 8,
+            "median": 16.667,
+            "p95": 18.333,
+            "max": 18.333,
+            "over25": 0,
+            "over33_4": 0,
+            "over50": 0
+          },
+          "includingBoundaryGaps": {
+            "count": 10,
+            "median": 16.667,
+            "p95": 30.25,
+            "max": 40.0,
+            "over25": 1,
+            "over33_4": 1,
+            "over50": 0
+          },
+          "updatePtsMs": [
+            10851.667,
+            10870.0,
+            10885.0,
+            10900.0,
+            10918.333,
+            10933.333,
+            10950.0,
+            10966.667,
+            10985.0
+          ],
+          "decodedAppearance": {
+            "0.1": {
+              "updates": 9,
+              "fps": 49.18
+            },
+            "0.35": {
+              "updates": 7,
+              "fps": 38.251
+            },
+            "0.7": {
+              "updates": 7,
+              "fps": 38.251
+            }
+          }
+        }
+      },
+      "eventSourceClockWindow": {
+        "startVideoMs": 10778.333,
+        "endVideoMs": 10978.333,
+        "durationMs": 200.0,
+        "baselineNativeFrame": 236,
+        "videoSamples": 10,
+        "updates": 8,
+        "fps": 40.0,
+        "firstWaitMs": 73.333,
+        "lastHoldMs": 11.667,
+        "betweenUpdates": {
+          "count": 7,
+          "median": 16.667,
+          "p95": 18.333,
+          "max": 18.333,
+          "over25": 0,
+          "over33_4": 0,
+          "over50": 0
+        },
+        "includingBoundaryGaps": {
+          "count": 9,
+          "median": 16.667,
+          "p95": 51.333,
+          "max": 73.333,
+          "over25": 1,
+          "over33_4": 1,
+          "over50": 1
+        },
+        "updatePtsMs": [
+          10851.667,
+          10870.0,
+          10885.0,
+          10900.0,
+          10918.333,
+          10933.333,
+          10950.0,
+          10966.667
+        ],
+        "decodedAppearance": {
+          "0.1": {
+            "updates": 8,
+            "fps": 40.0
+          },
+          "0.35": {
+            "updates": 6,
+            "fps": 30.0
+          },
+          "0.7": {
+            "updates": 6,
+            "fps": 30.0
+          }
+        }
+      },
+      "videoAtNativePtsVs60": {
+        "groups": {
+          "combined": {
+            "peakRatio": 1.0764,
+            "peakMs": 11633.33,
+            "peakFeature": "face_contour_accel_iod_s2",
+            "p95Ratio": 0.899,
+            "validFrames": 38,
+            "observableFrames": 38,
+            "frameCount": 38,
+            "state": "alert",
+            "alertRuns": 1,
+            "durationAboveMs": 18.33,
+            "longestRunMs": 18.33,
+            "excessRatioSeconds": 0.0014,
+            "firstAlertMs": 11633.33
+          },
+          "adjacent_geometry": {
+            "peakRatio": 1.0764,
+            "peakMs": 11633.33,
+            "peakFeature": "face_contour_accel_iod_s2",
+            "p95Ratio": 0.6363,
+            "validFrames": 38,
+            "observableFrames": 38,
+            "frameCount": 38,
+            "state": "alert",
+            "alertRuns": 1,
+            "durationAboveMs": 18.33,
+            "longestRunMs": 18.33,
+            "excessRatioSeconds": 0.0014,
+            "firstAlertMs": 11633.33
+          },
+          "reference_shape": {
+            "peakRatio": 0.8881,
+            "peakMs": 11551.67,
+            "peakFeature": "jaw_shape_mean_200ms",
+            "p95Ratio": 0.8846,
+            "validFrames": 38,
+            "observableFrames": 38,
+            "frameCount": 38,
+            "state": "clear",
+            "alertRuns": 0,
+            "durationAboveMs": 0.0,
+            "longestRunMs": 0,
+            "excessRatioSeconds": 0.0,
+            "firstAlertMs": null
+          }
+        },
+        "alarms": [
+          {
+            "index": 31,
+            "tMs": 11633.333,
+            "ratios": {
+              "face_contour_accel_iod_s2": 1.07644
+            }
+          }
+        ]
+      },
+      "videoOn30HzGrid": {
+        "groups": {
+          "combined": {
+            "peakRatio": 0.8925,
+            "peakMs": 11266.67,
+            "peakFeature": "jaw_shape_mean_200ms",
+            "p95Ratio": 0.8925,
+            "validFrames": 98,
+            "observableFrames": 98,
+            "frameCount": 98,
+            "state": "clear",
+            "alertRuns": 0,
+            "durationAboveMs": 0.0,
+            "longestRunMs": 0,
+            "excessRatioSeconds": 0.0,
+            "firstAlertMs": null
+          },
+          "adjacent_geometry": {
+            "peakRatio": 0.8831,
+            "peakMs": 10366.67,
+            "peakFeature": "face_contour_accel_iod_s2",
+            "p95Ratio": 0.4375,
+            "validFrames": 98,
+            "observableFrames": 98,
+            "frameCount": 98,
+            "state": "clear",
+            "alertRuns": 0,
+            "durationAboveMs": 0.0,
+            "longestRunMs": 0,
+            "excessRatioSeconds": 0.0,
+            "firstAlertMs": null
+          },
+          "reference_shape": {
+            "peakRatio": 0.8925,
+            "peakMs": 11266.67,
+            "peakFeature": "jaw_shape_mean_200ms",
+            "p95Ratio": 0.8925,
+            "validFrames": 98,
+            "observableFrames": 98,
+            "frameCount": 98,
+            "state": "clear",
+            "alertRuns": 0,
+            "durationAboveMs": 0.0,
+            "longestRunMs": 0,
+            "excessRatioSeconds": 0.0,
+            "firstAlertMs": null
+          }
+        },
+        "alarms": []
+      },
+      "displayAlertContext": [],
+      "steadyHoldImage": {
+        "durationMs": 261.0,
+        "newVideoSamples": 0,
+        "baselineSourceFrame": 253,
+        "peakRgbMae255": {
+          "crown": 0.0,
+          "face": 0.0,
+          "sill": 0.0
+        }
+      }
+    },
+    "right": {
+      "clockMs": {
+        "pointerDown": 6703,
+        "pointerUp": 7966,
+        "moveStart": 7232,
+        "moveEnd": 7415
+      },
+      "videoExcerptMs": [
+        12491.667,
+        14288.333
+      ],
+      "paintIdRange": [
+        82,
+        120
+      ],
+      "movingDeliveredEvents": 12,
+      "raf": {
+        "samples": 12,
+        "windowMs": 183,
+        "samplesPerWindowSecond": 65.574,
+        "intervalEquivalentFps": 60.44,
+        "gapMs": {
+          "count": 11,
+          "median": 17.0,
+          "p95": 19.0,
+          "max": 19.0,
+          "over25": 0,
+          "over33_4": 0,
+          "over50": 0
+        }
+      },
+      "changedPaint": {
+        "samples": 9,
+        "windowMs": 183,
+        "samplesPerWindowSecond": 49.18,
+        "intervalEquivalentFps": 60.15,
+        "gapMs": {
+          "count": 8,
+          "median": 17.0,
+          "p95": 19.0,
+          "max": 19.0,
+          "over25": 0,
+          "over33_4": 0,
+          "over50": 0
+        }
+      },
+      "encodedPaint": {
+        "samples": 8,
+        "windowMs": 183,
+        "samplesPerWindowSecond": 43.716,
+        "intervalEquivalentFps": 60.0,
+        "gapMs": {
+          "count": 7,
+          "median": 16.667,
+          "p95": 18.333,
+          "max": 18.333,
+          "over25": 0,
+          "over33_4": 0,
+          "over50": 0
+        }
+      },
+      "encodedDistinctCanvas": {
+        "samples": 8,
+        "windowMs": 183,
+        "samplesPerWindowSecond": 43.716,
+        "intervalEquivalentFps": 60.0,
+        "gapMs": {
+          "count": 7,
+          "median": 16.667,
+          "p95": 18.333,
+          "max": 18.333,
+          "over25": 0,
+          "over33_4": 0,
+          "over50": 0
+        }
+      },
+      "changedPaintIds": [
+        93,
+        94,
+        95,
+        96,
+        97,
+        98,
+        99,
+        100,
+        101
+      ],
+      "encodedChangedPaintIds": [
+        93,
+        95,
+        96,
+        97,
+        98,
+        99,
+        100,
+        101
+      ],
+      "recorderFramesInMotionIds": 11,
+      "drawMs": {
+        "count": 9,
+        "median": 2.0,
+        "p95": 3.0,
+        "max": 3.0,
+        "over25": 0,
+        "over33_4": 0,
+        "over50": 0
+      },
+      "readbackMs": {
+        "count": 9,
+        "median": 0.0,
+        "p95": 0.0,
+        "max": 0.0,
+        "over25": 0,
+        "over33_4": 0,
+        "over50": 0
+      },
+      "hardwareEventToJsMs": {
+        "count": 12,
+        "median": 14.0,
+        "p95": 14.45,
+        "max": 15.0,
+        "over25": 0,
+        "over33_4": 0,
+        "over50": 0
+      },
+      "independentVideoWindow": {
+        "startVideoMs": 13149.333,
+        "endVideoMs": 13332.333,
+        "durationMs": 183.0,
+        "baselineNativeFrame": 272,
+        "videoSamples": 10,
+        "updates": 7,
+        "fps": 38.251,
+        "firstWaitMs": 69.0,
+        "lastHoldMs": 15.667,
+        "betweenUpdates": {
+          "count": 6,
+          "median": 16.667,
+          "p95": 17.917,
+          "max": 18.333,
+          "over25": 0,
+          "over33_4": 0,
+          "over50": 0
+        },
+        "includingBoundaryGaps": {
+          "count": 8,
+          "median": 16.667,
+          "p95": 51.267,
+          "max": 69.0,
+          "over25": 1,
+          "over33_4": 1,
+          "over50": 1
+        },
+        "updatePtsMs": [
+          13218.333,
+          13235.0,
+          13250.0,
+          13266.667,
+          13285.0,
+          13301.667,
+          13316.667
+        ],
+        "decodedAppearance": {
+          "0.1": {
+            "updates": 6,
+            "fps": 32.787
+          },
+          "0.35": {
+            "updates": 6,
+            "fps": 32.787
+          },
+          "0.7": {
+            "updates": 6,
+            "fps": 32.787
+          }
+        },
+        "stateEvidence": "changed source ID proxy"
+      },
+      "videoWindowTimingSensitivity": {
+        "p95AbsSyncResidualMs": 12.333,
+        "earlier": {
+          "startVideoMs": 13137.0,
+          "endVideoMs": 13320.0,
+          "durationMs": 183.0,
+          "baselineNativeFrame": 272,
+          "videoSamples": 10,
+          "updates": 7,
+          "fps": 38.251,
+          "firstWaitMs": 81.333,
+          "lastHoldMs": 3.333,
+          "betweenUpdates": {
+            "count": 6,
+            "median": 16.667,
+            "p95": 17.917,
+            "max": 18.333,
+            "over25": 0,
+            "over33_4": 0,
+            "over50": 0
+          },
+          "includingBoundaryGaps": {
+            "count": 8,
+            "median": 16.667,
+            "p95": 59.283,
+            "max": 81.333,
+            "over25": 1,
+            "over33_4": 1,
+            "over50": 1
+          },
+          "updatePtsMs": [
+            13218.333,
+            13235.0,
+            13250.0,
+            13266.667,
+            13285.0,
+            13301.667,
+            13316.667
+          ],
+          "decodedAppearance": {
+            "0.1": {
+              "updates": 6,
+              "fps": 32.787
+            },
+            "0.35": {
+              "updates": 6,
+              "fps": 32.787
+            },
+            "0.7": {
+              "updates": 6,
+              "fps": 32.787
+            }
+          }
+        },
+        "later": {
+          "startVideoMs": 13161.667,
+          "endVideoMs": 13344.667,
+          "durationMs": 183.0,
+          "baselineNativeFrame": 273,
+          "videoSamples": 10,
+          "updates": 8,
+          "fps": 43.716,
+          "firstWaitMs": 56.667,
+          "lastHoldMs": 9.667,
+          "betweenUpdates": {
+            "count": 7,
+            "median": 16.667,
+            "p95": 18.333,
+            "max": 18.333,
+            "over25": 0,
+            "over33_4": 0,
+            "over50": 0
+          },
+          "includingBoundaryGaps": {
+            "count": 9,
+            "median": 16.667,
+            "p95": 41.333,
+            "max": 56.667,
+            "over25": 1,
+            "over33_4": 1,
+            "over50": 1
+          },
+          "updatePtsMs": [
+            13218.333,
+            13235.0,
+            13250.0,
+            13266.667,
+            13285.0,
+            13301.667,
+            13316.667,
+            13335.0
+          ],
+          "decodedAppearance": {
+            "0.1": {
+              "updates": 7,
+              "fps": 38.251
+            },
+            "0.35": {
+              "updates": 7,
+              "fps": 38.251
+            },
+            "0.7": {
+              "updates": 7,
+              "fps": 38.251
+            }
+          }
+        }
+      },
+      "eventSourceClockWindow": {
+        "startVideoMs": 13135.333,
+        "endVideoMs": 13318.333,
+        "durationMs": 183.0,
+        "baselineNativeFrame": 272,
+        "videoSamples": 10,
+        "updates": 7,
+        "fps": 38.251,
+        "firstWaitMs": 83.0,
+        "lastHoldMs": 1.667,
+        "betweenUpdates": {
+          "count": 6,
+          "median": 16.667,
+          "p95": 17.917,
+          "max": 18.333,
+          "over25": 0,
+          "over33_4": 0,
+          "over50": 0
+        },
+        "includingBoundaryGaps": {
+          "count": 8,
+          "median": 16.667,
+          "p95": 60.367,
+          "max": 83.0,
+          "over25": 1,
+          "over33_4": 1,
+          "over50": 1
+        },
+        "updatePtsMs": [
+          13218.333,
+          13235.0,
+          13250.0,
+          13266.667,
+          13285.0,
+          13301.667,
+          13316.667
+        ],
+        "decodedAppearance": {
+          "0.1": {
+            "updates": 6,
+            "fps": 32.787
+          },
+          "0.35": {
+            "updates": 6,
+            "fps": 32.787
+          },
+          "0.7": {
+            "updates": 6,
+            "fps": 32.787
+          }
+        }
+      },
+      "videoAtNativePtsVs60": {
+        "groups": {
+          "combined": {
+            "peakRatio": 1.0724,
+            "peakMs": 13951.67,
+            "peakFeature": "face_contour_accel_iod_s2",
+            "p95Ratio": 0.8538,
+            "validFrames": 38,
+            "observableFrames": 38,
+            "frameCount": 38,
+            "state": "alert",
+            "alertRuns": 1,
+            "durationAboveMs": 33.33,
+            "longestRunMs": 33.33,
+            "excessRatioSeconds": 0.00132,
+            "firstAlertMs": 13951.67
+          },
+          "adjacent_geometry": {
+            "peakRatio": 1.0724,
+            "peakMs": 13951.67,
+            "peakFeature": "face_contour_accel_iod_s2",
+            "p95Ratio": 0.7514,
+            "validFrames": 38,
+            "observableFrames": 38,
+            "frameCount": 38,
+            "state": "alert",
+            "alertRuns": 1,
+            "durationAboveMs": 33.33,
+            "longestRunMs": 33.33,
+            "excessRatioSeconds": 0.00132,
+            "firstAlertMs": 13951.67
+          },
+          "reference_shape": {
+            "peakRatio": 0.8258,
+            "peakMs": 13385.0,
+            "peakFeature": "jaw_width_error_iod",
+            "p95Ratio": 0.8209,
+            "validFrames": 38,
+            "observableFrames": 38,
+            "frameCount": 38,
+            "state": "clear",
+            "alertRuns": 0,
+            "durationAboveMs": 0.0,
+            "longestRunMs": 0,
+            "excessRatioSeconds": 0.0,
+            "firstAlertMs": null
+          }
+        },
+        "alarms": [
+          {
+            "index": 30,
+            "tMs": 13951.667,
+            "ratios": {
+              "face_contour_speed_iod_s": 1.00199,
+              "face_contour_accel_iod_s2": 1.0724
+            }
+          },
+          {
+            "index": 31,
+            "tMs": 13966.667,
+            "ratios": {
+              "face_contour_accel_iod_s2": 1.01269
+            }
+          }
+        ]
+      },
+      "videoOn30HzGrid": {
+        "groups": {
+          "combined": {
+            "peakRatio": 0.9089,
+            "peakMs": 13966.67,
+            "peakFeature": "face_contour_speed_iod_s",
+            "p95Ratio": 0.8211,
+            "validFrames": 71,
+            "observableFrames": 71,
+            "frameCount": 71,
+            "state": "clear",
+            "alertRuns": 0,
+            "durationAboveMs": 0.0,
+            "longestRunMs": 0,
+            "excessRatioSeconds": 0.0,
+            "firstAlertMs": null
+          },
+          "adjacent_geometry": {
+            "peakRatio": 0.9089,
+            "peakMs": 13966.67,
+            "peakFeature": "face_contour_speed_iod_s",
+            "p95Ratio": 0.5162,
+            "validFrames": 71,
+            "observableFrames": 71,
+            "frameCount": 71,
+            "state": "clear",
+            "alertRuns": 0,
+            "durationAboveMs": 0.0,
+            "longestRunMs": 0,
+            "excessRatioSeconds": 0.0,
+            "firstAlertMs": null
+          },
+          "reference_shape": {
+            "peakRatio": 0.8212,
+            "peakMs": 13400.0,
+            "peakFeature": "jaw_width_error_iod",
+            "p95Ratio": 0.8211,
+            "validFrames": 71,
+            "observableFrames": 71,
+            "frameCount": 71,
+            "state": "clear",
+            "alertRuns": 0,
+            "durationAboveMs": 0.0,
+            "longestRunMs": 0,
+            "excessRatioSeconds": 0.0,
+            "firstAlertMs": null
+          }
+        },
+        "alarms": []
+      },
+      "displayAlertContext": [],
+      "steadyHoldImage": {
+        "durationMs": 261.0,
+        "newVideoSamples": 0,
+        "baselineSourceFrame": 290,
+        "peakRgbMae255": {
+          "crown": 0.0,
+          "face": 0.0,
+          "sill": 0.0
+        }
+      }
+    }
+  },
+  "interpretation": "Moving window is bounded by first and last distinct delivered pointer position updates. Paints are actual callbacks in that window. EncodedPaint retains IDs observed in simctl. Active rates exclude holds/idle. independentVideoWindow cuts screen PTS at first/last delivered changing input + median marker clock offset, comparing the previous encoded state across the left edge. alternate shifts use the P95 absolute sync residual. decodedAppearance counts changes in observed colors (RGB MAE after BOX downsampling and excluding a 30-design-pixel-radius touch path). app AtPaint and encodedDistinctCanvas remain paint-selected interval observations. With readback, changed canvas states are checked by RGBA hashes; light runs use changed source IDs. Video shape is measured with original simctl PTS and again after deterministic 30 Hz selection. The latter uses frozen 30 Hz limits. 60 Hz limits on irregular observed calendars are transfer diagnostics. App clocks report the rAF time, production draw return (a submission time for WebGL), and callback completion including optional readback, respectively. The clocks have independent origins; the fitted offset is not touch-to-photon latency.",
+  "vtuber": false
+}

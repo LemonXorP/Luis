@@ -4,6 +4,8 @@
 
 [试摸角色并看触区](https://doyoulikelin-wq.github.io/Luis/development-paths/window-animation/demo.html) · [在同一画布试晃动与语音续片](https://doyoulikelin-wq.github.io/Luis/development-paths/window-animation/continuation.html) · [示例角色清单](example/character.json) · [模型工位定义与原始出处](models.json)
 
+杏栗增加了可选的 VTuber 表现。按住头顶时视线上移，揉脸时看向受触的一侧；静息和长按时胸肩仍会呼吸，发梢稍后跟随。闭眼沿本角色的睫毛和肤色绘制。[试摸杏栗](https://doyoulikelin-wq.github.io/Luis/development-paths/window-animation/skeletal-player/?vtuber=on) · [看同手势原速对照](https://doyoulikelin-wq.github.io/Luis/development-paths/window-animation/skeletal-player/benchmark/vtuber/) · [模拟器同手势实测](ios-player/diagnostics/vtuber/README.md)
+
 iOS 端已将旧版揉脸的三个告警追溯到原片，用同源画布与录屏核对手势时序。慢拖三部位合计从每秒 41.4 次更新到 56.1 次；新版常规短手势 6/9 段在松手时仍告警。[观看原速前后对照](https://doyoulikelin-wq.github.io/Luis/development-paths/window-animation/ios-player/diagnostics/) · [逐帧归因和运行方法](ios-player/diagnostics/README.md)
 
 ## 用附件角色直接试摸 2D 骨骼播放器

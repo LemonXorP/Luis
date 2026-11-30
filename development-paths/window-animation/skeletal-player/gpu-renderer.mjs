@@ -51,7 +51,7 @@ void main(){
   if(view==1) dst=quant(dst*(1.0-texelFetch(face,i,0).a));
   else {
     vec4 skin=quant(texture(face,faceUV/size));
-    ivec2 e=i-ivec2(178,225);
+    ivec2 e=i-ivec2(164,225);
     if(all(greaterThanEqual(e,ivec2(0))) && all(lessThan(e,textureSize(expressionTex,0))))
       skin=over(texelFetch(expressionTex,e,0),skin);
     if(view==0){
@@ -146,10 +146,10 @@ export function createGpuPainter({width,height,meshes,bodyMesh,plates,background
     const body=geometry(bodyMesh),quadVao=gl.createVertexArray();
     const activeMaps=meshes.map(mesh=>({...target(),geometry:geometry(mesh),active:false}));
     const bindings=Object.fromEntries(Object.entries(plates).map(([k,im])=>[k,imageTexture(im)]));
-    const expressionCanvas=Object.assign(document.createElement('canvas'),{width:222,height:134});
+    const expressionCanvas=Object.assign(document.createElement('canvas'),{width:250,height:134});
     const expressionCtx=expressionCanvas.getContext('2d',{willReadFrequently:true});
-    expressionCtx.translate(-178,-225);
-    bindings.expressionTex=texture(null,222,134);
+    expressionCtx.translate(-164,-225);
+    bindings.expressionTex=texture(null,250,134);
     bindings.correction=texture(null);
     for(const [i,name] of ['headMap','leftMap','rightMap','leftLockMap','rightLockMap'].entries())
       bindings[name]=activeMaps[i].tex;
@@ -199,7 +199,7 @@ export function createGpuPainter({width,height,meshes,bodyMesh,plates,background
           if(vertices[i]) triangles(map.geometry,vertices[i]);
           map.active=Boolean(vertices[i]);
         }
-        expressionCtx.clearRect(178,225,222,134);
+        expressionCtx.clearRect(164,225,250,134);
         drawFace(expressionCtx,pressure);
         gl.bindTexture(gl.TEXTURE_2D,bindings.expressionTex);
         gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,true);

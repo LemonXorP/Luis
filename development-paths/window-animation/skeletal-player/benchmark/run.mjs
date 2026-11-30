@@ -41,13 +41,13 @@ try {
   const sha256=bytes=>createHash('sha256').update(bytes).digest('hex');
   const sourceSha256=values['ui-only']?null:sha256(await readFile(source));
   const codeSha256={};
-  const production=['rig.mjs','body-rig.mjs','renderer.mjs','gpu-renderer.mjs','body-renderer.mjs','gesture.mjs','motion-response.mjs','expression.mjs','player.mjs','player.css','index.html'];
+  const production=['rig.mjs','body-rig.mjs','renderer.mjs','gpu-renderer.mjs','body-renderer.mjs','gesture.mjs','motion-response.mjs','vtuber-motion.mjs','expression.mjs','player.mjs','player.css','index.html'];
   production.push(...(await readdir(new URL('../',import.meta.url))).filter(name=>name.startsWith('hair-') && name.endsWith('.mjs')).sort());
   for (const file of [...production.map(name=>'../'+name),'./trace.mjs','../../motion-benchmark/trace.mjs','../../touch.mjs']) {
     codeSha256[file]=sha256(await readFile(new URL(file,import.meta.url)));
   }
   const manifest=JSON.parse(await readFile(new URL('../../examples/apricot/layers/manifest.json',import.meta.url)));
-  const inputs=['../../examples/apricot/character.json','../../examples/apricot/layers/manifest.json','../../layering/tests/evidence.json',
+  const inputs=['../reference-skin/blink-skin.png','../../examples/apricot/character.json','../../examples/apricot/layers/manifest.json','../../layering/tests/evidence.json',
     ...(await readdir(new URL('../reference-skin/',import.meta.url))).filter(name=>name.startsWith('hair-') && name.endsWith('.png')).sort().map(name=>'../reference-skin/'+name),
     ...manifest.layers.map(l=>'../reference-skin/'+l.file),...Object.values(manifest.weights).map(f=>'../../examples/apricot/layers/'+f)].sort();
   const assets=createHash('sha256');

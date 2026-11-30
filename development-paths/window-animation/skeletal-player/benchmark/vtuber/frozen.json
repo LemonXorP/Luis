@@ -1,0 +1,2840 @@
+{
+  "cases": 266,
+  "frameRows": 30191,
+  "uniqueLosslessFrames": 920,
+  "frozenThresholdSha256": "a05e556f94a0a5a00b821a1c5122a1a192a1a9e529ee5dd33c6f2a69fc1e2ade",
+  "scorerHashes": {
+    "capture.mjs": "5092d22672b05dbc970c72d55008e50fdb12b4786969da23d92890921aeae234",
+    "fixtures.py": "d5dd85e91fdf9617b8b0701e518da5adafc601c713492c2602a4e7f74035e28b",
+    "metrics.py": "b7ef3e5b5fa7811c6c3456abd82a98c6419ec2fdf7182dc48aefac1a302a459c",
+    "decision.py": "82ff039ee7893e7d28611bde17f4c2caa7f97873fb796ae22cbc6a4fbc3b0195",
+    "run.py": "971922a42bfce286d1af49b6e3d32e5b872292f47f79b4e53cc6ec8c3b93da2d"
+  },
+  "samplingAdapterSha256": "b6cb1880d20b239be75afb345fc3b1282daca618c73ef755a34ab7a68a01c6f4",
+  "manifestSha256": "43635bef6cd30360b72a3700b9036a682fc03f8348983d5c11c83d23b92c85c0",
+  "browser": "158.0.8127.37",
+  "backend": "webgl2",
+  "sourceHashes": {
+    "/examples/apricot/character.json": "faeff41431c00d8a34d961c6cbfefa45f1b1271217eb7f13a5fba2c46c47401f",
+    "/examples/apricot/layers/manifest.json": "0a85ebc3b7e24bd2035f94f13428babfa3b0e87271f8e84dc7754d7228c5a303",
+    "/examples/apricot/layers/weight-head.png": "36399649871450c27d59245b0466798435ab6a600a876b2360998c0d8c7c6b99",
+    "/examples/apricot/layers/weight-left.png": "e0b128a212131b2d7a8b352ccf9c7b5cba4561583378b2b85098908b58a0de3d",
+    "/examples/apricot/layers/weight-right.png": "ef528b0ebfbd526f3ae8b52a88b3338062a1f59eb32092f61712264eb8665353",
+    "/skeletal-player/benchmark/replay.mjs": "e4e46c893f11cec0a899c28b6be0902f2cf27b146748e22e9af049e0c02612ac",
+    "/skeletal-player/body-renderer.mjs": "67cc764f6726cae6b1897dd7775acb1a9a4ae8513e4ee6541ccc0452d750553a",
+    "/skeletal-player/body-rig.mjs": "2b0ff676c9c07cba462222aa50c61405951cf35d020c5b63ace039562bab9006",
+    "/skeletal-player/expression.mjs": "4dcbeea7fe8ef322c1b328f9e2a903d8ceaa30648aa9435481e1dd423ad509d0",
+    "/skeletal-player/gesture.mjs": "b0198dd10f38a24f608835dfa6af6d7c2ba9ed84877b6d58738be85fa78bf19e",
+    "/skeletal-player/gpu-renderer.mjs": "e8d3387deb6508c81f4124422f213258bf98812b41fc446685139a117c57ebd2",
+    "/skeletal-player/hair-motion.mjs": "3c2bec9031f919e7828db00026f586bd67dc8a22e60d2d63c728dde3ec594a78",
+    "/skeletal-player/motion-response.mjs": "8dfb118e96dcd85ea90b00d066caafb95c0ceb4dd2553cd98503cca320442ab6",
+    "/skeletal-player/reference-skin/backHair.png": "689f6bd6c5e835ec32aa94c7e5a343be8c23c7dad98b99e9c58a7f0a30dda4b1",
+    "/skeletal-player/reference-skin/background.png": "d70aa32e06242190d028c8d875a02fa3da672ffef7fc92c0ba30ab268f43253e",
+    "/skeletal-player/reference-skin/blink-skin.png": "6d9865aad6ca4aab177e630b51c204daef614355a9a442027b92a5d0e4add3f6",
+    "/skeletal-player/reference-skin/body.png": "b7d8fd9c52967b44676a78ea99bfdfe4ad27179777bc683f249b3bcd9a933351",
+    "/skeletal-player/reference-skin/cheekLeft.png": "c6392be039823247a0839fac585f806f81d3c561655b106d95977e5141db86a8",
+    "/skeletal-player/reference-skin/cheekRight.png": "8ccddd080c7c59ce8d9bc5d88941d979da6150942f07f50a3ef0e9e0414c86eb",
+    "/skeletal-player/reference-skin/copperFringe.png": "1dc2c59b11aa6d7dc0b1b8d948b9e0a85cf0a07b942969de049bf3ae86dc6844",
+    "/skeletal-player/reference-skin/eyeWhiteLeft.png": "50991ecf22efb5e011f0878ce124cff02d63d00c2b04ca16c2366bc1d9c2bc21",
+    "/skeletal-player/reference-skin/eyeWhiteRight.png": "671d2624833d9c90f5923d2edd31d3745b1aa15d34b58aa36cf2e1fb3decd43b",
+    "/skeletal-player/reference-skin/face.png": "d54e5dfa53ddabbf0cbecab6e50ff9cf7c224a7d0f4f85b120077545f120feb0",
+    "/skeletal-player/reference-skin/fingersLeft.png": "5821be65c4568803fcd7b3d7edf1346c304aec7c64059465cd0ba6ef3ff5451d",
+    "/skeletal-player/reference-skin/fingersRight.png": "313dd275c15c5d6d2e75302c6c19b046ff80566ad6c80e4764815c135edccc42",
+    "/skeletal-player/reference-skin/frontHair.png": "d9f95d70bb97804740b25310b4b2544faff7264d4b663620d05e942a5d443a62",
+    "/skeletal-player/reference-skin/hair-face.png": "cf98bce9eaac5fc8c286b27ddaa4970397908e3834284c1eea8350bd44c90f8a",
+    "/skeletal-player/reference-skin/hair-front.png": "349527ab9cfecb5682be1f5d34d003cc916e63878cf362ac52b0a255e6d1f0c0",
+    "/skeletal-player/reference-skin/hair-lashes.png": "6404935a94fffe7dcf34cc846e6615310a398822f6bfd91c4a60b3ec1007061b",
+    "/skeletal-player/reference-skin/hair-rear.png": "620f2854c2d24f4b878bd92141dce3cb9fef536e8122bb97b16ad005f0781460",
+    "/skeletal-player/reference-skin/hair-shadow.png": "ef2638f1b74bbbf7911899d3b598cbc2e03270622765a6121840952e571af7ef",
+    "/skeletal-player/reference-skin/hair-stage.png": "f6536481ae2a3e172265f05661cf0f4ec5767a83a4bc73901d7346158570f081",
+    "/skeletal-player/reference-skin/irisLeft.png": "0e1d5483b178527b3809628e82e97ce58c7d2a550cb5345f5f2023277bb025d8",
+    "/skeletal-player/reference-skin/irisRight.png": "d46687d5d8e10510a1e9fde5c564e687fec87e53fa95f2a7f4ff455c1d7f3306",
+    "/skeletal-player/reference-skin/lashLeft.png": "4cc1aa17d238a9b0561d6760defd8ec8e007eeedfc79a4b1eec22edbe86c8ad0",
+    "/skeletal-player/reference-skin/lashRight.png": "fc1d3a1105d2bb89632a8fe1c0ea71fedce0f83a0baf25dfb9138e131f9c3e79",
+    "/skeletal-player/reference-skin/neutral.png": "258d3724aa259cfb640fe67371b66fff3d8aeed07c53fce91caf8c8df7614d48",
+    "/skeletal-player/reference-skin/sill.png": "a5710f9e6998c4c5fd51ed0c086872eaf583df4d4aeb1f4230f5f447337c8db5",
+    "/skeletal-player/reference-skin/starClip.png": "46553f2ad2b0ed054cda0021d34665cad5c99212a632be846b4afdb8a83e5e95",
+    "/skeletal-player/renderer.mjs": "d0c1bbe2b8eedbad35366be58838b6b84d4e49070913f2f18677ffef056a7417",
+    "/skeletal-player/rig.mjs": "40527988683256510d5393802984b5b89741b21bc39d22530f3aeac240e81fdd",
+    "/skeletal-player/vtuber-motion.mjs": "5efef410e2cf8bf62aee656ae6e8e5b07566744bcbeaf1c66911515f94cf0a15",
+    "/touch.mjs": "19864cdd7b04e535f756e867598223c418e63b3c9110d9395c61f1ab374f4fe5"
+  },
+  "groupResults": {
+    "calibration": {
+      "30": {
+        "positive": 36,
+        "negative": 6,
+        "hit": 36,
+        "missed": 0,
+        "falseAlarm": 6,
+        "cleanReview": 0,
+        "cleanPass": 0,
+        "eventRecall": 1.0,
+        "cleanAlertRate": 1.0,
+        "positiveEarlyAlarm": 36,
+        "medianDelayMs": 0.0
+      },
+      "60": {
+        "positive": 36,
+        "negative": 6,
+        "hit": 36,
+        "missed": 0,
+        "falseAlarm": 6,
+        "cleanReview": 0,
+        "cleanPass": 0,
+        "eventRecall": 1.0,
+        "cleanAlertRate": 1.0,
+        "positiveEarlyAlarm": 36,
+        "medianDelayMs": 0.0
+      }
+    },
+    "holdout": {
+      "30": {
+        "positive": 45,
+        "negative": 6,
+        "hit": 45,
+        "missed": 0,
+        "falseAlarm": 6,
+        "cleanReview": 0,
+        "cleanPass": 0,
+        "eventRecall": 1.0,
+        "cleanAlertRate": 1.0,
+        "positiveEarlyAlarm": 45,
+        "medianDelayMs": 0.0
+      },
+      "60": {
+        "positive": 45,
+        "negative": 6,
+        "hit": 45,
+        "missed": 0,
+        "falseAlarm": 6,
+        "cleanReview": 0,
+        "cleanPass": 0,
+        "eventRecall": 1.0,
+        "cleanAlertRate": 1.0,
+        "positiveEarlyAlarm": 45,
+        "medianDelayMs": 0.0
+      }
+    },
+    "audit": {
+      "30": {
+        "positive": 15,
+        "negative": 2,
+        "hit": 15,
+        "missed": 0,
+        "falseAlarm": 2,
+        "cleanReview": 0,
+        "cleanPass": 0,
+        "eventRecall": 1.0,
+        "cleanAlertRate": 1.0,
+        "positiveEarlyAlarm": 15,
+        "medianDelayMs": 0.0
+      },
+      "60": {
+        "positive": 15,
+        "negative": 2,
+        "hit": 15,
+        "missed": 0,
+        "falseAlarm": 2,
+        "cleanReview": 0,
+        "cleanPass": 0,
+        "eventRecall": 1.0,
+        "cleanAlertRate": 1.0,
+        "positiveEarlyAlarm": 15,
+        "medianDelayMs": 0.0
+      }
+    },
+    "final": {
+      "30": {
+        "positive": 21,
+        "negative": 2,
+        "hit": 21,
+        "missed": 0,
+        "falseAlarm": 2,
+        "cleanReview": 0,
+        "cleanPass": 0,
+        "eventRecall": 1.0,
+        "cleanAlertRate": 1.0,
+        "positiveEarlyAlarm": 21,
+        "medianDelayMs": 0.0
+      },
+      "60": {
+        "positive": 21,
+        "negative": 2,
+        "hit": 21,
+        "missed": 0,
+        "falseAlarm": 2,
+        "cleanReview": 0,
+        "cleanPass": 0,
+        "eventRecall": 1.0,
+        "cleanAlertRate": 1.0,
+        "positiveEarlyAlarm": 21,
+        "medianDelayMs": 0.0
+      }
+    }
+  },
+  "changedDecisionsOrEarlyAlarms": [
+    "cal-head-arc-30-clean-control",
+    "cal-head-arc-30-exposure-control",
+    "cal-head-arc-30-silhouette_pop-weak",
+    "cal-head-arc-30-silhouette_pop-medium",
+    "cal-head-arc-30-silhouette_pop-strong",
+    "cal-head-arc-30-jaw_collapse-weak",
+    "cal-head-arc-30-jaw_collapse-medium",
+    "cal-head-arc-30-jaw_collapse-strong",
+    "cal-head-arc-30-chin_drift-weak",
+    "cal-head-arc-30-chin_drift-medium",
+    "cal-head-arc-30-chin_drift-strong",
+    "cal-head-arc-30-cheek_shear-weak",
+    "cal-head-arc-30-cheek_shear-medium",
+    "cal-head-arc-30-cheek_shear-strong",
+    "cal-head-arc-60-clean-control",
+    "cal-head-arc-60-exposure-control",
+    "cal-head-arc-60-silhouette_pop-weak",
+    "cal-head-arc-60-silhouette_pop-medium",
+    "cal-head-arc-60-silhouette_pop-strong",
+    "cal-head-arc-60-jaw_collapse-weak",
+    "cal-head-arc-60-jaw_collapse-medium",
+    "cal-head-arc-60-jaw_collapse-strong",
+    "cal-head-arc-60-chin_drift-weak",
+    "cal-head-arc-60-chin_drift-medium",
+    "cal-head-arc-60-chin_drift-strong",
+    "cal-head-arc-60-cheek_shear-weak",
+    "cal-head-arc-60-cheek_shear-medium",
+    "cal-head-arc-60-cheek_shear-strong",
+    "cal-left-press-30-clean-control",
+    "cal-left-press-30-exposure-control",
+    "cal-left-press-30-silhouette_pop-weak",
+    "cal-left-press-30-silhouette_pop-medium",
+    "cal-left-press-30-silhouette_pop-strong",
+    "cal-left-press-30-jaw_collapse-weak",
+    "cal-left-press-30-jaw_collapse-medium",
+    "cal-left-press-30-jaw_collapse-strong",
+    "cal-left-press-30-chin_drift-weak",
+    "cal-left-press-30-chin_drift-medium",
+    "cal-left-press-30-chin_drift-strong",
+    "cal-left-press-30-cheek_shear-weak",
+    "cal-left-press-30-cheek_shear-medium",
+    "cal-left-press-30-cheek_shear-strong",
+    "cal-left-press-60-clean-control",
+    "cal-left-press-60-exposure-control",
+    "cal-left-press-60-silhouette_pop-weak",
+    "cal-left-press-60-silhouette_pop-medium",
+    "cal-left-press-60-silhouette_pop-strong",
+    "cal-left-press-60-jaw_collapse-weak",
+    "cal-left-press-60-jaw_collapse-medium",
+    "cal-left-press-60-jaw_collapse-strong",
+    "cal-left-press-60-chin_drift-weak",
+    "cal-left-press-60-chin_drift-medium",
+    "cal-left-press-60-chin_drift-strong",
+    "cal-left-press-60-cheek_shear-weak",
+    "cal-left-press-60-cheek_shear-medium",
+    "cal-left-press-60-cheek_shear-strong",
+    "cal-right-handoff-30-clean-control",
+    "cal-right-handoff-30-exposure-control",
+    "cal-right-handoff-30-silhouette_pop-weak",
+    "cal-right-handoff-30-silhouette_pop-medium",
+    "cal-right-handoff-30-silhouette_pop-strong",
+    "cal-right-handoff-30-jaw_collapse-weak",
+    "cal-right-handoff-30-jaw_collapse-medium",
+    "cal-right-handoff-30-jaw_collapse-strong",
+    "cal-right-handoff-30-chin_drift-weak",
+    "cal-right-handoff-30-chin_drift-medium",
+    "cal-right-handoff-30-chin_drift-strong",
+    "cal-right-handoff-30-cheek_shear-weak",
+    "cal-right-handoff-30-cheek_shear-medium",
+    "cal-right-handoff-30-cheek_shear-strong",
+    "cal-right-handoff-60-clean-control",
+    "cal-right-handoff-60-exposure-control",
+    "cal-right-handoff-60-silhouette_pop-weak",
+    "cal-right-handoff-60-silhouette_pop-medium",
+    "cal-right-handoff-60-silhouette_pop-strong",
+    "cal-right-handoff-60-jaw_collapse-weak",
+    "cal-right-handoff-60-jaw_collapse-medium",
+    "cal-right-handoff-60-jaw_collapse-strong",
+    "cal-right-handoff-60-chin_drift-weak",
+    "cal-right-handoff-60-chin_drift-medium",
+    "cal-right-handoff-60-chin_drift-strong",
+    "cal-right-handoff-60-cheek_shear-weak",
+    "cal-right-handoff-60-cheek_shear-medium",
+    "cal-right-handoff-60-cheek_shear-strong",
+    "hold-right-zig-30-clean-control",
+    "hold-right-zig-30-exposure-control",
+    "hold-right-zig-30-silhouette_pop-weak",
+    "hold-right-zig-30-silhouette_pop-medium",
+    "hold-right-zig-30-silhouette_pop-strong",
+    "hold-right-zig-30-jaw_collapse-weak",
+    "hold-right-zig-30-jaw_collapse-medium",
+    "hold-right-zig-30-jaw_collapse-strong",
+    "hold-right-zig-30-chin_drift-weak",
+    "hold-right-zig-30-chin_drift-medium",
+    "hold-right-zig-30-chin_drift-strong",
+    "hold-right-zig-30-cheek_shear-weak",
+    "hold-right-zig-30-cheek_shear-medium",
+    "hold-right-zig-30-cheek_shear-strong",
+    "hold-right-zig-30-eye_spacing-weak",
+    "hold-right-zig-30-eye_spacing-medium",
+    "hold-right-zig-30-eye_spacing-strong",
+    "hold-right-zig-60-clean-control",
+    "hold-right-zig-60-exposure-control",
+    "hold-right-zig-60-silhouette_pop-weak",
+    "hold-right-zig-60-silhouette_pop-medium",
+    "hold-right-zig-60-silhouette_pop-strong",
+    "hold-right-zig-60-jaw_collapse-weak",
+    "hold-right-zig-60-jaw_collapse-medium",
+    "hold-right-zig-60-jaw_collapse-strong",
+    "hold-right-zig-60-chin_drift-weak",
+    "hold-right-zig-60-chin_drift-medium",
+    "hold-right-zig-60-chin_drift-strong",
+    "hold-right-zig-60-cheek_shear-weak",
+    "hold-right-zig-60-cheek_shear-medium",
+    "hold-right-zig-60-cheek_shear-strong",
+    "hold-right-zig-60-eye_spacing-weak",
+    "hold-right-zig-60-eye_spacing-medium",
+    "hold-right-zig-60-eye_spacing-strong",
+    "hold-head-left-30-clean-control",
+    "hold-head-left-30-exposure-control",
+    "hold-head-left-30-silhouette_pop-weak",
+    "hold-head-left-30-silhouette_pop-medium",
+    "hold-head-left-30-silhouette_pop-strong",
+    "hold-head-left-30-jaw_collapse-weak",
+    "hold-head-left-30-jaw_collapse-medium",
+    "hold-head-left-30-jaw_collapse-strong",
+    "hold-head-left-30-chin_drift-weak",
+    "hold-head-left-30-chin_drift-medium",
+    "hold-head-left-30-chin_drift-strong",
+    "hold-head-left-30-cheek_shear-weak",
+    "hold-head-left-30-cheek_shear-medium",
+    "hold-head-left-30-cheek_shear-strong",
+    "hold-head-left-30-eye_spacing-weak",
+    "hold-head-left-30-eye_spacing-medium",
+    "hold-head-left-30-eye_spacing-strong",
+    "hold-head-left-60-clean-control",
+    "hold-head-left-60-exposure-control",
+    "hold-head-left-60-silhouette_pop-weak",
+    "hold-head-left-60-silhouette_pop-medium",
+    "hold-head-left-60-silhouette_pop-strong",
+    "hold-head-left-60-jaw_collapse-weak",
+    "hold-head-left-60-jaw_collapse-medium",
+    "hold-head-left-60-jaw_collapse-strong",
+    "hold-head-left-60-chin_drift-weak",
+    "hold-head-left-60-chin_drift-medium",
+    "hold-head-left-60-chin_drift-strong",
+    "hold-head-left-60-cheek_shear-weak",
+    "hold-head-left-60-cheek_shear-medium",
+    "hold-head-left-60-cheek_shear-strong",
+    "hold-head-left-60-eye_spacing-weak",
+    "hold-head-left-60-eye_spacing-medium",
+    "hold-head-left-60-eye_spacing-strong",
+    "hold-left-right-taps-30-clean-control",
+    "hold-left-right-taps-30-exposure-control",
+    "hold-left-right-taps-30-silhouette_pop-weak",
+    "hold-left-right-taps-30-silhouette_pop-medium",
+    "hold-left-right-taps-30-silhouette_pop-strong",
+    "hold-left-right-taps-30-jaw_collapse-weak",
+    "hold-left-right-taps-30-jaw_collapse-medium",
+    "hold-left-right-taps-30-jaw_collapse-strong",
+    "hold-left-right-taps-30-chin_drift-weak",
+    "hold-left-right-taps-30-chin_drift-medium",
+    "hold-left-right-taps-30-chin_drift-strong",
+    "hold-left-right-taps-30-cheek_shear-weak",
+    "hold-left-right-taps-30-cheek_shear-medium",
+    "hold-left-right-taps-30-cheek_shear-strong",
+    "hold-left-right-taps-30-eye_spacing-weak",
+    "hold-left-right-taps-30-eye_spacing-medium",
+    "hold-left-right-taps-30-eye_spacing-strong",
+    "hold-left-right-taps-60-clean-control",
+    "hold-left-right-taps-60-exposure-control",
+    "hold-left-right-taps-60-silhouette_pop-weak",
+    "hold-left-right-taps-60-silhouette_pop-medium",
+    "hold-left-right-taps-60-silhouette_pop-strong",
+    "hold-left-right-taps-60-jaw_collapse-weak",
+    "hold-left-right-taps-60-jaw_collapse-medium",
+    "hold-left-right-taps-60-jaw_collapse-strong",
+    "hold-left-right-taps-60-chin_drift-weak",
+    "hold-left-right-taps-60-chin_drift-medium",
+    "hold-left-right-taps-60-chin_drift-strong",
+    "hold-left-right-taps-60-cheek_shear-weak",
+    "hold-left-right-taps-60-cheek_shear-medium",
+    "hold-left-right-taps-60-cheek_shear-strong",
+    "hold-left-right-taps-60-eye_spacing-weak",
+    "hold-left-right-taps-60-eye_spacing-medium",
+    "hold-left-right-taps-60-eye_spacing-strong",
+    "audit-head-right-30-clean-control",
+    "audit-head-right-30-exposure-control",
+    "audit-head-right-30-silhouette_pop-weak",
+    "audit-head-right-30-silhouette_pop-medium",
+    "audit-head-right-30-silhouette_pop-strong",
+    "audit-head-right-30-jaw_collapse-weak",
+    "audit-head-right-30-jaw_collapse-medium",
+    "audit-head-right-30-jaw_collapse-strong",
+    "audit-head-right-30-chin_drift-weak",
+    "audit-head-right-30-chin_drift-medium",
+    "audit-head-right-30-chin_drift-strong",
+    "audit-head-right-30-cheek_shear-weak",
+    "audit-head-right-30-cheek_shear-medium",
+    "audit-head-right-30-cheek_shear-strong",
+    "audit-head-right-30-eye_spacing-weak",
+    "audit-head-right-30-eye_spacing-medium",
+    "audit-head-right-30-eye_spacing-strong",
+    "audit-head-right-60-clean-control",
+    "audit-head-right-60-exposure-control",
+    "audit-head-right-60-silhouette_pop-weak",
+    "audit-head-right-60-silhouette_pop-medium",
+    "audit-head-right-60-silhouette_pop-strong",
+    "audit-head-right-60-jaw_collapse-weak",
+    "audit-head-right-60-jaw_collapse-medium",
+    "audit-head-right-60-jaw_collapse-strong",
+    "audit-head-right-60-chin_drift-weak",
+    "audit-head-right-60-chin_drift-medium",
+    "audit-head-right-60-chin_drift-strong",
+    "audit-head-right-60-cheek_shear-weak",
+    "audit-head-right-60-cheek_shear-medium",
+    "audit-head-right-60-cheek_shear-strong",
+    "audit-head-right-60-eye_spacing-weak",
+    "audit-head-right-60-eye_spacing-medium",
+    "audit-head-right-60-eye_spacing-strong",
+    "final-left-head-right-30-clean-control",
+    "final-left-head-right-30-exposure-control",
+    "final-left-head-right-30-silhouette_pop-weak",
+    "final-left-head-right-30-silhouette_pop-medium",
+    "final-left-head-right-30-silhouette_pop-strong",
+    "final-left-head-right-30-jaw_collapse-weak",
+    "final-left-head-right-30-jaw_collapse-medium",
+    "final-left-head-right-30-jaw_collapse-strong",
+    "final-left-head-right-30-chin_drift-weak",
+    "final-left-head-right-30-chin_drift-medium",
+    "final-left-head-right-30-chin_drift-strong",
+    "final-left-head-right-30-cheek_shear-weak",
+    "final-left-head-right-30-cheek_shear-medium",
+    "final-left-head-right-30-cheek_shear-strong",
+    "final-left-head-right-30-eye_spacing-weak",
+    "final-left-head-right-30-eye_spacing-medium",
+    "final-left-head-right-30-eye_spacing-strong",
+    "final-left-head-right-30-silhouette_vertical-weak",
+    "final-left-head-right-30-silhouette_vertical-medium",
+    "final-left-head-right-30-silhouette_vertical-strong",
+    "final-left-head-right-30-jaw_widen-weak",
+    "final-left-head-right-30-jaw_widen-medium",
+    "final-left-head-right-30-jaw_widen-strong",
+    "final-left-head-right-60-clean-control",
+    "final-left-head-right-60-exposure-control",
+    "final-left-head-right-60-silhouette_pop-weak",
+    "final-left-head-right-60-silhouette_pop-medium",
+    "final-left-head-right-60-silhouette_pop-strong",
+    "final-left-head-right-60-jaw_collapse-weak",
+    "final-left-head-right-60-jaw_collapse-medium",
+    "final-left-head-right-60-jaw_collapse-strong",
+    "final-left-head-right-60-chin_drift-weak",
+    "final-left-head-right-60-chin_drift-medium",
+    "final-left-head-right-60-chin_drift-strong",
+    "final-left-head-right-60-cheek_shear-weak",
+    "final-left-head-right-60-cheek_shear-medium",
+    "final-left-head-right-60-cheek_shear-strong",
+    "final-left-head-right-60-eye_spacing-weak",
+    "final-left-head-right-60-eye_spacing-medium",
+    "final-left-head-right-60-eye_spacing-strong",
+    "final-left-head-right-60-silhouette_vertical-weak",
+    "final-left-head-right-60-silhouette_vertical-medium",
+    "final-left-head-right-60-silhouette_vertical-strong",
+    "final-left-head-right-60-jaw_widen-weak",
+    "final-left-head-right-60-jaw_widen-medium",
+    "final-left-head-right-60-jaw_widen-strong"
+  ],
+  "results": [
+    {
+      "case": "cal-head-arc-30-clean-control",
+      "expectedPositive": false,
+      "state": "alert",
+      "hit": null,
+      "earlyAlarm": null,
+      "peakRatio": 3.3836,
+      "feature": "pose_error_iod"
+    },
+    {
+      "case": "cal-head-arc-30-exposure-control",
+      "expectedPositive": false,
+      "state": "alert",
+      "hit": null,
+      "earlyAlarm": null,
+      "peakRatio": 3.3836,
+      "feature": "pose_error_iod"
+    },
+    {
+      "case": "cal-head-arc-30-silhouette_pop-weak",
+      "expectedPositive": true,
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": true,
+      "peakRatio": 3.3836,
+      "feature": "pose_error_iod"
+    },
+    {
+      "case": "cal-head-arc-30-silhouette_pop-medium",
+      "expectedPositive": true,
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": true,
+      "peakRatio": 7.5401,
+      "feature": "face_contour_accel_iod_s2"
+    },
+    {
+      "case": "cal-head-arc-30-silhouette_pop-strong",
+      "expectedPositive": true,
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": true,
+      "peakRatio": 15.142,
+      "feature": "face_contour_accel_iod_s2"
+    },
+    {
+      "case": "cal-head-arc-30-jaw_collapse-weak",
+      "expectedPositive": true,
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": true,
+      "peakRatio": 3.3836,
+      "feature": "pose_error_iod"
+    },
+    {
+      "case": "cal-head-arc-30-jaw_collapse-medium",
+      "expectedPositive": true,
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": true,
+      "peakRatio": 4.9168,
+      "feature": "face_contour_accel_iod_s2"
+    },
+    {
+      "case": "cal-head-arc-30-jaw_collapse-strong",
+      "expectedPositive": true,
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": true,
+      "peakRatio": 9.7663,
+      "feature": "face_contour_accel_iod_s2"
+    },
+    {
+      "case": "cal-head-arc-30-chin_drift-weak",
+      "expectedPositive": true,
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": true,
+      "peakRatio": 3.3836,
+      "feature": "pose_error_iod"
+    },
+    {
+      "case": "cal-head-arc-30-chin_drift-medium",
+      "expectedPositive": true,
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": true,
+      "peakRatio": 5.3855,
+      "feature": "jaw_shape_mean_200ms"
+    },
+    {
+      "case": "cal-head-arc-30-chin_drift-strong",
+      "expectedPositive": true,
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": true,
+      "peakRatio": 7.2592,
+      "feature": "jaw_shape_nme"
+    },
+    {
+      "case": "cal-head-arc-30-cheek_shear-weak",
+      "expectedPositive": true,
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": true,
+      "peakRatio": 3.3836,
+      "feature": "pose_error_iod"
+    },
+    {
+      "case": "cal-head-arc-30-cheek_shear-medium",
+      "expectedPositive": true,
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": true,
+      "peakRatio": 4.928,
+      "feature": "face_contour_accel_iod_s2"
+    },
+    {
+      "case": "cal-head-arc-30-cheek_shear-strong",
+      "expectedPositive": true,
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": true,
+      "peakRatio": 9.2382,
+      "feature": "face_contour_accel_iod_s2"
+    },
+    {
+      "case": "cal-head-arc-60-clean-control",
+      "expectedPositive": false,
+      "state": "alert",
+      "hit": null,
+      "earlyAlarm": null,
+      "peakRatio": 3.3836,
+      "feature": "pose_error_iod"
+    },
+    {
+      "case": "cal-head-arc-60-exposure-control",
+      "expectedPositive": false,
+      "state": "alert",
+      "hit": null,
+      "earlyAlarm": null,
+      "peakRatio": 3.3836,
+      "feature": "pose_error_iod"
+    },
+    {
+      "case": "cal-head-arc-60-silhouette_pop-weak",
+      "expectedPositive": true,
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": true,
+      "peakRatio": 4.9312,
+      "feature": "face_contour_accel_iod_s2"
+    },
+    {
+      "case": "cal-head-arc-60-silhouette_pop-medium",
+      "expectedPositive": true,
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": true,
+      "peakRatio": 14.804,
+      "feature": "face_contour_accel_iod_s2"
+    },
+    {
+      "case": "cal-head-arc-60-silhouette_pop-strong",
+      "expectedPositive": true,
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": true,
+      "peakRatio": 29.7054,
+      "feature": "face_contour_accel_iod_s2"
+    },
+    {
+      "case": "cal-head-arc-60-jaw_collapse-weak",
+      "expectedPositive": true,
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": true,
+      "peakRatio": 3.6593,
+      "feature": "face_contour_accel_iod_s2"
+    },
+    {
+      "case": "cal-head-arc-60-jaw_collapse-medium",
+      "expectedPositive": true,
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": true,
+      "peakRatio": 9.6815,
+      "feature": "face_contour_accel_iod_s2"
+    },
+    {
+      "case": "cal-head-arc-60-jaw_collapse-strong",
+      "expectedPositive": true,
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": true,
+      "peakRatio": 19.2228,
+      "feature": "face_contour_accel_iod_s2"
+    },
+    {
+      "case": "cal-head-arc-60-chin_drift-weak",
+      "expectedPositive": true,
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": true,
+      "peakRatio": 3.3836,
+      "feature": "pose_error_iod"
+    },
+    {
+      "case": "cal-head-arc-60-chin_drift-medium",
+      "expectedPositive": true,
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": true,
+      "peakRatio": 5.3127,
+      "feature": "jaw_shape_mean_200ms"
+    },
+    {
+      "case": "cal-head-arc-60-chin_drift-strong",
+      "expectedPositive": true,
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": true,
+      "peakRatio": 8.3572,
+      "feature": "jaw_shape_mean_200ms"
+    },
+    {
+      "case": "cal-head-arc-60-cheek_shear-weak",
+      "expectedPositive": true,
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": true,
+      "peakRatio": 3.6412,
+      "feature": "face_contour_accel_iod_s2"
+    },
+    {
+      "case": "cal-head-arc-60-cheek_shear-medium",
+      "expectedPositive": true,
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": true,
+      "peakRatio": 9.6661,
+      "feature": "face_contour_accel_iod_s2"
+    },
+    {
+      "case": "cal-head-arc-60-cheek_shear-strong",
+      "expectedPositive": true,
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": true,
+      "peakRatio": 18.1022,
+      "feature": "face_contour_accel_iod_s2"
+    },
+    {
+      "case": "cal-left-press-30-clean-control",
+      "expectedPositive": false,
+      "state": "alert",
+      "hit": null,
+      "earlyAlarm": null,
+      "peakRatio": 3.7472,
+      "feature": "pose_error_iod"
+    },
+    {
+      "case": "cal-left-press-30-exposure-control",
+      "expectedPositive": false,
+      "state": "alert",
+      "hit": null,
+      "earlyAlarm": null,
+      "peakRatio": 3.7472,
+      "feature": "pose_error_iod"
+    },
+    {
+      "case": "cal-left-press-30-silhouette_pop-weak",
+      "expectedPositive": true,
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": true,
+      "peakRatio": 3.7472,
+      "feature": "pose_error_iod"
+    },
+    {
+      "case": "cal-left-press-30-silhouette_pop-medium",
+      "expectedPositive": true,
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": true,
+      "peakRatio": 7.7817,
+      "feature": "face_contour_accel_iod_s2"
+    },
+    {
+      "case": "cal-left-press-30-silhouette_pop-strong",
+      "expectedPositive": true,
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": true,
+      "peakRatio": 15.4471,
+      "feature": "face_contour_accel_iod_s2"
+    },
+    {
+      "case": "cal-left-press-30-jaw_collapse-weak",
+      "expectedPositive": true,
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": true,
+      "peakRatio": 3.7472,
+      "feature": "pose_error_iod"
+    },
+    {
+      "case": "cal-left-press-30-jaw_collapse-medium",
+      "expectedPositive": true,
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": true,
+      "peakRatio": 5.0065,
+      "feature": "face_contour_accel_iod_s2"
+    },
+    {
+      "case": "cal-left-press-30-jaw_collapse-strong",
+      "expectedPositive": true,
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": true,
+      "peakRatio": 9.8079,
+      "feature": "face_contour_accel_iod_s2"
+    },
+    {
+      "case": "cal-left-press-30-chin_drift-weak",
+      "expectedPositive": true,
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": true,
+      "peakRatio": 3.7472,
+      "feature": "pose_error_iod"
+    },
+    {
+      "case": "cal-left-press-30-chin_drift-medium",
+      "expectedPositive": true,
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": true,
+      "peakRatio": 7.3369,
+      "feature": "jaw_width_error_iod"
+    },
+    {
+      "case": "cal-left-press-30-chin_drift-strong",
+      "expectedPositive": true,
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": true,
+      "peakRatio": 12.4869,
+      "feature": "chin_error_iod"
+    },
+    {
+      "case": "cal-left-press-30-cheek_shear-weak",
+      "expectedPositive": true,
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": true,
+      "peakRatio": 3.7472,
+      "feature": "pose_error_iod"
+    },
+    {
+      "case": "cal-left-press-30-cheek_shear-medium",
+      "expectedPositive": true,
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": true,
+      "peakRatio": 5.0475,
+      "feature": "face_contour_accel_iod_s2"
+    },
+    {
+      "case": "cal-left-press-30-cheek_shear-strong",
+      "expectedPositive": true,
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": true,
+      "peakRatio": 9.3822,
+      "feature": "face_contour_accel_iod_s2"
+    },
+    {
+      "case": "cal-left-press-60-clean-control",
+      "expectedPositive": false,
+      "state": "alert",
+      "hit": null,
+      "earlyAlarm": null,
+      "peakRatio": 3.7472,
+      "feature": "pose_error_iod"
+    },
+    {
+      "case": "cal-left-press-60-exposure-control",
+      "expectedPositive": false,
+      "state": "alert",
+      "hit": null,
+      "earlyAlarm": null,
+      "peakRatio": 3.7472,
+      "feature": "pose_error_iod"
+    },
+    {
+      "case": "cal-left-press-60-silhouette_pop-weak",
+      "expectedPositive": true,
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": true,
+      "peakRatio": 5.0425,
+      "feature": "face_contour_accel_iod_s2"
+    },
+    {
+      "case": "cal-left-press-60-silhouette_pop-medium",
+      "expectedPositive": true,
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": true,
+      "peakRatio": 15.181,
+      "feature": "face_contour_accel_iod_s2"
+    },
+    {
+      "case": "cal-left-press-60-silhouette_pop-strong",
+      "expectedPositive": true,
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": true,
+      "peakRatio": 30.1931,
+      "feature": "face_contour_accel_iod_s2"
+    },
+    {
+      "case": "cal-left-press-60-jaw_collapse-weak",
+      "expectedPositive": true,
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": true,
+      "peakRatio": 3.7472,
+      "feature": "pose_error_iod"
+    },
+    {
+      "case": "cal-left-press-60-jaw_collapse-medium",
+      "expectedPositive": true,
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": true,
+      "peakRatio": 9.6724,
+      "feature": "face_contour_accel_iod_s2"
+    },
+    {
+      "case": "cal-left-press-60-jaw_collapse-strong",
+      "expectedPositive": true,
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": true,
+      "peakRatio": 19.1545,
+      "feature": "face_contour_accel_iod_s2"
+    },
+    {
+      "case": "cal-left-press-60-chin_drift-weak",
+      "expectedPositive": true,
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": true,
+      "peakRatio": 3.7472,
+      "feature": "pose_error_iod"
+    },
+    {
+      "case": "cal-left-press-60-chin_drift-medium",
+      "expectedPositive": true,
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": true,
+      "peakRatio": 7.3473,
+      "feature": "jaw_width_error_iod"
+    },
+    {
+      "case": "cal-left-press-60-chin_drift-strong",
+      "expectedPositive": true,
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": true,
+      "peakRatio": 12.4755,
+      "feature": "chin_error_iod"
+    },
+    {
+      "case": "cal-left-press-60-cheek_shear-weak",
+      "expectedPositive": true,
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": true,
+      "peakRatio": 3.7472,
+      "feature": "pose_error_iod"
+    },
+    {
+      "case": "cal-left-press-60-cheek_shear-medium",
+      "expectedPositive": true,
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": true,
+      "peakRatio": 9.7137,
+      "feature": "face_contour_accel_iod_s2"
+    },
+    {
+      "case": "cal-left-press-60-cheek_shear-strong",
+      "expectedPositive": true,
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": true,
+      "peakRatio": 18.1778,
+      "feature": "face_contour_accel_iod_s2"
+    },
+    {
+      "case": "cal-right-handoff-30-clean-control",
+      "expectedPositive": false,
+      "state": "alert",
+      "hit": null,
+      "earlyAlarm": null,
+      "peakRatio": 3.7833,
+      "feature": "pose_error_iod"
+    },
+    {
+      "case": "cal-right-handoff-30-exposure-control",
+      "expectedPositive": false,
+      "state": "alert",
+      "hit": null,
+      "earlyAlarm": null,
+      "peakRatio": 3.7833,
+      "feature": "pose_error_iod"
+    },
+    {
+      "case": "cal-right-handoff-30-silhouette_pop-weak",
+      "expectedPositive": true,
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": true,
+      "peakRatio": 3.7833,
+      "feature": "pose_error_iod"
+    },
+    {
+      "case": "cal-right-handoff-30-silhouette_pop-medium",
+      "expectedPositive": true,
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": true,
+      "peakRatio": 7.6027,
+      "feature": "face_contour_accel_iod_s2"
+    },
+    {
+      "case": "cal-right-handoff-30-silhouette_pop-strong",
+      "expectedPositive": true,
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": true,
+      "peakRatio": 15.4034,
+      "feature": "face_contour_accel_iod_s2"
+    },
+    {
+      "case": "cal-right-handoff-30-jaw_collapse-weak",
+      "expectedPositive": true,
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": true,
+      "peakRatio": 3.7833,
+      "feature": "pose_error_iod"
+    },
+    {
+      "case": "cal-right-handoff-30-jaw_collapse-medium",
+      "expectedPositive": true,
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": true,
+      "peakRatio": 5.5639,
+      "feature": "face_contour_accel_iod_s2"
+    },
+    {
+      "case": "cal-right-handoff-30-jaw_collapse-strong",
+      "expectedPositive": true,
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": true,
+      "peakRatio": 10.3794,
+      "feature": "face_contour_accel_iod_s2"
+    },
+    {
+      "case": "cal-right-handoff-30-chin_drift-weak",
+      "expectedPositive": true,
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": true,
+      "peakRatio": 3.7833,
+      "feature": "pose_error_iod"
+    },
+    {
+      "case": "cal-right-handoff-30-chin_drift-medium",
+      "expectedPositive": true,
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": true,
+      "peakRatio": 5.0765,
+      "feature": "jaw_shape_mean_200ms"
+    },
+    {
+      "case": "cal-right-handoff-30-chin_drift-strong",
+      "expectedPositive": true,
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": true,
+      "peakRatio": 7.9568,
+      "feature": "jaw_shape_nme"
+    },
+    {
+      "case": "cal-right-handoff-30-cheek_shear-weak",
+      "expectedPositive": true,
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": true,
+      "peakRatio": 3.7833,
+      "feature": "pose_error_iod"
+    },
+    {
+      "case": "cal-right-handoff-30-cheek_shear-medium",
+      "expectedPositive": true,
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": true,
+      "peakRatio": 4.7417,
+      "feature": "face_contour_accel_iod_s2"
+    },
+    {
+      "case": "cal-right-handoff-30-cheek_shear-strong",
+      "expectedPositive": true,
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": true,
+      "peakRatio": 8.9228,
+      "feature": "face_contour_accel_iod_s2"
+    },
+    {
+      "case": "cal-right-handoff-60-clean-control",
+      "expectedPositive": false,
+      "state": "alert",
+      "hit": null,
+      "earlyAlarm": null,
+      "peakRatio": 3.7833,
+      "feature": "pose_error_iod"
+    },
+    {
+      "case": "cal-right-handoff-60-exposure-control",
+      "expectedPositive": false,
+      "state": "alert",
+      "hit": null,
+      "earlyAlarm": null,
+      "peakRatio": 3.7833,
+      "feature": "pose_error_iod"
+    },
+    {
+      "case": "cal-right-handoff-60-silhouette_pop-weak",
+      "expectedPositive": true,
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": true,
+      "peakRatio": 4.9062,
+      "feature": "face_contour_accel_iod_s2"
+    },
+    {
+      "case": "cal-right-handoff-60-silhouette_pop-medium",
+      "expectedPositive": true,
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": true,
+      "peakRatio": 14.9129,
+      "feature": "face_contour_accel_iod_s2"
+    },
+    {
+      "case": "cal-right-handoff-60-silhouette_pop-strong",
+      "expectedPositive": true,
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": true,
+      "peakRatio": 30.2136,
+      "feature": "face_contour_accel_iod_s2"
+    },
+    {
+      "case": "cal-right-handoff-60-jaw_collapse-weak",
+      "expectedPositive": true,
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": true,
+      "peakRatio": 3.7833,
+      "feature": "pose_error_iod"
+    },
+    {
+      "case": "cal-right-handoff-60-jaw_collapse-medium",
+      "expectedPositive": true,
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": true,
+      "peakRatio": 9.6789,
+      "feature": "face_contour_accel_iod_s2"
+    },
+    {
+      "case": "cal-right-handoff-60-jaw_collapse-strong",
+      "expectedPositive": true,
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": true,
+      "peakRatio": 19.1383,
+      "feature": "face_contour_accel_iod_s2"
+    },
+    {
+      "case": "cal-right-handoff-60-chin_drift-weak",
+      "expectedPositive": true,
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": true,
+      "peakRatio": 3.7833,
+      "feature": "pose_error_iod"
+    },
+    {
+      "case": "cal-right-handoff-60-chin_drift-medium",
+      "expectedPositive": true,
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": true,
+      "peakRatio": 5.0537,
+      "feature": "jaw_shape_mean_200ms"
+    },
+    {
+      "case": "cal-right-handoff-60-chin_drift-strong",
+      "expectedPositive": true,
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": true,
+      "peakRatio": 7.9969,
+      "feature": "jaw_shape_nme"
+    },
+    {
+      "case": "cal-right-handoff-60-cheek_shear-weak",
+      "expectedPositive": true,
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": true,
+      "peakRatio": 3.7833,
+      "feature": "pose_error_iod"
+    },
+    {
+      "case": "cal-right-handoff-60-cheek_shear-medium",
+      "expectedPositive": true,
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": true,
+      "peakRatio": 9.2988,
+      "feature": "face_contour_accel_iod_s2"
+    },
+    {
+      "case": "cal-right-handoff-60-cheek_shear-strong",
+      "expectedPositive": true,
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": true,
+      "peakRatio": 17.4761,
+      "feature": "face_contour_accel_iod_s2"
+    },
+    {
+      "case": "hold-right-zig-30-clean-control",
+      "expectedPositive": false,
+      "state": "alert",
+      "hit": null,
+      "earlyAlarm": null,
+      "peakRatio": 3.6683,
+      "feature": "pose_error_iod"
+    },
+    {
+      "case": "hold-right-zig-30-exposure-control",
+      "expectedPositive": false,
+      "state": "alert",
+      "hit": null,
+      "earlyAlarm": null,
+      "peakRatio": 3.6683,
+      "feature": "pose_error_iod"
+    },
+    {
+      "case": "hold-right-zig-30-silhouette_pop-weak",
+      "expectedPositive": true,
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": true,
+      "peakRatio": 3.6683,
+      "feature": "pose_error_iod"
+    },
+    {
+      "case": "hold-right-zig-30-silhouette_pop-medium",
+      "expectedPositive": true,
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": true,
+      "peakRatio": 7.7643,
+      "feature": "face_contour_accel_iod_s2"
+    },
+    {
+      "case": "hold-right-zig-30-silhouette_pop-strong",
+      "expectedPositive": true,
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": true,
+      "peakRatio": 15.3971,
+      "feature": "face_contour_accel_iod_s2"
+    },
+    {
+      "case": "hold-right-zig-30-jaw_collapse-weak",
+      "expectedPositive": true,
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": true,
+      "peakRatio": 3.6683,
+      "feature": "pose_error_iod"
+    },
+    {
+      "case": "hold-right-zig-30-jaw_collapse-medium",
+      "expectedPositive": true,
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": true,
+      "peakRatio": 5.114,
+      "feature": "face_contour_accel_iod_s2"
+    },
+    {
+      "case": "hold-right-zig-30-jaw_collapse-strong",
+      "expectedPositive": true,
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": true,
+      "peakRatio": 9.8678,
+      "feature": "face_contour_accel_iod_s2"
+    },
+    {
+      "case": "hold-right-zig-30-chin_drift-weak",
+      "expectedPositive": true,
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": true,
+      "peakRatio": 3.6683,
+      "feature": "pose_error_iod"
+    },
+    {
+      "case": "hold-right-zig-30-chin_drift-medium",
+      "expectedPositive": true,
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": true,
+      "peakRatio": 5.5034,
+      "feature": "jaw_shape_mean_200ms"
+    },
+    {
+      "case": "hold-right-zig-30-chin_drift-strong",
+      "expectedPositive": true,
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": true,
+      "peakRatio": 8.0096,
+      "feature": "jaw_shape_nme"
+    },
+    {
+      "case": "hold-right-zig-30-cheek_shear-weak",
+      "expectedPositive": true,
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": true,
+      "peakRatio": 3.6683,
+      "feature": "pose_error_iod"
+    },
+    {
+      "case": "hold-right-zig-30-cheek_shear-medium",
+      "expectedPositive": true,
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": true,
+      "peakRatio": 4.9925,
+      "feature": "face_contour_accel_iod_s2"
+    },
+    {
+      "case": "hold-right-zig-30-cheek_shear-strong",
+      "expectedPositive": true,
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": true,
+      "peakRatio": 9.3113,
+      "feature": "face_contour_accel_iod_s2"
+    },
+    {
+      "case": "hold-right-zig-30-eye_spacing-weak",
+      "expectedPositive": true,
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": true,
+      "peakRatio": 3.6683,
+      "feature": "pose_error_iod"
+    },
+    {
+      "case": "hold-right-zig-30-eye_spacing-medium",
+      "expectedPositive": true,
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": true,
+      "peakRatio": 7.0188,
+      "feature": "eye_spacing_error_iod"
+    },
+    {
+      "case": "hold-right-zig-30-eye_spacing-strong",
+      "expectedPositive": true,
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": true,
+      "peakRatio": 10.1051,
+      "feature": "eye_spacing_error_iod"
+    },
+    {
+      "case": "hold-right-zig-60-clean-control",
+      "expectedPositive": false,
+      "state": "alert",
+      "hit": null,
+      "earlyAlarm": null,
+      "peakRatio": 3.6683,
+      "feature": "pose_error_iod"
+    },
+    {
+      "case": "hold-right-zig-60-exposure-control",
+      "expectedPositive": false,
+      "state": "alert",
+      "hit": null,
+      "earlyAlarm": null,
+      "peakRatio": 3.6683,
+      "feature": "pose_error_iod"
+    },
+    {
+      "case": "hold-right-zig-60-silhouette_pop-weak",
+      "expectedPositive": true,
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": true,
+      "peakRatio": 5.0772,
+      "feature": "face_contour_accel_iod_s2"
+    },
+    {
+      "case": "hold-right-zig-60-silhouette_pop-medium",
+      "expectedPositive": true,
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": true,
+      "peakRatio": 15.0349,
+      "feature": "face_contour_accel_iod_s2"
+    },
+    {
+      "case": "hold-right-zig-60-silhouette_pop-strong",
+      "expectedPositive": true,
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": true,
+      "peakRatio": 30.0767,
+      "feature": "face_contour_accel_iod_s2"
+    },
+    {
+      "case": "hold-right-zig-60-jaw_collapse-weak",
+      "expectedPositive": true,
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": true,
+      "peakRatio": 3.8124,
+      "feature": "face_contour_accel_iod_s2"
+    },
+    {
+      "case": "hold-right-zig-60-jaw_collapse-medium",
+      "expectedPositive": true,
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": true,
+      "peakRatio": 9.913,
+      "feature": "face_contour_accel_iod_s2"
+    },
+    {
+      "case": "hold-right-zig-60-jaw_collapse-strong",
+      "expectedPositive": true,
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": true,
+      "peakRatio": 19.188,
+      "feature": "face_contour_accel_iod_s2"
+    },
+    {
+      "case": "hold-right-zig-60-chin_drift-weak",
+      "expectedPositive": true,
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": true,
+      "peakRatio": 3.6683,
+      "feature": "pose_error_iod"
+    },
+    {
+      "case": "hold-right-zig-60-chin_drift-medium",
+      "expectedPositive": true,
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": true,
+      "peakRatio": 5.4794,
+      "feature": "jaw_shape_mean_200ms"
+    },
+    {
+      "case": "hold-right-zig-60-chin_drift-strong",
+      "expectedPositive": true,
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": true,
+      "peakRatio": 8.0396,
+      "feature": "jaw_shape_nme"
+    },
+    {
+      "case": "hold-right-zig-60-cheek_shear-weak",
+      "expectedPositive": true,
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": true,
+      "peakRatio": 3.6796,
+      "feature": "face_contour_accel_iod_s2"
+    },
+    {
+      "case": "hold-right-zig-60-cheek_shear-medium",
+      "expectedPositive": true,
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": true,
+      "peakRatio": 9.7129,
+      "feature": "face_contour_accel_iod_s2"
+    },
+    {
+      "case": "hold-right-zig-60-cheek_shear-strong",
+      "expectedPositive": true,
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": true,
+      "peakRatio": 18.2382,
+      "feature": "face_contour_accel_iod_s2"
+    },
+    {
+      "case": "hold-right-zig-60-eye_spacing-weak",
+      "expectedPositive": true,
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": true,
+      "peakRatio": 3.6683,
+      "feature": "pose_error_iod"
+    },
+    {
+      "case": "hold-right-zig-60-eye_spacing-medium",
+      "expectedPositive": true,
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": true,
+      "peakRatio": 7.0386,
+      "feature": "eye_spacing_error_iod"
+    },
+    {
+      "case": "hold-right-zig-60-eye_spacing-strong",
+      "expectedPositive": true,
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": true,
+      "peakRatio": 10.1051,
+      "feature": "eye_spacing_error_iod"
+    },
+    {
+      "case": "hold-head-left-30-clean-control",
+      "expectedPositive": false,
+      "state": "alert",
+      "hit": null,
+      "earlyAlarm": null,
+      "peakRatio": 3.6921,
+      "feature": "pose_error_iod"
+    },
+    {
+      "case": "hold-head-left-30-exposure-control",
+      "expectedPositive": false,
+      "state": "alert",
+      "hit": null,
+      "earlyAlarm": null,
+      "peakRatio": 3.6921,
+      "feature": "pose_error_iod"
+    },
+    {
+      "case": "hold-head-left-30-silhouette_pop-weak",
+      "expectedPositive": true,
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": true,
+      "peakRatio": 3.6921,
+      "feature": "pose_error_iod"
+    },
+    {
+      "case": "hold-head-left-30-silhouette_pop-medium",
+      "expectedPositive": true,
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": true,
+      "peakRatio": 7.9206,
+      "feature": "face_contour_accel_iod_s2"
+    },
+    {
+      "case": "hold-head-left-30-silhouette_pop-strong",
+      "expectedPositive": true,
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": true,
+      "peakRatio": 15.294,
+      "feature": "face_contour_accel_iod_s2"
+    },
+    {
+      "case": "hold-head-left-30-jaw_collapse-weak",
+      "expectedPositive": true,
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": true,
+      "peakRatio": 3.6921,
+      "feature": "pose_error_iod"
+    },
+    {
+      "case": "hold-head-left-30-jaw_collapse-medium",
+      "expectedPositive": true,
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": true,
+      "peakRatio": 4.9326,
+      "feature": "face_contour_accel_iod_s2"
+    },
+    {
+      "case": "hold-head-left-30-jaw_collapse-strong",
+      "expectedPositive": true,
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": true,
+      "peakRatio": 9.7357,
+      "feature": "face_contour_accel_iod_s2"
+    },
+    {
+      "case": "hold-head-left-30-chin_drift-weak",
+      "expectedPositive": true,
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": true,
+      "peakRatio": 3.6921,
+      "feature": "pose_error_iod"
+    },
+    {
+      "case": "hold-head-left-30-chin_drift-medium",
+      "expectedPositive": true,
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": true,
+      "peakRatio": 7.696,
+      "feature": "jaw_width_error_iod"
+    },
+    {
+      "case": "hold-head-left-30-chin_drift-strong",
+      "expectedPositive": true,
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": true,
+      "peakRatio": 14.5682,
+      "feature": "jaw_width_error_iod"
+    },
+    {
+      "case": "hold-head-left-30-cheek_shear-weak",
+      "expectedPositive": true,
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": true,
+      "peakRatio": 3.6921,
+      "feature": "pose_error_iod"
+    },
+    {
+      "case": "hold-head-left-30-cheek_shear-medium",
+      "expectedPositive": true,
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": true,
+      "peakRatio": 5.0826,
+      "feature": "face_contour_accel_iod_s2"
+    },
+    {
+      "case": "hold-head-left-30-cheek_shear-strong",
+      "expectedPositive": true,
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": true,
+      "peakRatio": 9.4116,
+      "feature": "face_contour_accel_iod_s2"
+    },
+    {
+      "case": "hold-head-left-30-eye_spacing-weak",
+      "expectedPositive": true,
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": true,
+      "peakRatio": 4.6466,
+      "feature": "pose_error_iod"
+    },
+    {
+      "case": "hold-head-left-30-eye_spacing-medium",
+      "expectedPositive": true,
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": true,
+      "peakRatio": 7.9126,
+      "feature": "eye_spacing_error_iod"
+    },
+    {
+      "case": "hold-head-left-30-eye_spacing-strong",
+      "expectedPositive": true,
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": true,
+      "peakRatio": 10.8317,
+      "feature": "eye_spacing_error_iod"
+    },
+    {
+      "case": "hold-head-left-60-clean-control",
+      "expectedPositive": false,
+      "state": "alert",
+      "hit": null,
+      "earlyAlarm": null,
+      "peakRatio": 3.6921,
+      "feature": "pose_error_iod"
+    },
+    {
+      "case": "hold-head-left-60-exposure-control",
+      "expectedPositive": false,
+      "state": "alert",
+      "hit": null,
+      "earlyAlarm": null,
+      "peakRatio": 3.6921,
+      "feature": "pose_error_iod"
+    },
+    {
+      "case": "hold-head-left-60-silhouette_pop-weak",
+      "expectedPositive": true,
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": true,
+      "peakRatio": 5.2441,
+      "feature": "face_contour_accel_iod_s2"
+    },
+    {
+      "case": "hold-head-left-60-silhouette_pop-medium",
+      "expectedPositive": true,
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": true,
+      "peakRatio": 14.8535,
+      "feature": "face_contour_accel_iod_s2"
+    },
+    {
+      "case": "hold-head-left-60-silhouette_pop-strong",
+      "expectedPositive": true,
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": true,
+      "peakRatio": 29.3194,
+      "feature": "face_contour_accel_iod_s2"
+    },
+    {
+      "case": "hold-head-left-60-jaw_collapse-weak",
+      "expectedPositive": true,
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": true,
+      "peakRatio": 3.6921,
+      "feature": "pose_error_iod"
+    },
+    {
+      "case": "hold-head-left-60-jaw_collapse-medium",
+      "expectedPositive": true,
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": true,
+      "peakRatio": 9.6243,
+      "feature": "face_contour_accel_iod_s2"
+    },
+    {
+      "case": "hold-head-left-60-jaw_collapse-strong",
+      "expectedPositive": true,
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": true,
+      "peakRatio": 19.0424,
+      "feature": "face_contour_accel_iod_s2"
+    },
+    {
+      "case": "hold-head-left-60-chin_drift-weak",
+      "expectedPositive": true,
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": true,
+      "peakRatio": 3.6921,
+      "feature": "pose_error_iod"
+    },
+    {
+      "case": "hold-head-left-60-chin_drift-medium",
+      "expectedPositive": true,
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": true,
+      "peakRatio": 7.701,
+      "feature": "jaw_width_error_iod"
+    },
+    {
+      "case": "hold-head-left-60-chin_drift-strong",
+      "expectedPositive": true,
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": true,
+      "peakRatio": 14.5969,
+      "feature": "jaw_width_error_iod"
+    },
+    {
+      "case": "hold-head-left-60-cheek_shear-weak",
+      "expectedPositive": true,
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": true,
+      "peakRatio": 3.7019,
+      "feature": "face_contour_accel_iod_s2"
+    },
+    {
+      "case": "hold-head-left-60-cheek_shear-medium",
+      "expectedPositive": true,
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": true,
+      "peakRatio": 9.7866,
+      "feature": "face_contour_accel_iod_s2"
+    },
+    {
+      "case": "hold-head-left-60-cheek_shear-strong",
+      "expectedPositive": true,
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": true,
+      "peakRatio": 18.3141,
+      "feature": "face_contour_accel_iod_s2"
+    },
+    {
+      "case": "hold-head-left-60-eye_spacing-weak",
+      "expectedPositive": true,
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": true,
+      "peakRatio": 4.6466,
+      "feature": "pose_error_iod"
+    },
+    {
+      "case": "hold-head-left-60-eye_spacing-medium",
+      "expectedPositive": true,
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": true,
+      "peakRatio": 7.9126,
+      "feature": "eye_spacing_error_iod"
+    },
+    {
+      "case": "hold-head-left-60-eye_spacing-strong",
+      "expectedPositive": true,
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": true,
+      "peakRatio": 10.8317,
+      "feature": "eye_spacing_error_iod"
+    },
+    {
+      "case": "hold-left-right-taps-30-clean-control",
+      "expectedPositive": false,
+      "state": "alert",
+      "hit": null,
+      "earlyAlarm": null,
+      "peakRatio": 3.6936,
+      "feature": "pose_error_iod"
+    },
+    {
+      "case": "hold-left-right-taps-30-exposure-control",
+      "expectedPositive": false,
+      "state": "alert",
+      "hit": null,
+      "earlyAlarm": null,
+      "peakRatio": 3.6936,
+      "feature": "pose_error_iod"
+    },
+    {
+      "case": "hold-left-right-taps-30-silhouette_pop-weak",
+      "expectedPositive": true,
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": true,
+      "peakRatio": 3.6936,
+      "feature": "pose_error_iod"
+    },
+    {
+      "case": "hold-left-right-taps-30-silhouette_pop-medium",
+      "expectedPositive": true,
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": true,
+      "peakRatio": 7.5321,
+      "feature": "face_contour_accel_iod_s2"
+    },
+    {
+      "case": "hold-left-right-taps-30-silhouette_pop-strong",
+      "expectedPositive": true,
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": true,
+      "peakRatio": 15.1098,
+      "feature": "face_contour_accel_iod_s2"
+    },
+    {
+      "case": "hold-left-right-taps-30-jaw_collapse-weak",
+      "expectedPositive": true,
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": true,
+      "peakRatio": 3.6936,
+      "feature": "pose_error_iod"
+    },
+    {
+      "case": "hold-left-right-taps-30-jaw_collapse-medium",
+      "expectedPositive": true,
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": true,
+      "peakRatio": 5.1531,
+      "feature": "face_contour_accel_iod_s2"
+    },
+    {
+      "case": "hold-left-right-taps-30-jaw_collapse-strong",
+      "expectedPositive": true,
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": true,
+      "peakRatio": 9.9256,
+      "feature": "face_contour_accel_iod_s2"
+    },
+    {
+      "case": "hold-left-right-taps-30-chin_drift-weak",
+      "expectedPositive": true,
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": true,
+      "peakRatio": 3.6936,
+      "feature": "pose_error_iod"
+    },
+    {
+      "case": "hold-left-right-taps-30-chin_drift-medium",
+      "expectedPositive": true,
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": true,
+      "peakRatio": 5.32,
+      "feature": "jaw_shape_mean_200ms"
+    },
+    {
+      "case": "hold-left-right-taps-30-chin_drift-strong",
+      "expectedPositive": true,
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": true,
+      "peakRatio": 7.8502,
+      "feature": "jaw_shape_nme"
+    },
+    {
+      "case": "hold-left-right-taps-30-cheek_shear-weak",
+      "expectedPositive": true,
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": true,
+      "peakRatio": 3.6936,
+      "feature": "pose_error_iod"
+    },
+    {
+      "case": "hold-left-right-taps-30-cheek_shear-medium",
+      "expectedPositive": true,
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": true,
+      "peakRatio": 5.1126,
+      "feature": "face_contour_accel_iod_s2"
+    },
+    {
+      "case": "hold-left-right-taps-30-cheek_shear-strong",
+      "expectedPositive": true,
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": true,
+      "peakRatio": 9.3741,
+      "feature": "face_contour_accel_iod_s2"
+    },
+    {
+      "case": "hold-left-right-taps-30-eye_spacing-weak",
+      "expectedPositive": true,
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": true,
+      "peakRatio": 3.9758,
+      "feature": "pose_error_iod"
+    },
+    {
+      "case": "hold-left-right-taps-30-eye_spacing-medium",
+      "expectedPositive": true,
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": true,
+      "peakRatio": 7.0616,
+      "feature": "eye_spacing_error_iod"
+    },
+    {
+      "case": "hold-left-right-taps-30-eye_spacing-strong",
+      "expectedPositive": true,
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": true,
+      "peakRatio": 10.0255,
+      "feature": "eye_spacing_error_iod"
+    },
+    {
+      "case": "hold-left-right-taps-60-clean-control",
+      "expectedPositive": false,
+      "state": "alert",
+      "hit": null,
+      "earlyAlarm": null,
+      "peakRatio": 3.6936,
+      "feature": "pose_error_iod"
+    },
+    {
+      "case": "hold-left-right-taps-60-exposure-control",
+      "expectedPositive": false,
+      "state": "alert",
+      "hit": null,
+      "earlyAlarm": null,
+      "peakRatio": 3.6936,
+      "feature": "pose_error_iod"
+    },
+    {
+      "case": "hold-left-right-taps-60-silhouette_pop-weak",
+      "expectedPositive": true,
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": true,
+      "peakRatio": 4.9085,
+      "feature": "face_contour_accel_iod_s2"
+    },
+    {
+      "case": "hold-left-right-taps-60-silhouette_pop-medium",
+      "expectedPositive": true,
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": true,
+      "peakRatio": 14.7636,
+      "feature": "face_contour_accel_iod_s2"
+    },
+    {
+      "case": "hold-left-right-taps-60-silhouette_pop-strong",
+      "expectedPositive": true,
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": true,
+      "peakRatio": 29.6122,
+      "feature": "face_contour_accel_iod_s2"
+    },
+    {
+      "case": "hold-left-right-taps-60-jaw_collapse-weak",
+      "expectedPositive": true,
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": true,
+      "peakRatio": 3.7488,
+      "feature": "face_contour_accel_iod_s2"
+    },
+    {
+      "case": "hold-left-right-taps-60-jaw_collapse-medium",
+      "expectedPositive": true,
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": true,
+      "peakRatio": 9.7914,
+      "feature": "face_contour_accel_iod_s2"
+    },
+    {
+      "case": "hold-left-right-taps-60-jaw_collapse-strong",
+      "expectedPositive": true,
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": true,
+      "peakRatio": 19.2588,
+      "feature": "face_contour_accel_iod_s2"
+    },
+    {
+      "case": "hold-left-right-taps-60-chin_drift-weak",
+      "expectedPositive": true,
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": true,
+      "peakRatio": 3.6936,
+      "feature": "pose_error_iod"
+    },
+    {
+      "case": "hold-left-right-taps-60-chin_drift-medium",
+      "expectedPositive": true,
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": true,
+      "peakRatio": 5.2961,
+      "feature": "jaw_shape_mean_200ms"
+    },
+    {
+      "case": "hold-left-right-taps-60-chin_drift-strong",
+      "expectedPositive": true,
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": true,
+      "peakRatio": 8.1569,
+      "feature": "jaw_shape_mean_200ms"
+    },
+    {
+      "case": "hold-left-right-taps-60-cheek_shear-weak",
+      "expectedPositive": true,
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": true,
+      "peakRatio": 3.7049,
+      "feature": "face_contour_accel_iod_s2"
+    },
+    {
+      "case": "hold-left-right-taps-60-cheek_shear-medium",
+      "expectedPositive": true,
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": true,
+      "peakRatio": 9.7308,
+      "feature": "face_contour_accel_iod_s2"
+    },
+    {
+      "case": "hold-left-right-taps-60-cheek_shear-strong",
+      "expectedPositive": true,
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": true,
+      "peakRatio": 18.328,
+      "feature": "face_contour_accel_iod_s2"
+    },
+    {
+      "case": "hold-left-right-taps-60-eye_spacing-weak",
+      "expectedPositive": true,
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": true,
+      "peakRatio": 3.9758,
+      "feature": "pose_error_iod"
+    },
+    {
+      "case": "hold-left-right-taps-60-eye_spacing-medium",
+      "expectedPositive": true,
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": true,
+      "peakRatio": 7.0616,
+      "feature": "eye_spacing_error_iod"
+    },
+    {
+      "case": "hold-left-right-taps-60-eye_spacing-strong",
+      "expectedPositive": true,
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": true,
+      "peakRatio": 10.0943,
+      "feature": "eye_spacing_error_iod"
+    },
+    {
+      "case": "audit-head-right-30-clean-control",
+      "expectedPositive": false,
+      "state": "alert",
+      "hit": null,
+      "earlyAlarm": null,
+      "peakRatio": 3.9036,
+      "feature": "pose_error_iod"
+    },
+    {
+      "case": "audit-head-right-30-exposure-control",
+      "expectedPositive": false,
+      "state": "alert",
+      "hit": null,
+      "earlyAlarm": null,
+      "peakRatio": 3.9036,
+      "feature": "pose_error_iod"
+    },
+    {
+      "case": "audit-head-right-30-silhouette_pop-weak",
+      "expectedPositive": true,
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": true,
+      "peakRatio": 3.9036,
+      "feature": "pose_error_iod"
+    },
+    {
+      "case": "audit-head-right-30-silhouette_pop-medium",
+      "expectedPositive": true,
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": true,
+      "peakRatio": 7.5118,
+      "feature": "face_contour_accel_iod_s2"
+    },
+    {
+      "case": "audit-head-right-30-silhouette_pop-strong",
+      "expectedPositive": true,
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": true,
+      "peakRatio": 4.9828,
+      "feature": "silhouette_accel_iod_s2"
+    },
+    {
+      "case": "audit-head-right-30-jaw_collapse-weak",
+      "expectedPositive": true,
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": true,
+      "peakRatio": 3.9036,
+      "feature": "pose_error_iod"
+    },
+    {
+      "case": "audit-head-right-30-jaw_collapse-medium",
+      "expectedPositive": true,
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": true,
+      "peakRatio": 5.4644,
+      "feature": "face_contour_accel_iod_s2"
+    },
+    {
+      "case": "audit-head-right-30-jaw_collapse-strong",
+      "expectedPositive": true,
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": true,
+      "peakRatio": 10.2286,
+      "feature": "face_contour_accel_iod_s2"
+    },
+    {
+      "case": "audit-head-right-30-chin_drift-weak",
+      "expectedPositive": true,
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": true,
+      "peakRatio": 3.9036,
+      "feature": "pose_error_iod"
+    },
+    {
+      "case": "audit-head-right-30-chin_drift-medium",
+      "expectedPositive": true,
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": true,
+      "peakRatio": 8.0876,
+      "feature": "jaw_width_error_iod"
+    },
+    {
+      "case": "audit-head-right-30-chin_drift-strong",
+      "expectedPositive": true,
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": true,
+      "peakRatio": 12.1682,
+      "feature": "chin_error_iod"
+    },
+    {
+      "case": "audit-head-right-30-cheek_shear-weak",
+      "expectedPositive": true,
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": true,
+      "peakRatio": 3.9036,
+      "feature": "pose_error_iod"
+    },
+    {
+      "case": "audit-head-right-30-cheek_shear-medium",
+      "expectedPositive": true,
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": true,
+      "peakRatio": 4.7467,
+      "feature": "face_contour_accel_iod_s2"
+    },
+    {
+      "case": "audit-head-right-30-cheek_shear-strong",
+      "expectedPositive": true,
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": true,
+      "peakRatio": 8.9064,
+      "feature": "face_contour_accel_iod_s2"
+    },
+    {
+      "case": "audit-head-right-30-eye_spacing-weak",
+      "expectedPositive": true,
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": true,
+      "peakRatio": 4.0736,
+      "feature": "eye_spacing_error_iod"
+    },
+    {
+      "case": "audit-head-right-30-eye_spacing-medium",
+      "expectedPositive": true,
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": true,
+      "peakRatio": 8.3932,
+      "feature": "eye_spacing_error_iod"
+    },
+    {
+      "case": "audit-head-right-30-eye_spacing-strong",
+      "expectedPositive": true,
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": true,
+      "peakRatio": 10.797,
+      "feature": "eye_spacing_error_iod"
+    },
+    {
+      "case": "audit-head-right-60-clean-control",
+      "expectedPositive": false,
+      "state": "alert",
+      "hit": null,
+      "earlyAlarm": null,
+      "peakRatio": 3.9036,
+      "feature": "pose_error_iod"
+    },
+    {
+      "case": "audit-head-right-60-exposure-control",
+      "expectedPositive": false,
+      "state": "alert",
+      "hit": null,
+      "earlyAlarm": null,
+      "peakRatio": 3.9036,
+      "feature": "pose_error_iod"
+    },
+    {
+      "case": "audit-head-right-60-silhouette_pop-weak",
+      "expectedPositive": true,
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": true,
+      "peakRatio": 4.9049,
+      "feature": "face_contour_accel_iod_s2"
+    },
+    {
+      "case": "audit-head-right-60-silhouette_pop-medium",
+      "expectedPositive": true,
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": true,
+      "peakRatio": 14.7214,
+      "feature": "face_contour_accel_iod_s2"
+    },
+    {
+      "case": "audit-head-right-60-silhouette_pop-strong",
+      "expectedPositive": true,
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": true,
+      "peakRatio": 12.5888,
+      "feature": "silhouette_accel_iod_s2"
+    },
+    {
+      "case": "audit-head-right-60-jaw_collapse-weak",
+      "expectedPositive": true,
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": true,
+      "peakRatio": 3.9036,
+      "feature": "pose_error_iod"
+    },
+    {
+      "case": "audit-head-right-60-jaw_collapse-medium",
+      "expectedPositive": true,
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": true,
+      "peakRatio": 9.8883,
+      "feature": "face_contour_accel_iod_s2"
+    },
+    {
+      "case": "audit-head-right-60-jaw_collapse-strong",
+      "expectedPositive": true,
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": true,
+      "peakRatio": 19.2997,
+      "feature": "face_contour_accel_iod_s2"
+    },
+    {
+      "case": "audit-head-right-60-chin_drift-weak",
+      "expectedPositive": true,
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": true,
+      "peakRatio": 3.9036,
+      "feature": "pose_error_iod"
+    },
+    {
+      "case": "audit-head-right-60-chin_drift-medium",
+      "expectedPositive": true,
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": true,
+      "peakRatio": 8.0844,
+      "feature": "jaw_width_error_iod"
+    },
+    {
+      "case": "audit-head-right-60-chin_drift-strong",
+      "expectedPositive": true,
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": true,
+      "peakRatio": 12.1804,
+      "feature": "chin_error_iod"
+    },
+    {
+      "case": "audit-head-right-60-cheek_shear-weak",
+      "expectedPositive": true,
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": true,
+      "peakRatio": 3.9036,
+      "feature": "pose_error_iod"
+    },
+    {
+      "case": "audit-head-right-60-cheek_shear-medium",
+      "expectedPositive": true,
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": true,
+      "peakRatio": 9.2955,
+      "feature": "face_contour_accel_iod_s2"
+    },
+    {
+      "case": "audit-head-right-60-cheek_shear-strong",
+      "expectedPositive": true,
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": true,
+      "peakRatio": 17.4433,
+      "feature": "face_contour_accel_iod_s2"
+    },
+    {
+      "case": "audit-head-right-60-eye_spacing-weak",
+      "expectedPositive": true,
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": true,
+      "peakRatio": 4.0736,
+      "feature": "eye_spacing_error_iod"
+    },
+    {
+      "case": "audit-head-right-60-eye_spacing-medium",
+      "expectedPositive": true,
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": true,
+      "peakRatio": 8.3932,
+      "feature": "eye_spacing_error_iod"
+    },
+    {
+      "case": "audit-head-right-60-eye_spacing-strong",
+      "expectedPositive": true,
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": true,
+      "peakRatio": 10.797,
+      "feature": "eye_spacing_error_iod"
+    },
+    {
+      "case": "final-left-head-right-30-clean-control",
+      "expectedPositive": false,
+      "state": "alert",
+      "hit": null,
+      "earlyAlarm": null,
+      "peakRatio": 3.742,
+      "feature": "pose_error_iod"
+    },
+    {
+      "case": "final-left-head-right-30-exposure-control",
+      "expectedPositive": false,
+      "state": "alert",
+      "hit": null,
+      "earlyAlarm": null,
+      "peakRatio": 3.742,
+      "feature": "pose_error_iod"
+    },
+    {
+      "case": "final-left-head-right-30-silhouette_pop-weak",
+      "expectedPositive": true,
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": true,
+      "peakRatio": 3.742,
+      "feature": "pose_error_iod"
+    },
+    {
+      "case": "final-left-head-right-30-silhouette_pop-medium",
+      "expectedPositive": true,
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": true,
+      "peakRatio": 7.2729,
+      "feature": "face_contour_accel_iod_s2"
+    },
+    {
+      "case": "final-left-head-right-30-silhouette_pop-strong",
+      "expectedPositive": true,
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": true,
+      "peakRatio": 14.5771,
+      "feature": "face_contour_accel_iod_s2"
+    },
+    {
+      "case": "final-left-head-right-30-jaw_collapse-weak",
+      "expectedPositive": true,
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": true,
+      "peakRatio": 3.742,
+      "feature": "pose_error_iod"
+    },
+    {
+      "case": "final-left-head-right-30-jaw_collapse-medium",
+      "expectedPositive": true,
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": true,
+      "peakRatio": 5.3916,
+      "feature": "face_contour_accel_iod_s2"
+    },
+    {
+      "case": "final-left-head-right-30-jaw_collapse-strong",
+      "expectedPositive": true,
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": true,
+      "peakRatio": 10.2785,
+      "feature": "face_contour_accel_iod_s2"
+    },
+    {
+      "case": "final-left-head-right-30-chin_drift-weak",
+      "expectedPositive": true,
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": true,
+      "peakRatio": 3.742,
+      "feature": "pose_error_iod"
+    },
+    {
+      "case": "final-left-head-right-30-chin_drift-medium",
+      "expectedPositive": true,
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": true,
+      "peakRatio": 5.2958,
+      "feature": "jaw_shape_mean_200ms"
+    },
+    {
+      "case": "final-left-head-right-30-chin_drift-strong",
+      "expectedPositive": true,
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": true,
+      "peakRatio": 7.8284,
+      "feature": "jaw_shape_nme"
+    },
+    {
+      "case": "final-left-head-right-30-cheek_shear-weak",
+      "expectedPositive": true,
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": true,
+      "peakRatio": 3.742,
+      "feature": "pose_error_iod"
+    },
+    {
+      "case": "final-left-head-right-30-cheek_shear-medium",
+      "expectedPositive": true,
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": true,
+      "peakRatio": 5.2194,
+      "feature": "face_contour_accel_iod_s2"
+    },
+    {
+      "case": "final-left-head-right-30-cheek_shear-strong",
+      "expectedPositive": true,
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": true,
+      "peakRatio": 9.5427,
+      "feature": "face_contour_accel_iod_s2"
+    },
+    {
+      "case": "final-left-head-right-30-eye_spacing-weak",
+      "expectedPositive": true,
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": true,
+      "peakRatio": 3.742,
+      "feature": "pose_error_iod"
+    },
+    {
+      "case": "final-left-head-right-30-eye_spacing-medium",
+      "expectedPositive": true,
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": true,
+      "peakRatio": 6.9973,
+      "feature": "eye_spacing_error_iod"
+    },
+    {
+      "case": "final-left-head-right-30-eye_spacing-strong",
+      "expectedPositive": true,
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": true,
+      "peakRatio": 10.0997,
+      "feature": "eye_spacing_error_iod"
+    },
+    {
+      "case": "final-left-head-right-30-silhouette_vertical-weak",
+      "expectedPositive": true,
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": true,
+      "peakRatio": 5.7903,
+      "feature": "face_contour_accel_iod_s2"
+    },
+    {
+      "case": "final-left-head-right-30-silhouette_vertical-medium",
+      "expectedPositive": true,
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": true,
+      "peakRatio": 19.1007,
+      "feature": "face_contour_accel_iod_s2"
+    },
+    {
+      "case": "final-left-head-right-30-silhouette_vertical-strong",
+      "expectedPositive": true,
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": true,
+      "peakRatio": 4.7593,
+      "feature": "silhouette_accel_iod_s2"
+    },
+    {
+      "case": "final-left-head-right-30-jaw_widen-weak",
+      "expectedPositive": true,
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": true,
+      "peakRatio": 3.742,
+      "feature": "pose_error_iod"
+    },
+    {
+      "case": "final-left-head-right-30-jaw_widen-medium",
+      "expectedPositive": true,
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": true,
+      "peakRatio": 4.9997,
+      "feature": "face_contour_accel_iod_s2"
+    },
+    {
+      "case": "final-left-head-right-30-jaw_widen-strong",
+      "expectedPositive": true,
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": true,
+      "peakRatio": 9.9445,
+      "feature": "face_contour_accel_iod_s2"
+    },
+    {
+      "case": "final-left-head-right-60-clean-control",
+      "expectedPositive": false,
+      "state": "alert",
+      "hit": null,
+      "earlyAlarm": null,
+      "peakRatio": 3.742,
+      "feature": "pose_error_iod"
+    },
+    {
+      "case": "final-left-head-right-60-exposure-control",
+      "expectedPositive": false,
+      "state": "alert",
+      "hit": null,
+      "earlyAlarm": null,
+      "peakRatio": 3.742,
+      "feature": "pose_error_iod"
+    },
+    {
+      "case": "final-left-head-right-60-silhouette_pop-weak",
+      "expectedPositive": true,
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": true,
+      "peakRatio": 4.7518,
+      "feature": "face_contour_accel_iod_s2"
+    },
+    {
+      "case": "final-left-head-right-60-silhouette_pop-medium",
+      "expectedPositive": true,
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": true,
+      "peakRatio": 14.3732,
+      "feature": "face_contour_accel_iod_s2"
+    },
+    {
+      "case": "final-left-head-right-60-silhouette_pop-strong",
+      "expectedPositive": true,
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": true,
+      "peakRatio": 28.8213,
+      "feature": "face_contour_accel_iod_s2"
+    },
+    {
+      "case": "final-left-head-right-60-jaw_collapse-weak",
+      "expectedPositive": true,
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": true,
+      "peakRatio": 3.7767,
+      "feature": "face_contour_accel_iod_s2"
+    },
+    {
+      "case": "final-left-head-right-60-jaw_collapse-medium",
+      "expectedPositive": true,
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": true,
+      "peakRatio": 9.7853,
+      "feature": "face_contour_accel_iod_s2"
+    },
+    {
+      "case": "final-left-head-right-60-jaw_collapse-strong",
+      "expectedPositive": true,
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": true,
+      "peakRatio": 19.3218,
+      "feature": "face_contour_accel_iod_s2"
+    },
+    {
+      "case": "final-left-head-right-60-chin_drift-weak",
+      "expectedPositive": true,
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": true,
+      "peakRatio": 3.742,
+      "feature": "pose_error_iod"
+    },
+    {
+      "case": "final-left-head-right-60-chin_drift-medium",
+      "expectedPositive": true,
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": true,
+      "peakRatio": 5.2764,
+      "feature": "jaw_shape_mean_200ms"
+    },
+    {
+      "case": "final-left-head-right-60-chin_drift-strong",
+      "expectedPositive": true,
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": true,
+      "peakRatio": 8.7483,
+      "feature": "jaw_shape_mean_200ms"
+    },
+    {
+      "case": "final-left-head-right-60-cheek_shear-weak",
+      "expectedPositive": true,
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": true,
+      "peakRatio": 3.742,
+      "feature": "pose_error_iod"
+    },
+    {
+      "case": "final-left-head-right-60-cheek_shear-medium",
+      "expectedPositive": true,
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": true,
+      "peakRatio": 9.8334,
+      "feature": "face_contour_accel_iod_s2"
+    },
+    {
+      "case": "final-left-head-right-60-cheek_shear-strong",
+      "expectedPositive": true,
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": true,
+      "peakRatio": 18.2724,
+      "feature": "face_contour_accel_iod_s2"
+    },
+    {
+      "case": "final-left-head-right-60-eye_spacing-weak",
+      "expectedPositive": true,
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": true,
+      "peakRatio": 3.742,
+      "feature": "pose_error_iod"
+    },
+    {
+      "case": "final-left-head-right-60-eye_spacing-medium",
+      "expectedPositive": true,
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": true,
+      "peakRatio": 7.0384,
+      "feature": "eye_spacing_error_iod"
+    },
+    {
+      "case": "final-left-head-right-60-eye_spacing-strong",
+      "expectedPositive": true,
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": true,
+      "peakRatio": 10.0997,
+      "feature": "eye_spacing_error_iod"
+    },
+    {
+      "case": "final-left-head-right-60-silhouette_vertical-weak",
+      "expectedPositive": true,
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": true,
+      "peakRatio": 11.1633,
+      "feature": "face_contour_accel_iod_s2"
+    },
+    {
+      "case": "final-left-head-right-60-silhouette_vertical-medium",
+      "expectedPositive": true,
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": true,
+      "peakRatio": 37.2932,
+      "feature": "face_contour_accel_iod_s2"
+    },
+    {
+      "case": "final-left-head-right-60-silhouette_vertical-strong",
+      "expectedPositive": true,
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": true,
+      "peakRatio": 11.8358,
+      "feature": "silhouette_accel_iod_s2"
+    },
+    {
+      "case": "final-left-head-right-60-jaw_widen-weak",
+      "expectedPositive": true,
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": true,
+      "peakRatio": 3.742,
+      "feature": "pose_error_iod"
+    },
+    {
+      "case": "final-left-head-right-60-jaw_widen-medium",
+      "expectedPositive": true,
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": true,
+      "peakRatio": 9.7181,
+      "feature": "face_contour_accel_iod_s2"
+    },
+    {
+      "case": "final-left-head-right-60-jaw_widen-strong",
+      "expectedPositive": true,
+      "state": "alert",
+      "hit": true,
+      "earlyAlarm": true,
+      "peakRatio": 19.4697,
+      "feature": "face_contour_accel_iod_s2"
+    }
+  ]
+}

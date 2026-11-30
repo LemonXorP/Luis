@@ -7,7 +7,7 @@ mkdir -p "$target_dir"
   --include='/start-page.js' --include='/touch.mjs' \
   --include='/skeletal-player/' --include='/skeletal-player/index.html' \
   --include='/skeletal-player/player.css' --include='/skeletal-player/player.mjs' \
-  --include='/skeletal-player/gesture.mjs' --include='/skeletal-player/motion-response.mjs' \
+  --include='/skeletal-player/vtuber-motion.mjs' --include='/skeletal-player/gesture.mjs' --include='/skeletal-player/motion-response.mjs' \
   --include='/skeletal-player/gpu-renderer.mjs' --include='/skeletal-player/renderer.mjs' --include='/skeletal-player/rig.mjs' \
   --include='/skeletal-player/body-rig.mjs' --include='/skeletal-player/body-renderer.mjs' \
   --include='/skeletal-player/expression.mjs' --include='/skeletal-player/hair-motion.mjs' \

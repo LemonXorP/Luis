@@ -1,0 +1,37 @@
+{
+  "activeScreenshots": {
+    "sha256": [
+      "86e5d47c85faefc2f5e69f95987f389c23c8f1c2634fab1bb25a7054d392f937",
+      "8cde68afe9bd9c583721c7ccc90744a94c5c07ef627786bd4b777788b65ed01b"
+    ],
+    "meanRgbDelta255": 1.1171,
+    "sillRgbDelta255": 0.0
+  },
+  "bundleID": "lin.lamd.ApricotWindow",
+  "sdk": "iphonesimulator26.2",
+  "xcode": "17C529",
+  "sourceAssets": 48,
+  "sourceVerified": true,
+  "backendModuleSha256": "e8d3387deb6508c81f4124422f213258bf98812b41fc446685139a117c57ebd2",
+  "rendererSha256": "d0c1bbe2b8eedbad35366be58838b6b84d4e49070913f2f18677ffef056a7417",
+  "characterGestureSha256": "b0198dd10f38a24f608835dfa6af6d7c2ba9ed84877b6d58738be85fa78bf19e",
+  "sharedTouchSha256": "19864cdd7b04e535f756e867598223c418e63b3c9110d9395c61f1ab374f4fe5",
+  "vtuberModuleSha256": "5efef410e2cf8bf62aee656ae6e8e5b07566744bcbeaf1c66911515f94cf0a15",
+  "debugGestureProbePackaged": false,
+  "instrumentedPlayerModule": false,
+  "tests": {
+    "result": "Passed",
+    "passedTests": 3,
+    "failedTests": 0,
+    "skippedTests": 0
+  },
+  "simulatorScreenshotSha256": "b8dc25cd21a59edc94f981dba2ee584ad81dc99b6e002c76eec380cd628d912a",
+  "visibleCropPhysicalXYXY": [
+    51,
+    636,
+    1155,
+    1488
+  ],
+  "neutralPearson": 0.995286,
+  "neutralRgbMae255": 2.2637
+}

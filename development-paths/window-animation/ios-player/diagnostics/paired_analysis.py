@@ -13,7 +13,7 @@ import numpy as np
 from PIL import Image
 
 from historic_alignment import HERE, IOS, TEMPORAL, probe, sha
-from metrics import TemporalMetrics
+from metrics import TemporalMetrics, ROIS
 from decision import GROUPS, assess, observed
 
 
@@ -138,6 +138,29 @@ def compact(crop):
     # Low-pass to suppress pixel-grid / H.264 error, then compare relative
     # movements to the neutral observation in this same domain.
     return np.asarray(Image.fromarray(crop).resize((179,138),Image.Resampling.BOX),dtype=np.float32)
+
+
+def held_appearance(pts, registered, lowpass, pointer_mask, start, end):
+    """Read motion after the finger and the ordinary reaction have settled."""
+    if end <= start:
+        return None
+    prev = next((i for i in reversed(registered) if pts[i] <= start), None)
+    if prev is None:
+        raise ValueError("No presented image at the beginning of a steady hold")
+    updates = [i for i in registered if start < pts[i] < end]
+    baseline = lowpass[prev]
+    h, w = baseline.shape[:2]
+    yy, xx = np.mgrid[:h, :w]
+    design_x = 24 + (xx + .5) * 537 / w
+    design_y = 15 + (yy + .5) * 415 / h
+    regions = {}
+    for name in ('crown', 'face', 'sill'):
+        l, t, r, b = ROIS[name]
+        mask = pointer_mask & (design_x >= l) & (design_x < r) & (design_y >= t) & (design_y < b)
+        regions[name] = round(max((float(np.abs(lowpass[i][mask] - baseline[mask]).mean())
+                                   for i in updates), default=0.), 4)
+    return dict(durationMs=round(end-start, 3), newVideoSamples=len(updates),
+                baselineSourceFrame=int(prev), peakRgbMae255=regions)
 
 
 def save_observed(out, name, chips, ids, pts, src_hash, crop):
@@ -349,6 +372,23 @@ def compare(run, out, archive=False, observed_archive=None):
                 nearestIsMarkerId=best,distinguishMinimumMeanRgb255=.35,
                 meanErrorByPaintOffset={str(k):round(float(np.mean(a)),4) if a else None
                                       for k,a in lag_errors.items()})
+        if trace.get('vtuber') is not None:
+            # Link display alerts to the sampled commands. Blinking and partial
+            # occlusion remain visible to the unchanged display scorer.
+            alert_context = []
+            for alert in summary['videoOn30HzGrid']['alarms']:
+                index = alert['index']
+                triplet = [byid[int(ids[i])] for i in vi[max(0, index - 2):index + 1]]
+                alert_context.append(dict(gridIndex=index, videoMs=alert['tMs'],
+                    paintIds=[r['id'] for r in triplet], phases=[r['phase'] for r in triplet],
+                    blink=[round(r['dynamics'].get('performance', {}).get('blink', 0.), 4)
+                           for r in triplet]))
+            summary['displayAlertContext'] = alert_context
+            # All three native gestures pause ~550 ms at the drag endpoint. Allow
+            # 260 ms for the force response, and stay 30 ms away from pointer-up.
+            start = b + 260 + media_delta
+            stop = up['tMs'] - 30 + media_delta
+            summary['steadyHoldImage'] = held_appearance(pts, registered, lowpass_chips, mask, start, stop)
         zone_results[zone]=summary
     results=dict(schema='luis.ios-synchronous-trace.v1',name=name,pixels=with_pixels,
         rawVideoSha256=source_hash,traceSha256=sha(run/'trace.json'),sources=json.loads((run/'sources.json').read_text()),
@@ -360,6 +400,8 @@ def compare(run, out, archive=False, observed_archive=None):
                      cropXYWH=[l,t,w,h],scale=trace['nativeScale']),
         zones=zone_results,
         interpretation='Moving window is bounded by first and last distinct delivered pointer position updates. Paints are actual callbacks in that window. EncodedPaint retains IDs observed in simctl. Active rates exclude holds/idle. independentVideoWindow cuts screen PTS at first/last delivered changing input + median marker clock offset, comparing the previous encoded state across the left edge. alternate shifts use the P95 absolute sync residual. decodedAppearance counts changes in observed colors (RGB MAE after BOX downsampling and excluding a 30-design-pixel-radius touch path). app AtPaint and encodedDistinctCanvas remain paint-selected interval observations. With readback, changed canvas states are checked by RGBA hashes; light runs use changed source IDs. Video shape is measured with original simctl PTS and again after deterministic 30 Hz selection. The latter uses frozen 30 Hz limits. 60 Hz limits on irregular observed calendars are transfer diagnostics. App clocks report the rAF time, production draw return (a submission time for WebGL), and callback completion including optional readback, respectively. The clocks have independent origins; the fitted offset is not touch-to-photon latency.')
+    if trace.get('vtuber') is not None:
+        results['vtuber'] = trace['vtuber']
     (out/(name+'.json')).write_text(json.dumps(results,indent=2,allow_nan=False)+'\n')
     print(name,len(f),'paints,',len(first),'IDs observed,',len(registered),'encoded frames; crop',l,t,w,h)
     for z,s in zone_results.items():

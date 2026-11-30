@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f4ef">
+  <title>杏栗 · VTuber 动作对照</title>
+  <style>
+    :root {font:16px/1.65 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;color:#352c29;background:#f7f4ef;color-scheme:light}
+    * {box-sizing:border-box} body{margin:0} main{max-width:1040px;margin:0 auto;padding:22px clamp(16px,5vw,52px) 60px}
+    nav,.links,.controls,.clips{display:flex;gap:8px 16px;align-items:center;flex-wrap:wrap}
+    nav{justify-content:space-between}a{color:#773b27;text-underline-offset:3px}
+    h1{font-size:clamp(27px,5vw,44px);letter-spacing:-.025em;margin:26px 0 4px;line-height:1.25}
+    h2{font-size:21px;margin:26px 0 8px}p{margin:8px 0 18px}.play{background:#6d3728;color:#fff;text-decoration:none;border-radius:6px;padding:7px 14px;font-weight:600}
+    .controls{justify-content:space-between;margin:18px 0 10px}select,button{font:inherit;color:inherit;border:1px solid #b9a89b;background:#fffaf4;border-radius:5px;padding:4px 9px}
+    label{display:flex;gap:7px;align-items:center}figure{margin:0}video{display:block;width:100%;height:auto;background:#151313}figcaption{font-size:14px;color:#61544d;margin:8px 0 16px}
+    .names[hidden]{display:none}.names{display:grid;grid-template-columns:1fr 1fr;text-align:center;background:#3c302b;color:#fff;padding:5px;font-size:14px;border-radius:6px 6px 0 0}
+    .clips{gap:8px}.clips button{cursor:pointer}.links{border-top:1px solid #d4c7ba;padding-top:14px}
+    button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid #794528;outline-offset:3px}
+  </style>
+</head>
+<body>
+<main>
+  <nav aria-label="项目导航"><a href="../../../route/">窗口动画技术路线</a><a class="play" href="../../?vtuber=on">亲手摸摸杏栗</a></nav>
+  <h1>杏栗的 VTuber 动作对照</h1>
+  <p>先看手指落下前杏栗怎样呼吸、眨眼，再看按住一侧脸颊时，她的目光、肩颈和发梢怎样回应。留意双手搭在窗沿的位置。</p>
+  <div class="controls">
+    <label>画面来源<select id="source"><option value="clock">同轨迹逐帧渲染</option><option value="native">iPhone 模拟器实录</option></select></label>
+    <label>速度<select id="speed"><option value="1">原速</option><option value=".5">½ 倍</option><option value=".25">¼ 倍</option></select></label>
+  </div>
+  <figure>
+    <div class="names" hidden><span>左 · 原触摸骨骼</span><span>右 · 开启 VTuber 表现</span></div>
+    <video id="video" src="comparison.mp4" controls playsinline muted preload="metadata" aria-label="杏栗触摸动作前后对照"></video>
+    <figcaption id="caption">两边使用同一张角色图、同一份触点事件，按相同的 60 Hz 时钟渲染。</figcaption>
+  </figure>
+  <div class="clips" id="clips" role="group" aria-label="跳到动作"></div>
+  <h2>复看这三个位置</h2>
+  <p>眨眼时看睫毛是否遮住虹膜，睁开后眼色和高光能否恢复。按住时看身体是否还有细微起伏。松手时看脸颊是否跳过回弹的中间姿势。模拟器实录保留了系统采到的实际画面间隔。</p>
+  <p>受控回放里，双眼四次闭合后均重新露出，697 帧的指腹与窗沿底带逐像素固定。iOS 三轮常规手势按原冻结门限评分，关闭时 2/9 段告警，开启时 9/9 段告警。主动注视、闭眼会影响虹膜定位，另外还有睁眼时的下颌测量告警。这个版本保留为可选预览。</p>
+  <div class="links">
+    <a href="https://github.com/doyoulikelin-wq/Luis/tree/main/development-paths/window-animation/skeletal-player/benchmark/vtuber">受控回放与脸型验收</a>
+    <a href="https://github.com/doyoulikelin-wq/Luis/tree/main/development-paths/window-animation/ios-player/diagnostics/vtuber">模拟器复测</a>
+    <a href="https://github.com/doyoulikelin-wq/Luis/blob/main/development-paths/window-animation/skeletal-player/benchmark/vtuber/upstream.md">Zerolan 五个仓库的源码对照</a>
+  </div>
+</main>
+<script type="module">
+  const source=document.querySelector('#source'), speed=document.querySelector('#speed');
+  const film=document.querySelector('#video'), clips=document.querySelector('#clips'), caption=document.querySelector('#caption');
+  const segments=[['静息眨眼',1.10],['按住头顶',2.25],['揉左脸',5.48],['揉右脸',8.18],['松开右脸',10.22]];
+  const nativeSegments=[['摸头','head'],['揉左脸','left'],['揉右脸','right']];
+  function play(){film.play().catch(()=>{});}
+  function chooseNative(zone){
+    film.src='../../../ios-player/diagnostics/vtuber/comparison/'+zone+'.mp4';
+    film.defaultPlaybackRate=Number(speed.value);
+  }
+  function showSource(){
+    const native=source.value==='native';
+    document.querySelector('.names').hidden=!native;
+    clips.replaceChildren();
+    for(const [name,at] of (native?nativeSegments:segments)){
+      const button=document.createElement('button');
+      button.type='button';button.textContent=name;
+      button.addEventListener('click',()=>{if(native)chooseNative(at);else film.currentTime=at;play();});
+      clips.append(button);
+    }
+    if(native){
+      chooseNative('left');
+      caption.textContent='同一台模拟器按同样的原生手势指令分两次录制，按落指时刻对齐。并排片保留两侧原始录屏时间点，两次系统触点的交付时刻略有差异。';
+    }else{
+      if(!film.getAttribute('src')?.endsWith('comparison.mp4'))film.src='comparison.mp4';
+      caption.textContent='两边使用同一张角色图、同一份触点事件，按相同的 60 Hz 时钟渲染。';
+    }
+    film.defaultPlaybackRate=film.playbackRate=Number(speed.value);
+  }
+  source.addEventListener('change',()=>{showSource();play();});
+  speed.addEventListener('change',()=>{film.defaultPlaybackRate=film.playbackRate=Number(speed.value);});
+  if(new URLSearchParams(location.search).get('source')==='native')source.value='native';
+  showSource();
+</script>
+</body>
+</html>

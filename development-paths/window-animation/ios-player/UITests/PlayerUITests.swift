@@ -5,7 +5,10 @@ final class PlayerUITests: XCTestCase {
 
     override func setUpWithError() throws {
         continueAfterFailure = false
-        app.launchArguments.append("-gesture-probe")
+    }
+
+    private func launchPlayer(vtuber: Bool = false) {
+        app.launchArguments = ["-gesture-probe", vtuber ? "-vtuber-on" : "-vtuber-off"]
         app.launch()
     }
 
@@ -27,6 +30,7 @@ final class PlayerUITests: XCTestCase {
     }
 
     func testRealTouchesAndLayerPlayback() throws {
+        launchPlayer()
         let portrait = element("杏栗趴在窗沿，双手扶住窗沿")
         XCTAssertTrue(portrait.waitForExistence(timeout: 25), app.debugDescription)
         waitForGesture("ready")
@@ -64,7 +68,30 @@ final class PlayerUITests: XCTestCase {
         capture("04-松手回位")
     }
 
+    func testAutonomousMotionOnlyWhenEnabled() throws {
+        // Compare decoded portrait pixels. Screenshot-file metadata and host UI
+        // are outside this test. The same test includes the static control.
+        for enabled in [false, true] {
+            launchPlayer(vtuber: enabled)
+            waitForGesture("ready")
+            let portrait = element("杏栗趴在窗沿，双手扶住窗沿")
+            func pixels() throws -> Data {
+                let data = try XCTUnwrap(portrait.screenshot().image.cgImage?.dataProvider?.data)
+                return data as Data
+            }
+            let first = try pixels()
+            var changed = false
+            for _ in 0..<6 {
+                Thread.sleep(forTimeInterval: 0.26)
+                if try pixels() != first { changed = true; break }
+            }
+            XCTAssertEqual(changed, enabled, "Unexpected autonomous portrait movement")
+            app.terminate()
+        }
+    }
+
     func testBundledComparisonPlays() throws {
+        launchPlayer()
         waitForGesture("ready")
         let web = app.webViews.firstMatch
         let summary = element("看头发与脸部分层前后的原速对照")
